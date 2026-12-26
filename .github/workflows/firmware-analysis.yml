@@ -95,7 +95,14 @@ jobs:
             }
 
             if (-not $downloadUrl) {
-              throw "Could not resolve a direct download URL for $($target.File) from the tested official Sony regional pages."
+              $report.Add("## $($target.Model)")
+              $report.Add('')
+              $report.Add('**Status:** No direct updater URL could be resolved; all tested official regional support pages were unavailable or did not expose a direct link to the runner.')
+              foreach ($pageUrl in $target.Pages) {
+                $report.Add("- Attempted official page: $pageUrl")
+              }
+              $report.Add('')
+              continue
             }
 
             $exe = Join-Path $work $target.File
