@@ -16,3 +16,6 @@ The workflow is experimental. A successful extraction inventory is not evidence 
 ## First runner attempt (2026-12-26)
 
 The first Windows runner reached the Sony support host but Sony returned an HTTP access-denied response for the US support page before any updater download began. The workflow was then amended to try official Sony regional support pages (Ireland/Australia/Asia for ILCE-7; UK/India for ILCE-7M2). No unofficial mirrors are used.
+
+
+The regional fallback also received HTTP 403 responses from all three tested ILCE-7 support hosts (Sony Ireland, Australia, and Asia). The workflow was adjusted to continue per model so the ILCE-7M2 regional pages can be tested independently and the outcome for both models can be recorded in one report.
