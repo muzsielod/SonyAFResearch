@@ -6,7 +6,7 @@ Tool: ma1co/fwtool.py v1.2 Windows release
 
 ## ILCE-7
 
-**Status:** No direct updater URL could be resolved; all tested official regional support pages were unavailable or did not expose a direct link to the runner.
+**Status:** Download not possible from the hosted runner. Every tested official Sony regional support page returned HTTP 403 Forbidden.
 - Attempted official page: https://www.sony.ie/electronics/support/e-mount-body-ilce-7-series/ilce-7k/downloads/Z0005422
 - Attempted official page: https://www.sony.com.au/electronics/support/e-mount-body-ilce-7-series/ilce-7/downloads/Y0014927
 - Attempted official page: https://www.sony-asia.com/electronics/support/downloads/Y0014927
