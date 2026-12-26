@@ -1,0 +1,13 @@
+# GitHub Actions firmware reconnaissance
+
+The workflow in [firmware-analysis.yml](../.github/workflows/firmware-analysis.yml) attempts to retrieve the official Windows updater packages for ILCE-7 firmware 3.20 and ILCE-7M2 firmware 4.01, then runs the published fwtool v1.2 unpacker on a disposable Windows runner.
+
+It is deliberately limited to static inspection:
+
+- It does not connect to a camera or launch either Sony updater.
+- The Sony updater executables and extracted firmware payloads stay in the runner's temporary directory.
+- Only a text report containing package hashes, fwtool configuration, extracted paths, sizes, and hashes is committed to this research branch.
+- No Sony firmware binary or extracted partition is committed or attached as an artifact.
+- If Sony's support page does not expose a direct download URL to the runner, or if fwtool cannot parse either package, the run fails visibly rather than substituting an unofficial firmware source.
+
+The workflow is experimental. A successful extraction inventory is not evidence that the autofocus algorithms can be transplanted between camera models.
