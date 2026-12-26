@@ -6,6 +6,7 @@ on:
       - research/a7ii-af-analysis
     paths:
       - .github/workflows/firmware-analysis.yml
+      - docs/ACTIONS_FIRMWARE_EXTRACTION.md
   workflow_dispatch:
 
 permissions:
