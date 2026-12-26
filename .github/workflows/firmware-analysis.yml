@@ -33,13 +33,20 @@ jobs:
           $targets = @(
             @{
               Model = 'ILCE-7'
-              Page = 'https://www.sony.com/electronics/support/downloads/W0010867'
+              Pages = @(
+                'https://www.sony.ie/electronics/support/e-mount-body-ilce-7-series/ilce-7k/downloads/Z0005422',
+                'https://www.sony.com.au/electronics/support/e-mount-body-ilce-7-series/ilce-7/downloads/Y0014927',
+                'https://www.sony-asia.com/electronics/support/downloads/Y0014927'
+              )
               File = 'Update_ILCE7V320.exe'
               MinimumBytes = 150MB
             },
             @{
               Model = 'ILCE-7M2'
-              Page = 'https://www.sony.com/electronics/support/downloads/00016064'
+              Pages = @(
+                'https://www.sony.co.uk/electronics/support/e-mount-body-ilce-7-series/ilce-7m2k/downloads/00016060',
+                'https://www.sony.co.in/electronics/support/e-mount-body-ilce-7-series/ilce-7m2/downloads/00016062'
+              )
               File = 'Update_ILCE7M2V401.exe'
               MinimumBytes = 200MB
             }
@@ -59,18 +66,36 @@ jobs:
 
           foreach ($target in $targets) {
             Write-Host "Resolving official Sony download for $($target.Model)"
-            $page = Invoke-WebRequest -Uri $target.Page -Headers @{ 'User-Agent' = 'Mozilla/5.0 SonyAFResearch/1.0' }
-            $html = [System.Net.WebUtility]::HtmlDecode($page.Content)
-            $escapedName = [regex]::Escape($target.File)
-            $pattern = "https?://[^\s""'<>]+$escapedName[^\s""'<>]*"
-            $matches = [regex]::Matches($html, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
             $downloadUrl = $null
-            if ($matches.Count -gt 0) {
-              $downloadUrl = $matches[0].Value.TrimEnd(')', ',', ';')
+            $usedPage = $null
+            $escapedName = [regex]::Escape($target.File)
+            foreach ($pageUrl in $target.Pages) {
+              try {
+                Write-Host "Trying Sony support page: $pageUrl"
+                $page = Invoke-WebRequest -Uri $pageUrl -Headers @{ 'User-Agent' = 'Mozilla/5.0 SonyAFResearch/1.0' }
+                $html = [System.Net.WebUtility]::HtmlDecode($page.Content)
+                $pattern = "https?://[^\s""'<>]+$escapedName[^\s""'<>]*"
+                $matches = [regex]::Matches($html, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+                if ($matches.Count -gt 0) {
+                  $downloadUrl = $matches[0].Value.TrimEnd(')', ',', ';')
+                } else {
+                  $hrefPattern = "href\s*=\s*[""']([^""']*$escapedName[^""']*)[""']"
+                  $hrefMatch = [regex]::Match($html, $hrefPattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+                  if ($hrefMatch.Success) {
+                    $downloadUrl = ([uri]::new([uri]$pageUrl, $hrefMatch.Groups[1].Value)).AbsoluteUri
+                  }
+                }
+                if ($downloadUrl) {
+                  $usedPage = $pageUrl
+                  break
+                }
+              } catch {
+                Write-Warning "Sony page unavailable: $pageUrl ($($_.Exception.Message))"
+              }
             }
 
             if (-not $downloadUrl) {
-              throw "No direct download URL found for $($target.File). Sony may require a browser/session or expose the URL through a different endpoint."
+              throw "Could not resolve a direct download URL for $($target.File) from the tested official Sony regional pages."
             }
 
             $exe = Join-Path $work $target.File
@@ -95,7 +120,7 @@ jobs:
 
             $report.Add("## $($target.Model)")
             $report.Add('')
-            $report.Add("- Official Sony support page: $($target.Page)")
+            $report.Add("- Official Sony support page: $usedPage")
             $report.Add("- Updater filename: $($target.File)")
             $report.Add("- Downloaded byte count: $($download.Length)")
             $report.Add("- Updater SHA-256: $((Get-FileHash -Algorithm SHA256 $exe).Hash)")
