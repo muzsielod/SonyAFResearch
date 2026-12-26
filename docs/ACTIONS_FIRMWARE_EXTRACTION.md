@@ -11,3 +11,8 @@ It is deliberately limited to static inspection:
 - If Sony's support page does not expose a direct download URL to the runner, or if fwtool cannot parse either package, the run fails visibly rather than substituting an unofficial firmware source.
 
 The workflow is experimental. A successful extraction inventory is not evidence that the autofocus algorithms can be transplanted between camera models.
+
+
+## First runner attempt (2026-12-26)
+
+The first Windows runner reached the Sony support host but Sony returned an HTTP access-denied response for the US support page before any updater download began. The workflow was then amended to try official Sony regional support pages (Ireland/Australia/Asia for ILCE-7; UK/India for ILCE-7M2). No unofficial mirrors are used.
