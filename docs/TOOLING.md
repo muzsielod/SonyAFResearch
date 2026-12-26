@@ -29,3 +29,21 @@ References:
 ## Safety boundary
 
 Do not install experimental firmware, alter settings memory, run write tests, or flash any image during the reconnaissance phase. Save any camera dump locally and do not publish proprietary firmware payloads.
+
+
+## Offline updater extraction: fwtool.py
+
+The original `ma1co/fwtool.py` README documents FDAT extraction for `CXD90014` and accepts Windows updater EXEs directly. Its device database lists both `ILCE-7` and `ILCE-7M2` as `CXD90014` devices. This makes the tool a credible candidate for both comparison packages, although it still needs to be tested against the exact updater binaries.
+
+References:
+- https://github.com/ma1co/fwtool.py
+- https://github.com/ma1co/fwtool.py/blob/master/devices.yml
+
+Expected commands after obtaining the EXEs (run on copies, offline; do not launch the Sony updater):
+
+```powershell
+fwtool unpack -f Update_ILCE7V320.exe -o out-a7
+fwtool unpack -f Update_ILCE7M2V401.exe -o out-a7m2
+```
+
+See [Firmware acquisition status](FIRMWARE_ACQUISITION_STATUS.md) for the actual retrieval attempt and current limitation.
