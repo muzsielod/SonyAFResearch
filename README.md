@@ -27,6 +27,7 @@ Reverse-engineering research into the autofocus pipeline of the original Sony α
 - [Hardware baseline](docs/HARDWARE_BASELINE.md)
 - [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md)
 - [Evidence log](docs/EVIDENCE_LOG.md)
+- [Tooling reconnaissance](docs/TOOLING.md)
 
 ## Initial known camera
 
