@@ -1,0 +1,45 @@
+# Research plan
+
+## Phase 0 — Repository and evidence baseline
+
+- [x] Create a dedicated repository.
+- [x] Record the target camera and known development environment.
+- [ ] Verify ILCE-7 model, firmware version, and installed PMCA-RE version directly.
+- [ ] Record stock AF behaviour using a repeatable test scene and lens.
+- [ ] Capture firmware package provenance and hashes without committing firmware payloads.
+
+## Phase 1 — Public tooling and firmware reconnaissance
+
+- Review PMCA-RE / OpenMemories documentation and supported device capabilities.
+- Determine what firmware packages and update metadata are legally and practically obtainable.
+- Establish whether firmware can be unpacked and compared without bypassing device security.
+- Inventory executable formats, partitions, libraries, symbols, and version metadata where available.
+- Keep extracted proprietary payloads local; commit only original notes, scripts, hashes, and legally redistributable metadata.
+
+## Phase 2 — ILCE-7 vs ILCE-7M2
+
+Sony's launch material states that the α7 II retained a 117-point phase-detection / 25-point contrast-detection hybrid AF arrangement and claimed approximately 30% faster AF responsiveness and 1.5× improved tracking versus the original α7, attributing this to new subject-position and motion-prediction algorithms. These are manufacturer claims, not independently established targets for this project.
+
+Questions:
+- Which firmware components differ between ILCE-7 and ILCE-7M2?
+- Can AF-related code paths be identified with defensible evidence?
+- Are differences in algorithms, calibration data, sensor readout, lens-drive policy, or hardware interfaces?
+- Can any behaviour be reproduced through an external/native application, or does it require replacing internal camera firmware components?
+
+## Phase 3 — ILCE-7M3 as a reference
+
+The α7 III has a substantially different AF hardware configuration (693 phase-detection points and 425 contrast-detection points). Treat it as a source of high-level algorithmic ideas, not a binary transplant target.
+
+Investigate only after the α7 / α7 II comparison has produced reliable results.
+
+## Phase 4 — Safe adaptation and validation
+
+- Prefer an external or reversible prototype over firmware replacement.
+- Do not alter sensor calibration, actuator limits, safety interlocks, or undocumented persistent settings without a specific validated reason.
+- Compare stock and experimental results using identical lens, scene, lighting, focus distance, AF mode, and battery conditions.
+- Report median and spread, not only best-case timings.
+- Require repeatable improvement without increased focus misses, hunting, instability, or image-quality regressions.
+
+## Stop conditions
+
+Stop device-side work if firmware provenance is uncertain, recovery is not demonstrated, required interfaces are undocumented, or the experiment could leave the camera unbootable. A theoretical algorithmic similarity is not sufficient justification for flashing.
