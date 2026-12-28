@@ -38,6 +38,8 @@ Reverse-engineering research into the autofocus pipeline of the original Sony α
 - [Focus registration trace scanner](tools/elf_af_registration_trace.py)
 - [Autofocus control-path trace workflow](docs/AF_CONTROL_PATH_TRACE.md)
 - [Autofocus control-path scanner](tools/elf_af_control_path.py)
+- [A7 vs A7 II differential workflow](docs/AF_CROSS_GENERATION_DIFF.md)
+- [A7 vs A7 II differential scanner](tools/elf_af_differential.py)
 
 ## Initial known camera
 
