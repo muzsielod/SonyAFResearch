@@ -144,6 +144,8 @@ def function_records(symbols):
     ]
 
 def direct_references(elf, funcs, pmap):
+    if not any(relevant(name) for _, name in pmap.values()):
+        return []
     endian = CS_MODE_LITTLE_ENDIAN if elf.little_endian else CS_MODE_BIG_ENDIAN
     results = []
     for fn in funcs:
@@ -185,6 +187,8 @@ def pc_literal_references(elf, funcs, pmap):
             targets[stub | 1] = {"target": name, "kind": "Thumb PLT address", "address": stub | 1}
             targets[got] = {"target": name, "kind": "GOT slot address", "address": got}
 
+    if not targets:
+        return []
     endian = CS_MODE_LITTLE_ENDIAN if elf.little_endian else CS_MODE_BIG_ENDIAN
     results = []
     for fn in funcs:
