@@ -116,7 +116,7 @@ def make_plt_map(elf: ELFFile):
             g, h = third.operands[:2]
             if not (a.type == b.type == d.type == e.type == g.type == CS_OP_REG):
                 continue
-            if c.type != CS_OP_IMM or e.type != CS_OP_IMM or h.type != CS_OP_MEM:
+            if c.type != CS_OP_IMM or f.type != CS_OP_IMM or h.type != CS_OP_MEM:
                 continue
             regs = (
                 first.reg_name(a.reg), first.reg_name(b.reg),
@@ -125,7 +125,7 @@ def make_plt_map(elf: ELFFile):
             )
             if regs != ("ip", "pc", "ip", "ip", "pc", "ip"):
                 continue
-            slot = (address + 8 + int(c.imm) + int(e.imm) + int(h.mem.disp)) & 0xFFFFFFFF
+            slot = (address + 8 + int(c.imm) + int(f.imm) + int(h.mem.disp)) & 0xFFFFFFFF
             name = got_names.get(slot)
             if name:
                 result[address] = {"got": slot, "name": name}
