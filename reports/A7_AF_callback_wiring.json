@@ -1,0 +1,3606 @@
+{
+  "root": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev",
+  "elf_count": 644,
+  "files": [
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/cmn_view_processDataMgr.so",
+      "imports": [
+        {
+          "stub": 296116,
+          "got": 557020,
+          "symbol": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b"
+        },
+        {
+          "stub": 303736,
+          "got": 559404,
+          "symbol": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 557020,
+          "type": 22,
+          "symbol": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 559404,
+          "type": 22,
+          "symbol": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN42CmnViewProcessDataElementCustomOneTouchNFC8execProcEv",
+          "function_address": 421364,
+          "site": 421422,
+          "instruction": "blx",
+          "target": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b",
+          "target_address": 303736,
+          "got": 559404,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN43CmnViewProcessDataElementCustomIntroduction8execProcEv",
+          "function_address": 402948,
+          "site": 402972,
+          "instruction": "blx",
+          "target": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b",
+          "target_address": 296116,
+          "got": 557020,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN46CmnViewProcessDataElementCustomApplicationList8execProcEv",
+          "function_address": 330988,
+          "site": 331012,
+          "instruction": "blx",
+          "target": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b",
+          "target_address": 296116,
+          "got": 557020,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libInfraDlnaControl.so",
+      "imports": [
+        {
+          "stub": 166116,
+          "got": 509368,
+          "symbol": "_ZN14MintImsFactory21CreateEventDispatcherEP17MintFsmEventQueue"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.dyn",
+          "offset": 506244,
+          "type": 2,
+          "symbol": "_ZN14MintImsFactory21CreateEventDispatcherEP17MintFsmEventQueue"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 509368,
+          "type": 22,
+          "symbol": "_ZN14MintImsFactory21CreateEventDispatcherEP17MintFsmEventQueue"
+        }
+      ],
+      "direct_refs": [],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libInfraMscServer.so",
+      "imports": [
+        {
+          "stub": 15696,
+          "got": 76304,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 76304,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN17MassStorageServerC1Ev",
+          "function_address": 17600,
+          "site": 17700,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 15696,
+          "got": 76304,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN17MassStorageServerC2Ev",
+          "function_address": 17600,
+          "site": 17700,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 15696,
+          "got": 76304,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libInfraMtpServer.so",
+      "imports": [],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 188452,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libInfraRemote.so",
+      "imports": [
+        {
+          "stub": 35128,
+          "got": 66856,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 66856,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN14InfraRemoteUsbC1Ev",
+          "function_address": 38136,
+          "site": 38242,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 35128,
+          "got": 66856,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN14InfraRemoteUsbC2Ev",
+          "function_address": 38136,
+          "site": 38242,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 35128,
+          "got": 66856,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libInfraUsbHostStorage.so",
+      "imports": [
+        {
+          "stub": 9732,
+          "got": 50200,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 50200,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN11HostStorageC2Ev",
+          "function_address": 10956,
+          "site": 11062,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 9732,
+          "got": 50200,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN11HostStorageC1Ev",
+          "function_address": 10956,
+          "site": 11062,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 9732,
+          "got": 50200,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libmintx.so",
+      "imports": [
+        {
+          "stub": 804916,
+          "got": 1483544,
+          "symbol": "_ZN22MintFsmEventDispatcherC2EP17MintFsmEventQueue"
+        },
+        {
+          "stub": 807360,
+          "got": 1484332,
+          "symbol": "_ZN22MintImsEventDispatcherC1EP17MintFsmEventQueueii"
+        },
+        {
+          "stub": 808940,
+          "got": 1484844,
+          "symbol": "_ZN22MintFsmEventDispatcherC2Ev"
+        },
+        {
+          "stub": 818752,
+          "got": 1488008,
+          "symbol": "_ZN22MintFsmEventDispatcher6AddFsmEP7MintFsm"
+        },
+        {
+          "stub": 829456,
+          "got": 1491472,
+          "symbol": "_ZN22MintFsmEventDispatcherD2Ev"
+        },
+        {
+          "stub": 830060,
+          "got": 1491664,
+          "symbol": "_ZN22MintFsmEventDispatcher12StopDispatchEv"
+        },
+        {
+          "stub": 831152,
+          "got": 1492012,
+          "symbol": "_ZN22MintFsmEventDispatcher9RemoveFsmEP7MintFsm"
+        },
+        {
+          "stub": 831692,
+          "got": 1492188,
+          "symbol": "_ZN22MintFsmEventDispatcher13StartDispatchEv"
+        },
+        {
+          "stub": 840404,
+          "got": 1494988,
+          "symbol": "_ZN22MintImsEventDispatcherD1Ev"
+        },
+        {
+          "stub": 841604,
+          "got": 1495376,
+          "symbol": "_ZN15MintImsLauncherC1EP11MsDBManagerP11MintHttpNacP22MintFsmEventDispatcherP24MintImsDeviceDescriptionP21MintImsServiceFactoryP17MintImsSSLauncher"
+        },
+        {
+          "stub": 843884,
+          "got": 1496116,
+          "symbol": "_ZN22MintFsmEventDispatcherD1Ev"
+        },
+        {
+          "stub": 846564,
+          "got": 1496980,
+          "symbol": "_ZN22MintFsmEventDispatcher4InitEv"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.dyn",
+          "offset": 1452452,
+          "type": 2,
+          "symbol": "_ZTI22MintFsmEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453040,
+          "type": 2,
+          "symbol": "_ZTI22MintFsmEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452456,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452460,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcherD0Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452464,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher4InitEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452468,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher13StartDispatchEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452472,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher12StopDispatchEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452484,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher4LockEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452980,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher4LockEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452488,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher6UnlockEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452984,
+          "type": 2,
+          "symbol": "_ZN22MintFsmEventDispatcher6UnlockEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452500,
+          "type": 2,
+          "symbol": "_ZTS22MintFsmEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452948,
+          "type": 2,
+          "symbol": "_ZTI22MintImsEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453000,
+          "type": 2,
+          "symbol": "_ZTI22MintImsEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452952,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452956,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcherD0Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452960,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher4InitEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452964,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher13StartDispatchEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452968,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher12StopDispatchEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452972,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher4WaitEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452976,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher6SignalEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452988,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher3RunEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1452992,
+          "type": 2,
+          "symbol": "_ZN22MintImsEventDispatcher4StopEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453004,
+          "type": 2,
+          "symbol": "_ZThn56_N22MintImsEventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453008,
+          "type": 2,
+          "symbol": "_ZThn56_N22MintImsEventDispatcherD0Ev"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453012,
+          "type": 2,
+          "symbol": "_ZThn56_N22MintImsEventDispatcher3RunEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453016,
+          "type": 2,
+          "symbol": "_ZThn56_N22MintImsEventDispatcher4StopEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453028,
+          "type": 2,
+          "symbol": "_ZTS22MintImsEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1453596,
+          "type": 2,
+          "symbol": "_ZN14MintImsFactory21CreateEventDispatcherEP17MintFsmEventQueue"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1497052,
+          "type": 21,
+          "symbol": "_ZTV22MintFsmEventDispatcher"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1497096,
+          "type": 21,
+          "symbol": "_ZTV22MintImsEventDispatcher"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1483544,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcherC2EP17MintFsmEventQueue"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1484332,
+          "type": 22,
+          "symbol": "_ZN22MintImsEventDispatcherC1EP17MintFsmEventQueueii"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1484844,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcherC2Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1485664,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher7EnqueueERK12MintFsmEvent"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1486668,
+          "type": 22,
+          "symbol": "_ZN19MintImsNwIfListenerC1EP22MintFsmEventDispatcherP15MintNwIfMonitor"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1488008,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher6AddFsmEP7MintFsm"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1491472,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcherD2Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1491664,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher12StopDispatchEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1492012,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher9RemoveFsmEP7MintFsm"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1492188,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher13StartDispatchEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1494076,
+          "type": 22,
+          "symbol": "_ZN16MintImsInterfaceC1EP22MintFsmEventDispatcherP19MintImsNwIfListener"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1494988,
+          "type": 22,
+          "symbol": "_ZN22MintImsEventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1495376,
+          "type": 22,
+          "symbol": "_ZN15MintImsLauncherC1EP11MsDBManagerP11MintHttpNacP22MintFsmEventDispatcherP24MintImsDeviceDescriptionP21MintImsServiceFactoryP17MintImsSSLauncher"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1496116,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1496980,
+          "type": 22,
+          "symbol": "_ZN22MintFsmEventDispatcher4InitEv"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN22MintImsEventDispatcherC2EP17MintFsmEventQueueii",
+          "function_address": 946680,
+          "site": 946694,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherC2EP17MintFsmEventQueue",
+          "target_address": 804916,
+          "got": 1483544,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcher4InitEv",
+          "function_address": 946380,
+          "site": 946462,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcher4InitEv",
+          "target_address": 846564,
+          "got": 1496980,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcher12StopDispatchEv",
+          "function_address": 946300,
+          "site": 946306,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcher12StopDispatchEv",
+          "target_address": 830060,
+          "got": 1491664,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherC1Ev",
+          "function_address": 946748,
+          "site": 946756,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherC2Ev",
+          "target_address": 808940,
+          "got": 1484844,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN14MintImsFactory10InitializeEv",
+          "function_address": 949662,
+          "site": 949848,
+          "instruction": "blx",
+          "target": "_ZN15MintImsLauncherC1EP11MsDBManagerP11MintHttpNacP22MintFsmEventDispatcherP24MintImsDeviceDescriptionP21MintImsServiceFactoryP17MintImsSSLauncher",
+          "target_address": 841604,
+          "got": 1495376,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN14MintImsFactory10InitializeEv",
+          "function_address": 949662,
+          "site": 949862,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcher6AddFsmEP7MintFsm",
+          "target_address": 818752,
+          "got": 1488008,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN14MintImsFactory21CreateEventDispatcherEP17MintFsmEventQueue",
+          "function_address": 949264,
+          "site": 949286,
+          "instruction": "blx",
+          "target": "_ZN22MintImsEventDispatcherC1EP17MintFsmEventQueueii",
+          "target_address": 807360,
+          "got": 1484332,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherC2Ev",
+          "function_address": 946748,
+          "site": 946756,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherC2Ev",
+          "target_address": 808940,
+          "got": 1484844,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintFsmEventDispatcherD0Ev",
+          "function_address": 939460,
+          "site": 939466,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherD1Ev",
+          "target_address": 843884,
+          "got": 1496116,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherD0Ev",
+          "function_address": 946652,
+          "site": 946658,
+          "instruction": "blx",
+          "target": "_ZN22MintImsEventDispatcherD1Ev",
+          "target_address": 840404,
+          "got": 1494988,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN14MintImsFactory12freeInstanceEv",
+          "function_address": 949432,
+          "site": 949482,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcher9RemoveFsmEP7MintFsm",
+          "target_address": 831152,
+          "got": 1492012,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherD1Ev",
+          "function_address": 946524,
+          "site": 946608,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherD2Ev",
+          "target_address": 829456,
+          "got": 1491472,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherD1Ev",
+          "function_address": 946524,
+          "site": 946626,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherD2Ev",
+          "target_address": 829456,
+          "got": 1491472,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherD2Ev",
+          "function_address": 946524,
+          "site": 946608,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherD2Ev",
+          "target_address": 829456,
+          "got": 1491472,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherD2Ev",
+          "function_address": 946524,
+          "site": 946626,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherD2Ev",
+          "target_address": 829456,
+          "got": 1491472,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN22MintImsEventDispatcherC1EP17MintFsmEventQueueii",
+          "function_address": 946680,
+          "site": 946694,
+          "instruction": "blx",
+          "target": "_ZN22MintFsmEventDispatcherC2EP17MintFsmEventQueue",
+          "target_address": 804916,
+          "got": 1483544,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libObj.so",
+      "imports": [
+        {
+          "stub": 1642616,
+          "got": 20828016,
+          "symbol": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "stub": 1644388,
+          "got": 20828560,
+          "symbol": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b"
+        },
+        {
+          "stub": 1647460,
+          "got": 20829508,
+          "symbol": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b"
+        },
+        {
+          "stub": 1669072,
+          "got": 20836164,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        },
+        {
+          "stub": 1672192,
+          "got": 20837132,
+          "symbol": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 20828016,
+          "type": 22,
+          "symbol": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20828560,
+          "type": 22,
+          "symbol": "_ZN10ScalarView11SpecialOpenEiPKcS1_S1_b"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20829508,
+          "type": 22,
+          "symbol": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20836164,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20837132,
+          "type": 22,
+          "symbol": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN10ScalarView12EventHandlerEP5Eventm",
+          "function_address": 5268028,
+          "site": 5268116,
+          "instruction": "blx",
+          "target": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase",
+          "target_address": 1672192,
+          "got": 20837132,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libScalarDaemon.so",
+      "imports": [
+        {
+          "stub": 826596,
+          "got": 1853996,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList"
+        },
+        {
+          "stub": 826936,
+          "got": 1854108,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv"
+        },
+        {
+          "stub": 827992,
+          "got": 1854452,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher23releaseAllEventDispatchEj"
+        },
+        {
+          "stub": 829096,
+          "got": 1854808,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE"
+        },
+        {
+          "stub": 829796,
+          "got": 1855032,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher21createSDComEventGroupEv"
+        },
+        {
+          "stub": 832420,
+          "got": 1855888,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcherD1Ev"
+        },
+        {
+          "stub": 832716,
+          "got": 1855984,
+          "symbol": "_ZN12SCALARDAEMON23SystemEventIssuerCommon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "stub": 835912,
+          "got": 1857016,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase"
+        },
+        {
+          "stub": 845280,
+          "got": 1860044,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher5clearEv"
+        },
+        {
+          "stub": 846456,
+          "got": 1860424,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher21deleteSDComEventGroupEv"
+        },
+        {
+          "stub": 846516,
+          "got": 1860444,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE"
+        },
+        {
+          "stub": 847908,
+          "got": 1860892,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16dispatchKeyEventENS_8KEY_CODEENS_9KEY_STATEE"
+        },
+        {
+          "stub": 848252,
+          "got": 1861004,
+          "symbol": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv"
+        },
+        {
+          "stub": 850952,
+          "got": 1861880,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv"
+        },
+        {
+          "stub": 852388,
+          "got": 1862348,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher4lockEv"
+        },
+        {
+          "stub": 852852,
+          "got": 1862500,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event"
+        },
+        {
+          "stub": 855748,
+          "got": 1863440,
+          "symbol": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv"
+        },
+        {
+          "stub": 856104,
+          "got": 1863556,
+          "symbol": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv"
+        },
+        {
+          "stub": 856216,
+          "got": 1863592,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "stub": 858176,
+          "got": 1864224,
+          "symbol": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv"
+        },
+        {
+          "stub": 859136,
+          "got": 1864536,
+          "symbol": "_ZNK12SCALARDAEMON15EventDispatcher19showSDComEventStateEv"
+        },
+        {
+          "stub": 861608,
+          "got": 1865344,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv"
+        },
+        {
+          "stub": 861620,
+          "got": 1865348,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList"
+        }
+      ],
+      "targets": [
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventAutoFocusAreaParamListE",
+          "value": 1909176,
+          "address": 1909176,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON27CameraEventFocusDoneEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "value": 992845,
+          "address": 992844,
+          "size": 968,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON28CameraEventFocusStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "value": 977245,
+          "address": 977244,
+          "size": 116,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventAutoFocusModeEventListE",
+          "value": 1908652,
+          "address": 1908652,
+          "size": 8,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON27CameraEventFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "value": 987045,
+          "address": 987044,
+          "size": 360,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON34CameraEventAutoFocusLightEventListE",
+          "value": 1909028,
+          "address": 1909028,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON32CameraEventAutoFocusLightEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "value": 988901,
+          "address": 988900,
+          "size": 292,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE",
+          "value": 865625,
+          "address": 865624,
+          "size": 28,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON30CameraEventAutoFocusModeInitCbEv",
+          "value": 975697,
+          "address": 975696,
+          "size": 20,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase",
+          "value": 871657,
+          "address": 871656,
+          "size": 72,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "value": 976121,
+          "address": 976120,
+          "size": 356,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON29CameraEventFocusModeEventListE",
+          "value": 1908644,
+          "address": 1908644,
+          "size": 8,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON12ScalarDaemon16setPostEventFuncEPFvP5EventE",
+          "value": 866241,
+          "address": 866240,
+          "size": 48,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON23CameraEventFocusParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "value": 998161,
+          "address": 998160,
+          "size": 300,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventFocusAreaInfoParamListE",
+          "value": 1908780,
+          "address": 1908780,
+          "size": 44,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventFocusAreaInfoEventListE",
+          "value": 1909148,
+          "address": 1909148,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON29CameraEventFocusDoneEventListE",
+          "value": 1908744,
+          "address": 1908744,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase",
+          "value": 865593,
+          "address": 865592,
+          "size": 32,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "value": 979593,
+          "address": 979592,
+          "size": 1120,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON23SystemEventIssuerCommon16setPostEventFuncEPFvP5EventE",
+          "value": 942049,
+          "address": 942048,
+          "size": 52,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON30CameraEventFocusStartParamListE",
+          "value": 1909196,
+          "address": 1909196,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventAutoFocusAreaParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "value": 985137,
+          "address": 985136,
+          "size": 220,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON26CameraEventFocusModeInitCbEv",
+          "value": 975677,
+          "address": 975676,
+          "size": 20,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON25CameraEventFocusParamListE",
+          "value": 1908988,
+          "address": 1908988,
+          "size": 12,
+          "type": "STT_OBJECT",
+          "defined": true,
+          "section": ".data",
+          "table": ".dynsym"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventAutoFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "value": 986721,
+          "address": 986720,
+          "size": 324,
+          "type": "STT_FUNC",
+          "defined": true,
+          "section": ".text",
+          "table": ".dynsym"
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.dyn",
+          "offset": 1867592,
+          "type": 21,
+          "symbol": "_ZN12SCALARDAEMON23SystemEventIssuerCommon15s_postEventFuncE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1868584,
+          "type": 21,
+          "symbol": "_ZN12SCALARDAEMON16g_sdComEventListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1868624,
+          "type": 21,
+          "symbol": "_ZN12SCALARDAEMON21g_sdComEventGroupListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909424,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON26CameraEventFocusModeInitCbEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909432,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON27CameraEventFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909456,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON30CameraEventAutoFocusModeInitCbEv"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909464,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventAutoFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909664,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventAutoFocusAreaParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910292,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON23CameraEventFocusParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910544,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON28CameraEventFocusStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910564,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON27CameraEventFocusDoneEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1911040,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON32CameraEventAutoFocusLightEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1911460,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1911468,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1853996,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1854108,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1854452,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher23releaseAllEventDispatchEj"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1854808,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1855032,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher21createSDComEventGroupEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1855888,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcherD1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1855984,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON23SystemEventIssuerCommon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1857016,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1857608,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcherC1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1858332,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher15dispatchSDEventENS_11SD_EVENT_IDEPK9ParamList"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1858976,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher20initializeSDComEventEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1859224,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher20requestEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1860044,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher5clearEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1860424,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher21deleteSDComEventGroupEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1860444,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1860892,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16dispatchKeyEventENS_8KEY_CODEENS_9KEY_STATEE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1861004,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1861880,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1862348,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher4lockEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1862500,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863440,
+          "type": 22,
+          "symbol": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863556,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863592,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1864224,
+          "type": 22,
+          "symbol": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1864536,
+          "type": 22,
+          "symbol": "_ZNK12SCALARDAEMON15EventDispatcher19showSDComEventStateEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1865344,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1865348,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher23releaseAllEventDispatchEj",
+          "function_address": 877326,
+          "site": 877340,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher23releaseAllEventDispatchEj",
+          "function_address": 877326,
+          "site": 877474,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON33CommandProcessorCameraTakePicture14AsyncProcessor7executeEv",
+          "function_address": 1080572,
+          "site": 1080772,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemonD1Ev",
+          "function_address": 873312,
+          "site": 873360,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcherD1Ev",
+          "target_address": 832420,
+          "got": 1855888,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorRegisterEventGroup13SyncProcessor7executeEv",
+          "function_address": 1036200,
+          "site": 1036262,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorRegisterEventGroup13SyncProcessor7executeEv",
+          "function_address": 1036200,
+          "site": 1036270,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON29CommandProcessorRegisterEvent14AsyncProcessor7executeEv",
+          "function_address": 1038216,
+          "site": 1038274,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON29CommandProcessorRegisterEvent14AsyncProcessor7executeEv",
+          "function_address": 1038216,
+          "site": 1038324,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "target_address": 861620,
+          "got": 1865348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon8finalizeEv",
+          "function_address": 871176,
+          "site": 871238,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "target_address": 850952,
+          "got": 1861880,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon8finalizeEv",
+          "function_address": 871176,
+          "site": 871250,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher5clearEv",
+          "target_address": 845280,
+          "got": 1860044,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON25CommandProcessorShowState13SyncProcessor14showStateSDComEi",
+          "function_address": 1217720,
+          "site": 1217728,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcherD2Ev",
+          "function_address": 877836,
+          "site": 877842,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "target_address": 850952,
+          "got": 1861880,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventC2ERKNS0_17InstanceParameterE",
+          "function_address": 1014416,
+          "site": 1014534,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventC2ERKNS0_17InstanceParameterE",
+          "function_address": 1014416,
+          "site": 1014542,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20requestEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877664,
+          "site": 877700,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20requestEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877664,
+          "site": 877750,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20requestEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877664,
+          "site": 877788,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON27CommandProcessorCloseCamera13SyncProcessor7executeEv",
+          "function_address": 1083452,
+          "site": 1083572,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON27CommandProcessorCloseCamera13SyncProcessor7executeEv",
+          "function_address": 1083452,
+          "site": 1083584,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "function_address": 876492,
+          "site": 876500,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher21deleteSDComEventGroupEv",
+          "target_address": 846456,
+          "got": 1860424,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "function_address": 876492,
+          "site": 876506,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "function_address": 876492,
+          "site": 876592,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv",
+          "function_address": 966488,
+          "site": 966524,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv",
+          "function_address": 966488,
+          "site": 966528,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "function_address": 875344,
+          "site": 875418,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "target_address": 826596,
+          "got": 1853996,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "function_address": 875344,
+          "site": 875500,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "target_address": 826596,
+          "got": 1853996,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv",
+          "function_address": 876708,
+          "site": 876724,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv",
+          "function_address": 876708,
+          "site": 876788,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv",
+          "function_address": 876708,
+          "site": 876810,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher21createSDComEventGroupEv",
+          "target_address": 829796,
+          "got": 1855032,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON23SystemEventIssuerCommon12releaseModelENS_14SYS_MODEL_TREEE",
+          "function_address": 946116,
+          "site": 946288,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera9finishJobENS_10SD_RETCODEE",
+          "function_address": 1088356,
+          "site": 1088636,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera9finishJobENS_10SD_RETCODEE",
+          "function_address": 1088356,
+          "site": 1088648,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemonD2Ev",
+          "function_address": 873312,
+          "site": 873360,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcherD1Ev",
+          "target_address": 832420,
+          "got": 1855888,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON39CommandProcessorCameraSetRecordingMedia14AsyncProcessor7executeEv",
+          "function_address": 1130800,
+          "site": 1131050,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON39CommandProcessorCameraSetRecordingMedia14AsyncProcessor7executeEv",
+          "function_address": 1130800,
+          "site": 1131088,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "target_address": 861620,
+          "got": 1865348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON39CommandProcessorCameraSetRecordingMedia14AsyncProcessor7executeEv",
+          "function_address": 1130800,
+          "site": 1131364,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON39CommandProcessorCameraSetRecordingMedia14AsyncProcessor7executeEv",
+          "function_address": 1130800,
+          "site": 1131410,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "target_address": 861620,
+          "got": 1865348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera14AsyncProcessor23execPostSetInitForStillEv",
+          "function_address": 1085948,
+          "site": 1085976,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon30onClientDisconnectionRequestedEj",
+          "function_address": 871484,
+          "site": 871524,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher23releaseAllEventDispatchEj",
+          "target_address": 827992,
+          "got": 1854452,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher21deleteSDComEventGroupEv",
+          "function_address": 876186,
+          "site": 876194,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher21deleteSDComEventGroupEv",
+          "function_address": 876186,
+          "site": 876288,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher5clearEv",
+          "function_address": 876848,
+          "site": 876866,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher5clearEv",
+          "function_address": 876848,
+          "site": 876926,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorRegisterEventGroup14AsyncProcessor7executeEv",
+          "function_address": 1036012,
+          "site": 1036072,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorRegisterEventGroup14AsyncProcessor7executeEv",
+          "function_address": 1036012,
+          "site": 1036080,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorRegisterEventGroup14AsyncProcessor7executeEv",
+          "function_address": 1036012,
+          "site": 1036128,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "target_address": 861620,
+          "got": 1865348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "function_address": 959120,
+          "site": 959148,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "function_address": 959120,
+          "site": 959156,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "function_address": 959120,
+          "site": 959274,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv",
+          "target_address": 856104,
+          "got": 1863556,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON38CommandProcessorCameraSetFileEventMode14AsyncProcessor13registerEventEb",
+          "function_address": 1124652,
+          "site": 1124666,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase",
+          "function_address": 871656,
+          "site": 871704,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "target_address": 852852,
+          "got": 1862500,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20initializeSDComEventEv",
+          "function_address": 876604,
+          "site": 876614,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20initializeSDComEventEv",
+          "function_address": 876604,
+          "site": 876676,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera14AsyncProcessor14execPreSetInitEv",
+          "function_address": 1087576,
+          "site": 1087768,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera14AsyncProcessor14execPreSetInitEv",
+          "function_address": 1087576,
+          "site": 1087776,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon9openSDComEv",
+          "function_address": 866688,
+          "site": 866726,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher16createSDComEventEv",
+          "target_address": 826936,
+          "got": 1854108,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventD1Ev",
+          "function_address": 1013988,
+          "site": 1014128,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventD1Ev",
+          "function_address": 1013988,
+          "site": 1014136,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON34CommandProcessorCameraStartPreview14AsyncProcessor7executeEv",
+          "function_address": 1077752,
+          "site": 1077780,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON26CommandProcessorOpenCamera14AsyncProcessor23execPostSetInitForMovieEv",
+          "function_address": 1085492,
+          "site": 1085520,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher21createSDComEventGroupEv",
+          "function_address": 876300,
+          "site": 876314,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher21createSDComEventGroupEv",
+          "function_address": 876300,
+          "site": 876434,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON29CommandProcessorRegisterEvent13SyncProcessor7executeEv",
+          "function_address": 1038424,
+          "site": 1038482,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON29CommandProcessorRegisterEvent13SyncProcessor7executeEv",
+          "function_address": 1038424,
+          "site": 1038584,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 829096,
+          "got": 1854808,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON35CommandProcessorCameraSetParameters14AsyncProcessor7executeEv",
+          "function_address": 1075920,
+          "site": 1076030,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON35CommandProcessorCameraSetParameters14AsyncProcessor7executeEv",
+          "function_address": 1075920,
+          "site": 1076038,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON35CommandProcessorCameraSetParameters14AsyncProcessor7executeEv",
+          "function_address": 1075920,
+          "site": 1076454,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON35CommandProcessorCameraSetParameters14AsyncProcessor7executeEv",
+          "function_address": 1075920,
+          "site": 1076478,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "target_address": 846516,
+          "got": 1860444,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventC1ERKNS0_17InstanceParameterE",
+          "function_address": 1014416,
+          "site": 1014534,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventC1ERKNS0_17InstanceParameterE",
+          "function_address": 1014416,
+          "site": 1014542,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON40CommandProcessorSetScreenGainControlType14AsyncProcessor7executeEv",
+          "function_address": 1239200,
+          "site": 1239334,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10DMMWrapper12osalCallbackEPvS1_",
+          "function_address": 894896,
+          "site": 895154,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+          "function_address": 866288,
+          "site": 866318,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+          "function_address": 866288,
+          "site": 866356,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "target_address": 848252,
+          "got": 1861004,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcherD1Ev",
+          "function_address": 877836,
+          "site": 877842,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher16deleteSDComEventEv",
+          "target_address": 850952,
+          "got": 1861880,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventD2Ev",
+          "function_address": 1013988,
+          "site": 1014128,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON10SDComEventD2Ev",
+          "function_address": 1013988,
+          "site": 1014136,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15SystemModelInfo13registerEventEv",
+          "function_address": 961488,
+          "site": 961526,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15SystemModelInfo13registerEventEv",
+          "function_address": 961488,
+          "site": 961534,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON12ScalarDaemon13importEventIdENS0_14IMPORTED_EVENTEm",
+          "function_address": 866380,
+          "site": 866530,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "target_address": 858176,
+          "got": 1864224,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877492,
+          "site": 877528,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877492,
+          "site": 877578,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher20releaseEventDispatchEjN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 877492,
+          "site": 877616,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "function_address": 877088,
+          "site": 877108,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEjPK9ParamList",
+          "function_address": 877088,
+          "site": 877194,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEPK9ParamList",
+          "function_address": 877210,
+          "site": 877226,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18dispatchSDComEventEN15ScalarDaemonMsg10MESSAGE_IDEPK9ParamList",
+          "function_address": 877210,
+          "site": 877310,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON11SystemModel11notifyEventENS_11SD_EVENT_IDEPK9ParamList",
+          "function_address": 967212,
+          "site": 967312,
+          "instruction": "blx",
+          "target": "_ZNK12SCALARDAEMON12ScalarDaemon18getEventDispatcherEv",
+          "target_address": 855748,
+          "got": 1863440,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 876938,
+          "site": 876954,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher4lockEv",
+          "target_address": 852388,
+          "got": 1862348,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 876938,
+          "site": 877012,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN12SCALARDAEMON15EventDispatcher18getSDComEventGroupEN15ScalarDaemonMsg10MESSAGE_IDE",
+          "function_address": 876938,
+          "site": 877072,
+          "instruction": "blx",
+          "target": "_ZN12SCALARDAEMON15EventDispatcher6unlockEv",
+          "target_address": 861608,
+          "got": 1865344,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": [
+        {
+          "name": "_ZN12SCALARDAEMON21g_sdComEventGroupListE",
+          "address": 1909360,
+          "size": 24,
+          "entries": [
+            {
+              "relative_offset": 4,
+              "address": 1909364,
+              "section": ".rel.dyn",
+              "relocation_type": 23,
+              "symbol": ""
+            },
+            {
+              "relative_offset": 12,
+              "address": 1909372,
+              "section": ".rel.dyn",
+              "relocation_type": 23,
+              "symbol": ""
+            }
+          ]
+        },
+        {
+          "name": "_ZN12SCALARDAEMON16g_sdComEventListE",
+          "address": 1910216,
+          "size": 1512,
+          "entries": [
+            {
+              "relative_offset": 36,
+              "address": 1910252,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventShutterEventListE"
+            },
+            {
+              "relative_offset": 40,
+              "address": 1910256,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON25CameraEventShutterEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 72,
+              "address": 1910288,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON25CameraEventFocusParamListE"
+            },
+            {
+              "relative_offset": 76,
+              "address": 1910292,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON23CameraEventFocusParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 120,
+              "address": 1910336,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON35CameraEventCompressedImageEventListE"
+            },
+            {
+              "relative_offset": 124,
+              "address": 1910340,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventCompressedImageEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 148,
+              "address": 1910364,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON28CameraEventApertureEventListE"
+            },
+            {
+              "relative_offset": 152,
+              "address": 1910368,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON26CameraEventApertureEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 176,
+              "address": 1910392,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventShutterSpeedEventListE"
+            },
+            {
+              "relative_offset": 180,
+              "address": 1910396,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventShutterSpeedEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 212,
+              "address": 1910428,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON35CameraEventAutoReviewStartParamListE"
+            },
+            {
+              "relative_offset": 216,
+              "address": 1910432,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventAutoReviewStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 232,
+              "address": 1910448,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventAutoReviewInfoEventListE"
+            },
+            {
+              "relative_offset": 236,
+              "address": 1910452,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoReviewInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 256,
+              "address": 1910472,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventPreviewStartInitCbEv"
+            },
+            {
+              "relative_offset": 260,
+              "address": 1910476,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventPreviewStartEventListE"
+            },
+            {
+              "relative_offset": 264,
+              "address": 1910480,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventPreviewStartEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 288,
+              "address": 1910504,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON38CameraEventAutoISOSensitivityEventListE"
+            },
+            {
+              "relative_offset": 292,
+              "address": 1910508,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON36CameraEventAutoISOSensitivityEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 296,
+              "address": 1910512,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON38CameraEventAutoISOSensitivityParamListE"
+            },
+            {
+              "relative_offset": 300,
+              "address": 1910516,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON36CameraEventAutoISOSensitivityParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 324,
+              "address": 1910540,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventFocusStartParamListE"
+            },
+            {
+              "relative_offset": 328,
+              "address": 1910544,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON28CameraEventFocusStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 344,
+              "address": 1910560,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventFocusDoneEventListE"
+            },
+            {
+              "relative_offset": 348,
+              "address": 1910564,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventFocusDoneEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 372,
+              "address": 1910588,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON35CameraEventPreviewDetectedEventListE"
+            },
+            {
+              "relative_offset": 376,
+              "address": 1910592,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventPreviewDetectedEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 400,
+              "address": 1910616,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventFaceDetectedEventListE"
+            },
+            {
+              "relative_offset": 404,
+              "address": 1910620,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventFaceDetectedEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 424,
+              "address": 1910640,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON28CameraEventFocalLengthInitCbEv"
+            },
+            {
+              "relative_offset": 428,
+              "address": 1910644,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventFocalLengthEventListE"
+            },
+            {
+              "relative_offset": 432,
+              "address": 1910648,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventFocalLengthEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 456,
+              "address": 1910672,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON40CameraEventDirectShutterStoppedEventListE"
+            },
+            {
+              "relative_offset": 460,
+              "address": 1910676,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON38CameraEventDirectShutterStoppedEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 484,
+              "address": 1910700,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON35CameraEventCustomWbCaptureEventListE"
+            },
+            {
+              "relative_offset": 488,
+              "address": 1910704,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventCustomWbCaptureEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 508,
+              "address": 1910724,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON26CameraEventEquipmentInitCbEv"
+            },
+            {
+              "relative_offset": 512,
+              "address": 1910728,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventEquipmentEventListE"
+            },
+            {
+              "relative_offset": 516,
+              "address": 1910732,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventEquipmentEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 520,
+              "address": 1910736,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventEquipmentParamListE"
+            },
+            {
+              "relative_offset": 524,
+              "address": 1910740,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventEquipmentParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 540,
+              "address": 1910756,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON38CameraSequenceEventRawCaptureEventListE"
+            },
+            {
+              "relative_offset": 544,
+              "address": 1910760,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON36CameraSequenceEventRawCaptureEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 568,
+              "address": 1910784,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON43CameraSequenceEventPreviewSaNotifyEventListE"
+            },
+            {
+              "relative_offset": 572,
+              "address": 1910788,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON41CameraSequenceEventPreviewSaNotifyEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 596,
+              "address": 1910812,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON40CameraSequenceEventPreviewErrorEventListE"
+            },
+            {
+              "relative_offset": 600,
+              "address": 1910816,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON38CameraSequenceEventPreviewErrorEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 624,
+              "address": 1910840,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON15SensorEventListE"
+            },
+            {
+              "relative_offset": 628,
+              "address": 1910844,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON19SensorEventCallbackENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 648,
+              "address": 1910864,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON14MediaEventInitEv"
+            },
+            {
+              "relative_offset": 652,
+              "address": 1910868,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON14MediaEventListE"
+            },
+            {
+              "relative_offset": 656,
+              "address": 1910872,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON12MediaEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 660,
+              "address": 1910876,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON19MediaEventParamListE"
+            },
+            {
+              "relative_offset": 664,
+              "address": 1910880,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON21MediaEventParamListCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 688,
+              "address": 1910904,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON21DisplayEventParamListE"
+            },
+            {
+              "relative_offset": 692,
+              "address": 1910908,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON23DisplayEventParamListCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 708,
+              "address": 1910924,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON17GridLineEventListE"
+            },
+            {
+              "relative_offset": 712,
+              "address": 1910928,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON21GridLineEventCallbackENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 732,
+              "address": 1910948,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON19CautionUpdateInitCbEv"
+            },
+            {
+              "relative_offset": 736,
+              "address": 1910952,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON22CautionUpdateEventListE"
+            },
+            {
+              "relative_offset": 740,
+              "address": 1910956,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON20CautionUpdateEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 760,
+              "address": 1910976,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CautionEventTemperatureInitCbEv"
+            },
+            {
+              "relative_offset": 764,
+              "address": 1910980,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CautionEventTemperatureEventListE"
+            },
+            {
+              "relative_offset": 768,
+              "address": 1910984,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CautionEventTemperatureEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 792,
+              "address": 1911008,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventFlashChargeEventListE"
+            },
+            {
+              "relative_offset": 796,
+              "address": 1911012,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventFlashChargeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 800,
+              "address": 1911016,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventFlashChargeParamListE"
+            },
+            {
+              "relative_offset": 804,
+              "address": 1911020,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventFlashChargeParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 820,
+              "address": 1911036,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventAutoFocusLightEventListE"
+            },
+            {
+              "relative_offset": 824,
+              "address": 1911040,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoFocusLightEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 848,
+              "address": 1911064,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventAeRangeEventListE"
+            },
+            {
+              "relative_offset": 852,
+              "address": 1911068,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON25CameraEventAeRangeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 876,
+              "address": 1911092,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventMeteringRangeEventListE"
+            },
+            {
+              "relative_offset": 880,
+              "address": 1911096,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventMeteringRangeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 884,
+              "address": 1911100,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventMeteringRangeParamListE"
+            },
+            {
+              "relative_offset": 888,
+              "address": 1911104,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventMeteringRangeParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 900,
+              "address": 1911116,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventEvDifferenceInitCbEv"
+            },
+            {
+              "relative_offset": 904,
+              "address": 1911120,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventEvDifferenceEventListE"
+            },
+            {
+              "relative_offset": 908,
+              "address": 1911124,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventEvDifferenceEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 932,
+              "address": 1911148,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventRecordingMediaEventListE"
+            },
+            {
+              "relative_offset": 936,
+              "address": 1911152,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventRecordingMediaEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 960,
+              "address": 1911176,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoEmissionEventListE"
+            },
+            {
+              "relative_offset": 964,
+              "address": 1911180,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventAutoEmissionEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 968,
+              "address": 1911184,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoEmissionParamListE"
+            },
+            {
+              "relative_offset": 972,
+              "address": 1911188,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventAutoEmissionParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 984,
+              "address": 1911200,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON17SystemStateInitCbEv"
+            },
+            {
+              "relative_offset": 988,
+              "address": 1911204,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON20SystemStateEventListE"
+            },
+            {
+              "relative_offset": 992,
+              "address": 1911208,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON18SystemStateEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1016,
+              "address": 1911232,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventAutoSceneModeEventListE"
+            },
+            {
+              "relative_offset": 1020,
+              "address": 1911236,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventAutoSceneModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1024,
+              "address": 1911240,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventAutoSceneModeParamListE"
+            },
+            {
+              "relative_offset": 1028,
+              "address": 1911244,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventAutoSceneModeParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1044,
+              "address": 1911260,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventPowerZoomEventListE"
+            },
+            {
+              "relative_offset": 1048,
+              "address": 1911264,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventPowerZoomEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1052,
+              "address": 1911268,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventPowerZoomParamListE"
+            },
+            {
+              "relative_offset": 1056,
+              "address": 1911272,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27CameraEventPowerZoomParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1080,
+              "address": 1911296,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON25DisplayOSDStatusParamListE"
+            },
+            {
+              "relative_offset": 1084,
+              "address": 1911300,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON27DisplayOSDStatusParamListCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1100,
+              "address": 1911316,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventProgramShiftEventListE"
+            },
+            {
+              "relative_offset": 1104,
+              "address": 1911320,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventProgramShiftEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1124,
+              "address": 1911340,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29CameraEventZoomPositionInitCbEv"
+            },
+            {
+              "relative_offset": 1128,
+              "address": 1911344,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventZoomPositionEventListE"
+            },
+            {
+              "relative_offset": 1132,
+              "address": 1911348,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventZoomPositionEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1156,
+              "address": 1911372,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoApscModeEventListE"
+            },
+            {
+              "relative_offset": 1160,
+              "address": 1911376,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventAutoApscModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1164,
+              "address": 1911380,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoApscModeParamListE"
+            },
+            {
+              "relative_offset": 1168,
+              "address": 1911384,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventAutoApscModeParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1180,
+              "address": 1911396,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventPrvwMagChangedInitCbEv"
+            },
+            {
+              "relative_offset": 1184,
+              "address": 1911400,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventPrvwMagChangedEventListE"
+            },
+            {
+              "relative_offset": 1188,
+              "address": 1911404,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventPrvwMagChangedEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1212,
+              "address": 1911428,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventPrvwMagInfoEventListE"
+            },
+            {
+              "relative_offset": 1216,
+              "address": 1911432,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30CameraEventPrvwMagInfodEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1240,
+              "address": 1911456,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventFocusAreaInfoEventListE"
+            },
+            {
+              "relative_offset": 1244,
+              "address": 1911460,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1248,
+              "address": 1911464,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33CameraEventFocusAreaInfoParamListE"
+            },
+            {
+              "relative_offset": 1252,
+              "address": 1911468,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1264,
+              "address": 1911480,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30MovieEventStartRecordingInitCbEv"
+            },
+            {
+              "relative_offset": 1268,
+              "address": 1911484,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON33MovieEventStartRecordingEventListE"
+            },
+            {
+              "relative_offset": 1272,
+              "address": 1911488,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31MovieEventStartRecordingEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1292,
+              "address": 1911508,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29MovieEventStopRecordingInitCbEv"
+            },
+            {
+              "relative_offset": 1296,
+              "address": 1911512,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32MovieEventStopRecordingEventListE"
+            },
+            {
+              "relative_offset": 1300,
+              "address": 1911516,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON30MovieEventStopRecordingEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1320,
+              "address": 1911536,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON28MovieEventStartWritingInitCbEv"
+            },
+            {
+              "relative_offset": 1324,
+              "address": 1911540,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31MovieEventStartWritingEventListE"
+            },
+            {
+              "relative_offset": 1328,
+              "address": 1911544,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON29MovieEventStartWritingEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1348,
+              "address": 1911564,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON31MovieEventCompleteWritingInitCbEv"
+            },
+            {
+              "relative_offset": 1352,
+              "address": 1911568,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34MovieEventCompleteWritingEventListE"
+            },
+            {
+              "relative_offset": 1356,
+              "address": 1911572,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32MovieEventCompleteWritingEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1376,
+              "address": 1911592,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON23MovieEventRecTimeInitCbEv"
+            },
+            {
+              "relative_offset": 1380,
+              "address": 1911596,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON26MovieEventRecTimeEventListE"
+            },
+            {
+              "relative_offset": 1384,
+              "address": 1911600,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON24MovieEventRecTimeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1404,
+              "address": 1911620,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON25MovieEventRecRemainInitCbEv"
+            },
+            {
+              "relative_offset": 1408,
+              "address": 1911624,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON28MovieEventRecRemainEventListE"
+            },
+            {
+              "relative_offset": 1412,
+              "address": 1911628,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON26MovieEventRecRemainEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1436,
+              "address": 1911652,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventAutoCameraGainEventListE"
+            },
+            {
+              "relative_offset": 1440,
+              "address": 1911656,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoCameraGainEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            },
+            {
+              "relative_offset": 1444,
+              "address": 1911660,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON34CameraEventAutoCameraGainParamListE"
+            },
+            {
+              "relative_offset": 1448,
+              "address": 1911664,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON32CameraEventAutoCameraGainParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+            },
+            {
+              "relative_offset": 1464,
+              "address": 1911680,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON39CameraEventProperExposureLevelEventListE"
+            },
+            {
+              "relative_offset": 1468,
+              "address": 1911684,
+              "section": ".rel.dyn",
+              "relocation_type": 2,
+              "symbol": "_ZN12SCALARDAEMON37CameraEventProperExposureLevelEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libUsbAppDlSvr.so",
+      "imports": [
+        {
+          "stub": 36568,
+          "got": 130668,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 130668,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/libUsbControl.so",
+      "imports": [
+        {
+          "stub": 37484,
+          "got": 128176,
+          "symbol": "_ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE"
+        },
+        {
+          "stub": 37708,
+          "got": 128248,
+          "symbol": "_ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherE"
+        },
+        {
+          "stub": 39000,
+          "got": 128648,
+          "symbol": "_ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherE"
+        },
+        {
+          "stub": 39280,
+          "got": 128736,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 128176,
+          "type": 22,
+          "symbol": "_ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 128248,
+          "type": 22,
+          "symbol": "_ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 128648,
+          "type": 22,
+          "symbol": "_ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 128736,
+          "type": 22,
+          "symbol": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt"
+        }
+      ],
+      "direct_refs": [
+        {
+          "function": "_ZN10UsbControlC1Ev",
+          "function_address": 73804,
+          "site": 74084,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 39280,
+          "got": 128736,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN10UsbControlC2Ev",
+          "function_address": 73804,
+          "site": 74084,
+          "instruction": "blx",
+          "target": "_ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt",
+          "target_address": 39280,
+          "got": 128736,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherE",
+          "function_address": 43780,
+          "site": 43802,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE",
+          "target_address": 37484,
+          "got": 128176,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm11executeMainEi",
+          "function_address": 43834,
+          "site": 43874,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE",
+          "target_address": 37484,
+          "got": 128176,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm11executeMainEi",
+          "function_address": 43834,
+          "site": 43914,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherE",
+          "target_address": 39000,
+          "got": 128648,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm11executeMainEi",
+          "function_address": 43834,
+          "site": 43938,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherE",
+          "target_address": 39000,
+          "got": 128648,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm11executeMainEi",
+          "function_address": 43834,
+          "site": 43966,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherE",
+          "target_address": 37708,
+          "got": 128248,
+          "kind": "direct PLT branch"
+        },
+        {
+          "function": "_ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherE",
+          "function_address": 43726,
+          "site": 43748,
+          "instruction": "blx",
+          "target": "_ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE",
+          "target_address": 37484,
+          "got": 128176,
+          "kind": "direct PLT branch"
+        }
+      ],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/viewUnified6.so",
+      "imports": [
+        {
+          "stub": 61256,
+          "got": 377864,
+          "symbol": "_ZN10ScalarView21RecoverFactorySettingEv"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 377864,
+          "type": 22,
+          "symbol": "_ZN10ScalarView21RecoverFactorySettingEv"
+        }
+      ],
+      "direct_refs": [],
+      "pointer_refs": [],
+      "event_tables": []
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked/lib/viewUnified8.so",
+      "imports": [
+        {
+          "stub": 49656,
+          "got": 259524,
+          "symbol": "_ZN10ScalarView6CreateEP8ViewBaseiPKcPKti"
+        },
+        {
+          "stub": 50296,
+          "got": 259720,
+          "symbol": "_ZN10ScalarView17TriggerTableEventEm"
+        },
+        {
+          "stub": 50828,
+          "got": 259888,
+          "symbol": "_ZN10ScalarView7DestroyEPS_"
+        },
+        {
+          "stub": 51588,
+          "got": 260128,
+          "symbol": "_ZN10ScalarView12EventHandlerEP5Eventm"
+        }
+      ],
+      "targets": [],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 259524,
+          "type": 22,
+          "symbol": "_ZN10ScalarView6CreateEP8ViewBaseiPKcPKti"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 259720,
+          "type": 22,
+          "symbol": "_ZN10ScalarView17TriggerTableEventEm"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 259888,
+          "type": 22,
+          "symbol": "_ZN10ScalarView7DestroyEPS_"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 260128,
+          "type": 22,
+          "symbol": "_ZN10ScalarView12EventHandlerEP5Eventm"
+        }
+      ],
+      "direct_refs": [],
+      "pointer_refs": [],
+      "event_tables": []
+    }
+  ]
+}
