@@ -411,8 +411,10 @@ def compare_library(a7, a7ii):
             "literal_refs_removed": sorted(set(old_literals) - set(new_literals)),
             "normalized_diff": diff,
             "a7_normalized": old["normalized"], "a7ii_normalized": new["normalized"],
+            "a7_listing": old["listing"], "a7ii_listing": new["listing"],
             "a7_calls": old["calls"], "a7ii_calls": new["calls"],
             "a7_constants": old["constants"], "a7ii_constants": new["constants"],
+            "a7_literals": old["literals"], "a7ii_literals": new["literals"],
         })
     imports_left = {x["name"] for x in a7["imports"]}
     imports_right = {x["name"] for x in a7ii["imports"]}
@@ -422,7 +424,17 @@ def compare_library(a7, a7ii):
         "matched_count": len(common),
         "a7_only": sorted(set(left) - set(right)),
         "a7ii_only": sorted(set(right) - set(left)),
+        "a7_only_details": [
+            {"name": name, "address": left[name]["address"], "size": left[name]["size"]}
+            for name in sorted(set(left) - set(right))
+        ],
+        "a7ii_only_details": [
+            {"name": name, "address": right[name]["address"], "size": right[name]["size"]}
+            for name in sorted(set(right) - set(left))
+        ],
         "matched": matched,
+        "a7_imports": a7["imports"],
+        "a7ii_imports": a7ii["imports"],
         "imports_added_in_a7ii": sorted(imports_right - imports_left),
         "imports_only_in_a7": sorted(imports_left - imports_right),
     }
