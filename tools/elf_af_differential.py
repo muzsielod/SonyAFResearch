@@ -312,8 +312,14 @@ def demangle(names):
             pass
     try:
         import cxxfilt  # type: ignore
-        return {name: cxxfilt.demangle(name) for name in names}, "python:cxxfilt"
-    except Exception:
+        result = {}
+        for name in names:
+            try:
+                result[name] = cxxfilt.demangle(name)
+            except Exception:
+                result[name] = name
+        return result, "python:cxxfilt"
+    except ImportError:
         return {name: name for name in names}, None
 
 
@@ -466,7 +472,7 @@ def render_markdown(comparisons, display_names, labels, warnings, demangler):
             "- A7-only names: %d" % len(item["a7_only"]),
             "- A7 II-only names: %d" % len(item["a7ii_only"]),
             "- Relevant imports added in A7 II: %d" % len(item["imports_added_in_a7ii"]),
-            "", "### Matched functions with changed normalized instructions", "",
+            "", "### Matched functions with instruction or referenced-data differences", "",
             "| Function | A7 address | A7 II address | A7 bytes | A7 II bytes | Instruction delta | Opcode shape |",
             "|---|---:|---:|---:|---:|---:|---|",
         ]
