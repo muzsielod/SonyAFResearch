@@ -199,6 +199,20 @@ def format_operand(operand, ins, function, function_addresses, plt_map):
     return "?"
 
 
+def literal_target_key(elf, value, function_addresses):
+    if value is None:
+        return "UNRESOLVED"
+    address = value & ~1
+    names = function_addresses.get(address)
+    if names:
+        return "FUNC:" + sorted(names)[0]
+    for section in elf.iter_sections():
+        start, size = int(section["sh_addr"]), int(section["sh_size"])
+        if start <= address < start + size:
+            return "SECTION:%s+0x%X" % (section.name, address - start)
+    return "CONST:0x%08X" % (value & 0xFFFFFFFF)
+
+
 def analyse_function(elf, function, function_addresses, plt_map, relocations):
     section = executable_section(elf, function["address"])
     if section is None:
@@ -254,9 +268,13 @@ def analyse_function(elf, function, function_addresses, plt_map, relocations):
             literal_value = None if data is None or len(data) != 4 else int.from_bytes(
                 data, "little" if elf.little_endian else "big"
             )
+            relocation = relocations.get(literal_address)
             literals.append({
                 "site": ins.address, "literal_address": literal_address,
-                "relocation": relocations.get(literal_address), "value": literal_value,
+                "relocation": relocation, "value": literal_value,
+                "target": "RELOC:" + relocation if relocation else literal_target_key(
+                    elf, literal_value, function_addresses
+                ),
             })
 
     normalized_text = "\n".join(normalized)
@@ -348,12 +366,8 @@ def compare_library(a7, a7ii):
         new_constants = value_counts([x["value"] for x in new["constants"]])
         old_calls = sorted({x["target_key"] for x in old["calls"]})
         new_calls = sorted({x["target_key"] for x in new["calls"]})
-        old_literals = sorted({x["relocation"] or
-                               ("0x%08X" % x["value"] if x["value"] is not None else "unresolved")
-                               for x in old["literals"]})
-        new_literals = sorted({x["relocation"] or
-                               ("0x%08X" % x["value"] if x["value"] is not None else "unresolved")
-                               for x in new["literals"]})
+        old_literals = sorted({x["target"] for x in old["literals"]})
+        new_literals = sorted({x["target"] for x in new["literals"]})
         changed = old["normalized"] != new["normalized"]
         diff = list(difflib.unified_diff(
             old["normalized"], new["normalized"],
@@ -372,6 +386,12 @@ def compare_library(a7, a7ii):
             "size_delta": new["size"] - old["size"],
             "instruction_delta": new["instruction_count"] - old["instruction_count"],
             "normalized_equal": not changed,
+            "other_differences": bool(
+                new["size"] != old["size"]
+                or old_constants != new_constants
+                or old_calls != new_calls
+                or old_literals != new_literals
+            ),
             "opcode_shape_equal": old.get("opcode_sha256") == new.get("opcode_sha256"),
             "constants_added": {k: v for k, v in new_constants.items() if k not in old_constants},
             "constants_removed": {k: v for k, v in old_constants.items() if k not in new_constants},
@@ -428,8 +448,10 @@ def render_markdown(comparisons, display_names, labels, warnings, demangler):
             "| Function | A7 address | A7 II address | A7 bytes | A7 II bytes | Instruction delta | Opcode shape |",
             "|---|---:|---:|---:|---:|---:|---|",
         ]
-        changed = [x for x in item["matched"] if not x["normalized_equal"]]
-        identical = [x for x in item["matched"] if x["normalized_equal"]]
+        changed = [x for x in item["matched"] if
+                   not x["normalized_equal"] or x["other_differences"]]
+        identical = [x for x in item["matched"] if
+                     x["normalized_equal"] and not x["other_differences"]]
         for row in changed[:100]:
             name = display_names.get(row["name"], row["name"])
             lines.append(
@@ -575,7 +597,10 @@ def main():
     print("")
     print("Libraries compared: %d" % len(comparisons))
     for item in comparisons:
-        changed = sum(not row["normalized_equal"] for row in item["matched"])
+        changed = sum(
+            not row["normalized_equal"] or row["other_differences"]
+            for row in item["matched"]
+        )
         print("- %s: %d matches, %d changed, %d identical, %d A7-only, %d A7 II-only" %
               (item["library"], item["matched_count"], changed,
                item["matched_count"] - changed, len(item["a7_only"]), len(item["a7ii_only"])))
