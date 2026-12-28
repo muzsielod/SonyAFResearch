@@ -34,6 +34,8 @@ Reverse-engineering research into the autofocus pipeline of the original Sony α
 - [AF event deep-dive scanner](tools/elf_event_deepdive.py)
 - [Callback wiring analysis workflow](docs/CALLBACK_WIRING_ANALYSIS.md)
 - [Indirect callback and event-table scanner](tools/elf_callback_wiring.py)
+- [Targeted focus registration trace](docs/AF_REGISTRATION_TRACE.md)
+- [Focus registration trace scanner](tools/elf_af_registration_trace.py)
 
 ## Initial known camera
 
