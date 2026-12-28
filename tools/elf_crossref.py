@@ -6,7 +6,7 @@ common ARM PLT-to-GOT mappings, and candidate callback pointers in data sections
 It does not output disassembly or modify firmware files.
 """
 from __future__ import annotations
-import argparse, json, struct, sys
+import argparse, io, json, struct, sys
 from pathlib import Path
 from collections import defaultdict
 from capstone import (Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB,
@@ -75,7 +75,7 @@ def plt_map(elf):
     return out
 
 def scan_file(path,root,max_data):
-    with path.open('rb') as f: elf=ELFFile(f)
+    elf=ELFFile(io.BytesIO(path.read_bytes()))
     if elf.elfclass!=32 or elf['e_machine']!='EM_ARM': return None
     syms=list(symbols(elf)); targets=[]; funcs=[]; addr_names=defaultdict(list)
     for table,s in syms:
