@@ -337,14 +337,17 @@ def analyse_library(path: Path):
         elf = ELFFile(stream)
         if elf.elfclass != 32 or elf["e_machine"] != "EM_ARM":
             raise ValueError("%s is not a 32-bit ARM ELF" % path.name)
-        symbols, addresses = read_symbols(elf)
+        symbols, _symbol_addresses = read_symbols(elf)
         functions = function_index(symbols)
+        function_addresses = {}
+        for function_name, function in functions.items():
+            function_addresses.setdefault(function["address"], []).append(function_name)
         pattern = LIBRARY_PATTERNS[path.name]
         selected = {name: fn for name, fn in functions.items() if pattern.search(name)}
         plt_map, relocs = make_plt_map(elf), relocation_map(elf)
         analyses = {}
         for name, fn in sorted(selected.items(), key=lambda item: (item[1]["address"], item[0])):
-            analyses[name] = analyse_function(elf, fn, addresses, plt_map, relocs)
+            analyses[name] = analyse_function(elf, fn, function_addresses, plt_map, relocs)
         imports = [
             {"plt": address, "got": entry["got"], "name": entry["name"]}
             for address, entry in sorted(plt_map.items()) if pattern.search(entry["name"])
