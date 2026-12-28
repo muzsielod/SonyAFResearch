@@ -30,8 +30,8 @@ LIBRARY_PATTERNS = {
         r"AutoFocus|Autofocus|FocusArea|FocusMode|FocusPosition|focusStart|focusStop|"
         r"afStart|afStop|bracketAF|PhaseDetect|SystemEventIssuerCamera|"
         r"CameraEventFocus|CameraEventAutoFocus|CommandProcessorCamera", re.I),
-    "libInfraLensCommunicator.so": re.compile(r"Lens|Focus|AutoFocus|autofocus|AF", re.I),
-    "libsencore.so": re.compile(r"Lens|Focus|AutoFocus|autofocus|AF", re.I),
+    "libInfraLensCommunicator.so": re.compile(r"Lens|Focus|AutoFocus|autofocus|(?:^|_)AF(?:_|$)", re.I),
+    "libsencore.so": re.compile(r"Lens|Focus|AutoFocus|autofocus|(?:^|_)AF(?:_|$)", re.I),
 }
 CORE_LIBRARIES = ("libObj.so", "libScalarDaemon.so")
 CONST_OPS = {
