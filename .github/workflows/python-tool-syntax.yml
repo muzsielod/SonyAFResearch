@@ -1,0 +1,36 @@
+name: Python tooling syntax check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/*.py'
+      - 'tools/**/*.py'
+      - '.github/workflows/python-tool-syntax.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile all Python tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' scripts < <(find tools -type f -name '*.py' -print0)
+          if [ "\${#scripts[@]}" -eq 0 ]; then
+            echo "No Python scripts found."
+            exit 1
+          fi
+          python -m py_compile "\${scripts[@]}"
+          echo "Compiled \${#scripts[@]} Python scripts successfully."
