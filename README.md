@@ -29,6 +29,9 @@ Reverse-engineering research into the autofocus pipeline of the original Sony α
 - [Evidence log](docs/EVIDENCE_LOG.md)
 - [Tooling reconnaissance](docs/TOOLING.md)
 - [Public firmware sources](docs/PUBLIC_FIRMWARE_SOURCES.md)
+- [A7 AF cross-library scan](reports/A7_AF_cross_library_xrefs.md)
+- [AF event deep-dive workflow](docs/AF_EVENT_DEEPDIVE.md)
+- [AF event deep-dive scanner](tools/elf_event_deepdive.py)
 
 ## Initial known camera
 
