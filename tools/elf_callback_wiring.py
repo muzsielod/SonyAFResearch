@@ -233,9 +233,10 @@ def pc_literal_references(elf, funcs, pmap):
             target = targets[value]
             use = None
             aliases = {reg}
-            # Walk the remainder of this function. Record an indirect branch through
-            # the loaded register or a transfer of the pointer into an argument register.
-            for later in insns[index + 1:index + 24]:
+            trace_steps = []
+            # Follow simple register copies and GOT dereferences. This catches the
+            # common pattern: LDR literal -> GOT slot -> LDR function pointer -> BLX.
+            for later in insns[index + 1:index + 32]:
                 if later.mnemonic in ("blx", "bx") and later.operands:
                     op = later.operands[0]
                     if op.type == CS_OP_REG and later.reg_name(op.reg) in aliases:
@@ -243,20 +244,43 @@ def pc_literal_references(elf, funcs, pmap):
                             "use_site": later.address,
                             "use_instruction": later.mnemonic,
                             "use_type": "indirect branch through loaded target",
+                            "trace": trace_steps,
                         }
                         break
+
+                newly_aliased = set()
+                if later.mnemonic == "ldr" and len(later.operands) >= 2:
+                    dstop, memop = later.operands[0], later.operands[1]
+                    if dstop.type == CS_OP_REG and memop.type == CS_OP_MEM:
+                        dst_name = later.reg_name(dstop.reg)
+                        base_name = later.reg_name(memop.mem.base)
+                        if base_name in aliases:
+                            newly_aliased.add(dst_name)
+                            trace_steps.append({
+                                "site": later.address,
+                                "operation": "dereference",
+                                "register": dst_name,
+                            })
                 if later.mnemonic.startswith("mov") and len(later.operands) >= 2:
                     dstop, srcop = later.operands[0], later.operands[1]
                     if dstop.type == CS_OP_REG and srcop.type == CS_OP_REG:
                         dname, sname = later.reg_name(dstop.reg), later.reg_name(srcop.reg)
                         if sname in aliases:
-                            aliases.add(dname)
+                            newly_aliased.add(dname)
+                            trace_steps.append({
+                                "site": later.address,
+                                "operation": "register copy",
+                                "register": dname,
+                            })
+
                 try:
                     _, written = later.regs_access()
                     written_names = {later.reg_name(x) for x in written}
                 except Exception:
                     written_names = set()
-                aliases -= written_names - {later.reg_name(later.operands[0].reg)} if later.operands and later.operands[0].type == CS_OP_REG else written_names
+                aliases.difference_update(written_names - newly_aliased)
+                aliases.update(newly_aliased)
+
             results.append({
                 "function": fn["name"],
                 "function_address": fn["address"],
