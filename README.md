@@ -28,6 +28,8 @@ Reverse-engineering research into the autofocus pipeline of the original Sony α
 - [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md)
 - [Evidence log](docs/EVIDENCE_LOG.md)
 - [Tooling reconnaissance](docs/TOOLING.md)
+- [Static ELF cross-reference workflow](docs/STATIC_XREF_WORKFLOW.md)
+- [Local ARM ELF cross-reference scanner](tools/elf_crossref.py)
 - [Public firmware sources](docs/PUBLIC_FIRMWARE_SOURCES.md)
 
 ## Initial known camera
