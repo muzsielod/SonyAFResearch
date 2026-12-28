@@ -39,7 +39,14 @@ CONST_OPS = {
     "add", "add.w", "adds", "sub", "sub.w", "subs", "and", "orr",
     "eor", "tst", "ubfx", "sbfx", "lsl", "lsls", "lsr", "lsrs", "bfi", "bic",
 }
-BRANCH_OPS = {"b", "b.w", "bl", "blx", "bx"}
+BRANCH_OPS = {"b", "b.w", "b.n", "bl", "blx", "bx", "cbz", "cbnz"}
+CONDITIONAL_BRANCHES = re.compile(
+    r"^(?:beq|bne|bcs|bhs|bcc|blo|bmi|bpl|bvs|bvc|bhi|bls|bge|blt|bgt|ble|bal|bnv)(?:\\.w)?$"
+)
+
+
+def is_direct_branch(mnemonic: str) -> bool:
+    return mnemonic in BRANCH_OPS or bool(CONDITIONAL_BRANCHES.fullmatch(mnemonic))
 
 
 def relocation_symbol(elf: ELFFile, section: RelocationSection, relocation: Any) -> str:
@@ -179,7 +186,7 @@ def format_operand(operand, ins, function, function_addresses, plt_map):
     if operand.type == CS_OP_REG:
         return ins.reg_name(operand.reg)
     if operand.type == CS_OP_IMM:
-        if ins.mnemonic in BRANCH_OPS:
+        if is_direct_branch(ins.mnemonic):
             return target_key(int(operand.imm), function, function_addresses, plt_map)
         if ins.mnemonic.startswith("adr"):
             return "ADR_TARGET"
