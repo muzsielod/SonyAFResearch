@@ -528,6 +528,16 @@ def render_markdown(comparisons, display_names, labels, warnings, demangler):
 
 def self_test():
     assert value_counts([1, 1, 2]) == {"0x00000001": 2, "0x00000002": 1}
+    assert is_direct_branch("bne")
+    assert is_direct_branch("bne.w")
+    assert is_direct_branch("cbnz")
+    assert is_direct_branch("bl")
+    assert not is_direct_branch("bic")
+    sample_function = {"address": 0x1000, "size": 0x40}
+    sample_functions = {0x1008: ["AF_handler"]}
+    assert target_key(0x1009, sample_function, sample_functions, {}) == "FUNC:AF_handler"
+    sample_plt = {0x2000: {"name": "focusStart"}}
+    assert target_key(0x2001, sample_function, sample_functions, sample_plt) == "PLT:focusStart"
     before = ["mov r0, #0x1", "bl PLT:focusStart", "bx lr"]
     after = ["mov r0, #0x2", "bl PLT:focusStart", "bx lr"]
     assert before != after
