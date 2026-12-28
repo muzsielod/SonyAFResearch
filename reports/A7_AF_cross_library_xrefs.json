@@ -1,0 +1,1338 @@
+{
+  "root": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev",
+  "elf_count": 644,
+  "files": [
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\cmn_view_processDataMgr.so",
+      "symbols": [
+        {
+          "name": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 556992,
+          "type": 22,
+          "symbol": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 558984,
+          "type": 22,
+          "symbol": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv"
+        }
+      ],
+      "calls": [
+        {
+          "caller": "_ZN44CmnViewProcessDataElementCustomExposureModes8getValueERi",
+          "caller_address": 377814,
+          "callsite": 378086,
+          "target_address": 302404,
+          "target": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "kind": "PLT",
+          "got": 558984
+        },
+        {
+          "caller": "_ZN45CmnViewProcessDataElementCustomFocusMagnifier8execProcEv",
+          "caller_address": 389376,
+          "callsite": 389426,
+          "target_address": 302404,
+          "target": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "kind": "PLT",
+          "got": 558984
+        },
+        {
+          "caller": "_ZN44CmnViewProcessDataElementCustomExposureModes16isValueGrayedOutEi",
+          "caller_address": 377580,
+          "callsite": 377760,
+          "target_address": 302404,
+          "target": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "kind": "PLT",
+          "got": 558984
+        },
+        {
+          "caller": "_ZN48CmnViewProcessDataElementCustomPhaseDetectAFArea24isFeatureContrastEnabledEv",
+          "caller_address": 425004,
+          "callsite": 425008,
+          "target_address": 296020,
+          "target": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "kind": "PLT",
+          "got": 556992
+        },
+        {
+          "caller": "_ZN45CmnViewProcessDataElementCustomFocusMagnifier21isGrayedOutWithReasonERNS_29CUSTOMELEMENT_FOCUSMAG_REASONE",
+          "caller_address": 389572,
+          "callsite": 389628,
+          "target_address": 302404,
+          "target": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "kind": "PLT",
+          "got": 558984
+        }
+      ],
+      "datarefs": [],
+      "plt_count": 892
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\libObj.so",
+      "symbols": [
+        {
+          "name": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN12CmnViewFocus22doSetTouchPointInRangeEPiS0_",
+          "table": ".dynsym",
+          "address": 8830148,
+          "value": 8830149,
+          "size": 120,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii",
+          "table": ".dynsym",
+          "address": 8831372,
+          "value": 8831373,
+          "size": 280,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib",
+          "table": ".dynsym",
+          "address": 8830776,
+          "value": 8830777,
+          "size": 552,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "table": ".dynsym",
+          "address": 8819692,
+          "value": 8819693,
+          "size": 92,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "table": ".dynsym",
+          "address": 8840656,
+          "value": 8840657,
+          "size": 92,
+          "defined": true,
+          "section": ".text"
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 20827528,
+          "type": 22,
+          "symbol": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20828016,
+          "type": 22,
+          "symbol": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20828376,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20832760,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20835736,
+          "type": 22,
+          "symbol": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20837132,
+          "type": 22,
+          "symbol": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 20838300,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus22doSetTouchPointInRangeEPiS0_"
+        }
+      ],
+      "calls": [
+        {
+          "caller": "_ZN10ScalarView12EventHandlerEP5Eventm",
+          "caller_address": 5268028,
+          "callsite": 5268116,
+          "target_address": 1672192,
+          "target": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase",
+          "kind": "PLT",
+          "got": 20837132
+        },
+        {
+          "caller": "_ZN12CmnViewFocus27doSetFlexibleSpotFromBackupEPiS0_",
+          "caller_address": 8831652,
+          "callsite": 8831720,
+          "target_address": 1676004,
+          "target": "_ZN12CmnViewFocus22doSetTouchPointInRangeEPiS0_",
+          "kind": "PLT",
+          "got": 20838300
+        },
+        {
+          "caller": "_ZN12CmnViewFocus27doSetFlexibleSpotFromBackupEPiS0_",
+          "caller_address": 8831652,
+          "callsite": 8831752,
+          "target_address": 1643792,
+          "target": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib",
+          "kind": "PLT",
+          "got": 20828376
+        }
+      ],
+      "datarefs": [],
+      "plt_count": 2259
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\libScalarDaemon.so",
+      "symbols": [
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 883180,
+          "value": 883181,
+          "size": 44,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "table": ".dynsym",
+          "address": 875220,
+          "value": 875221,
+          "size": 124,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap10getSDEventEmjRNS_11SD_EVENT_IDE",
+          "table": ".dynsym",
+          "address": 879664,
+          "value": 879665,
+          "size": 196,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventAutoFocusAreaParamListE",
+          "table": ".dynsym",
+          "address": 1909176,
+          "value": 1909176,
+          "size": 12,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON27CameraEventFocusDoneEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "table": ".dynsym",
+          "address": 992844,
+          "value": 992845,
+          "size": 968,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 883144,
+          "value": 883145,
+          "size": 36,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON28CameraEventFocusStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "table": ".dynsym",
+          "address": 977244,
+          "value": 977245,
+          "size": 116,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "table": ".dynsym",
+          "address": 875344,
+          "value": 875345,
+          "size": 208,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap23setGetSystemEventIdFuncEPFmPKcmE",
+          "table": ".dynsym",
+          "address": 878176,
+          "value": 878177,
+          "size": 52,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMapC1Ev",
+          "table": ".dynsym",
+          "address": 879312,
+          "value": 879313,
+          "size": 50,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON33CameraEventAutoFocusModeEventListE",
+          "table": ".dynsym",
+          "address": 1908652,
+          "value": 1908652,
+          "size": 8,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "table": ".dynsym",
+          "address": 878304,
+          "value": 878305,
+          "size": 14,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMapD2Ev",
+          "table": ".dynsym",
+          "address": 880924,
+          "value": 880925,
+          "size": 40,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON27CameraEventFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "table": ".dynsym",
+          "address": 987044,
+          "value": 987045,
+          "size": 360,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap22getSDEventObserverListENS_11SD_EVENT_IDE",
+          "table": ".dynsym",
+          "address": 880328,
+          "value": 880329,
+          "size": 128,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 883116,
+          "value": 883117,
+          "size": 28,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdENS_9SYS_MODELEm",
+          "table": ".dynsym",
+          "address": 878284,
+          "value": 878285,
+          "size": 20,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "table": ".dynsym",
+          "address": 866132,
+          "value": 866133,
+          "size": 8,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN14ScalarDaemonIf16setPostEventFuncEPFvP5EventE",
+          "table": ".dynsym",
+          "address": 865624,
+          "value": 865625,
+          "size": 28,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMapC2Ev",
+          "table": ".dynsym",
+          "address": 879312,
+          "value": 879313,
+          "size": 50,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap6unlockEv",
+          "table": ".dynsym",
+          "address": 878318,
+          "value": 878319,
+          "size": 14,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap5clearEv",
+          "table": ".dynsym",
+          "address": 880832,
+          "value": 880833,
+          "size": 56,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase",
+          "table": ".dynsym",
+          "address": 871656,
+          "value": 871657,
+          "size": 72,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap16s_getEventIdFuncE",
+          "table": ".dynsym",
+          "address": 1912808,
+          "value": 1912808,
+          "size": 4,
+          "defined": true,
+          "section": ".bss"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "table": ".dynsym",
+          "address": 976120,
+          "value": 976121,
+          "size": 356,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON29CameraEventFocusModeEventListE",
+          "table": ".dynsym",
+          "address": 1908644,
+          "value": 1908644,
+          "size": 8,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON12ScalarDaemon16setPostEventFuncEPFvP5EventE",
+          "table": ".dynsym",
+          "address": 866240,
+          "value": 866241,
+          "size": 48,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON23CameraEventFocusParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "table": ".dynsym",
+          "address": 998160,
+          "value": 998161,
+          "size": 300,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON23SystemEventIssuerCommon15s_postEventFuncE",
+          "table": ".dynsym",
+          "address": 1913336,
+          "value": 1913336,
+          "size": 4,
+          "defined": true,
+          "section": ".bss"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON29CameraEventFocusDoneEventListE",
+          "table": ".dynsym",
+          "address": 1908744,
+          "value": 1908744,
+          "size": 12,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN14ScalarDaemonIf21onSystemEventReceivedER5EventP8ViewBase",
+          "table": ".dynsym",
+          "address": 865592,
+          "value": 865593,
+          "size": 32,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON23SystemEventIssuerCommon16setPostEventFuncEPFvP5EventE",
+          "table": ".dynsym",
+          "address": 942048,
+          "value": 942049,
+          "size": 52,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap23unregisterEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 881008,
+          "value": 881009,
+          "size": 312,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap10getSDEventEmRNS_11SD_EVENT_IDE",
+          "table": ".dynsym",
+          "address": 879860,
+          "value": 879861,
+          "size": 18,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON30CameraEventFocusStartParamListE",
+          "table": ".dynsym",
+          "address": 1909196,
+          "value": 1909196,
+          "size": 12,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventAutoFocusAreaParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+          "table": ".dynsym",
+          "address": 985136,
+          "value": 985137,
+          "size": 220,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON25CameraEventFocusParamListE",
+          "table": ".dynsym",
+          "address": 1908988,
+          "value": 1908988,
+          "size": 12,
+          "defined": true,
+          "section": ".data"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 882936,
+          "value": 882937,
+          "size": 180,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON31CameraEventAutoFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE",
+          "table": ".dynsym",
+          "address": 986720,
+          "value": 986721,
+          "size": 324,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap21registerEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "table": ".dynsym",
+          "address": 882660,
+          "value": 882661,
+          "size": 276,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdEPKcm",
+          "table": ".dynsym",
+          "address": 878228,
+          "value": 878229,
+          "size": 56,
+          "defined": true,
+          "section": ".text"
+        },
+        {
+          "name": "_ZN12SCALARDAEMON10SDEventMapD1Ev",
+          "table": ".dynsym",
+          "address": 880924,
+          "value": 880925,
+          "size": 40,
+          "defined": true,
+          "section": ".text"
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.dyn",
+          "offset": 1867592,
+          "type": 21,
+          "symbol": "_ZN12SCALARDAEMON23SystemEventIssuerCommon15s_postEventFuncE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1868356,
+          "type": 21,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap16s_getEventIdFuncE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909428,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON29CameraEventFocusModeEventListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909432,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON27CameraEventFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909460,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON33CameraEventAutoFocusModeEventListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909464,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventAutoFocusModeEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909660,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON33CameraEventAutoFocusAreaParamListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1909664,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventAutoFocusAreaParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910288,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON25CameraEventFocusParamListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910292,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON23CameraEventFocusParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910540,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON30CameraEventFocusStartParamListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910544,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON28CameraEventFocusStartParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910560,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON29CameraEventFocusDoneEventListE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1910564,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON27CameraEventFocusDoneEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.dyn",
+          "offset": 1911460,
+          "type": 2,
+          "symbol": "_ZN12SCALARDAEMON31CameraEventFocusAreaInfoEventCbENS_11SD_EVENT_IDEPK9ParamListRSt4listIP13SDComMsgParamSaIS6_EE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1853996,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1854972,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1855984,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON23SystemEventIssuerCommon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1856436,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMapD1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1857016,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1857108,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdEPKcm"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1857192,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap21registerEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1859636,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap5clearEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1860196,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1861084,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap4lockEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1861508,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmNS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1862500,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1862924,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863392,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMapC1Ev"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863592,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON12ScalarDaemon16setPostEventFuncEPFvP5EventE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1863784,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap10getSDEventEmjRNS_11SD_EVENT_IDE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1864224,
+          "type": 22,
+          "symbol": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1864352,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap23unregisterEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1864732,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap23setGetSystemEventIdFuncEPFmPKcmE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1865136,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap22getSDEventObserverListENS_11SD_EVENT_IDE"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1865860,
+          "type": 22,
+          "symbol": "_ZN12SCALARDAEMON10SDEventMap6unlockEv"
+        }
+      ],
+      "calls": [
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 883180,
+          "callsite": 883200,
+          "target_address": 836196,
+          "target": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdEPKcm",
+          "kind": "PLT",
+          "got": 1857108
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "caller_address": 875220,
+          "callsite": 875234,
+          "target_address": 856816,
+          "target": "_ZN12SCALARDAEMON10SDEventMap10getSDEventEmjRNS_11SD_EVENT_IDE",
+          "kind": "PLT",
+          "got": 1863784
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap10getSDEventEmjRNS_11SD_EVENT_IDE",
+          "caller_address": 879664,
+          "callsite": 879680,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcherC1Ev",
+          "caller_address": 877906,
+          "callsite": 877952,
+          "target_address": 855604,
+          "target": "_ZN12SCALARDAEMON10SDEventMapC1Ev",
+          "kind": "PLT",
+          "got": 1863392
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 883144,
+          "callsite": 883160,
+          "target_address": 836196,
+          "target": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdEPKcm",
+          "kind": "PLT",
+          "got": 1857108
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcherD2Ev",
+          "caller_address": 877836,
+          "callsite": 877852,
+          "target_address": 834112,
+          "target": "_ZN12SCALARDAEMON10SDEventMapD1Ev",
+          "kind": "PLT",
+          "got": 1856436
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDComEventC2ERKNS0_17InstanceParameterE",
+          "caller_address": 1014416,
+          "callsite": 1014542,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDComEventC2ERKNS0_17InstanceParameterE",
+          "caller_address": 1014416,
+          "callsite": 1014592,
+          "target_address": 836456,
+          "target": "_ZN12SCALARDAEMON10SDEventMap21registerEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1857192
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv",
+          "caller_address": 966488,
+          "callsite": 966528,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON11SystemModel19registerModelEventsEv",
+          "caller_address": 966488,
+          "callsite": 966544,
+          "target_address": 849804,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1861508
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON23SystemEventIssuerCommon10issueEventENS_9SYS_MODELEmPNS_12SysParamListE",
+          "caller_address": 945516,
+          "callsite": 945546,
+          "target_address": 836196,
+          "target": "_ZN12SCALARDAEMON10SDEventMap16getGlobalEventIdEPKcm",
+          "kind": "PLT",
+          "got": 1857108
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "caller_address": 875344,
+          "callsite": 875418,
+          "target_address": 826596,
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "kind": "PLT",
+          "got": 1853996
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "caller_address": 875344,
+          "callsite": 875500,
+          "target_address": 826596,
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventEmjPK9ParamList",
+          "kind": "PLT",
+          "got": 1853996
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap22getSDEventObserverListENS_11SD_EVENT_IDE",
+          "caller_address": 880328,
+          "callsite": 880346,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 883116,
+          "callsite": 883132,
+          "target_address": 829612,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1854972
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcher15dispatchSDEventENS_11SD_EVENT_IDEPK9ParamList",
+          "caller_address": 874598,
+          "callsite": 874614,
+          "target_address": 860972,
+          "target": "_ZN12SCALARDAEMON10SDEventMap22getSDEventObserverListENS_11SD_EVENT_IDE",
+          "kind": "PLT",
+          "got": 1865136
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15EventDispatcher5clearEv",
+          "caller_address": 876848,
+          "callsite": 876860,
+          "target_address": 844032,
+          "target": "_ZN12SCALARDAEMON10SDEventMap5clearEv",
+          "kind": "PLT",
+          "got": 1859636
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap5clearEv",
+          "caller_address": 880832,
+          "callsite": 880856,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "caller_address": 959120,
+          "callsite": 959156,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "caller_address": 959120,
+          "callsite": 959188,
+          "target_address": 845756,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1860196
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "caller_address": 959120,
+          "callsite": 959200,
+          "target_address": 845756,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1860196
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "caller_address": 959120,
+          "callsite": 959212,
+          "target_address": 845756,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1860196
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON16SystemModelGroup22registerAllModelEventsEv",
+          "caller_address": 959120,
+          "callsite": 959228,
+          "target_address": 829612,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1854972
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON12ScalarDaemon21onSystemEventReceivedER5EventP8ViewBase",
+          "caller_address": 871656,
+          "callsite": 871704,
+          "target_address": 852852,
+          "target": "_ZN12SCALARDAEMON15EventDispatcher19dispatchSystemEventER5Event",
+          "kind": "PLT",
+          "got": 1862500
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDComEventD1Ev",
+          "caller_address": 1013988,
+          "callsite": 1014136,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDComEventD1Ev",
+          "caller_address": 1013988,
+          "callsite": 1014178,
+          "target_address": 858564,
+          "target": "_ZN12SCALARDAEMON10SDEventMap23unregisterEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1864352
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap23unregisterEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 881008,
+          "callsite": 881026,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+          "caller_address": 866288,
+          "callsite": 866318,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+          "caller_address": 866288,
+          "callsite": 866328,
+          "target_address": 859736,
+          "target": "_ZN12SCALARDAEMON10SDEventMap23setGetSystemEventIdFuncEPFmPKcmE",
+          "kind": "PLT",
+          "got": 1864732
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15SystemModelInfo13registerEventEv",
+          "caller_address": 961488,
+          "callsite": 961534,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON15SystemModelInfo13registerEventEv",
+          "caller_address": 961488,
+          "callsite": 961580,
+          "target_address": 854172,
+          "target": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEPKcmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1862924
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON12ScalarDaemon13importEventIdENS0_14IMPORTED_EVENTEm",
+          "caller_address": 866380,
+          "callsite": 866530,
+          "target_address": 858176,
+          "target": "_ZNK12SCALARDAEMON15EventDispatcher13getSDEventMapEv",
+          "kind": "PLT",
+          "got": 1864224
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 882936,
+          "callsite": 882994,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap15registerEventIdEmjNS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 882936,
+          "callsite": 883090,
+          "target_address": 836456,
+          "target": "_ZN12SCALARDAEMON10SDEventMap21registerEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "kind": "PLT",
+          "got": 1857192
+        },
+        {
+          "caller": "_ZN12SCALARDAEMON10SDEventMap21registerEventObserverENS_11SD_EVENT_IDEPNS_15SDEventObserverE",
+          "caller_address": 882660,
+          "callsite": 882676,
+          "target_address": 848496,
+          "target": "_ZN12SCALARDAEMON10SDEventMap4lockEv",
+          "kind": "PLT",
+          "got": 1861084
+        }
+      ],
+      "datarefs": [],
+      "plt_count": 2529
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\viewUnified4.so",
+      "symbols": [
+        {
+          "name": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN12CmnViewFocus22doSetTouchPointInRangeEPiS0_",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "table": ".dynsym",
+          "address": 400584,
+          "value": 400585,
+          "size": 92,
+          "defined": true,
+          "section": ".text"
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 1620200,
+          "type": 22,
+          "symbol": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1620964,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1621912,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus22doSetTouchPointInRangeEPiS0_"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 1622552,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii"
+        }
+      ],
+      "calls": [],
+      "datarefs": [],
+      "plt_count": 495
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\viewUnified7.so",
+      "symbols": [
+        {
+          "name": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        },
+        {
+          "name": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 349320,
+          "type": 22,
+          "symbol": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 349556,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus36requestModelExecuteSetAfAreaModeFlexEiib"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 349924,
+          "type": 22,
+          "symbol": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv"
+        },
+        {
+          "section": ".rel.plt",
+          "offset": 350060,
+          "type": 22,
+          "symbol": "_ZN12CmnViewFocus25handleFlexSwitchingPointsEiiii"
+        }
+      ],
+      "calls": [],
+      "datarefs": [],
+      "plt_count": 254
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\wrapperFocusArea.so",
+      "symbols": [
+        {
+          "name": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv",
+          "table": ".dynsym",
+          "address": 0,
+          "value": 0,
+          "size": 0,
+          "defined": false,
+          "section": ""
+        }
+      ],
+      "relocations": [
+        {
+          "section": ".rel.plt",
+          "offset": 39772,
+          "type": 22,
+          "symbol": "_ZN26CmnViewModelWrpCameraFocus31getPhaseDetectSensorLensAdapterEv"
+        }
+      ],
+      "calls": [],
+      "datarefs": [],
+      "plt_count": 0
+    },
+    {
+      "file": "nflasha15_unpacked_unpacked\\lib\\wrapperSettingUtil.so",
+      "symbols": [
+        {
+          "name": "_ZN18WrapperSettingUtil15isPhaseDetectAFEv",
+          "table": ".dynsym",
+          "address": 16200,
+          "value": 16201,
+          "size": 92,
+          "defined": true,
+          "section": ".text"
+        }
+      ],
+      "relocations": [],
+      "calls": [],
+      "datarefs": [],
+      "plt_count": 64
+    }
+  ]
+}
