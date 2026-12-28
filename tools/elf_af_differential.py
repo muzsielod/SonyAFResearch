@@ -41,7 +41,7 @@ CONST_OPS = {
 }
 BRANCH_OPS = {"b", "b.w", "b.n", "bl", "blx", "bx", "cbz", "cbnz"}
 CONDITIONAL_BRANCHES = re.compile(
-    r"^(?:beq|bne|bcs|bhs|bcc|blo|bmi|bpl|bvs|bvc|bhi|bls|bge|blt|bgt|ble|bal|bnv)(?:\\.w)?$"
+    r"^(?:beq|bne|bcs|bhs|bcc|blo|bmi|bpl|bvs|bvc|bhi|bls|bge|blt|bgt|ble|bal|bnv)(?:\.w)?$"
 )
 
 
