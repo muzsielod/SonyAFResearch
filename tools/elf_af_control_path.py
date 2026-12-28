@@ -19,17 +19,42 @@ NEEDLES = {
         "isPhaseDifferenceAutoFocusMode",
     ),
     "libScalarDaemon.so": (
-        "CommandProcessorCameraAutoFocus", "CameraCancelAutoFocus",
-        "CameraShiftFocusPosition", "SystemEventIssuerCamera",
-        "SystemEventIssuerCommon", "setPostEventFunc",
-        "CameraEventFocus", "CameraEventAutoFocus",
+        "CommandProcessorCameraAutoFocus",
+        "CommandProcessorCameraCancelAutoFocus",
+        "CommandProcessorCameraShiftFocusPosition",
+        "SystemEventIssuerCamera15afStartForMovie",
+        "SystemEventIssuerCamera15afStartForStill",
+        "SystemEventIssuerCamera18focusStartForMovie",
+        "SystemEventIssuerCamera18focusStartForStill",
+        "SystemEventIssuerCamera17focusStopForMovie",
+        "SystemEventIssuerCamera17focusStopForStill",
+        "SystemEventIssuerCameraParameter16setTouchFlexSpot",
+        "SystemEventIssuerCameraParameter25setAfAreaFlexibleSpotSize",
+        "SystemEventIssuerCameraParameter18setAfAreaLocalMode",
+        "SystemEventIssuerCameraParameter25setAfAreaFlexibleSpotMode",
+        "SystemEventIssuerCameraParameter16setAfAreaModeAlt",
+        "SystemEventIssuerCameraParameter13setAfAreaMode",
+        "SystemEventIssuerCameraParameter12setFocusMode",
+        "SystemEventIssuerCommon10issueEvent",
+        "SystemEventIssuerCommon16setPostEventFunc",
+        "ScalarDaemonIf16setPostEventFunc",
+        "ScalarDaemon16setPostEventFunc",
+        "FocusAreaPosition27normalizationAfAreaPosition",
+        "FocusAreaPosition19getFlexibleSpotSize",
+        "FocusAreaPosition17getAfAreaTypeInfo",
+        "FocusAreaPosition19getCurrentYUVLayout",
+        "FocusAreaPosition22getYUVCoordinateSystem",
+        "FocusAreaPosition22getOsdCoordinateSystem",
+        "FocusAreaPosition23convertToOsdCoordinates",
+        "FocusAreaPosition26convertToScalarCoordinates",
+        "CameraEventFocus",
+        "CameraEventAutoFocus",
     ),
     "libInfraLensCommunicator.so": ("Lens", "Focus", "AutoFocus", "autofocus", "AF"),
     "libsencore.so": ("Lens", "Focus", "AutoFocus", "autofocus", "AF"),
 }
 IMPORT_TERMS = ("Focus", "focus", "AutoFocus", "autofocus", "Lens", "lens",
                 "PhaseDetect", "issueEvent", "setPostEventFunc")
-MAX_FUNCTIONS = 120
 
 
 def read_symbols(elf):
@@ -134,6 +159,42 @@ def disasm(elf, fn, plt, by_addr):
     return out
 
 
+
+def direct_call_refs(elf, funcs, plt, selected):
+    """Find immediate ARM branch/call references to selected function entries."""
+    targets = {}
+    for fn in selected:
+        targets.setdefault(fn["address"], []).append(fn["name"])
+    endian = CS_MODE_LITTLE_ENDIAN if elf.little_endian else CS_MODE_BIG_ENDIAN
+    refs = []
+    for caller in funcs:
+        sec = text_section(elf, caller["address"])
+        if sec is None or not caller["size"]:
+            continue
+        start = caller["address"] - int(sec["sh_addr"])
+        raw = sec.data()[start:start + caller["size"]]
+        mode = (CS_MODE_THUMB if caller["value"] & 1 else CS_MODE_ARM) | endian
+        md = Cs(CS_ARCH_ARM, mode)
+        md.detail = True
+        for ins in md.disasm(raw, caller["address"]):
+            if ins.mnemonic not in ("bl", "blx", "b", "b.w") or not ins.operands:
+                continue
+            if ins.operands[0].type != CS_OP_IMM:
+                continue
+            target = int(ins.operands[0].imm) & ~1
+            if target not in targets:
+                continue
+            refs.append({
+                "caller": caller["name"],
+                "caller_address": caller["address"],
+                "site": ins.address,
+                "mnemonic": ins.mnemonic,
+                "target": target,
+                "target_names": targets[target],
+            })
+    return refs
+
+
 def analyse(path):
     elf = ELFFile(io.BytesIO(path.read_bytes()))
     if elf.elfclass != 32 or elf["e_machine"] != "EM_ARM":
@@ -148,7 +209,6 @@ def analyse(path):
     needles = NEEDLES[path.name]
     selected = [f for f in funcs if any(n in f["name"] for n in needles)]
     selected.sort(key=lambda f: (f["address"], f["name"]))
-    selected = selected[:MAX_FUNCTIONS]
 
     # Resolve previous branch addresses, and include each containing function.
     probes = ()
@@ -163,6 +223,7 @@ def analyse(path):
 
     selected.sort(key=lambda f: (f["address"], f["name"]))
     disassemblies = {f["name"]: disasm(elf, f, plt, by_addr) for f in selected}
+    references = direct_call_refs(elf, funcs, plt, selected)
     imports = [
         {"plt": a, "got": x["got"], "name": x["name"]}
         for a, x in sorted(plt.items())
@@ -180,6 +241,7 @@ def analyse(path):
     return {
         "file": path.name, "function_count": len(funcs),
         "selected_functions": selected, "imports": imports,
+        "direct_call_references": references,
         "address_context": address_context, "disassembly": disassemblies,
     }
 
@@ -223,6 +285,13 @@ def main():
             lines += ["", "### Relevant imported functions", ""]
             lines += [f"- PLT 0x{x['plt']:08X} -> {x['name']} | GOT 0x{x['got']:08X}"
                       for x in rec["imports"]]
+        if rec["direct_call_references"]:
+            lines += ["", "### Direct references to selected AF functions", ""]
+            for x in rec["direct_call_references"]:
+                lines.append(
+                    f"- {x['caller']} at 0x{x['site']:08X} "
+                    f"({x['mnemonic']}) -> {', '.join(x['target_names'])}"
+                )
         for name, body in rec["disassembly"].items():
             lines += ["", f"### Disassembly: {name}", "", "~~~asm"] + body + ["~~~"]
         lines.append("")
