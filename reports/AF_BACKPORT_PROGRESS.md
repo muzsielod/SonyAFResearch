@@ -34,7 +34,8 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | MarioAfc state-family comparison | New constructor-pattern lead | Both generations have the same nine MarioAfc state class names. Their derived slot-1 methods contain a PC-relative table-based vptr setup pattern; A7 II Scan has an additional vtable slot. This provides a calibration pattern for PhaseAF constructor discovery, not evidence of an AF gain. |
-| State constructor/factory reachability | Not established | The `+0x14` tag consumer and runtime activation remain unproven. The full-image vtable probe found no direct address or MOVW/MOVT initialization references; other addressing and loader/fixup paths remain open. |
+| PhaseAF constructor-idiom trace | Tool, tests, and logged runner prepared; local execution pending | Searches only a constrained Thumb PC-relative vptr-construction sequence, validates it with Capstone, resolves the literal/table lookup, and checks parent slot-1 calls against RTTI-derived vtable entries. It does not claim a complete executable map or runtime activation. |
+| State constructor/factory reachability | Not established; PC-relative constructor scanner prepared | A MarioAfcState-derived slot-1 idiom supplies a concrete Thumb table-based vptr-construction pattern. A constrained local scanner now validates that exact sequence and matches computed vptrs against RTTI vtables; execution and caller reachability remain pending. |
 | LIRO loader and module analysis | Address source narrowed to backup/config reads; exact PLT imports and runtime value unresolved | `im.elf` reads a stack field through two keyed PLT calls (`0xFA007C`, fallback `0xFA0076`) and uses `0xC2F00000` if both fail. The format call is snprintf-compatible, but PLT layout alternatives remain. LIRO consumes `adr` as its destination. This remains loader plumbing, not an AF improvement. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
@@ -324,6 +325,33 @@ An additional structural comparison was made from `reports/A7_AF_avcam_rtti_trac
 - A7 II `MarioAfcStateScan` exposes an additional vtable slot 7 (`0x5FFE52`) that is absent from the A7 Scan vtable catalogue. Its meaning and behavioral impact have not been traced.
 
 **Next:** use the MarioAfcState constructor pattern as a calibration template for a constrained, instruction-validated scan of the existing A7 and A7 II AV-CAM images. Match computed vptr candidates against the RTTI-derived PhaseAF address points, especially A7 II EyeFocus, and retain constructor reachability as a separate unresolved question. Then trace the callers and compare the equivalent A7 state-machine paths.
+
+### 15. PhaseAF PC-relative vptr-construction scan preparation
+
+New local-only research files have been added to the research branch:
+
+- `tools/avcam_phaseaf_ctor_idiom_trace_v1.py` — constrained Thumb constructor-pattern scanner.
+- `tests/test_avcam_phaseaf_ctor_idiom_trace_v1.py` — synthetic tests for Thumb PC arithmetic, literal-pool addressing, little-endian reads, candidate-prefix filtering, instruction-sequence validation, and RTTI parent/slot mapping.
+- `tools/run_phaseaf_ctor_idiom_trace_with_log_v1.ps1` — regression, scan, report-validation, sanitized transcript, commit, and push runner.
+
+Planned outputs from the local run:
+
+- `reports/A7II_PhaseAF_ctor_idiom_trace_v1.json`
+- `reports/A7II_PhaseAF_ctor_idiom_trace_v1.md`
+- `reports/run_logs/phaseaf_ctor_idiom_trace_<timestamp>.log`
+
+Scanner design:
+
+- The existing RTTI v2 catalogue is checked against the exact A7/A7 II image sizes and hashes before its PhaseAF and MarioAfc vtable address points are used.
+- It prefilters halfword-aligned bytes for the observed LDR r3,[PC]; LDR r2,[PC]; ADD r3,PC; PUSH {r4,lr} prefix, then Capstone-decodes only those bounded windows in explicit Thumb mode.
+- A candidate is retained only when the complete 11-instruction sequence matches the observed register flow: table lookup, +8, STR to [r0], direct BL, return of the original receiver, and pop return.
+- The literal LDRs use word-aligned Thumb PC addressing; the 16-bit ADD register form reads PC as instruction address +4. The table-derived word plus 8 is compared with RTTI-derived address points.
+- The direct BL target is compared with the parent class slot-1 method when the RTTI catalogue identifies it. The known MarioAfc-derived entries are intended to calibrate the resolution against both firmware generations.
+- Every candidate is explicitly marked as not having a verified executable-region classification. A table/vptr match and parent-slot match are static constructor-pattern evidence only; caller reachability, allocation, and runtime execution remain separate questions.
+
+The tool and tests have **not** been run against the user's local AV-CAM binaries in this assistant environment. Do not treat the tool, tests, or any anticipated candidate count as analysis results. The local run is the next required step.
+
+**Next:** run `tools/run_phaseaf_ctor_idiom_trace_with_log_v1.ps1` using the dedicated worktree and existing firmware venv. Review the committed JSON/Markdown/log, first confirm that the A7/A7 II MarioAfc Tracking entries resolve as calibration matches, then examine any PhaseAF vptr matches—especially EyeFocus—and trace candidate callers before making reachability claims.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
@@ -354,7 +382,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** use the shared MarioAfcState PC-relative vptr-construction idiom to find and validate PhaseAF constructor candidates, then trace their callers and the `+0x14` tag consumer. Compare A7/A7 II state-manager paths; do not infer EyeFocus activation from vtable matches alone.
+- **Current focus:** run the prepared PC-relative vptr-construction scanner with the verified local A7/A7 II images, calibrate against MarioAfcState constructors, then trace any PhaseAF candidate callers and the `+0x14` tag consumer. Compare A7/A7 II state-manager paths; do not infer EyeFocus activation from vtable matches alone.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
