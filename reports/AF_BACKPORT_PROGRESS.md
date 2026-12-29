@@ -34,6 +34,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | State constructor/factory reachability | Not established | The `+0x14` tag consumer and runtime activation remain unproven. The full-image vtable probe found no direct address or MOVW/MOVT initialization references; other addressing and loader/fixup paths remain open. |
+| LIRO loader and module analysis | Initial inventory complete; control-flow trace prepared | Both generations expose `adr` and `load` parameters. The runtime address and AV-CAM relocation/fixup path remain unproven. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
@@ -227,11 +228,52 @@ Supporting outputs:
 - `tools/avcam_vptr_init_probe_v1.py`
 - `tests/test_avcam_vptr_init_probe_v1.py`
 
-The new LIRO inventory tool is now staged on the research branch but has not yet been run against the local files:
+The read-only LIRO inventory was run against all four local files and its outputs were pushed to the research branch. The runner verified these exact file identities:
+
+- A7 `im.elf`: 23,108 bytes; SHA-256 `1878e474c04fea3599657e60e67b12ac529195d74244a50884d7f6a5ff179a7d`.
+- A7 `liro.ko`: 65,160 bytes; SHA-256 `7846c11c02d81397284abe6822d00749c45797a3abbb04369004a4b041016a1d`.
+- A7 II `im.elf`: 23,168 bytes; SHA-256 `33d629a30d02d5d3cc93ccd7efdabb6e68f39cda494d6f5765d043aa1ef295ff`.
+- A7 II `liro.ko`: 64,632 bytes; SHA-256 `901b1e9186680ca3660bb23863de85db073852fd0873b70b4cd4f3e34bb210c6`.
+
+Inventory findings:
+
+- Both `im.elf` files are ARM ELF32 `ET_EXEC`; both `liro.ko` files are ARM ELF32 `ET_REL`.
+- Both `im.elf` executables contain `fn=/system/av-cam.bin load=1 debug=1` and the format string `%s adr=0x%x %s %s`.
+- Both LIRO modules contain parameter metadata for `adr:uint` and `load:int`, plus `/proc/liro/start`, `Load firmware %s to %x`, and `Address not set, firmware will no be loaded!`.
+- The inventory records 59 A7 / 60 A7 II relocations in `im.elf`, and 1,408 A7 / 1,401 A7 II relocations in `liro.ko`.
+- Several key LIRO function offsets match across the two modules, including `liro_resume` at `0xe8`, `liro_suspend` at `0x348`, and `init_module` at `0x538`. The A7 II `liro_proc_init` starts at `0x578`, versus `0x6e8` on A7.
+
+Interpretation: both generations expose a LIRO interface that accepts a firmware address and a load option. The inventory does **not** show which exact code supplies `adr`, the runtime address selected on each camera, or whether the AV-CAM image is rebased or otherwise fixed up. No relocation was applied.
+
+Supporting outputs and tool:
+- `reports/A7II_LIRO_loader_inventory_v1.md`
+- `reports/A7II_LIRO_loader_inventory_v1.json`
 - `tools/avcam_liro_loader_inventory_v1.py`
 - `tests/test_avcam_liro_loader_inventory_v1.py`
+- Inventory report commit: `0a1d5fb7a596b53f618fffcdde6099af5c6c1043`
+- The five inventory unit tests passed.
 
-**Next:** inspect the A7/A7 II `im.elf` and `liro.ko` section tables, symbols, strings, and relocation records. Establish whether and how the loader relocates AV-CAM and what address it passes to LIRO before attempting another vtable-initialization search.
+**Next:** trace the AV-CAM configuration string references inside `im.elf`, and the LIRO module-parameter, initialization, string-reference, and relocation paths inside `liro.ko`. This is the purpose of the new tracer in section 12.
+
+### 12. LIRO configuration and initialization trace preparation
+
+A second read-only tool and unit-test file have been added to the research branch:
+
+- `tools/liro_loader_trace_v1.py`
+- `tests/test_liro_loader_trace_v1.py`
+- Tool commit: `60cb584e63cf0c9a21863ef5aa467f5e2c2293f7`
+- Test commit: `c37aa510762b800435805256d3df9cb2b99b86de`
+
+The tracer verifies the exact A7/A7 II `im.elf` and `liro.ko` sizes and hashes before analysis. It uses Capstone to scan executable `im.elf` sections in ARM and Thumb modes for PC-relative references to the AV-CAM configuration strings, and uses pyelftools to inspect LIRO function symbols, initialization code, module parameters, and relevant `ET_REL` relocations. It resolves section-symbol `R_ARM_ABS32` addends to candidate strings without applying relocations. It also emits disassembly for selected initialization functions and any function owning a resolved string relocation.
+
+The tracer has **not yet been run** against the local firmware files. Its planned outputs are:
+
+- `reports/A7II_LIRO_loader_trace_v1.md`
+- `reports/A7II_LIRO_loader_trace_v1.json`
+
+Its xref scan is deliberately bounded: an ARM/Thumb decode candidate is not automatically a reachable instruction. The follow-up must verify surrounding control flow before making loader-address or runtime claims.
+
+**Next:** run the new tracer locally, review its output for the code that constructs and supplies `adr`, and follow the LIRO load/entry path far enough to determine whether AV-CAM addresses are fixed, dynamically selected, or adjusted after loading. Then revisit the AV-CAM vtable/factory search with those constraints.
 
 ## Open questions
 
@@ -263,7 +305,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** widen the search beyond the examined vtable-seeded paths to establish the `+0x14` tag consumer and EyeFocus construction/activation. The `+0x20` writer and three virtual calls are decoded, but the selector's semantic meaning is unknown.
+- **Current focus:** trace the A7/A7 II `im.elf` configuration references and LIRO module initialization/relocation path to establish how the runtime AV-CAM address is supplied. Then return to the unresolved PhaseAF tag consumer and EyeFocus construction/activation.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
