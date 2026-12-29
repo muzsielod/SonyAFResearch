@@ -1,0 +1,44 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261229225645
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\run_phaseaf_ctor_idiom_trace_with_log_v1.ps1
+Process ID: 6628
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+SonyAFResearch PhaseAF constructor-idiom trace
+Timestamp: 2026-12-29T22:56:45.3121365+02:00
+Branch target: muzsielod-research/phaseaf-tag-consumer
+Mode: read-only static analysis. AV-CAM images are not modified.
+
+=== REGRESSION: test_avcam_phaseaf_ctor_idiom_trace_v1.py ===
+
+
+=== REGRESSION: test_avcam_phaseaf_trace_v1.py ===
+
+
+=== REGRESSION: test_avcam_vptr_init_probe_v1.py ===
+
+
+=== SEEDED PC-RELATIVE THUMB V_PTR CONSTRUCTION TRACE ===
+
+
+=== REPORT VALIDATION ===
+
+
+Only RTTI method entries and direct Thumb BL targets from the existing seeded trace were examined.
+Vptr and parent-slot matches are static constructor-pattern evidence only, not caller reachability.
+**********************
+Windows PowerShell transcript end
+End time: 20261229225646
+**********************
