@@ -442,20 +442,21 @@ def make_markdown(report: dict[str, Any]) -> str:
     lines = [
         "# A7 / A7 II PhaseAF PC-relative vptr-construction idiom trace",
         "",
-        "**Scope:** Candidate-pattern scan only. The scanner does not claim a complete executable map, caller reachability, runtime object construction, or AF performance change.",
+        "**Scope:** Bounded analysis of justified code-entry seeds only. No whole-image byte-pattern scan is performed. This does not claim a complete executable map, caller reachability, runtime object construction, or AF performance change.",
         "",
         "Tool: %s v%s; SHA-256 %s." % (
             report["tool"]["name"], report["tool"]["version"], report["tool"]["sha256"]
         ),
         "RTTI catalogue SHA-256: %s." % report["catalogue"]["sha256"],
+        "Seeded code-flow report SHA-256: %s." % report["codeflow"]["sha256"],
         "",
         "## Method",
         "",
-        "- Scan halfword-aligned bytes only for the four-instruction prefix LDR r3,[PC]; LDR r2,[PC]; ADD r3,PC; PUSH {r4,lr}.",
-        "- Decode only matching windows with Capstone in explicit Thumb mode.",
-        "- Require the remaining instruction sequence: MOV r4,r0; LDR r3,[r3,r2]; ADDS r3,#8; STR r3,[r0]; direct BL; MOV r0,r4; POP {r4,pc}.",
-        "- Resolve the two literal loads, calculate the table address using the Thumb PC value for ADD (register), read the table word, add 8, and compare the result with RTTI-derived vtable address points.",
-        "- A parent-slot-1 call match strengthens the constructor-like interpretation, but does not prove caller reachability or execution.",
+        "- Seed only from Thumb method entries identified by the RTTI-derived PhaseAF/MarioAfc vtable catalogue and direct BL targets reached by the existing vtable-seeded code-flow trace.",
+        "- Decode a bounded 32-byte window at each seed using Capstone in explicit Thumb mode; do not sweep-disassemble or byte-scan the whole AV-CAM image.",
+        "- Require the observed 11-instruction constructor-like sequence: LDR r3,[PC]; LDR r2,[PC]; ADD r3,PC; PUSH; MOV r4,r0; LDR r3,[r3,r2]; ADDS r3,#8; STR r3,[r0]; direct BL; MOV r0,r4; POP.",
+        "- Resolve the two literal loads, calculate the table address using the Thumb PC semantics for the 16-bit ADD register form, read the table word, add 8, and compare the result with RTTI-derived vtable address points.",
+        "- Compare the direct BL target with the parent class slot-1 method when the RTTI catalogue identifies it. This strengthens the constructor-like interpretation but does not prove execution.",
         "",
     ]
     for key in ("a7", "a7ii"):
@@ -466,34 +467,39 @@ def make_markdown(report: dict[str, Any]) -> str:
             "- Input: %s bytes; SHA-256 %s (verified)." % (
                 model["input"]["size"], model["input"]["sha256"]
             ),
-            "- Catalogue vtables: %d; prefilter hits: %d; fully validated sequences: %d; rejected prefilter hits: %d."
+            "- RTTI classes: %d; unique seeded entries: %d (%d RTTI method entries, %d direct BL targets)."
             % (
-                model["catalogue_class_count"], model["candidate_prefilter_count"],
-                model["validated_sequence_count"], model["rejected_prefilter_count"]
+                model["catalogue_class_count"], model["seed_entry_count"],
+                model["rtti_method_seed_count"], model["direct_bl_target_seed_count"]
             ),
-            "- PhaseAF vptr matches: %d; MarioAfc calibration matches: %d."
-            % (model["phaseaf_vptr_match_count"], model["marioafc_vptr_match_count"]),
+            "- Validated constructor-like sequences: %d; PhaseAF vptr matches: %d; MarioAfc calibration matches: %d."
+            % (
+                model["validated_sequence_count"], model["phaseaf_vptr_match_count"],
+                model["marioafc_vptr_match_count"]
+            ),
             "",
         ]
         lines += [
-            "| Candidate | Computed target | Matched class | Family | Parent slot-1 call match | Confidence |",
-            "|---:|---:|---|---|---|---|",
+            "| Candidate | Seed source(s) | Computed target | Matched class | Family | Parent slot-1 call match | Confidence |",
+            "|---:|---|---:|---|---|---|---|",
         ]
         for item in model["candidates"]:
+            sources = ", ".join(sorted(set(item["seed_source_kinds"])))
             if not item["target_matches"]:
                 lines.append(
-                    "| %s | %s | — | — | — | %s |"
+                    "| %s | %s | %s | — | — | — | %s |"
                     % (
-                        item["candidate_offset"], item["lookup"]["vptr_value_after_add_8"] or "unresolved",
+                        item["candidate_offset"], sources,
+                        item["lookup"]["vptr_value_after_add_8"] or "unresolved",
                         item["confidence"]
                     )
                 )
                 continue
             for match in item["target_matches"]:
                 lines.append(
-                    "| %s | %s | %s | %s | %s | %s |"
+                    "| %s | %s | %s | %s | %s | %s | %s |"
                     % (
-                        item["candidate_offset"],
+                        item["candidate_offset"], sources,
                         item["lookup"]["vptr_value_after_add_8"],
                         match["class"], match["family"],
                         str(match["base_slot1_call_matches"]),
@@ -504,15 +510,17 @@ def make_markdown(report: dict[str, Any]) -> str:
     lines += [
         "## Interpretation limits",
         "",
+        "- The scan is limited to RTTI vtable method entries and direct BL targets reached by the prior seeded code-flow trace. Constructors not present in those seed sets will not be found.",
         "- The catalogue verifies RTTI-derived class names and vtable candidates, not that any candidate reference is executed.",
-        "- The prefilter finds byte sequences; Capstone validates their instruction semantics, but the scan cannot independently prove code/data separation for the candidate location.",
-        "- Computed vptr equality and a matching base slot-1 call are strong static constructor-pattern evidence, not proof of callers, allocation, or normal-operation reachability.",
-        "- A missing PhaseAF match is bounded by this exact idiom. Other compiler idioms, constructor wrappers, relocation/fixup paths, or constructors outside AV-CAM remain possible.",
+        "- Candidate addresses are not backed by a complete AV-CAM executable-section/function-boundary map; each bounded decode remains a candidate inspection.",
+        "- Computed vptr equality and a matching parent slot-1 call are static constructor-pattern evidence, not proof of callers, allocation, or normal-operation reachability.",
+        "- A missing PhaseAF match is bounded by these seeds and this exact idiom. Other compiler idioms, constructor wrappers, relocation/fixup paths, or constructors outside AV-CAM remain possible.",
         "- The scan does not identify image-processing, subject-detection, tracking, motion-prediction, or focus-control algorithms.",
         "- No autofocus performance improvement or backport compatibility is established.",
         "",
     ]
     return "\n".join(line.rstrip() for line in lines)
+
 
 
 def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
