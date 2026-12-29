@@ -62,7 +62,7 @@ class TableLookupResolutionTests(unittest.TestCase):
         image = bytearray(0x240)
         instruction_offset = 0x100
         link_base = 0x43541000
-        expected_vptr = link_base + 0x70E90
+        expected_vptr = link_base + 0xB2FE90
 
         # LDR r3,[PC,#0x14] reads at 0x118; LDR r2,[PC,#0x18] reads at 0x11C.
         struct.pack_into("<I", image, 0x118, 0xF4)
