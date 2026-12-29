@@ -114,6 +114,8 @@ def analyse_im(path: Path, model: str) -> dict:
             md = Cs(CS_ARCH_ARM, mode | CS_MODE_LITTLE_ENDIAN)
             md.detail, md.skipdata = True, True
             for ins in md.disasm(sec.data(), int(sec["sh_addr"])):
+                if not ins.id:  # Capstone skipdata pseudo-instruction, not executable code.
+                    continue
                 literal = None
                 for op in ins.operands:
                     if op.type == CS_OP_MEM and op.mem.base == ARM_REG_PC:
