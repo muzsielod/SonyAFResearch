@@ -1,0 +1,1485 @@
+# Sony A7 / A7 II AV-CAM AF state instruction-reference scan
+
+Read-only static analysis. No firmware image was modified or executed.
+
+| Metric | A7 | A7 II |
+|---|---:|---:|
+| Candidate vtable address points | 9 | 10 |
+| Target pointer cells | 1494 | 2427 |
+| Instruction reference candidates | 29 | 41 |
+
+## A7
+
+- AV-CAM SHA-256: `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`
+- Linked-base candidate: `0x43541000`
+
+### Candidate instruction references
+- `THUMB` `0x9fae38` — THUMB_LDR_literal_to_target_cell → `0x9faef0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0x9fae38` `ldr r2, [pc, #0xb4]`
+  - `0x9fae3a` `muls r3, r3, r3`
+  - `0x9fae3c` `ldm r2!, {r0, r1, r3, r4, r6}`
+  - `0x9fae3e` `bics r1, r4`
+  - `0x9fae40` `movs r0, r0`
+  - `0x9fae42` `movs r0, r0`
+  - `0x9fae44` `str r7, [sp, #0x60]`
+  - `0x9fae46` `mvns r5, r6`
+- `THUMB` `0x9fb2e0` — THUMB_LDR_literal_to_target_cell → `0x9fb6a8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0x9fb2e0` `ldr r4, [pc, #0x3c4]`
+  - `0x9fb2e2` `muls r3, r3, r3`
+  - `0x9fb2e4` `ldm r3, {r0, r3}`
+  - `0x9fb2e6` `bics r1, r4`
+  - `0x9fb2e8` `movs r0, r0`
+  - `0x9fb2ea` `movs r0, r0`
+  - `0x9fb2ec` `str r7, [sp, #0x360]`
+  - `0x9fb2ee` `mvns r5, r6`
+- `THUMB` `0x9fb3f0` — THUMB_LDR_literal_to_target_cell → `0x9fb708`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0x9fb3f0` `ldr r3, [pc, #0x314]`
+  - `0x9fb3f2` `muls r3, r3, r3`
+  - `0x9fb3f4` `ldm r2!, {r0, r3, r4, r6, r7}`
+  - `0x9fb3f6` `bics r1, r4`
+  - `0x9fb3f8` `movs r0, r0`
+  - `0x9fb3fa` `movs r0, r0`
+  - `0x9fb3fc` `ldr r0, [sp, #0x180]`
+  - `0x9fb3fe` `mvns r5, r6`
+- `THUMB` `0x9fd5a0` — THUMB_LDR_literal_to_target_cell → `0x9fd970`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0x9fd5a0` `ldr r7, [pc, #0x3cc]`
+  - `0x9fd5a2` `bics r2, r4`
+  - `0x9fd5a4` `str r3, [r2, r2]`
+  - `0x9fd5a6` `bics r2, r4`
+  - `0x9fd5a8` `str r3, [r0, r2]`
+  - `0x9fd5aa` `bics r2, r4`
+  - `0x9fd5ac` `strb r3, [r4, r5]`
+  - `0x9fd5ae` `bics r2, r4`
+- `THUMB` `0x9fd5b8` — THUMB_LDR_literal_to_target_cell → `0x9fd960`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0x9fd5b8` `ldr r6, [pc, #0x3a4]`
+  - `0x9fd5ba` `bics r2, r4`
+  - `0x9fd5bc` `ldr r6, [pc, #0x2f4]`
+  - `0x9fd5be` `bics r2, r4`
+  - `0x9fd5c0` `ldr r6, [pc, #0x214]`
+  - `0x9fd5c2` `bics r2, r4`
+  - `0x9fd5c4` `str r3, [r6, r1]`
+  - `0x9fd5c6` `bics r2, r4`
+- `THUMB` `0xa05158` — THUMB_LDR_literal_to_target_cell → `0xa05190`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa05158` `ldr r2, [pc, #0x34]`
+  - `0xa0515a` `muls r6, r4, r6`
+  - `0xa0515c` `ldr r1, [pc, #0x2e4]`
+  - `0xa0515e` `muls r6, r4, r6`
+  - `0xa05160` `ldr r1, [pc, #0x194]`
+  - `0xa05162` `muls r6, r4, r6`
+  - `0xa05164` `ldr r1, [pc, #0x44]`
+  - `0xa05166` `muls r6, r4, r6`
+- `THUMB` `0xa06fec` — THUMB_LDR_literal_to_target_cell → `0xa072a4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa06fec` `ldr r1, [pc, #0x2b4]`
+  - `0xa06fee` `muls r7, r4, r7`
+  - `0xa06ff0` `adds r0, #0xf9`
+  - `0xa06ff2` `bics r0, r5`
+  - `0xa06ff4` `movs r0, r0`
+  - `0xa06ff6` `movs r0, r0`
+  - `0xa06ff8` `movs r0, r0`
+  - `0xa06ffa` `movs r0, r0`
+- `THUMB` `0xa07058` — THUMB_LDR_literal_to_target_cell → `0xa07090`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa07058` `ldr r3, [pc, #0x34]`
+  - `0xa0705a` `muls r7, r4, r7`
+  - `0xa0705c` `adds r1, #0x59`
+  - `0xa0705e` `bics r0, r5`
+  - `0xa07060` `movs r0, r0`
+  - `0xa07062` `movs r0, r0`
+  - `0xa07064` `cmp r3, #0xac`
+  - `0xa07066` `mvns r6, r6`
+- `THUMB` `0xa070bc` — THUMB_LDR_literal_to_target_cell → `0xa07284`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa070bc` `ldr r4, [pc, #0x1c4]`
+  - `0xa070be` `muls r7, r4, r7`
+  - `0xa070c0` `adds r1, #0xb9`
+  - `0xa070c2` `bics r0, r5`
+  - `0xa070c4` `movs r0, r0`
+  - `0xa070c6` `movs r0, r0`
+  - `0xa070c8` `movs r0, r0`
+  - `0xa070ca` `movs r0, r0`
+- `THUMB` `0xa071bc` — THUMB_LDR_literal_to_target_cell → `0xa072a4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa071bc` `ldr r5, [pc, #0xe4]`
+  - `0xa071be` `muls r7, r4, r7`
+  - `0xa071c0` `adds r1, #0xf5`
+  - `0xa071c2` `bics r0, r5`
+  - `0xa071c4` `strh r5, [r5, r2]`
+  - `0xa071c6` `muls r7, r4, r7`
+  - `0xa071c8` `strh r1, [r0, r5]`
+  - `0xa071ca` `muls r7, r4, r7`
+- `THUMB` `0xa08ab0` — THUMB_LDR_literal_to_target_cell → `0xa08b58`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa08ab0` `ldr r2, [pc, #0xa4]`
+  - `0xa08ab2` `muls r1, r5, r1`
+  - `0xa08ab4` `b #0xa0860a`
+  - `0xa08ab6` `bics r0, r5`
+  - `0xa08ab8` `movs r0, r0`
+  - `0xa08aba` `movs r0, r0`
+  - `0xa08abc` `subs r7, #0x14`
+  - `0xa08abe` `mvns r6, r6`
+- `THUMB` `0xa0a7ac` — THUMB_LDR_literal_to_target_cell → `0xa0ab04`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateSmileE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC20CPafStateTrackSelectE', 'slot': 2, 'code_offset': '0x5701de', 'mode': 'THUMB'}
+  - `0xa0a7ac` `ldr r0, [pc, #0x354]`
+  - `0xa0a7ae` `muls r4, r5, r4`
+  - `0xa0a7b0` `strh r1, [r6, #0x10]`
+  - `0xa0a7b2` `bics r0, r3`
+  - `0xa0a7b4` `strh r1, [r6, #0x10]`
+  - `0xa0a7b6` `bics r0, r3`
+  - `0xa0a7b8` `strh r1, [r6, #0x10]`
+  - `0xa0a7ba` `bics r0, r3`
+- `THUMB` `0xa0a7f4` — THUMB_LDR_literal_to_target_cell → `0xa0aabc`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateSmileE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC13CPafStateNoneE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC20CPafStateTrackSelectE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - `0xa0a7f4` `ldr r0, [pc, #0x2c4]`
+  - `0xa0a7f6` `muls r4, r5, r4`
+  - `0xa0a7f8` `ldr r0, [pc, #0x234]`
+  - `0xa0a7fa` `muls r4, r5, r4`
+  - `0xa0a7fc` `subs r4, #0x39`
+  - `0xa0a7fe` `bics r2, r5`
+  - `0xa0a800` `subs r4, #0x3b`
+  - `0xa0a802` `bics r2, r5`
+- `THUMB` `0xa0a7f8` — THUMB_LDR_literal_to_target_cell → `0xa0aa30`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - `0xa0a7f8` `ldr r0, [pc, #0x234]`
+  - `0xa0a7fa` `muls r4, r5, r4`
+  - `0xa0a7fc` `subs r4, #0x39`
+  - `0xa0a7fe` `bics r2, r5`
+  - `0xa0a800` `subs r4, #0x3b`
+  - `0xa0a802` `bics r2, r5`
+  - `0xa0a804` `subs r4, #9`
+  - `0xa0a806` `bics r2, r5`
+- `THUMB` `0xa0a864` — THUMB_LDR_literal_to_target_cell → `0xa0ab4c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateSmileE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC13CPafStateNoneE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC20CPafStateTrackSelectE', 'slot': 8, 'code_offset': '0x5701cc', 'mode': 'THUMB'}
+  - `0xa0a864` `ldr r4, [pc, #0x2e4]`
+  - `0xa0a866` `muls r4, r5, r4`
+  - `0xa0a868` `mov r1, r3`
+  - `0xa0a86a` `muls r4, r5, r4`
+  - `0xa0a86c` `ldr r0, [pc, #0x354]`
+  - `0xa0a86e` `muls r4, r5, r4`
+  - `0xa0a870` `strb r1, [r7, r0]`
+  - `0xa0a872` `muls r4, r5, r4`
+- `THUMB` `0xa0a8a4` — THUMB_LDR_literal_to_target_cell → `0xa0a9ec`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC13CPafStateNoneE', 'slot': 4, 'code_offset': '0x5701da', 'mode': 'THUMB'}
+  - `0xa0a8a4` `ldr r6, [pc, #0x144]`
+  - `0xa0a8a6` `muls r4, r5, r4`
+  - `0xa0a8a8` `ldr r3, [pc, #0x2b4]`
+  - `0xa0a8aa` `muls r4, r5, r4`
+  - `0xa0a8ac` `subs r5, #0xbd`
+  - `0xa0a8ae` `bics r2, r5`
+  - `0xa0a8b0` `ldr r3, [pc, #0x304]`
+  - `0xa0a8b2` `muls r4, r5, r4`
+- `THUMB` `0xa0a8b8` — THUMB_LDR_literal_to_target_cell → `0xa0aaf0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 9, 'code_offset': '0x20c23c', 'mode': 'THUMB'}
+  - `0xa0a8b8` `ldr r0, [pc, #0x234]`
+  - `0xa0a8ba` `muls r4, r5, r4`
+  - `0xa0a8bc` `subs r4, #0x39`
+  - `0xa0a8be` `bics r2, r5`
+  - `0xa0a8c0` `ldr r4, [pc, #0xe4]`
+  - `0xa0a8c2` `muls r4, r5, r4`
+  - `0xa0a8c4` `subs r5, #0x75`
+  - `0xa0a8c6` `bics r2, r5`
+- `THUMB` `0xa0a8cc` — THUMB_LDR_literal_to_target_cell → `0xa0ab14`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateSmileE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC13CPafStateNoneE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - `0xa0a8cc` `ldr r4, [pc, #0x244]`
+  - `0xa0a8ce` `muls r4, r5, r4`
+  - `0xa0a8d0` `subs r5, #0xb1`
+  - `0xa0a8d2` `bics r2, r5`
+  - `0xa0a8d4` `subs r5, #0xb7`
+  - `0xa0a8d6` `bics r2, r5`
+  - `0xa0a8d8` `subs r4, #0x35`
+  - `0xa0a8da` `bics r2, r5`
+- `THUMB` `0xa0a8f8` — THUMB_LDR_literal_to_target_cell → `0xa0aa50`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 5, 'code_offset': '0x570204', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 5, 'code_offset': '0x570204', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 5, 'code_offset': '0x570204', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 5, 'code_offset': '0x570204', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC20CPafStateTrackSelectE', 'slot': 5, 'code_offset': '0x570204', 'mode': 'THUMB'}
+  - `0xa0a8f8` `ldr r4, [pc, #0x154]`
+  - `0xa0a8fa` `muls r4, r5, r4`
+  - `0xa0a8fc` `ldr r7, [pc, #0x1b4]`
+  - `0xa0a8fe` `muls r4, r5, r4`
+  - `0xa0a900` `ldr r3, [pc, #0x354]`
+  - `0xa0a902` `muls r4, r5, r4`
+  - `0xa0a904` `subs r5, #0x73`
+  - `0xa0a906` `bics r2, r5`
+- `THUMB` `0xa0a8fc` — THUMB_LDR_literal_to_target_cell → `0xa0aab4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateEnterE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC11CPafStateS1E', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC15CPafStateNormalE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC14CPafStateSmileE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC18CPafStateSelfTimerE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC13CPafStateNoneE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC17CPafStateEyeStartE', 'slot': 6, 'code_offset': '0x570340', 'mode': 'THUMB'}
+  - `0xa0a8fc` `ldr r7, [pc, #0x1b4]`
+  - `0xa0a8fe` `muls r4, r5, r4`
+  - `0xa0a900` `ldr r3, [pc, #0x354]`
+  - `0xa0a902` `muls r4, r5, r4`
+  - `0xa0a904` `subs r5, #0x73`
+  - `0xa0a906` `bics r2, r5`
+  - `0xa0a908` `ldr r4, [pc, #0x84]`
+  - `0xa0a90a` `muls r4, r5, r4`
+- `THUMB` `0xa0a908` — THUMB_LDR_literal_to_target_cell → `0xa0a990`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0a908` `ldr r4, [pc, #0x84]`
+  - `0xa0a90a` `muls r4, r5, r4`
+  - `0xa0a90c` `subs r4, #0x43`
+  - `0xa0a90e` `bics r2, r5`
+  - `0xa0a910` `subs r5, #0x71`
+  - `0xa0a912` `bics r2, r5`
+  - `0xa0a914` `movs r0, r0`
+  - `0xa0a916` `movs r0, r0`
+- `THUMB` `0xa0d9bc` — THUMB_LDR_literal_to_target_cell → `0xa0dd00`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0d9bc` `ldr r3, [pc, #0x340]`
+  - `0xa0d9be` `mvns r1, r7`
+  - `0xa0d9c0` `ldr r5, [r5]`
+  - `0xa0d9c2` `bics r7, r2`
+  - `0xa0d9c4` `beq #0xa0d9a6`
+  - `0xa0d9c6` `bics r2, r6`
+  - `0xa0d9c8` `bne #0xa0d9b2`
+  - `0xa0d9ca` `bics r2, r6`
+- `THUMB` `0xa0da2c` — THUMB_LDR_literal_to_target_cell → `0xa0ddf0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0da2c` `ldr r3, [pc, #0x3c0]`
+  - `0xa0da2e` `mvns r1, r7`
+  - `0xa0da30` `ldrb r1, [r4, #8]`
+  - `0xa0da32` `bics r7, r2`
+  - `0xa0da34` `bmi #0xa0d962`
+  - `0xa0da36` `bics r2, r6`
+  - `0xa0da38` `ldrb r1, [r0, #7]`
+  - `0xa0da3a` `bics r7, r2`
+- `THUMB` `0xa0db34` — THUMB_LDR_literal_to_target_cell → `0xa0dd08`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0db34` `ldr r4, [pc, #0x1d0]`
+  - `0xa0db36` `mvns r1, r7`
+  - `0xa0db38` `str r5, [r1, #0x7c]`
+  - `0xa0db3a` `bics r7, r2`
+  - `0xa0db3c` `beq #0xa0dc3e`
+  - `0xa0db3e` `bics r2, r6`
+  - `0xa0db40` `bvs #0xa0da9e`
+  - `0xa0db42` `bics r2, r6`
+- `THUMB` `0xa0dc8c` — THUMB_LDR_literal_to_target_cell → `0xa0dcd0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0dc8c` `ldr r5, [pc, #0x40]`
+  - `0xa0dc8e` `mvns r1, r7`
+  - `0xa0dc90` `ldm r6!, {r0, r2, r3}`
+  - `0xa0dc92` `bics r7, r2`
+  - `0xa0dc94` `b #0xa0dce2`
+  - `0xa0dc96` `bics r2, r6`
+  - `0xa0dc98` `movs r0, r0`
+  - `0xa0dc9a` `movs r0, r0`
+- `THUMB` `0xa0dc9c` — THUMB_LDR_literal_to_target_cell → `0xa0dd00`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0dc9c` `ldr r5, [pc, #0x60]`
+  - `0xa0dc9e` `mvns r1, r7`
+  - `0xa0dca0` `ldm r6!, {r0, r2, r5}`
+  - `0xa0dca2` `bics r7, r2`
+  - `0xa0dca4` `b #0xa0dd16`
+  - `0xa0dca6` `bics r2, r6`
+  - `0xa0dca8` `strh r1, [r6, #0x10]`
+  - `0xa0dcaa` `bics r0, r3`
+- `THUMB` `0xa0dd4c` — THUMB_LDR_literal_to_target_cell → `0xa0ddf0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0dd4c` `ldr r5, [pc, #0xa0]`
+  - `0xa0dd4e` `mvns r1, r7`
+  - `0xa0dd50` `bne #0xa0ddc6`
+  - `0xa0dd52` `bics r7, r2`
+  - `0xa0dd54` `b #0xa0ded6`
+  - `0xa0dd56` `bics r2, r6`
+  - `0xa0dd58` `strh r1, [r6, #0x10]`
+  - `0xa0dd5a` `bics r0, r3`
+- `THUMB` `0xa0e33c` — THUMB_LDR_literal_to_target_cell → `0xa0e460`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 1, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 2, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 3, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 4, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 5, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC9CPafStateE', 'slot': 9, 'code_offset': '0x447230', 'mode': 'THUMB'}
+  - `0xa0e33c` `ldr r7, [pc, #0x120]`
+  - `0xa0e33e` `mvns r1, r7`
+- `THUMB` `0xa2e514` — THUMB_LDR_literal_to_target_cell → `0xa2e54c`
+  - {'kind': 'type_info_object', 'class': 'N6Camera2LC13MarioAfcStateE', 'offset': '0xa2e530'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa0ab8c'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e540'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e54c'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e558'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e564'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e570'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xa2e57c'}
+  - `0xa2e514` `ldr r1, [pc, #0x34]`
+  - `0xa2e516` `muls r6, r6, r6`
+  - `0xa2e518` `lsrs r5, r5, #0x1a`
+  - `0xa2e51a` `muls r6, r6, r6`
+  - `0xa2e51c` `ldr r1, [pc, #0x34]`
+  - `0xa2e51e` `muls r6, r6, r6`
+  - `0xa2e520` `orrs r3, r1, #0xf500`
+  - `0xa2e524` `ldr r2, [pc, #0x1c4]`
+
+### Pointer-cell occurrences
+- `0x617110` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617114` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617118` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x61711c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617120` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617124` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617128` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617440` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x617444` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f7f14` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8264` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8268` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f826c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82b8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82bc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82c0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82c4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82c8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82cc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82d0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82d4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82d8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82dc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f82e0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8520` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8524` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8528` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f852c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8530` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8534` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8538` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8720` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8724` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8728` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f872c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8898` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f889c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8910` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8914` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8940` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8944` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a58` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a5c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a60` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a64` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a68` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a6c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a7c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a80` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a84` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a88` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a8c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a90` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a98` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8a9c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8aa0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8aa4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8aa8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8aac` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8ab0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8ab4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f8abc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f9370` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f9374` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f9378` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f93a8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f942c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f97e8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f9908` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f990c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99b4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99b8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99bc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99c0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99c4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9f99c8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa0f0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa0f8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa108` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa10c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa110` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa114` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa1b0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa1f0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa1f4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa220` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa224` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa228` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa22c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa230` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa234` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa238` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2e0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2e4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2e8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2ec` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2f0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2f4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa2f8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa568` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa56c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa570` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa574` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa578` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5e8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5ec` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5f0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5f4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5f8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fa5fc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faa58` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faba0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faba4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faba8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabac` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabb0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabb4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabb8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabbc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabc0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabc4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabc8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabcc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabd0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabd4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabd8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabdc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabe0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabe4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabe8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabec` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabf0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fabf4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faea0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faea4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faea8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faeac` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faeb0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faeb4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faeb8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faebc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faec0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faec4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faec8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faecc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faed0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faed4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faed8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faedc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faee0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faee4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faee8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faeec` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faef0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faef4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faef8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faefc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf00` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf04` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf08` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf0c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf10` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf14` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf18` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf1c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf20` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf24` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf28` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf2c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf30` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf34` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9faf38` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb078` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb07c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb460` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb660` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb664` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb690` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6a8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6e8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6ec` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6f0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6f4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6f8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb6fc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb700` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb704` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb708` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb70c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb748` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb760` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb778` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb790` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb7a8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb820` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb824` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb828` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb82c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb830` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb834` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb928` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb92c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb930` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb934` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb938` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb93c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9d0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9d4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9d8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9dc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9e0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9e4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fb9f8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba10` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba14` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba78` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba7c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba80` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba84` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba88` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba8c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba90` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fba94` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbad8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbadc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbae0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbaf8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbafc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbb00` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbb40` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbb44` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbb8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbbc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbc0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbc4` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbc8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbcc` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbd0` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbbe8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc18` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc1c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc20` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc24` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc28` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc2c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc30` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc34` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc98` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbc9c` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+- `0x9fbcc8` = `0x43988231` (virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE; virtual_method_pointer:N6Camera2LC9CPafStateE)
+
+## A7 II
+
+- AV-CAM SHA-256: `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`
+- Linked-base candidate: `0x43541000`
+
+### Candidate instruction references
+- `THUMB` `0x618ee8` — THUMB_BL_direct_call → `0x43b59e67`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State14CPafStateSmileE', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State13CPafStateNoneE', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State11CPafStateS1E', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State15CPafStateNormalE', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State17CPafStateEyeStartE', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 1, 'code_offset': '0x618e66', 'mode': 'THUMB'}
+  - `0x618ee8` `bl #0x618e66`
+  - `0x618eec` `ldr r3, [r4, #4]`
+  - `0x618eee` `cbz r3, #0x618ef4`
+  - `0x618ef0` `movs r3, #2`
+  - `0x618ef2` `str r3, [r4, #4]`
+  - `0x618ef4` `pop {r4, pc}`
+  - `0x618ef6` `push {r4, r5, lr}`
+  - `0x618ef8` `ldr r5, [r0, #0x24]`
+- `THUMB` `0xb14f60` — THUMB_LDR_literal_to_target_cell → `0xb150d8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb14f60` `ldr r4, [pc, #0x174]`
+  - `0xb14f62` `muls r1, r3, r1`
+  - `0xb14f64` `lsrs r7, r4, #0xf`
+  - `0xb14f66` `bics r7, r4`
+  - `0xb14f68` `add r1, r8`
+  - `0xb14f6a` `muls r1, r3, r1`
+  - `0xb14f6c` `add r1, r4`
+  - `0xb14f6e` `muls r1, r3, r1`
+- `THUMB` `0xb14fec` — THUMB_LDR_literal_to_target_cell → `0xb152c4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb14fec` `ldr r4, [pc, #0x2d4]`
+  - `0xb14fee` `muls r1, r3, r1`
+  - `0xb14ff0` `ldr r4, [pc, #0x174]`
+  - `0xb14ff2` `muls r1, r3, r1`
+  - `0xb14ff4` `bx ip`
+  - `0xb14ff6` `muls r1, r3, r1`
+  - `0xb14ff8` `bx r8`
+  - `0xb14ffa` `muls r1, r3, r1`
+- `THUMB` `0xb15110` — THUMB_LDR_literal_to_target_cell → `0xb15208`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb15110` `ldr r6, [pc, #0xf4]`
+  - `0xb15112` `muls r1, r3, r1`
+  - `0xb15114` `asrs r5, r6, #0xd`
+  - `0xb15116` `bics r7, r4`
+  - `0xb15118` `asrs r3, r2, #0xd`
+  - `0xb1511a` `bics r7, r4`
+  - `0xb1511c` `b #0xb14c8e`
+  - `0xb1511e` `bics r6, r4`
+- `THUMB` `0xb15160` — THUMB_LDR_literal_to_target_cell → `0xb152b8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb15160` `ldr r7, [pc, #0x154]`
+  - `0xb15162` `muls r1, r3, r1`
+  - `0xb15164` `asrs r5, r5, #0xe`
+  - `0xb15166` `bics r7, r4`
+  - `0xb15168` `strh r1, [r4, r5]`
+  - `0xb1516a` `muls r1, r3, r1`
+  - `0xb1516c` `strb r5, [r1, r4]`
+  - `0xb1516e` `muls r1, r3, r1`
+- `THUMB` `0xb1c690` — THUMB_LDR_literal_to_target_cell → `0xb1c908`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb1c690` `ldr r6, [pc, #0x274]`
+  - `0xb1c692` `muls r1, r4, r1`
+- `THUMB` `0xb21608` — THUMB_LDR_literal_to_target_cell → `0xb219a0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb21608` `ldr r2, [pc, #0x394]`
+  - `0xb2160a` `muls r0, r5, r0`
+  - `0xb2160c` `lsrs r7, r2, #9`
+  - `0xb2160e` `bics r6, r5`
+  - `0xb21610` `movs r0, r0`
+  - `0xb21612` `movs r0, r0`
+  - `0xb21614` `strb r0, [r0, #0x1f]`
+  - `0xb21616` `add r0, r1`
+- `THUMB` `0xb21624` — THUMB_LDR_literal_to_target_cell → `0xb219ac`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb21624` `ldr r3, [pc, #0x384]`
+  - `0xb21626` `muls r0, r5, r0`
+  - `0xb21628` `ldr r3, [pc, #0x74]`
+  - `0xb2162a` `muls r0, r5, r0`
+  - `0xb2162c` `lsrs r1, r5, #9`
+  - `0xb2162e` `bics r6, r5`
+  - `0xb21630` `lsrs r7, r3, #0xb`
+  - `0xb21632` `bics r6, r5`
+- `THUMB` `0xb216ac` — THUMB_LDR_literal_to_target_cell → `0xb217c4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb216ac` `ldr r5, [pc, #0x114]`
+  - `0xb216ae` `muls r0, r5, r0`
+  - `0xb216b0` `lsrs r1, r6, #0xd`
+  - `0xb216b2` `bics r6, r5`
+  - `0xb216b4` `movs r0, r0`
+  - `0xb216b6` `movs r0, r0`
+  - `0xb216b8` `movs r0, r0`
+  - `0xb216ba` `movs r0, r0`
+- `THUMB` `0xb2257c` — THUMB_LDR_literal_to_target_cell → `0xb225fc`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2257c` `ldr r2, [pc, #0x7c]`
+  - `0xb2257e` `bics r6, r5`
+  - `0xb22580` `ldr r5, [r4, #0x3c]`
+  - `0xb22582` `muls r0, r5, r0`
+  - `0xb22584` `movs r5, #0xe3`
+  - `0xb22586` `bics r6, r5`
+  - `0xb22588` `movs r0, r0`
+  - `0xb2258a` `movs r0, r0`
+- `THUMB` `0xb23364` — THUMB_LDR_literal_to_target_cell → `0xb234a4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb23364` `ldr r7, [pc, #0x13c]`
+  - `0xb23366` `bics r6, r5`
+  - `0xb23368` `ldr r7, [pc, #0xb4]`
+  - `0xb2336a` `bics r6, r5`
+  - `0xb2336c` `ldr r3, [sp, #0x1c4]`
+  - `0xb2336e` `muls r0, r5, r0`
+  - `0xb23370` `ldr r3, [sp, #0xd4]`
+  - `0xb23372` `muls r0, r5, r0`
+- `THUMB` `0xb248e8` — THUMB_LDR_literal_to_target_cell → `0xb24cc0`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb248e8` `ldr r0, [pc, #0x3d4]`
+  - `0xb248ea` `bics r6, r5`
+  - `0xb248ec` `strh r1, [r3, #0x20]`
+  - `0xb248ee` `muls r0, r5, r0`
+  - `0xb248f0` `subs r0, #0xe5`
+  - `0xb248f2` `bics r6, r5`
+  - `0xb248f4` `ldrb r7, [r1, #0x14]`
+  - `0xb248f6` `bics r6, r5`
+- `THUMB` `0xb2600c` — THUMB_LDR_literal_to_target_cell → `0xb26294`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2600c` `ldr r4, [pc, #0x284]`
+  - `0xb2600e` `bics r7, r5`
+  - `0xb26010` `ldr r4, [pc, #0x1ec]`
+  - `0xb26012` `bics r7, r5`
+  - `0xb26014` `stm r4!, {r0, r4, r6, r7}`
+  - `0xb26016` `bics r6, r5`
+  - `0xb26018` `adcs r1, r4`
+  - `0xb2601a` `muls r1, r5, r1`
+- `THUMB` `0xb26030` — THUMB_LDR_literal_to_target_cell → `0xb26250`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb26030` `ldr r4, [pc, #0x21c]`
+  - `0xb26032` `bics r7, r5`
+  - `0xb26034` `ldr r4, [pc, #0x284]`
+  - `0xb26036` `bics r7, r5`
+  - `0xb26038` `ldr r4, [pc, #0x1ec]`
+  - `0xb2603a` `bics r7, r5`
+  - `0xb2603c` `stm r4!, {r0, r3, r5, r6, r7}`
+  - `0xb2603e` `bics r6, r5`
+- `THUMB` `0xb26060` — THUMB_LDR_literal_to_target_cell → `0xb26250`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb26060` `ldr r4, [pc, #0x1ec]`
+  - `0xb26062` `bics r7, r5`
+  - `0xb26064` `stm r5!, {r0}`
+  - `0xb26066` `bics r6, r5`
+  - `0xb26068` `sbcs r1, r6`
+  - `0xb2606a` `muls r1, r5, r1`
+  - `0xb2606c` `subs r7, #0x5d`
+  - `0xb2606e` `muls r1, r5, r1`
+- `THUMB` `0xb2620c` — THUMB_LDR_literal_to_target_cell → `0xb26354`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2620c` `ldr r1, [pc, #0x144]`
+  - `0xb2620e` `muls r1, r5, r1`
+  - `0xb26210` `ldm r0, {r0, r2, r3}`
+  - `0xb26212` `bics r6, r5`
+  - `0xb26214` `movs r0, r0`
+  - `0xb26216` `movs r0, r0`
+  - `0xb26218` `movs r0, r0`
+  - `0xb2621a` `movs r0, r0`
+- `THUMB` `0xb27f4c` — THUMB_LDR_literal_to_target_cell → `0xb28114`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb27f4c` `ldr r0, [pc, #0x1c4]`
+  - `0xb27f4e` `bics r7, r5`
+  - `0xb27f50` `asrs r5, r1, #0xa`
+  - `0xb27f52` `muls r1, r5, r1`
+  - `0xb27f54` `sxtb r3, r5`
+  - `0xb27f56` `bics r6, r5`
+  - `0xb27f58` `ldr r0, [pc, #0x1b4]`
+  - `0xb27f5a` `bics r7, r5`
+- `THUMB` `0xb27f6c` — THUMB_LDR_literal_to_target_cell → `0xb2825c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb27f6c` `ldr r0, [pc, #0x2ec]`
+  - `0xb27f6e` `bics r7, r5`
+  - `0xb27f70` `asrs r5, r4, #0xb`
+  - `0xb27f72` `muls r1, r5, r1`
+  - `0xb27f74` `sxtb r5, r7`
+  - `0xb27f76` `bics r6, r5`
+  - `0xb27f78` `ldr r0, [pc, #0x2dc]`
+  - `0xb27f7a` `bics r7, r5`
+- `THUMB` `0xb27f78` — THUMB_LDR_literal_to_target_cell → `0xb28258`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb27f78` `ldr r0, [pc, #0x2dc]`
+  - `0xb27f7a` `bics r7, r5`
+  - `0xb27f7c` `ldr r0, [pc, #0x2cc]`
+  - `0xb27f7e` `bics r7, r5`
+  - `0xb27f80` `movs r0, r0`
+  - `0xb27f82` `movs r0, r0`
+  - `0xb27f84` `adr r3, #0x300`
+  - `0xb27f86` `add r0, r1`
+- `THUMB` `0xb27f7c` — THUMB_LDR_literal_to_target_cell → `0xb2824c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb27f7c` `ldr r0, [pc, #0x2cc]`
+  - `0xb27f7e` `bics r7, r5`
+  - `0xb27f80` `movs r0, r0`
+  - `0xb27f82` `movs r0, r0`
+  - `0xb27f84` `adr r3, #0x300`
+  - `0xb27f86` `add r0, r1`
+  - `0xb27f88` `ldr r1, [pc, #0x44]`
+  - `0xb27f8a` `bics r7, r5`
+- `THUMB` `0xb28018` — THUMB_LDR_literal_to_target_cell → `0xb28258`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28018` `ldr r2, [pc, #0x23c]`
+  - `0xb2801a` `bics r7, r5`
+  - `0xb2801c` `movs r7, #0x1d`
+  - `0xb2801e` `muls r1, r5, r1`
+- `THUMB` `0xb28030` — THUMB_LDR_literal_to_target_cell → `0xb28330`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28030` `ldr r2, [pc, #0x2fc]`
+  - `0xb28032` `bics r7, r5`
+  - `0xb28034` `strh r5, [r4, r1]`
+  - `0xb28036` `muls r1, r5, r1`
+  - `0xb28038` `ldm r6, {r0, r1, r4, r5, r6, r7}`
+  - `0xb2803a` `bics r6, r5`
+  - `0xb2803c` `movs r0, r0`
+  - `0xb2803e` `movs r0, r0`
+- `THUMB` `0xb28048` — THUMB_LDR_literal_to_target_cell → `0xb28350`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28048` `ldr r2, [pc, #0x304]`
+  - `0xb2804a` `bics r7, r5`
+  - `0xb2804c` `strh r5, [r0, r2]`
+  - `0xb2804e` `muls r1, r5, r1`
+  - `0xb28050` `ldm r7!, {r0, r2}`
+  - `0xb28052` `bics r6, r5`
+  - `0xb28054` `movs r0, r0`
+  - `0xb28056` `movs r0, r0`
+- `THUMB` `0xb280ac` — THUMB_LDR_literal_to_target_cell → `0xb28304`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb280ac` `ldr r3, [pc, #0x254]`
+  - `0xb280ae` `bics r7, r5`
+  - `0xb280b0` `ldr r3, [pc, #0x244]`
+  - `0xb280b2` `bics r7, r5`
+  - `0xb280b4` `ldm r4, {r0, r2, r4, r5, r6}`
+  - `0xb280b6` `muls r1, r5, r1`
+  - `0xb280b8` `ldm r3!, {r0, r2, r7}`
+  - `0xb280ba` `muls r1, r5, r1`
+- `THUMB` `0xb280b0` — THUMB_LDR_literal_to_target_cell → `0xb282f8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb280b0` `ldr r3, [pc, #0x244]`
+  - `0xb280b2` `bics r7, r5`
+  - `0xb280b4` `ldm r4, {r0, r2, r4, r5, r6}`
+  - `0xb280b6` `muls r1, r5, r1`
+  - `0xb280b8` `ldm r3!, {r0, r2, r7}`
+  - `0xb280ba` `muls r1, r5, r1`
+  - `0xb280bc` `ldr r2, [pc, #0x3ec]`
+  - `0xb280be` `bics r7, r5`
+- `THUMB` `0xb28108` — THUMB_LDR_literal_to_target_cell → `0xb28328`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28108` `ldr r4, [pc, #0x21c]`
+  - `0xb2810a` `bics r7, r5`
+  - `0xb2810c` `ldr r4, [pc, #0x284]`
+  - `0xb2810e` `bics r7, r5`
+  - `0xb28110` `ldr r4, [pc, #0x1ec]`
+  - `0xb28112` `bics r7, r5`
+  - `0xb28114` `ldrsh r1, [r3, r7]`
+  - `0xb28116` `bics r6, r3`
+- `THUMB` `0xb28110` — THUMB_LDR_literal_to_target_cell → `0xb28300`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28110` `ldr r4, [pc, #0x1ec]`
+  - `0xb28112` `bics r7, r5`
+  - `0xb28114` `ldrsh r1, [r3, r7]`
+  - `0xb28116` `bics r6, r3`
+  - `0xb28118` `ldrsh r1, [r3, r7]`
+  - `0xb2811a` `bics r6, r3`
+  - `0xb2811c` `subs r7, #0x3d`
+  - `0xb2811e` `muls r1, r5, r1`
+- `THUMB` `0xb281e4` — THUMB_LDR_literal_to_target_cell → `0xb2825c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb281e4` `ldr r5, [pc, #0x74]`
+  - `0xb281e6` `muls r1, r5, r1`
+  - `0xb281e8` `ldm r0, {r0, r1, r4, r6, r7}`
+  - `0xb281ea` `bics r6, r5`
+  - `0xb281ec` `ldrsh r1, [r3, r7]`
+  - `0xb281ee` `bics r6, r3`
+  - `0xb281f0` `ldr r5, [pc, #0x164]`
+  - `0xb281f2` `bics r7, r5`
+- `THUMB` `0xb28234` — THUMB_LDR_literal_to_target_cell → `0xb2855c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28234` `ldr r6, [pc, #0x324]`
+  - `0xb28236` `muls r1, r5, r1`
+  - `0xb28238` `ldm r1!, {r0, r4, r5, r6, r7}`
+  - `0xb2823a` `bics r6, r5`
+  - `0xb2823c` `movs r0, r0`
+  - `0xb2823e` `movs r0, r0`
+  - `0xb28240` `movs r0, r0`
+  - `0xb28242` `movs r0, r0`
+- `THUMB` `0xb28298` — THUMB_LDR_literal_to_target_cell → `0xb282d8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb28298` `ldr r6, [pc, #0x3c]`
+  - `0xb2829a` `bics r7, r5`
+  - `0xb2829c` `ldr r6, [pc, #0x10c]`
+  - `0xb2829e` `bics r7, r5`
+  - `0xb282a0` `ldr r6, [pc, #0x36c]`
+  - `0xb282a2` `bics r7, r5`
+  - `0xb282a4` `blo #0xb28332`
+  - `0xb282a6` `muls r1, r5, r1`
+- `THUMB` `0xb2bd38` — THUMB_LDR_literal_to_target_cell → `0xb2be20`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2bd38` `ldr r4, [pc, #0xe4]`
+  - `0xb2bd3a` `bics r0, r6`
+  - `0xb2bd3c` `bvc #0xb2bc7a`
+  - `0xb2bd3e` `muls r3, r5, r3`
+  - `0xb2bd40` `movs r0, r0`
+  - `0xb2bd42` `movs r0, r0`
+  - `0xb2bd44` `pop {r2, r3, r7}`
+  - `0xb2bd46` `add r0, r1`
+- `THUMB` `0xb2be70` — THUMB_LDR_literal_to_target_cell → `0xb2c1d8`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2be70` `ldr r7, [pc, #0x364]`
+  - `0xb2be72` `bics r0, r6`
+  - `0xb2be74` `ldr r7, [pc, #0x24c]`
+  - `0xb2be76` `bics r0, r6`
+  - `0xb2be78` `ldr r6, [pc, #0x2e4]`
+  - `0xb2be7a` `bics r0, r6`
+  - `0xb2be7c` `movs r0, r0`
+  - `0xb2be7e` `movs r0, r0`
+- `THUMB` `0xb2be74` — THUMB_LDR_literal_to_target_cell → `0xb2c0c4`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2be74` `ldr r7, [pc, #0x24c]`
+  - `0xb2be76` `bics r0, r6`
+  - `0xb2be78` `ldr r6, [pc, #0x2e4]`
+  - `0xb2be7a` `bics r0, r6`
+  - `0xb2be7c` `movs r0, r0`
+  - `0xb2be7e` `movs r0, r0`
+  - `0xb2be80` `movs r0, r0`
+  - `0xb2be82` `movs r0, r0`
+- `THUMB` `0xb2be78` — THUMB_LDR_literal_to_target_cell → `0xb2c160`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2be78` `ldr r6, [pc, #0x2e4]`
+  - `0xb2be7a` `bics r0, r6`
+  - `0xb2be7c` `movs r0, r0`
+  - `0xb2be7e` `movs r0, r0`
+  - `0xb2be80` `movs r0, r0`
+  - `0xb2be82` `movs r0, r0`
+  - `0xb2be84` `pop {r3, r4, r5, r6, pc}`
+  - `0xb2be86` `add r0, r1`
+- `THUMB` `0xb2c0fc` — THUMB_LDR_literal_to_target_cell → `0xb2c474`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2c0fc` `ldr r7, [pc, #0x374]`
+  - `0xb2c0fe` `muls r4, r5, r4`
+  - `0xb2c100` `ldr r1, [r6, r5]`
+  - `0xb2c102` `bics r0, r6`
+  - `0xb2c104` `movs r0, r0`
+  - `0xb2c106` `movs r0, r0`
+  - `0xb2c108` `movs r0, r0`
+  - `0xb2c10a` `movs r0, r0`
+- `THUMB` `0xb2caf0` — THUMB_LDR_literal_to_target_cell → `0xb2cb38`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2caf0` `ldr r0, [pc, #0x44]`
+  - `0xb2caf2` `muls r5, r5, r5`
+- `THUMB` `0xb2e394` — THUMB_LDR_literal_to_target_cell → `0xb2e59c`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2e394` `ldr r3, [pc, #0x204]`
+  - `0xb2e396` `muls r7, r5, r7`
+  - `0xb2e398` `adr r5, #0x314`
+  - `0xb2e39a` `bics r1, r6`
+  - `0xb2e39c` `adr r6, #0x36c`
+  - `0xb2e39e` `bics r1, r6`
+  - `0xb2e3a0` `movs r0, r0`
+  - `0xb2e3a2` `movs r0, r0`
+- `THUMB` `0xb2e3d8` — THUMB_LDR_literal_to_target_cell → `0xb2e460`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb2e3d8` `ldr r3, [pc, #0x84]`
+  - `0xb2e3da` `muls r7, r5, r7`
+  - `0xb2e3dc` `adr r4, #0x15c`
+  - `0xb2e3de` `bics r1, r6`
+  - `0xb2e3e0` `adr r4, #0x2c`
+  - `0xb2e3e2` `bics r1, r6`
+  - `0xb2e3e4` `adr r4, #0x34`
+  - `0xb2e3e6` `bics r1, r6`
+- `THUMB` `0xb2ebc4` — THUMB_LDR_literal_to_target_cell → `0xb2eedc`
+  - {'kind': 'type_info_object', 'class': 'N6Camera2LC13MarioAfcStateE', 'offset': '0xb69728'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb2eedc'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb69738'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb69744'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb69750'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb6975c'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb69768'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC13MarioAfcStateE', 'cell': '0xb69774'}
+  - `0xb2ebc4` `ldr r6, [pc, #0x314]`
+  - `0xb2ebc6` `muls r0, r6, r0`
+  - `0xb2ebc8` `ldrh r5, [r3, r3]`
+  - `0xb2ebca` `muls r0, r6, r0`
+  - `0xb2ebcc` `cmp r4, #0x33`
+  - `0xb2ebce` `bics r2, r6`
+  - `0xb2ebd0` `ldrsh r1, [r2, r1]`
+  - `0xb2ebd2` `muls r0, r6, r0`
+- `THUMB` `0xb2ede4` — THUMB_LDR_literal_to_target_cell → `0xb2ef7c`
+  - {'kind': 'type_info_object', 'class': 'N6Camera2LC21MarioAfcStateTrackingE', 'offset': '0xb69754'}
+  - {'kind': 'type_info_pointer_cell_value', 'class': 'N6Camera2LC21MarioAfcStateTrackingE', 'cell': '0xb2ef7c'}
+  - `0xb2ede4` `ldr r0, [pc, #0x194]`
+  - `0xb2ede6` `bics r3, r6`
+  - `0xb2ede8` `movs r0, r0`
+  - `0xb2edea` `movs r0, r0`
+  - `0xb2edec` `ldr r4, [sp, #0x220]`
+  - `0xb2edee` `add r1, r1`
+  - `0xb2edf0` `stm r1!, {r0, r5, r6}`
+  - `0xb2edf2` `muls r4, r7, r4`
+- `THUMB` `0xb31e10` — THUMB_LDR_literal_to_target_cell → `0xb31f48`
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 4, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 6, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 7, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - {'kind': 'virtual_method_pointer', 'class': 'N6Camera2LC7PhaseAF5State9CPafStateE', 'slot': 13, 'code_offset': '0x4a4fd8', 'mode': 'THUMB'}
+  - `0xb31e10` `ldr r0, [pc, #0x134]`
+  - `0xb31e12` `bics r5, r3`
+  - `0xb31e14` `blo #0xb31e9e`
+  - `0xb31e16` `bics r2, r7`
+  - `0xb31e18` `movs r0, r0`
+  - `0xb31e1a` `movs r0, r0`
+  - `0xb31e1c` `movs r5, #0x1c`
+  - `0xb31e1e` `add r4, r1`
+
+### Pointer-cell occurrences
+- `0x69bb68` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb6c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb70` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb74` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb78` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb7c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69bb80` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69be98` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0x69be9c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb12e74` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb131c4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb131c8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb131cc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13218` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1321c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13220` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13224` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13228` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1322c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13230` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13234` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13238` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1323c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13240` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13490` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13494` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13498` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1349c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb134a0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb134a4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb134a8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13690` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13694` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13698` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1369c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13808` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1380c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13880` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13884` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb138b0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb138b4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139e0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139e4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139e8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139ec` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139f0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb139f4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a04` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a08` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a0c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a10` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a14` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a18` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a20` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a24` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a28` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a2c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a30` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a34` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a38` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a3c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb13a44` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb14310` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb14314` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb14318` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb14358` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb143ec` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb147d8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb148f8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb148fc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149a4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149a8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149ac` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149b0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149b4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb149b8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150d0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150d8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150e8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150ec` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150f0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb150f4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15180` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151c0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151c4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151f0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151f4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151f8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb151fc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15200` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15204` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15208` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152b0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152b4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152b8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152bc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152c0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152c4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb152c8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15538` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1553c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15540` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15544` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15548` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155b8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155bc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155c0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155c4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155c8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb155cc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15ae8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c30` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c34` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c38` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c3c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c40` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c44` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c48` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c4c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c50` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c54` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c58` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c5c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c60` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c64` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c68` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c6c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c70` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c74` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c78` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c7c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c80` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15c84` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f30` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f34` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f58` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f5c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f60` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f64` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f68` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f6c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f70` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f74` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f78` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f7c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f80` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f84` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f88` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f8c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f90` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f94` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f98` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15f9c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fa0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fa4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fa8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fac` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fb0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fb4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fb8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fbc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fc0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fc4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fc8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fcc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fd0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fd4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fd8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fdc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fe0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fe4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fe8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15fec` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15ff0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb15ff4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16570` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16790` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16794` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb167c0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb167d8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16818` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1681c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16820` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16824` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16828` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1682c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16830` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16834` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16838` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1683c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16878` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16890` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb168a8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb168c0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb168d8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16950` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16954` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16958` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb1695c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16960` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16964` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a40` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a44` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a48` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a4c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a50` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16a54` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16af8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16afc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b00` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b04` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b08` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b0c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b20` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b38` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16b3c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ba0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ba4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ba8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16bac` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16bb0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16bb4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16bb8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16bbc` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c00` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c04` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c08` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c20` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c24` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c28` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c68` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16c6c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ce0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ce4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16ce8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16cec` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16cf0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16cf4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16cf8` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d10` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d40` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d44` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d48` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d4c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d50` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d54` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d58` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16d5c` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16dc0` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+- `0xb16dc4` = `0x439e5fd9` (virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE; virtual_method_pointer:N6Camera2LC7PhaseAF5State9CPafStateE)
+
+## Interpretation limits
+
+- Literal loads and address materialization can identify code that references state vtables or methods, but they do not prove that the path is reached at runtime.
+- Direct method references can be ordinary calls, registration, initialization, or unrelated metadata; inspect surrounding control flow.
+- No-match results are not proof that constructors do not exist; link-time relocations, runtime relocation tables, indirect address construction, or code outside AV-CAM may be involved.
