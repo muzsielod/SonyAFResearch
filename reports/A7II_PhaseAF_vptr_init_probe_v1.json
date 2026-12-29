@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "analysis": "A7/A7 II PhaseAF vtable address-point initialization probe",
+  "tool": {
+    "name": "avcam_vptr_init_probe_v1.py",
+    "version": "1.0.0",
+    "sha256": "59244ec53aea8d78e7b60166b2cc36adc01d873ccaa9ef923bd06e575b4451e2",
+    "scan_mode": "raw Thumb-2 MOVW/MOVT opcode candidate scan plus exact raw pointer search"
+  },
+  "inputs": [
+    {
+      "label": "A7",
+      "size": 10884172,
+      "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+      "verified": true
+    },
+    {
+      "label": "A7 II",
+      "size": 12127544,
+      "sha256": "412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4",
+      "verified": true
+    }
+  ],
+  "xref_catalogue": {
+    "path": "A7_AF_avcam_state_instruction_xrefs.json",
+    "hashes_match_both_images": true
+  },
+  "limits": {
+    "raw_pointer_search": "Exact 32-bit absolute address and file-offset values, searched bytewise.",
+    "movw_movt_search": "Halfword-aligned raw Thumb-2 encodings; same destination register; MOVW/MOVT pair within 0x40 bytes in either order.",
+    "not_proven": [
+      "Executable code/data boundaries",
+      "That any candidate pair is executed",
+      "That a reference initializes a live C++ object",
+      "Constructor/factory reachability or runtime activation"
+    ],
+    "not_scanned": [
+      "Other address-construction idioms such as ADR/add chains or runtime relocation",
+      "Register values assembled from more than one non-MOVW/MOVT instruction"
+    ]
+  },
+  "a7": {
+    "label": "A7",
+    "linked_base": "0x43541000",
+    "address_point_count": 9,
+    "raw_movw_candidate_count": 21072,
+    "raw_movt_candidate_count": 1118,
+    "address_points": [
+      {
+        "class": "N6Camera2LC14CPafStateEnterE",
+        "address_point_offset": "0xa0aa10",
+        "address_point_absolute": "0x43f4ba10",
+        "rtti_cell": "0xa0aa0c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC11CPafStateS1E",
+        "address_point_offset": "0xa0aa40",
+        "address_point_absolute": "0x43f4ba40",
+        "rtti_cell": "0xa0aa3c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC9CPafStateE",
+        "address_point_offset": "0xa0aaa0",
+        "address_point_absolute": "0x43f4baa0",
+        "rtti_cell": "0xa0aa9c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC15CPafStateNormalE",
+        "address_point_offset": "0xa0ab00",
+        "address_point_absolute": "0x43f4bb00",
+        "rtti_cell": "0xa0aafc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC14CPafStateSmileE",
+        "address_point_offset": "0xa0ab30",
+        "address_point_absolute": "0x43f4bb30",
+        "rtti_cell": "0xa0ab2c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC18CPafStateSelfTimerE",
+        "address_point_offset": "0xa0aad0",
+        "address_point_absolute": "0x43f4bad0",
+        "rtti_cell": "0xa0aacc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC13CPafStateNoneE",
+        "address_point_offset": "0xa0a9e0",
+        "address_point_absolute": "0x43f4b9e0",
+        "rtti_cell": "0xa0a9dc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC17CPafStateEyeStartE",
+        "address_point_offset": "0xa0a9b0",
+        "address_point_absolute": "0x43f4b9b0",
+        "rtti_cell": "0xa0a9ac",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC20CPafStateTrackSelectE",
+        "address_point_offset": "0xa0aa70",
+        "address_point_absolute": "0x43f4ba70",
+        "rtti_cell": "0xa0aa6c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      }
+    ]
+  },
+  "a7ii": {
+    "label": "A7 II",
+    "linked_base": "0x43541000",
+    "address_point_count": 10,
+    "raw_movw_candidate_count": 22467,
+    "raw_movt_candidate_count": 1369,
+    "address_points": [
+      {
+        "class": "N6Camera2LC7PhaseAF5State14CPafStateSmileE",
+        "address_point_offset": "0xb2ff90",
+        "address_point_absolute": "0x44070f90",
+        "rtti_cell": "0xb2ff8c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+        "address_point_offset": "0xb2fdd0",
+        "address_point_absolute": "0x44070dd0",
+        "rtti_cell": "0xb2fdcc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State13CPafStateNoneE",
+        "address_point_offset": "0xb2fed0",
+        "address_point_absolute": "0x44070ed0",
+        "rtti_cell": "0xb2fecc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+        "address_point_offset": "0xb2fe10",
+        "address_point_absolute": "0x44070e10",
+        "rtti_cell": "0xb2fe0c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+        "address_point_offset": "0xb2ffd0",
+        "address_point_absolute": "0x44070fd0",
+        "rtti_cell": "0xb2ffcc",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE",
+        "address_point_offset": "0xb2fe50",
+        "address_point_absolute": "0x44070e50",
+        "rtti_cell": "0xb2fe4c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+        "address_point_offset": "0xb2ff10",
+        "address_point_absolute": "0x44070f10",
+        "rtti_cell": "0xb2ff0c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+        "address_point_offset": "0xb30010",
+        "address_point_absolute": "0x44071010",
+        "rtti_cell": "0xb3000c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE",
+        "address_point_offset": "0xb2fe90",
+        "address_point_absolute": "0x44070e90",
+        "rtti_cell": "0xb2fe8c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      },
+      {
+        "class": "N6Camera2LC7PhaseAF5State9CPafStateE",
+        "address_point_offset": "0xb2ff50",
+        "address_point_absolute": "0x44070f50",
+        "rtti_cell": "0xb2ff4c",
+        "raw_absolute_pointer_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false,
+          "word_aligned_offsets": []
+        },
+        "raw_offset_value_hits": {
+          "count_returned": 0,
+          "offsets": [],
+          "possibly_truncated_at_limit": false
+        },
+        "movw_movt_absolute_candidates": [],
+        "movw_movt_offset_candidates": []
+      }
+    ]
+  },
+  "outputs": {
+    "json": "reports\\A7II_PhaseAF_vptr_init_probe_v1.json",
+    "markdown": "reports\\A7II_PhaseAF_vptr_init_probe_v1.md"
+  }
+}
