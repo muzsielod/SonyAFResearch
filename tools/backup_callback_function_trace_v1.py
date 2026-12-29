@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_LITTLE_ENDIAN, CS_OP_IMM, CS_OP_MEM
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB, CS_MODE_LITTLE_ENDIAN, CS_OP_IMM, CS_OP_MEM
 from capstone.arm_const import ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import SymbolTableSection
@@ -171,7 +171,7 @@ def disassemble_symbol(elf, symbol, relocations):
     size = symbol["size"]
     if size <= 0 or start + size > len(data):
         raise ValueError("Invalid function extent for %s" % symbol["name"])
-    md = Cs(CS_ARCH_ARM, (CS_MODE_ARM if symbol["mode"] == "ARM" else 0) | CS_MODE_LITTLE_ENDIAN)
+    md = Cs(CS_ARCH_ARM, (CS_MODE_ARM if symbol["mode"] == "ARM" else CS_MODE_THUMB) | CS_MODE_LITTLE_ENDIAN)
     md.detail = True
     instructions = []
     calls = []
