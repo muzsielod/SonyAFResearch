@@ -1,0 +1,3253 @@
+# Sony A7 / A7 II AV-CAM AF RTTI and vtable candidate trace
+
+Read-only static inspection. Raw firmware images were not modified or executed.
+RTTI/vtable/method assignments are candidate interpretations requiring manual validation.
+
+## Coverage
+
+| Metric | A7 | A7 II |
+|---|---:|---:|
+| AV-CAM bytes | 10884172 | 12127544 |
+| AF state type names | 18 | 19 |
+| Type-info objects | 18 | 20 |
+| Candidate method previews | 131 | 139 |
+
+## A7
+
+- SHA-256: `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`
+- Header-map-derived linked base candidate: `0x43541000`
+
+### AF state type names
+
+- `0x71fee5` `N6Camera2LC20CPafStateTrackSelectE`
+- `0x71ff08` `N6Camera2LC17CPafStateEyeStartE`
+- `0x71ff28` `N6Camera2LC11CPafStateS1E`
+- `0x71ff42` `N6Camera2LC14CPafStateSmileE`
+- `0x71ff5f` `N6Camera2LC9CPafStateE`
+- `0x71ff76` `N6Camera2LC13CPafStateNoneE`
+- `0x71ff92` `N6Camera2LC18CPafStateSelfTimerE`
+- `0x71ffb3` `N6Camera2LC15CPafStateNormalE`
+- `0x71ffd1` `N6Camera2LC14CPafStateEnterE`
+- `0x7204fe` `N6Camera2LC13MarioAfcStateE`
+- `0x72051a` `N6Camera2LC19MarioAfcStateSearchE`
+- `0x72053c` `N6Camera2LC17MarioAfcStateWaitE`
+- `0x72055c` `N6Camera2LC21MarioAfcStateTrackingE`
+- `0x720580` `N6Camera2LC23MarioAfcStateMoveToPeakE`
+- `0x7205a6` `N6Camera2LC21MarioAfcStateApproachE`
+- `0x7205ca` `N6Camera2LC19MarioAfcStateLockedE`
+- `0x7205ec` `N6Camera2LC17MarioAfcStateScanE`
+- `0x72060c` `N6Camera2LC16MarioAfcStateNopE`
+
+### RTTI object references / vtable candidates
+
+- **N6Camera2LC14CPafStateEnterE** type-info candidate `0xa2e3d4`; refs=2
+  - ref cell `0xa0aa0c` (absolute); candidate consecutive pointers=10; address point `0xa0aa10`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab1205` -> image `0x570205` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+  - ref cell `0xa2e438` (absolute); candidate consecutive pointers=5; address point `0xa2e43c`
+    - slot 1: `0x43f4fb80` -> image `0xa0eb80` (ARM)
+    - slot 2: `0x43c60fee` -> image `0x71ffee` (ARM)
+    - slot 3: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 4: `0x43c61007` -> image `0x720007` (Thumb)
+    - slot 5: `0x43f6f43c` -> image `0xa2e43c` (ARM)
+- **N6Camera2LC11CPafStateS1E** type-info candidate `0xa2e3e0`; refs=1
+  - ref cell `0xa0aa3c` (absolute); candidate consecutive pointers=10; address point `0xa0aa40`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab1243` -> image `0x570243` (Thumb)
+    - slot 3: `0x43ab125f` -> image `0x57025f` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab1205` -> image `0x570205` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+- **N6Camera2LC9CPafStateE** type-info candidate `0xa2e3ec`; refs=3
+  - ref cell `0xa0aa9c` (absolute); candidate consecutive pointers=10; address point `0xa0aaa0`
+    - slot 1: `0x43988231` -> image `0x447231` (Thumb)
+    - slot 2: `0x43988231` -> image `0x447231` (Thumb)
+    - slot 3: `0x43988231` -> image `0x447231` (Thumb)
+    - slot 4: `0x43988231` -> image `0x447231` (Thumb)
+    - slot 5: `0x43988231` -> image `0x447231` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+  - ref cell `0xa2e3fc` (absolute); candidate consecutive pointers=12; address point `0xa2e400`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60f42` -> image `0x71ff42` (ARM)
+    - slot 3: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c60f92` -> image `0x71ff92` (ARM)
+    - slot 6: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c60f76` -> image `0x71ff76` (ARM)
+  - ref cell `0xa2e420` (absolute); candidate consecutive pointers=11; address point `0xa2e424`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60f08` -> image `0x71ff08` (ARM)
+    - slot 3: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c60ee5` -> image `0x71fee5` (Thumb)
+    - slot 6: `0x43f6f3d4` -> image `0xa2e3d4` (ARM)
+    - slot 7: `0x43f4fb80` -> image `0xa0eb80` (ARM)
+    - slot 8: `0x43c60fee` -> image `0x71ffee` (ARM)
+- **N6Camera2LC15CPafStateNormalE** type-info candidate `0xa2e3f4`; refs=6
+  - ref cell `0xa0aafc` (absolute); candidate consecutive pointers=10; address point `0xa0ab00`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab1205` -> image `0x570205` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+  - ref cell `0xa2e3dc` (absolute); candidate consecutive pointers=12; address point `0xa2e3e0`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60f28` -> image `0x71ff28` (ARM)
+    - slot 3: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 4: `0x43f4fb80` -> image `0xa0eb80` (ARM)
+    - slot 5: `0x43c60f5f` -> image `0x71ff5f` (Thumb)
+    - slot 6: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 7: `0x43c60fb3` -> image `0x71ffb3` (Thumb)
+    - slot 8: `0x43f6f3ec` -> image `0xa2e3ec` (ARM)
+  - ref cell `0xa2e3e8` (absolute); candidate consecutive pointers=12; address point `0xa2e3ec`
+    - slot 1: `0x43f4fb80` -> image `0xa0eb80` (ARM)
+    - slot 2: `0x43c60f5f` -> image `0x71ff5f` (Thumb)
+    - slot 3: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 4: `0x43c60fb3` -> image `0x71ffb3` (Thumb)
+    - slot 5: `0x43f6f3ec` -> image `0xa2e3ec` (ARM)
+    - slot 6: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 7: `0x43c60f42` -> image `0x71ff42` (ARM)
+    - slot 8: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+  - ref cell `0xa2e408` (absolute); candidate consecutive pointers=12; address point `0xa2e40c`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60f92` -> image `0x71ff92` (ARM)
+    - slot 3: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c60f76` -> image `0x71ff76` (ARM)
+    - slot 6: `0x43f6f3ec` -> image `0xa2e3ec` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c60f08` -> image `0x71ff08` (ARM)
+  - ref cell `0xa2e414` (absolute); candidate consecutive pointers=12; address point `0xa2e418`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60f76` -> image `0x71ff76` (ARM)
+    - slot 3: `0x43f6f3ec` -> image `0xa2e3ec` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c60f08` -> image `0x71ff08` (ARM)
+    - slot 6: `0x43f6f3f4` -> image `0xa2e3f4` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c60ee5` -> image `0x71fee5` (Thumb)
+  - ref cell `0xa2e42c` (absolute); candidate consecutive pointers=8; address point `0xa2e430`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c60ee5` -> image `0x71fee5` (Thumb)
+    - slot 3: `0x43f6f3d4` -> image `0xa2e3d4` (ARM)
+    - slot 4: `0x43f4fb80` -> image `0xa0eb80` (ARM)
+    - slot 5: `0x43c60fee` -> image `0x71ffee` (ARM)
+    - slot 6: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 7: `0x43c61007` -> image `0x720007` (Thumb)
+    - slot 8: `0x43f6f43c` -> image `0xa2e43c` (ARM)
+- **N6Camera2LC14CPafStateSmileE** type-info candidate `0xa2e400`; refs=1
+  - ref cell `0xa0ab2c` (absolute); candidate consecutive pointers=10; address point `0xa0ab30`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab12fd` -> image `0x5702fd` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+- **N6Camera2LC18CPafStateSelfTimerE** type-info candidate `0xa2e40c`; refs=1
+  - ref cell `0xa0aacc` (absolute); candidate consecutive pointers=10; address point `0xa0aad0`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab1205` -> image `0x570205` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab126f` -> image `0x57026f` (Thumb)
+    - slot 8: `0x43ab12b3` -> image `0x5702b3` (Thumb)
+- **N6Camera2LC13CPafStateNoneE** type-info candidate `0xa2e418`; refs=1
+  - ref cell `0xa0a9dc` (absolute); candidate consecutive pointers=10; address point `0xa0a9e0`
+    - slot 1: `0x43ab11d3` -> image `0x5701d3` (Thumb)
+    - slot 2: `0x43ab11d5` -> image `0x5701d5` (Thumb)
+    - slot 3: `0x43ab11d7` -> image `0x5701d7` (Thumb)
+    - slot 4: `0x43ab11db` -> image `0x5701db` (Thumb)
+    - slot 5: `0x43ab11e5` -> image `0x5701e5` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+- **N6Camera2LC17CPafStateEyeStartE** type-info candidate `0xa2e424`; refs=1
+  - ref cell `0xa0a9ac` (absolute); candidate consecutive pointers=10; address point `0xa0a9b0`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab12e5` -> image `0x5702e5` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+- **N6Camera2LC20CPafStateTrackSelectE** type-info candidate `0xa2e430`; refs=1
+  - ref cell `0xa0aa6c` (absolute); candidate consecutive pointers=10; address point `0xa0aa70`
+    - slot 1: `0x43ab11f9` -> image `0x5701f9` (Thumb)
+    - slot 2: `0x43ab11df` -> image `0x5701df` (Thumb)
+    - slot 3: `0x43ab11e1` -> image `0x5701e1` (Thumb)
+    - slot 4: `0x43ab11ff` -> image `0x5701ff` (Thumb)
+    - slot 5: `0x43ab1205` -> image `0x570205` (Thumb)
+    - slot 6: `0x43ab1341` -> image `0x570341` (Thumb)
+    - slot 7: `0x43ab11cb` -> image `0x5701cb` (Thumb)
+    - slot 8: `0x43ab11cd` -> image `0x5701cd` (Thumb)
+- **N6Camera2LC13MarioAfcStateE** type-info candidate `0xa2e530`; refs=9
+  - ref cell `0xa0ab8c` (absolute); candidate consecutive pointers=6; address point `0xa0ab90`
+    - slot 1: `0x43769159` -> image `0x228159` (Thumb)
+    - slot 2: `0x43ab29fd` -> image `0x5719fd` (Thumb)
+    - slot 3: `0x43ab2991` -> image `0x571991` (Thumb)
+    - slot 4: `0x43ab2993` -> image `0x571993` (Thumb)
+    - slot 5: `0x43ab2995` -> image `0x571995` (Thumb)
+    - slot 6: `0x43ab2999` -> image `0x571999` (Thumb)
+  - ref cell `0xa2e540` (absolute); candidate consecutive pointers=12; address point `0xa2e544`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c61580` -> image `0x720580` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c6151a` -> image `0x72051a` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c615ec` -> image `0x7205ec` (ARM)
+  - ref cell `0xa2e54c` (absolute); candidate consecutive pointers=12; address point `0xa2e550`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c6151a` -> image `0x72051a` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c615ec` -> image `0x7205ec` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c6155c` -> image `0x72055c` (ARM)
+  - ref cell `0xa2e558` (absolute); candidate consecutive pointers=12; address point `0xa2e55c`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c615ec` -> image `0x7205ec` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c6155c` -> image `0x72055c` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c6160c` -> image `0x72060c` (ARM)
+  - ref cell `0xa2e564` (absolute); candidate consecutive pointers=12; address point `0xa2e568`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c6155c` -> image `0x72055c` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c6160c` -> image `0x72060c` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c615a6` -> image `0x7205a6` (ARM)
+  - ref cell `0xa2e570` (absolute); candidate consecutive pointers=9; address point `0xa2e574`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c6160c` -> image `0x72060c` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c615a6` -> image `0x7205a6` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 7: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 8: `0x43c6153c` -> image `0x72053c` (ARM)
+  - ref cell `0xa2e57c` (absolute); candidate consecutive pointers=6; address point `0xa2e580`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c615a6` -> image `0x7205a6` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+    - slot 4: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 5: `0x43c6153c` -> image `0x72053c` (ARM)
+    - slot 6: `0x43f6f530` -> image `0xa2e530` (ARM)
+  - ref cell `0xa2e588` (absolute); candidate consecutive pointers=3; address point `0xa2e58c`
+    - slot 1: `0x43f4fa60` -> image `0xa0ea60` (ARM)
+    - slot 2: `0x43c6153c` -> image `0x72053c` (ARM)
+    - slot 3: `0x43f6f530` -> image `0xa2e530` (ARM)
+  - ref cell `0xa2e594` (absolute); candidate consecutive pointers=0; address point `0xa2e598`
+- **N6Camera2LC19MarioAfcStateLockedE** type-info candidate `0xa2e538`; refs=1
+  - ref cell `0xa0ac0c` (absolute); candidate consecutive pointers=6; address point `0xa0ac10`
+    - slot 1: `0x437691d1` -> image `0x2281d1` (Thumb)
+    - slot 2: `0x43ab2a33` -> image `0x571a33` (Thumb)
+    - slot 3: `0x43ab2bd7` -> image `0x571bd7` (Thumb)
+    - slot 4: `0x43769c2d` -> image `0x228c2d` (Thumb)
+    - slot 5: `0x43ab29b7` -> image `0x5719b7` (Thumb)
+    - slot 6: `0x43ab29bb` -> image `0x5719bb` (Thumb)
+- **N6Camera2LC23MarioAfcStateMoveToPeakE** type-info candidate `0xa2e544`; refs=1
+  - ref cell `0xa0abac` (absolute); candidate consecutive pointers=6; address point `0xa0abb0`
+    - slot 1: `0x43769191` -> image `0x228191` (Thumb)
+    - slot 2: `0x43ab2a0f` -> image `0x571a0f` (Thumb)
+    - slot 3: `0x43ab29e3` -> image `0x5719e3` (Thumb)
+    - slot 4: `0x43769585` -> image `0x228585` (Thumb)
+    - slot 5: `0x43ab29a7` -> image `0x5719a7` (Thumb)
+    - slot 6: `0x43ab29ab` -> image `0x5719ab` (Thumb)
+- **N6Camera2LC19MarioAfcStateSearchE** type-info candidate `0xa2e550`; refs=1
+  - ref cell `0xa0abec` (absolute); candidate consecutive pointers=6; address point `0xa0abf0`
+    - slot 1: `0x43769251` -> image `0x228251` (Thumb)
+    - slot 2: `0x43ab2a7b` -> image `0x571a7b` (Thumb)
+    - slot 3: `0x4376976d` -> image `0x22876d` (Thumb)
+    - slot 4: `0x43769961` -> image `0x228961` (Thumb)
+    - slot 5: `0x43ab29d7` -> image `0x5719d7` (Thumb)
+    - slot 6: `0x43ab29db` -> image `0x5719db` (Thumb)
+- **N6Camera2LC17MarioAfcStateScanE** type-info candidate `0xa2e55c`; refs=1
+  - ref cell `0xa0ac8c` (absolute); candidate consecutive pointers=6; address point `0xa0ac90`
+    - slot 1: `0x43769231` -> image `0x228231` (Thumb)
+    - slot 2: `0x43ab2a69` -> image `0x571a69` (Thumb)
+    - slot 3: `0x437696a5` -> image `0x2286a5` (Thumb)
+    - slot 4: `0x43769a5d` -> image `0x228a5d` (Thumb)
+    - slot 5: `0x43ab29cf` -> image `0x5719cf` (Thumb)
+    - slot 6: `0x43ab29d3` -> image `0x5719d3` (Thumb)
+- **N6Camera2LC21MarioAfcStateTrackingE** type-info candidate `0xa2e568`; refs=1
+  - ref cell `0xa0ac2c` (absolute); candidate consecutive pointers=6; address point `0xa0ac30`
+    - slot 1: `0x43769211` -> image `0x228211` (Thumb)
+    - slot 2: `0x43ab2a57` -> image `0x571a57` (Thumb)
+    - slot 3: `0x43ab2bcb` -> image `0x571bcb` (Thumb)
+    - slot 4: `0x43769aa5` -> image `0x228aa5` (Thumb)
+    - slot 5: `0x43ab29c7` -> image `0x5719c7` (Thumb)
+    - slot 6: `0x43ab29cb` -> image `0x5719cb` (Thumb)
+- **N6Camera2LC16MarioAfcStateNopE** type-info candidate `0xa2e574`; refs=1
+  - ref cell `0xa0ac6c` (absolute); candidate consecutive pointers=6; address point `0xa0ac70`
+    - slot 1: `0x43769171` -> image `0x228171` (Thumb)
+    - slot 2: `0x43ab29eb` -> image `0x5719eb` (Thumb)
+    - slot 3: `0x43ab29df` -> image `0x5719df` (Thumb)
+    - slot 4: `0x43ab29e1` -> image `0x5719e1` (Thumb)
+    - slot 5: `0x43ab299f` -> image `0x57199f` (Thumb)
+    - slot 6: `0x43ab29a3` -> image `0x5719a3` (Thumb)
+- **N6Camera2LC21MarioAfcStateApproachE** type-info candidate `0xa2e580`; refs=1
+  - ref cell `0xa0ac4c` (absolute); candidate consecutive pointers=6; address point `0xa0ac50`
+    - slot 1: `0x437691f1` -> image `0x2281f1` (Thumb)
+    - slot 2: `0x43ab2a45` -> image `0x571a45` (Thumb)
+    - slot 3: `0x43ab2bd1` -> image `0x571bd1` (Thumb)
+    - slot 4: `0x43769b45` -> image `0x228b45` (Thumb)
+    - slot 5: `0x43ab29bf` -> image `0x5719bf` (Thumb)
+    - slot 6: `0x43ab29c3` -> image `0x5719c3` (Thumb)
+- **N6Camera2LC17MarioAfcStateWaitE** type-info candidate `0xa2e58c`; refs=1
+  - ref cell `0xa0abcc` (absolute); candidate consecutive pointers=6; address point `0xa0abd0`
+    - slot 1: `0x437691b1` -> image `0x2281b1` (Thumb)
+    - slot 2: `0x43ab2a21` -> image `0x571a21` (Thumb)
+    - slot 3: `0x43ab29e5` -> image `0x5719e5` (Thumb)
+    - slot 4: `0x437695dd` -> image `0x2285dd` (Thumb)
+    - slot 5: `0x43ab29af` -> image `0x5719af` (Thumb)
+    - slot 6: `0x43ab29b3` -> image `0x5719b3` (Thumb)
+
+### Candidate function disassembly
+
+- `N6Camera2LC14CPafStateEnterE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC14CPafStateEnterE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC14CPafStateEnterE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC14CPafStateEnterE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC14CPafStateEnterE` slot 1 at `0xa0eb80` (ARM)
+  - `0xa0eb80` `orrsmi r8, r8, #0x344000`
+  - `0xa0eb84` `orrsmi r8, r8, #0x3d4000`
+  - `0xa0eb88` `orrsmi r8, r8, #0x650000`
+  - `0xa0eb8c` `orrsmi r8, r8, #0x710000`
+  - `0xa0eb90` `orrsmi r8, r8, #0x274000`
+  - `0xa0eb94` `orrsmi r8, r8, #0xe50000`
+  - `0xa0eb98` `orrsmi r8, r8, #0xd4000`
+  - `0xa0eb9c` `orrsmi r8, r8, #0x144000`
+  - `0xa0eba0` `orrsmi r8, r8, #0x84000`
+  - `0xa0eba4` `andeq r0, r0, r0`
+  - `0xa0eba8` `andeq r0, r0, r0`
+- `N6Camera2LC14CPafStateEnterE` slot 2 at `0x71ffee` (ARM)
+- `N6Camera2LC14CPafStateEnterE` slot 3 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC14CPafStateEnterE` slot 4 at `0x720007` (THUMB)
+  - `0x720007` `adds r6, #0x4e`
+  - `0x720009` `str r3, [r0, #0x14]`
+  - `0x72000b` `str r5, [r5, #0x54]`
+  - `0x72000d` `str r2, [r6, #0x14]`
+  - `0x72000f` `ldr r4, [pc, #0xc8]`
+  - `0x720011` `adds r1, #0x43`
+  - `0x720013` `orrs r0, r6`
+  - `0x720015` `str r6, [r2, #0x14]`
+  - `0x720017` `ldr r4, [r5, #0x14]`
+  - `0x720019` `adcs r4, r4`
+  - `0x72001b` `str r2, [r6, #0x54]`
+  - `0x72001d` `cmp r1, ip`
+- `N6Camera2LC11CPafStateS1E` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC11CPafStateS1E` slot 2 at `0x570243` (THUMB)
+  - `0x570243` `lsrs r1, r5, #8`
+  - `0x570245` `mvns r1, r2`
+  - `0x570247` `lsls r0, r5, #0xd`
+  - `0x570249` `lsls r3, r5, #4`
+  - `0x57024b` `lsls r0, r2, #0x1f`
+  - `0x57024d` `lsls r3, r5, #0x14`
+  - `0x57024f` `stm r3!, {r0, r4, r6, r7}`
+  - `0x570251` `lsls r3, r5, #0x11`
+  - `0x570253` `lsls r3, r5, #8`
+  - `0x570255` `lsls r1, r2, #0xf`
+  - `0x570257` `strh r3, [r7]`
+  - `0x570259` `add r8, pc`
+- `N6Camera2LC11CPafStateS1E` slot 3 at `0x57025f` (THUMB)
+  - `0x57025f` `add r8, pc`
+  - `0x570261` `strb r0, [r0]`
+  - `0x570263` `muls r7, r0, r7`
+  - `0x570265` `lsrs r0, r5, #0xd`
+  - `0x570267` `lsls r1, r6, #0xa`
+  - `0x570269` `orrs r3, r4`
+  - `0x57026b` `strb r0, [r4, #1]`
+  - `0x57026d` `strb r7, [r0, #1]`
+  - `0x57026f` `mov sp, r6`
+  - `0x570271` `lsls r4, r5, #0x11`
+  - `0x570273` `lsls r4, r3, #6`
+  - `0x570275` `ldr r5, [sp, #0xb8]`
+- `N6Camera2LC11CPafStateS1E` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC9CPafStateE` slot 1 at `0x447231` (THUMB)
+  - `0x447231` `subs r1, r1, r5`
+  - `0x447233` `strh r2, [r4]`
+  - `0x447235` `ldrb r5, [r6, #6]`
+  - `0x447237` `lsls r4, r0, #1`
+  - `0x447239` `lsls r7, r5, #0xa`
+  - `0x44723b` `asrs r0, r4, #8`
+  - `0x44723d` `ldrh r0, [r6, #6]`
+- `N6Camera2LC9CPafStateE` slot 2 at `0x447231` (THUMB)
+  - `0x447231` `subs r1, r1, r5`
+  - `0x447233` `strh r2, [r4]`
+  - `0x447235` `ldrb r5, [r6, #6]`
+  - `0x447237` `lsls r4, r0, #1`
+  - `0x447239` `lsls r7, r5, #0xa`
+  - `0x44723b` `asrs r0, r4, #8`
+  - `0x44723d` `ldrh r0, [r6, #6]`
+- `N6Camera2LC9CPafStateE` slot 3 at `0x447231` (THUMB)
+  - `0x447231` `subs r1, r1, r5`
+  - `0x447233` `strh r2, [r4]`
+  - `0x447235` `ldrb r5, [r6, #6]`
+  - `0x447237` `lsls r4, r0, #1`
+  - `0x447239` `lsls r7, r5, #0xa`
+  - `0x44723b` `asrs r0, r4, #8`
+  - `0x44723d` `ldrh r0, [r6, #6]`
+- `N6Camera2LC9CPafStateE` slot 4 at `0x447231` (THUMB)
+  - `0x447231` `subs r1, r1, r5`
+  - `0x447233` `strh r2, [r4]`
+  - `0x447235` `ldrb r5, [r6, #6]`
+  - `0x447237` `lsls r4, r0, #1`
+  - `0x447239` `lsls r7, r5, #0xa`
+  - `0x44723b` `asrs r0, r4, #8`
+  - `0x44723d` `ldrh r0, [r6, #6]`
+- `N6Camera2LC9CPafStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC9CPafStateE` slot 2 at `0x71ff42` (ARM)
+- `N6Camera2LC9CPafStateE` slot 3 at `0xa2e3f4` (ARM)
+- `N6Camera2LC9CPafStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC9CPafStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC9CPafStateE` slot 2 at `0x71ff08` (ARM)
+- `N6Camera2LC9CPafStateE` slot 3 at `0xa2e3f4` (ARM)
+- `N6Camera2LC9CPafStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x71ff28` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0xa2e3f4` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0xa0eb80` (ARM)
+  - `0xa0eb80` `orrsmi r8, r8, #0x344000`
+  - `0xa0eb84` `orrsmi r8, r8, #0x3d4000`
+  - `0xa0eb88` `orrsmi r8, r8, #0x650000`
+  - `0xa0eb8c` `orrsmi r8, r8, #0x710000`
+  - `0xa0eb90` `orrsmi r8, r8, #0x274000`
+  - `0xa0eb94` `orrsmi r8, r8, #0xe50000`
+  - `0xa0eb98` `orrsmi r8, r8, #0xd4000`
+  - `0xa0eb9c` `orrsmi r8, r8, #0x144000`
+  - `0xa0eba0` `orrsmi r8, r8, #0x84000`
+  - `0xa0eba4` `andeq r0, r0, r0`
+  - `0xa0eba8` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0xa0eb80` (ARM)
+  - `0xa0eb80` `orrsmi r8, r8, #0x344000`
+  - `0xa0eb84` `orrsmi r8, r8, #0x3d4000`
+  - `0xa0eb88` `orrsmi r8, r8, #0x650000`
+  - `0xa0eb8c` `orrsmi r8, r8, #0x710000`
+  - `0xa0eb90` `orrsmi r8, r8, #0x274000`
+  - `0xa0eb94` `orrsmi r8, r8, #0xe50000`
+  - `0xa0eb98` `orrsmi r8, r8, #0xd4000`
+  - `0xa0eb9c` `orrsmi r8, r8, #0x144000`
+  - `0xa0eba0` `orrsmi r8, r8, #0x84000`
+  - `0xa0eba4` `andeq r0, r0, r0`
+  - `0xa0eba8` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x71ff5f` (THUMB)
+  - `0x71ff5f` `adds r6, #0x4e`
+  - `0x71ff61` `str r3, [r0, #0x14]`
+  - `0x71ff63` `str r5, [r5, #0x54]`
+  - `0x71ff65` `str r2, [r6, #0x14]`
+  - `0x71ff67` `ldr r4, [pc, #0xc8]`
+  - `0x71ff69` `subs r1, #0x43`
+  - `0x71ff6b` `str r3, [r0, r1]`
+  - `0x71ff6d` `str r1, [r4, #0x64]`
+  - `0x71ff6f` `strb r3, [r2, #0x11]`
+  - `0x71ff71` `strb r1, [r4, #0x11]`
+  - `0x71ff73` `cmp r5, ip`
+  - `0x71ff75` `ldr r6, [pc, #0]`
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0x71ffb3` (THUMB)
+  - `0x71ffb3` `adds r6, #0x4e`
+  - `0x71ffb5` `str r3, [r0, #0x14]`
+  - `0x71ffb7` `str r5, [r5, #0x54]`
+  - `0x71ffb9` `str r2, [r6, #0x14]`
+  - `0x71ffbb` `ldr r4, [pc, #0xc8]`
+  - `0x71ffbd` `adds r1, #0x43`
+  - `0x71ffbf` `orrs r5, r6`
+  - `0x71ffc1` `str r0, [r2, #0x14]`
+  - `0x71ffc3` `strh r6, [r4, r5]`
+  - `0x71ffc5` `str r4, [r6, #0x14]`
+  - `0x71ffc7` `str r4, [r6, #0x54]`
+  - `0x71ffc9` `ldr r6, [r1, #0x74]`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x71ff92` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0xa2e3f4` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x71ff76` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0xa2e3ec` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC15CPafStateNormalE` slot 2 at `0x71fee5` (THUMB)
+  - `0x71fee5` `adds r6, #0x4e`
+  - `0x71fee7` `str r3, [r0, #0x14]`
+  - `0x71fee9` `str r5, [r5, #0x54]`
+  - `0x71feeb` `str r2, [r6, #0x14]`
+  - `0x71feed` `ldr r4, [pc, #0xc8]`
+  - `0x71feef` `adds r2, #0x43`
+  - `0x71fef1` `orrs r0, r6`
+  - `0x71fef3` `str r0, [r2, #0x14]`
+  - `0x71fef5` `strh r6, [r4, r5]`
+  - `0x71fef7` `str r4, [r6, #0x14]`
+  - `0x71fef9` `str r4, [r6, #0x54]`
+  - `0x71fefb` `strb r4, [r2, #9]`
+- `N6Camera2LC15CPafStateNormalE` slot 3 at `0xa2e3d4` (ARM)
+- `N6Camera2LC15CPafStateNormalE` slot 4 at `0xa0eb80` (ARM)
+  - `0xa0eb80` `orrsmi r8, r8, #0x344000`
+  - `0xa0eb84` `orrsmi r8, r8, #0x3d4000`
+  - `0xa0eb88` `orrsmi r8, r8, #0x650000`
+  - `0xa0eb8c` `orrsmi r8, r8, #0x710000`
+  - `0xa0eb90` `orrsmi r8, r8, #0x274000`
+  - `0xa0eb94` `orrsmi r8, r8, #0xe50000`
+  - `0xa0eb98` `orrsmi r8, r8, #0xd4000`
+  - `0xa0eb9c` `orrsmi r8, r8, #0x144000`
+  - `0xa0eba0` `orrsmi r8, r8, #0x84000`
+  - `0xa0eba4` `andeq r0, r0, r0`
+  - `0xa0eba8` `andeq r0, r0, r0`
+- `N6Camera2LC14CPafStateSmileE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC14CPafStateSmileE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC14CPafStateSmileE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC14CPafStateSmileE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC18CPafStateSelfTimerE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC18CPafStateSelfTimerE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC18CPafStateSelfTimerE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC18CPafStateSelfTimerE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC13CPafStateNoneE` slot 1 at `0x5701d3` (THUMB)
+  - `0x5701d3` `strb r7, [r0, #1]`
+  - `0x5701d5` `lsls r7, r0, #1`
+  - `0x5701d7` `strb r0, [r4]`
+  - `0x5701d9` `lsls r7, r0, #1`
+  - `0x5701db` `strb r0, [r4]`
+  - `0x5701dd` `strb r7, [r0, #1]`
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+- `N6Camera2LC13CPafStateNoneE` slot 2 at `0x5701d5` (THUMB)
+  - `0x5701d5` `lsls r7, r0, #1`
+  - `0x5701d7` `strb r0, [r4]`
+  - `0x5701d9` `lsls r7, r0, #1`
+  - `0x5701db` `strb r0, [r4]`
+  - `0x5701dd` `strb r7, [r0, #1]`
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+- `N6Camera2LC13CPafStateNoneE` slot 3 at `0x5701d7` (THUMB)
+  - `0x5701d7` `strb r0, [r4]`
+  - `0x5701d9` `lsls r7, r0, #1`
+  - `0x5701db` `strb r0, [r4]`
+  - `0x5701dd` `strb r7, [r0, #1]`
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+- `N6Camera2LC13CPafStateNoneE` slot 4 at `0x5701db` (THUMB)
+  - `0x5701db` `strb r0, [r4]`
+  - `0x5701dd` `strb r7, [r0, #1]`
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+- `N6Camera2LC17CPafStateEyeStartE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC17CPafStateEyeStartE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC17CPafStateEyeStartE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC17CPafStateEyeStartE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC20CPafStateTrackSelectE` slot 1 at `0x5701f9` (THUMB)
+  - `0x5701f9` `mvns r0, r7`
+  - `0x5701fb` `strb r0, [r2]`
+  - `0x5701fd` `str r0, [sp, #0x11c]`
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+- `N6Camera2LC20CPafStateTrackSelectE` slot 2 at `0x5701df` (THUMB)
+  - `0x5701df` `lsls r7, r0, #1`
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+- `N6Camera2LC20CPafStateTrackSelectE` slot 3 at `0x5701e1` (THUMB)
+  - `0x5701e1` `strb r0, [r4]`
+  - `0x5701e3` `muls r7, r0, r7`
+  - `0x5701e5` `lsrs r0, r5, #0xd`
+  - `0x5701e7` `lsls r1, r7, #6`
+  - `0x5701e9` `lsls r3, r6, #0xc`
+  - `0x5701eb` `str r0, [sp, #0x380]`
+  - `0x5701ed` `lsrs r0, r7`
+  - `0x5701ef` `lsls r0, r6, #0xc`
+  - `0x5701f1` `lsrs r1, r6, #6`
+  - `0x5701f3` `orrs r3, r4`
+  - `0x5701f5` `strb r3, [r4, #1]`
+  - `0x5701f7` `strh r7, [r0, #2]`
+- `N6Camera2LC20CPafStateTrackSelectE` slot 4 at `0x5701ff` (THUMB)
+  - `0x5701ff` `mvns r0, r7`
+  - `0x570201` `strb r0, [r0]`
+  - `0x570203` `muls r7, r0, r7`
+  - `0x570205` `lsrs r0, r5, #0xd`
+  - `0x570207` `lsls r1, r7, #6`
+  - `0x570209` `adds r3, r6, r0`
+  - `0x57020b` `str r0, [sp, #0x380]`
+  - `0x57020d` `lsrs r0, r7`
+  - `0x57020f` `adr r2, #0x80`
+  - `0x570211` `lsls r1, r7, #6`
+  - `0x570213` `lsls r3, r7, #0x18`
+  - `0x570215` `lsrs r3, r5, #0x1c`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0x228159` (THUMB)
+  - `0x228159` `lsls r3, r1, #0x11`
+  - `0x22815b` `ldrb r2, [r1, #0xd]`
+  - `0x22815d` `ldr r3, [sp, #0x110]`
+  - `0x22815f` `lsrs r0, r3, #1`
+  - `0x228161` `lsls r3, r6, #0xc`
+  - `0x228163` `strb r0, [r4, #1]`
+  - `0x228165` `lsls r7, r0, #1`
+  - `0x228167` `str r7, [r7, #8]`
+  - `0x228169` `strh r1, [r3, #0x18]`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x5719fd` (THUMB)
+  - `0x5719fd` `lsls r5, r6, #0x12`
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0x571991` (THUMB)
+  - `0x571991` `strb r7, [r0, #1]`
+  - `0x571993` `lsls r7, r0, #1`
+  - `0x571995` `strb r0, [r4]`
+  - `0x571997` `lsls r7, r0, #1`
+  - `0x571999` `strb r0, [r4]`
+  - `0x57199b` `strb r7, [r0, #1]`
+  - `0x57199d` `lsls r7, r0, #1`
+  - `0x57199f` `strb r0, [r4]`
+  - `0x5719a1` `lsls r7, r0, #1`
+  - `0x5719a3` `strb r0, [r4]`
+  - `0x5719a5` `lsls r7, r0, #5`
+  - `0x5719a7` `strb r0, [r4]`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0x571993` (THUMB)
+  - `0x571993` `lsls r7, r0, #1`
+  - `0x571995` `strb r0, [r4]`
+  - `0x571997` `lsls r7, r0, #1`
+  - `0x571999` `strb r0, [r4]`
+  - `0x57199b` `strb r7, [r0, #1]`
+  - `0x57199d` `lsls r7, r0, #1`
+  - `0x57199f` `strb r0, [r4]`
+  - `0x5719a1` `lsls r7, r0, #1`
+  - `0x5719a3` `strb r0, [r4]`
+  - `0x5719a5` `lsls r7, r0, #5`
+  - `0x5719a7` `strb r0, [r4]`
+  - `0x5719a9` `lsls r7, r0, #1`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x720580` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x72051a` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7205ec` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x72055c` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x72060c` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7205a6` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xa0ea60` (ARM)
+  - `0xa0ea60` `orrsmi r7, r8, #0x81000`
+  - `0xa0ea64` `orrsmi r7, r8, #0xa5000`
+  - `0xa0ea68` `orrsmi r8, r8, #0x650000`
+  - `0xa0ea6c` `orrsmi r8, r8, #0x710000`
+  - `0xa0ea70` `orrsmi r8, r8, #0x274000`
+  - `0xa0ea74` `orrsmi r8, r8, #0xe50000`
+  - `0xa0ea78` `orrsmi r7, r8, #0x204000`
+  - `0xa0ea7c` `orrsmi r7, r8, #0x2c4000`
+  - `0xa0ea80` `orrsmi r7, r8, #0x45000`
+  - `0xa0ea84` `andeq r0, r0, r0`
+  - `0xa0ea88` `andeq r0, r0, r0`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x72053c` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xa2e530` (ARM)
+- `N6Camera2LC19MarioAfcStateLockedE` slot 1 at `0x2281d1` (THUMB)
+  - `0x2281d1` `lsls r3, r1, #0x19`
+  - `0x2281d3` `ldrb r2, [r1, #0xd]`
+  - `0x2281d5` `asrs r4, r0, #1`
+  - `0x2281d7` `lsls r5, r6, #0x12`
+  - `0x2281d9` `ldr r3, [sp, #0x118]`
+  - `0x2281db` `lsrs r0, r3, #1`
+  - `0x2281dd` `lsls r3, r6, #0xc`
+- `N6Camera2LC19MarioAfcStateLockedE` slot 2 at `0x571a33` (THUMB)
+  - `0x571a33` `lsls r5, r6, #0x12`
+- `N6Camera2LC19MarioAfcStateLockedE` slot 3 at `0x571bd7` (THUMB)
+- `N6Camera2LC19MarioAfcStateLockedE` slot 4 at `0x228c2d` (THUMB)
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 1 at `0x228191` (THUMB)
+  - `0x228191` `lsls r3, r1, #0x19`
+  - `0x228193` `ldrb r2, [r1, #0xd]`
+  - `0x228195` `asrs r4, r0, #1`
+  - `0x228197` `lsls r5, r6, #0x12`
+  - `0x228199` `ldr r3, [sp, #0x118]`
+  - `0x22819b` `lsrs r0, r3, #1`
+  - `0x22819d` `lsls r3, r6, #0xc`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 2 at `0x571a0f` (THUMB)
+  - `0x571a0f` `lsls r5, r6, #0x12`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 3 at `0x5719e3` (THUMB)
+  - `0x5719e3` `lsls r7, r0, #1`
+  - `0x5719e5` `orrs r3, r4`
+  - `0x5719e7` `strb r0, [r4, #1]`
+  - `0x5719e9` `asrs r7, r0, #1`
+  - `0x5719eb` `lsls r5, r6, #0x12`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 4 at `0x228585` (THUMB)
+  - `0x228585` `lsrs r5, r6, #0x12`
+  - `0x228587` `subs r6, r0, r1`
+  - `0x228589` `lsrs r1, r6, #2`
+  - `0x22858b` `asrs r6, r0, #1`
+  - `0x22858d` `ldrb r1, [r1, #5]`
+  - `0x22858f` `subs r4, r0, r1`
+  - `0x228591` `ldm r6, {r5, r6, r7}`
+  - `0x228593` `ldr r7, [sp, #0x3dc]`
+  - `0x228595` `str r0, [sp, #0x3e8]`
+  - `0x228597` `stm r2!, {r3, r4, r5, r6, r7}`
+  - `0x228599` `ldrb r1, [r6, #0xc]`
+  - `0x22859b` `ldm r6!, {r0, r4, r5, r7}`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 1 at `0x228251` (THUMB)
+  - `0x228251` `lsls r3, r1, #0x19`
+  - `0x228253` `ldrb r2, [r1, #0xd]`
+  - `0x228255` `asrs r4, r0, #1`
+  - `0x228257` `lsls r5, r6, #0x12`
+  - `0x228259` `ldr r3, [sp, #0x118]`
+  - `0x22825b` `lsrs r0, r3, #1`
+  - `0x22825d` `lsls r3, r6, #0xc`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 2 at `0x571a7b` (THUMB)
+  - `0x571a7b` `lsls r5, r6, #0x12`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 3 at `0x22876d` (THUMB)
+- `N6Camera2LC19MarioAfcStateSearchE` slot 4 at `0x228961` (THUMB)
+- `N6Camera2LC17MarioAfcStateScanE` slot 1 at `0x228231` (THUMB)
+  - `0x228231` `lsls r3, r1, #0x19`
+  - `0x228233` `ldrb r2, [r1, #0xd]`
+  - `0x228235` `asrs r4, r0, #1`
+  - `0x228237` `lsls r5, r6, #0x12`
+  - `0x228239` `ldr r3, [sp, #0x118]`
+  - `0x22823b` `lsrs r0, r3, #1`
+  - `0x22823d` `lsls r3, r6, #0xc`
+- `N6Camera2LC17MarioAfcStateScanE` slot 2 at `0x571a69` (THUMB)
+  - `0x571a69` `lsls r5, r6, #0x12`
+- `N6Camera2LC17MarioAfcStateScanE` slot 3 at `0x2286a5` (THUMB)
+  - `0x2286a5` `lsls r5, r6, #0x12`
+  - `0x2286a7` `lsrs r0, r6, #0x14`
+  - `0x2286a9` `lsrs r6, r0, #0x19`
+  - `0x2286ab` `ldr r1, [pc, #0x130]`
+  - `0x2286ad` `strh r3, [r6, #0x26]`
+  - `0x2286af` `cmp r0, #0xfa`
+  - `0x2286b1` `ldrb r6, [r0, #0x11]`
+  - `0x2286b3` `ldr r1, [pc, #0x110]`
+  - `0x2286b5` `ldr r3, [r6, #0x4c]`
+  - `0x2286b7` `lsrs r2, r7`
+  - `0x2286b9` `cmp r0, #0xb1`
+  - `0x2286bb` `ldr r1, [pc, #0x118]`
+- `N6Camera2LC17MarioAfcStateScanE` slot 4 at `0x228a5d` (THUMB)
+  - `0x228a5d` `lsrs r5, r6, #0x12`
+  - `0x228a5f` `subs r6, r0, r1`
+  - `0x228a61` `lsrs r1, r6, #2`
+  - `0x228a63` `lsrs r6, r0, #0x15`
+  - `0x228a65` `ldrb r1, [r1, #5]`
+  - `0x228a67` `asrs r4, r0, #1`
+  - `0x228a69` `lsls r0, r4, #0x17`
+  - `0x228a6b` `cmp r0, #0x1d`
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 1 at `0x228211` (THUMB)
+  - `0x228211` `lsls r3, r1, #0x19`
+  - `0x228213` `ldrb r2, [r1, #0xd]`
+  - `0x228215` `asrs r4, r0, #1`
+  - `0x228217` `lsls r5, r6, #0x12`
+  - `0x228219` `ldr r3, [sp, #0x118]`
+  - `0x22821b` `lsrs r0, r3, #1`
+  - `0x22821d` `lsls r3, r6, #0xc`
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 2 at `0x571a57` (THUMB)
+  - `0x571a57` `lsls r5, r6, #0x12`
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 3 at `0x571bcb` (THUMB)
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 4 at `0x228aa5` (THUMB)
+  - `0x228aa5` `lsrs r5, r6, #0x12`
+  - `0x228aa7` `adds r6, r0, #5`
+  - `0x228aa9` `subs r6, r0, r1`
+  - `0x228aab` `lsrs r1, r6, #2`
+  - `0x228aad` `movs r0, #0x46`
+  - `0x228aaf` `ldrb r1, [r1, #5]`
+  - `0x228ab1` `lsrs r4, r0, #9`
+  - `0x228ab3` `lsls r0, r4, #0x1b`
+  - `0x228ab5` `adds r0, #0x1d`
+- `N6Camera2LC16MarioAfcStateNopE` slot 1 at `0x228171` (THUMB)
+  - `0x228171` `lsls r3, r1, #0x19`
+  - `0x228173` `ldrb r2, [r1, #0xd]`
+  - `0x228175` `asrs r4, r0, #1`
+  - `0x228177` `lsls r5, r6, #0x12`
+  - `0x228179` `ldr r3, [sp, #0x118]`
+  - `0x22817b` `lsrs r0, r3, #1`
+  - `0x22817d` `lsls r3, r6, #0xc`
+- `N6Camera2LC16MarioAfcStateNopE` slot 2 at `0x5719eb` (THUMB)
+  - `0x5719eb` `lsls r5, r6, #0x12`
+- `N6Camera2LC16MarioAfcStateNopE` slot 3 at `0x5719df` (THUMB)
+  - `0x5719df` `strb r7, [r0, #1]`
+  - `0x5719e1` `strb r7, [r0, #1]`
+  - `0x5719e3` `lsls r7, r0, #1`
+  - `0x5719e5` `orrs r3, r4`
+  - `0x5719e7` `strb r0, [r4, #1]`
+  - `0x5719e9` `asrs r7, r0, #1`
+  - `0x5719eb` `lsls r5, r6, #0x12`
+- `N6Camera2LC16MarioAfcStateNopE` slot 4 at `0x5719e1` (THUMB)
+  - `0x5719e1` `strb r7, [r0, #1]`
+  - `0x5719e3` `lsls r7, r0, #1`
+  - `0x5719e5` `orrs r3, r4`
+  - `0x5719e7` `strb r0, [r4, #1]`
+  - `0x5719e9` `asrs r7, r0, #1`
+  - `0x5719eb` `lsls r5, r6, #0x12`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 1 at `0x2281f1` (THUMB)
+  - `0x2281f1` `lsls r3, r1, #0x19`
+  - `0x2281f3` `ldrb r2, [r1, #0xd]`
+  - `0x2281f5` `asrs r4, r0, #1`
+  - `0x2281f7` `lsls r5, r6, #0x12`
+  - `0x2281f9` `ldr r3, [sp, #0x118]`
+  - `0x2281fb` `lsrs r0, r3, #1`
+  - `0x2281fd` `lsls r3, r6, #0xc`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 2 at `0x571a45` (THUMB)
+  - `0x571a45` `lsls r5, r6, #0x12`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 3 at `0x571bd1` (THUMB)
+- `N6Camera2LC21MarioAfcStateApproachE` slot 4 at `0x228b45` (THUMB)
+- `N6Camera2LC17MarioAfcStateWaitE` slot 1 at `0x2281b1` (THUMB)
+  - `0x2281b1` `lsls r3, r1, #0x19`
+  - `0x2281b3` `ldrb r2, [r1, #0xd]`
+  - `0x2281b5` `asrs r4, r0, #1`
+  - `0x2281b7` `lsls r5, r6, #0x12`
+  - `0x2281b9` `ldr r3, [sp, #0x118]`
+  - `0x2281bb` `lsrs r0, r3, #1`
+  - `0x2281bd` `lsls r3, r6, #0xc`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 2 at `0x571a21` (THUMB)
+  - `0x571a21` `lsls r5, r6, #0x12`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 3 at `0x5719e5` (THUMB)
+  - `0x5719e5` `orrs r3, r4`
+  - `0x5719e7` `strb r0, [r4, #1]`
+  - `0x5719e9` `asrs r7, r0, #1`
+  - `0x5719eb` `lsls r5, r6, #0x12`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 4 at `0x2285dd` (THUMB)
+
+## A7 II
+
+- SHA-256: `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`
+- Header-map-derived linked base candidate: `0x43541000`
+
+### AF state type names
+
+- `0x7cf854` `N6Camera2LC13MarioAfcStateE`
+- `0x7cf870` `N6Camera2LC19MarioAfcStateSearchE`
+- `0x7cf892` `N6Camera2LC17MarioAfcStateWaitE`
+- `0x7cf8b2` `N6Camera2LC21MarioAfcStateTrackingE`
+- `0x7cf8d6` `N6Camera2LC21MarioAfcStateApproachE`
+- `0x7cf8fa` `N6Camera2LC19MarioAfcStateLockedE`
+- `0x7cf91c` `N6Camera2LC17MarioAfcStateScanE`
+- `0x7cf93c` `N6Camera2LC23MarioAfcStateMoveToPeakE`
+- `0x7cf962` `N6Camera2LC16MarioAfcStateNopE`
+- `0x7dfd2e` `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE`
+- `0x7dfd5f` `N6Camera2LC7PhaseAF5State14CPafStateSmileE`
+- `0x7dfd8a` `N6Camera2LC7PhaseAF5State11CPafStateS1E`
+- `0x7dfdb7` `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE`
+- `0x7dfde5` `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE`
+- `0x7dfe13` `N6Camera2LC7PhaseAF5State15CPafStateNormalE`
+- `0x7dfe3f` `N6Camera2LC7PhaseAF5State14CPafStateEnterE`
+- `0x7dfe6a` `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE`
+- `0x7dfe99` `N6Camera2LC7PhaseAF5State13CPafStateNoneE`
+- `0x7dfec3` `N6Camera2LC7PhaseAF5State9CPafStateE`
+
+### RTTI object references / vtable candidates
+
+- **N6Camera2LC21MarioAfcStateTrackingE** type-info candidate `0x37332e`; refs=0
+- **N6Camera2LC13MarioAfcStateE** type-info candidate `0xb69728`; refs=9
+  - ref cell `0xb2eedc` (absolute); candidate consecutive pointers=6; address point `0xb2eee0`
+    - slot 1: `0x4383727d` -> image `0x2f627d` (Thumb)
+    - slot 2: `0x43b40dc3` -> image `0x5ffdc3` (Thumb)
+    - slot 3: `0x43b40d57` -> image `0x5ffd57` (Thumb)
+    - slot 4: `0x43b40d59` -> image `0x5ffd59` (Thumb)
+    - slot 5: `0x43b40d5b` -> image `0x5ffd5b` (Thumb)
+    - slot 6: `0x43b40d5f` -> image `0x5ffd5f` (Thumb)
+  - ref cell `0xb69738` (absolute); candidate consecutive pointers=12; address point `0xb6973c`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d1093c` -> image `0x7cf93c` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d10870` -> image `0x7cf870` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d108b2` -> image `0x7cf8b2` (ARM)
+  - ref cell `0xb69744` (absolute); candidate consecutive pointers=12; address point `0xb69748`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d10870` -> image `0x7cf870` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d108b2` -> image `0x7cf8b2` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d1091c` -> image `0x7cf91c` (ARM)
+  - ref cell `0xb69750` (absolute); candidate consecutive pointers=12; address point `0xb69754`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d108b2` -> image `0x7cf8b2` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d1091c` -> image `0x7cf91c` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d10962` -> image `0x7cf962` (ARM)
+  - ref cell `0xb6975c` (absolute); candidate consecutive pointers=12; address point `0xb69760`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d1091c` -> image `0x7cf91c` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d10962` -> image `0x7cf962` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d108d6` -> image `0x7cf8d6` (ARM)
+  - ref cell `0xb69768` (absolute); candidate consecutive pointers=9; address point `0xb6976c`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d10962` -> image `0x7cf962` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d108d6` -> image `0x7cf8d6` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d10892` -> image `0x7cf892` (ARM)
+  - ref cell `0xb69774` (absolute); candidate consecutive pointers=6; address point `0xb69778`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d108d6` -> image `0x7cf8d6` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d10892` -> image `0x7cf892` (ARM)
+    - slot 6: `0x440aa728` -> image `0xb69728` (ARM)
+  - ref cell `0xb69780` (absolute); candidate consecutive pointers=3; address point `0xb69784`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d10892` -> image `0x7cf892` (ARM)
+    - slot 3: `0x440aa728` -> image `0xb69728` (ARM)
+  - ref cell `0xb6978c` (absolute); candidate consecutive pointers=0; address point `0xb69790`
+- **N6Camera2LC19MarioAfcStateLockedE** type-info candidate `0xb69730`; refs=1
+  - ref cell `0xb2ef5c` (absolute); candidate consecutive pointers=6; address point `0xb2ef60`
+    - slot 1: `0x438372f5` -> image `0x2f62f5` (Thumb)
+    - slot 2: `0x43b40df9` -> image `0x5ffdf9` (Thumb)
+    - slot 3: `0x43b40ff9` -> image `0x5ffff9` (Thumb)
+    - slot 4: `0x43837d25` -> image `0x2f6d25` (Thumb)
+    - slot 5: `0x43b40d7d` -> image `0x5ffd7d` (Thumb)
+    - slot 6: `0x43b40d81` -> image `0x5ffd81` (Thumb)
+- **N6Camera2LC23MarioAfcStateMoveToPeakE** type-info candidate `0xb6973c`; refs=1
+  - ref cell `0xb2eefc` (absolute); candidate consecutive pointers=6; address point `0xb2ef00`
+    - slot 1: `0x438372b5` -> image `0x2f62b5` (Thumb)
+    - slot 2: `0x43b40dd5` -> image `0x5ffdd5` (Thumb)
+    - slot 3: `0x43b40da9` -> image `0x5ffda9` (Thumb)
+    - slot 4: `0x4383777d` -> image `0x2f677d` (Thumb)
+    - slot 5: `0x43b40d6d` -> image `0x5ffd6d` (Thumb)
+    - slot 6: `0x43b40d71` -> image `0x5ffd71` (Thumb)
+- **N6Camera2LC19MarioAfcStateSearchE** type-info candidate `0xb69748`; refs=1
+  - ref cell `0xb2ef3c` (absolute); candidate consecutive pointers=6; address point `0xb2ef40`
+    - slot 1: `0x43837375` -> image `0x2f6375` (Thumb)
+    - slot 2: `0x43b40e41` -> image `0x5ffe41` (Thumb)
+    - slot 3: `0x4383791d` -> image `0x2f691d` (Thumb)
+    - slot 4: `0x43837a8d` -> image `0x2f6a8d` (Thumb)
+    - slot 5: `0x43b40d9d` -> image `0x5ffd9d` (Thumb)
+    - slot 6: `0x43b40da1` -> image `0x5ffda1` (Thumb)
+- **N6Camera2LC21MarioAfcStateTrackingE** type-info candidate `0xb69754`; refs=1
+  - ref cell `0xb2ef7c` (absolute); candidate consecutive pointers=6; address point `0xb2ef80`
+    - slot 1: `0x43837335` -> image `0x2f6335` (Thumb)
+    - slot 2: `0x43b40e1d` -> image `0x5ffe1d` (Thumb)
+    - slot 3: `0x43b40fed` -> image `0x5fffed` (Thumb)
+    - slot 4: `0x43837c01` -> image `0x2f6c01` (Thumb)
+    - slot 5: `0x43b40d8d` -> image `0x5ffd8d` (Thumb)
+    - slot 6: `0x43b40d91` -> image `0x5ffd91` (Thumb)
+- **N6Camera2LC17MarioAfcStateScanE** type-info candidate `0xb69760`; refs=1
+  - ref cell `0xb2efdc` (absolute); candidate consecutive pointers=7; address point `0xb2efe0`
+    - slot 1: `0x43837355` -> image `0x2f6355` (Thumb)
+    - slot 2: `0x43b40e2f` -> image `0x5ffe2f` (Thumb)
+    - slot 3: `0x43837855` -> image `0x2f6855` (Thumb)
+    - slot 4: `0x43837bb9` -> image `0x2f6bb9` (Thumb)
+    - slot 5: `0x43b40d95` -> image `0x5ffd95` (Thumb)
+    - slot 6: `0x43b40d99` -> image `0x5ffd99` (Thumb)
+    - slot 7: `0x43b40e53` -> image `0x5ffe53` (Thumb)
+- **N6Camera2LC16MarioAfcStateNopE** type-info candidate `0xb6976c`; refs=1
+  - ref cell `0xb2efbc` (absolute); candidate consecutive pointers=6; address point `0xb2efc0`
+    - slot 1: `0x43837295` -> image `0x2f6295` (Thumb)
+    - slot 2: `0x43b40db1` -> image `0x5ffdb1` (Thumb)
+    - slot 3: `0x43b40da5` -> image `0x5ffda5` (Thumb)
+    - slot 4: `0x43b40da7` -> image `0x5ffda7` (Thumb)
+    - slot 5: `0x43b40d65` -> image `0x5ffd65` (Thumb)
+    - slot 6: `0x43b40d69` -> image `0x5ffd69` (Thumb)
+- **N6Camera2LC21MarioAfcStateApproachE** type-info candidate `0xb69778`; refs=1
+  - ref cell `0xb2ef9c` (absolute); candidate consecutive pointers=6; address point `0xb2efa0`
+    - slot 1: `0x43837315` -> image `0x2f6315` (Thumb)
+    - slot 2: `0x43b40e0b` -> image `0x5ffe0b` (Thumb)
+    - slot 3: `0x43b40ff3` -> image `0x5ffff3` (Thumb)
+    - slot 4: `0x43837c71` -> image `0x2f6c71` (Thumb)
+    - slot 5: `0x43b40d85` -> image `0x5ffd85` (Thumb)
+    - slot 6: `0x43b40d89` -> image `0x5ffd89` (Thumb)
+- **N6Camera2LC17MarioAfcStateWaitE** type-info candidate `0xb69784`; refs=1
+  - ref cell `0xb2ef1c` (absolute); candidate consecutive pointers=6; address point `0xb2ef20`
+    - slot 1: `0x438372d5` -> image `0x2f62d5` (Thumb)
+    - slot 2: `0x43b40de7` -> image `0x5ffde7` (Thumb)
+    - slot 3: `0x43b40dab` -> image `0x5ffdab` (Thumb)
+    - slot 4: `0x438376f9` -> image `0x2f66f9` (Thumb)
+    - slot 5: `0x43b40d75` -> image `0x5ffd75` (Thumb)
+    - slot 6: `0x43b40d79` -> image `0x5ffd79` (Thumb)
+- **N6Camera2LC7PhaseAF5State14CPafStateSmileE** type-info candidate `0xb74948`; refs=1
+  - ref cell `0xb2ff8c` (absolute); candidate consecutive pointers=12; address point `0xb2ff90`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e5f` -> image `0x618e5f` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59f5d` -> image `0x618f5d` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE** type-info candidate `0xb74954`; refs=1
+  - ref cell `0xb2fdcc` (absolute); candidate consecutive pointers=12; address point `0xb2fdd0`
+    - slot 1: `0x4389dea9` -> image `0x35cea9` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e57` -> image `0x618e57` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State13CPafStateNoneE** type-info candidate `0xb74960`; refs=1
+  - ref cell `0xb2fecc` (absolute); candidate consecutive pointers=12; address point `0xb2fed0`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e31` -> image `0x618e31` (Thumb)
+    - slot 4: `0x43b59e35` -> image `0x618e35` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59e37` -> image `0x618e37` (Thumb)
+    - slot 7: `0x43b59e87` -> image `0x618e87` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State11CPafStateS1E** type-info candidate `0xb7496c`; refs=1
+  - ref cell `0xb2fe0c` (absolute); candidate consecutive pointers=12; address point `0xb2fe10`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e3f` -> image `0x618e3f` (Thumb)
+    - slot 3: `0x43b59e45` -> image `0x618e45` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x4389ded5` -> image `0x35ced5` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State15CPafStateNormalE** type-info candidate `0xb74978`; refs=7
+  - ref cell `0xb2ffcc` (absolute); candidate consecutive pointers=12; address point `0xb2ffd0`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e3b` -> image `0x618e3b` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+  - ref cell `0xb74950` (absolute); candidate consecutive pointers=12; address point `0xb74954`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20d2e` -> image `0x7dfd2e` (ARM)
+    - slot 3: `0x440b5990` -> image `0xb74990` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20e99` -> image `0x7dfe99` (Thumb)
+    - slot 6: `0x440b59b4` -> image `0xb749b4` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20d8a` -> image `0x7dfd8a` (ARM)
+  - ref cell `0xb74974` (absolute); candidate consecutive pointers=12; address point `0xb74978`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20e13` -> image `0x7dfe13` (Thumb)
+    - slot 3: `0x440b59b4` -> image `0xb749b4` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20db7` -> image `0x7dfdb7` (Thumb)
+    - slot 6: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20e3f` -> image `0x7dfe3f` (Thumb)
+  - ref cell `0xb7498c` (absolute); candidate consecutive pointers=12; address point `0xb74990`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20e3f` -> image `0x7dfe3f` (Thumb)
+    - slot 3: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20e6a` -> image `0x7dfe6a` (ARM)
+    - slot 6: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20de5` -> image `0x7dfde5` (Thumb)
+  - ref cell `0xb74998` (absolute); candidate consecutive pointers=12; address point `0xb7499c`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20e6a` -> image `0x7dfe6a` (ARM)
+    - slot 3: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20de5` -> image `0x7dfde5` (Thumb)
+    - slot 6: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 7: `0x44073ed8` -> image `0xb32ed8` (ARM)
+    - slot 8: `0x43d20ec3` -> image `0x7dfec3` (Thumb)
+  - ref cell `0xb749a4` (absolute); candidate consecutive pointers=12; address point `0xb749a8`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20de5` -> image `0x7dfde5` (Thumb)
+    - slot 3: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 4: `0x44073ed8` -> image `0xb32ed8` (ARM)
+    - slot 5: `0x43d20ec3` -> image `0x7dfec3` (Thumb)
+    - slot 6: `0x44073ed8` -> image `0xb32ed8` (ARM)
+    - slot 7: `0x43d20ee8` -> image `0x7dfee8` (ARM)
+    - slot 8: `0x44073db8` -> image `0xb32db8` (ARM)
+  - ref cell `0xb749b0` (absolute); candidate consecutive pointers=12; address point `0xb749b4`
+    - slot 1: `0x44073ed8` -> image `0xb32ed8` (ARM)
+    - slot 2: `0x43d20ec3` -> image `0x7dfec3` (Thumb)
+    - slot 3: `0x44073ed8` -> image `0xb32ed8` (ARM)
+    - slot 4: `0x43d20ee8` -> image `0x7dfee8` (ARM)
+    - slot 5: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 6: `0x43d20f06` -> image `0x7dff06` (ARM)
+    - slot 7: `0x440b59bc` -> image `0xb749bc` (ARM)
+    - slot 8: `0x44073ed8` -> image `0xb32ed8` (ARM)
+- **N6Camera2LC7PhaseAF5State17CPafStateEyeStartE** type-info candidate `0xb74984`; refs=1
+  - ref cell `0xb2fe4c` (absolute); candidate consecutive pointers=12; address point `0xb2fe50`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e5b` -> image `0x618e5b` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59f45` -> image `0x618f45` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State14CPafStateEnterE** type-info candidate `0xb74990`; refs=2
+  - ref cell `0xb2ff0c` (absolute); candidate consecutive pointers=12; address point `0xb2ff10`
+    - slot 1: `0x43b59f87` -> image `0x618f87` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e4f` -> image `0x618e4f` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+  - ref cell `0xb7495c` (absolute); candidate consecutive pointers=12; address point `0xb74960`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20e99` -> image `0x7dfe99` (Thumb)
+    - slot 3: `0x440b59b4` -> image `0xb749b4` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20d8a` -> image `0x7dfd8a` (ARM)
+    - slot 6: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20e13` -> image `0x7dfe13` (Thumb)
+- **N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE** type-info candidate `0xb7499c`; refs=1
+  - ref cell `0xb3000c` (absolute); candidate consecutive pointers=12; address point `0xb30010`
+    - slot 1: `0x43b59ee5` -> image `0x618ee5` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e53` -> image `0x618e53` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE** type-info candidate `0xb749a8`; refs=1
+  - ref cell `0xb2fe8c` (absolute); candidate consecutive pointers=12; address point `0xb2fe90`
+    - slot 1: `0x43b59f75` -> image `0x618f75` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e63` -> image `0x618e63` (Thumb)
+    - slot 4: `0x43b59e9b` -> image `0x618e9b` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x43b59ea1` -> image `0x618ea1` (Thumb)
+    - slot 7: `0x43b59ea7` -> image `0x618ea7` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+- **N6Camera2LC7PhaseAF5State9CPafStateE** type-info candidate `0xb749b4`; refs=3
+  - ref cell `0xb2ff4c` (absolute); candidate consecutive pointers=12; address point `0xb2ff50`
+    - slot 1: `0x43b59e67` -> image `0x618e67` (Thumb)
+    - slot 2: `0x43b59e19` -> image `0x618e19` (Thumb)
+    - slot 3: `0x43b59e1d` -> image `0x618e1d` (Thumb)
+    - slot 4: `0x439e5fd9` -> image `0x4a4fd9` (Thumb)
+    - slot 5: `0x43b59e21` -> image `0x618e21` (Thumb)
+    - slot 6: `0x439e5fd9` -> image `0x4a4fd9` (Thumb)
+    - slot 7: `0x439e5fd9` -> image `0x4a4fd9` (Thumb)
+    - slot 8: `0x43b59fc9` -> image `0x618fc9` (Thumb)
+  - ref cell `0xb74968` (absolute); candidate consecutive pointers=12; address point `0xb7496c`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20d8a` -> image `0x7dfd8a` (ARM)
+    - slot 3: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20e13` -> image `0x7dfe13` (Thumb)
+    - slot 6: `0x440b59b4` -> image `0xb749b4` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20db7` -> image `0x7dfdb7` (Thumb)
+  - ref cell `0xb74980` (absolute); candidate consecutive pointers=12; address point `0xb74984`
+    - slot 1: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 2: `0x43d20db7` -> image `0x7dfdb7` (Thumb)
+    - slot 3: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 4: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 5: `0x43d20e3f` -> image `0x7dfe3f` (Thumb)
+    - slot 6: `0x440b5978` -> image `0xb74978` (ARM)
+    - slot 7: `0x44073db8` -> image `0xb32db8` (ARM)
+    - slot 8: `0x43d20e6a` -> image `0x7dfe6a` (ARM)
+
+### Candidate function disassembly
+
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0x2f627d` (THUMB)
+  - `0x2f627d` `lsls r3, r1, #0x11`
+  - `0x2f627f` `ldrb r2, [r1, #0xd]`
+  - `0x2f6281` `ldr r3, [sp, #0x110]`
+  - `0x2f6283` `lsrs r0, r3, #1`
+  - `0x2f6285` `lsls r3, r6, #0xc`
+  - `0x2f6287` `strb r0, [r4, #1]`
+  - `0x2f6289` `lsls r7, r0, #1`
+  - `0x2f628b` `ldc2 p9, c8, [pc], #0x3c`
+  - `0x2f628f` `ldrh r0, [r0]`
+  - `0x2f6291` `movs r4, r5`
+  - `0x2f6293` `lsls r0, r0, #0x14`
+  - `0x2f6295` `lsls r3, r1, #0x19`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x5ffdc3` (THUMB)
+  - `0x5ffdc3` `lsls r5, r6, #0x12`
+  - `0x5ffdc5` `movw sb, #0x6df4`
+  - `0x5ffdc9` `movs r0, #0xfa`
+  - `0x5ffdcb` `adr r5, #0x118`
+  - `0x5ffdcd` `ldrb r6, [r6, #0xb]`
+  - `0x5ffdcf` `movs r0, #0xf9`
+  - `0x5ffdd1` `asrs r6, r0, #1`
+  - `0x5ffdd3` `asrs r5, r7, #2`
+  - `0x5ffdd5` `lsls r5, r6, #0x12`
+  - `0x5ffdd7` `movw ip, #0x6ef4`
+  - `0x5ffddb` `movs r0, #0xfa`
+  - `0x5ffddd` `adr r5, #0x118`
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0x5ffd57` (THUMB)
+  - `0x5ffd57` `strb r7, [r0, #1]`
+  - `0x5ffd59` `lsls r7, r0, #1`
+  - `0x5ffd5b` `strb r0, [r4]`
+  - `0x5ffd5d` `lsls r7, r0, #1`
+  - `0x5ffd5f` `strb r0, [r4]`
+  - `0x5ffd61` `strb r7, [r0, #1]`
+  - `0x5ffd63` `lsls r7, r0, #1`
+  - `0x5ffd65` `strb r0, [r4]`
+  - `0x5ffd67` `lsls r7, r0, #1`
+  - `0x5ffd69` `strb r0, [r4]`
+  - `0x5ffd6b` `lsls r7, r0, #5`
+  - `0x5ffd6d` `strb r0, [r4]`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0x5ffd59` (THUMB)
+  - `0x5ffd59` `lsls r7, r0, #1`
+  - `0x5ffd5b` `strb r0, [r4]`
+  - `0x5ffd5d` `lsls r7, r0, #1`
+  - `0x5ffd5f` `strb r0, [r4]`
+  - `0x5ffd61` `strb r7, [r0, #1]`
+  - `0x5ffd63` `lsls r7, r0, #1`
+  - `0x5ffd65` `strb r0, [r4]`
+  - `0x5ffd67` `lsls r7, r0, #1`
+  - `0x5ffd69` `strb r0, [r4]`
+  - `0x5ffd6b` `lsls r7, r0, #5`
+  - `0x5ffd6d` `strb r0, [r4]`
+  - `0x5ffd6f` `lsls r7, r0, #1`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf93c` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf870` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf8b2` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf91c` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf962` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf8d6` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC13MarioAfcStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC13MarioAfcStateE` slot 2 at `0x7cf892` (ARM)
+- `N6Camera2LC13MarioAfcStateE` slot 3 at `0xb69728` (ARM)
+  - `0xb69728` `strmi r3, [r7], #-0xed8`
+  - `0xb6972c` `bicsmi r0, r1, #84, #16`
+  - `0xb69730` `strmi r3, [r7], #-0xdb8`
+  - `0xb69734` `bicsmi r0, r1, #0xfa0000`
+  - `0xb69738` `strmi sl, [sl], #-0x728`
+  - `0xb6973c` `strmi r3, [r7], #-0xdb8`
+  - `0xb69740` `bicsmi r0, r1, #60, #18`
+  - `0xb69744` `strmi sl, [sl], #-0x728`
+  - `0xb69748` `strmi r3, [r7], #-0xdb8`
+  - `0xb6974c` `bicsmi r0, r1, #112, #16`
+  - `0xb69750` `strmi sl, [sl], #-0x728`
+  - `0xb69754` `strmi r3, [r7], #-0xdb8`
+- `N6Camera2LC19MarioAfcStateLockedE` slot 1 at `0x2f62f5` (THUMB)
+  - `0x2f62f5` `lsls r3, r1, #0x19`
+  - `0x2f62f7` `ldrb r2, [r1, #0xd]`
+  - `0x2f62f9` `asrs r4, r0, #1`
+  - `0x2f62fb` `lsls r5, r6, #0x12`
+  - `0x2f62fd` `ldr r3, [sp, #0x118]`
+  - `0x2f62ff` `lsrs r0, r3, #1`
+  - `0x2f6301` `lsls r3, r6, #0xc`
+- `N6Camera2LC19MarioAfcStateLockedE` slot 2 at `0x5ffdf9` (THUMB)
+  - `0x5ffdf9` `lsls r5, r6, #0x12`
+  - `0x5ffdfb` `movw sl, #0x6ff4`
+  - `0x5ffdff` `movs r0, #0xfa`
+  - `0x5ffe01` `adr r5, #0x118`
+  - `0x5ffe03` `ldrsh r6, [r6, r7]`
+  - `0x5ffe05` `movs r0, #0xf9`
+  - `0x5ffe07` `asrs r6, r0, #1`
+  - `0x5ffe09` `asrs r5, r7, #2`
+  - `0x5ffe0b` `lsls r5, r6, #0x12`
+  - `0x5ffe0d` `bls.w #0x5061f9`
+  - `0x5ffe11` `movs r0, #0xfa`
+  - `0x5ffe13` `adr r5, #0x118`
+- `N6Camera2LC19MarioAfcStateLockedE` slot 3 at `0x5ffff9` (THUMB)
+- `N6Camera2LC19MarioAfcStateLockedE` slot 4 at `0x2f6d25` (THUMB)
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 1 at `0x2f62b5` (THUMB)
+  - `0x2f62b5` `lsls r3, r1, #0x19`
+  - `0x2f62b7` `ldrb r2, [r1, #0xd]`
+  - `0x2f62b9` `asrs r4, r0, #1`
+  - `0x2f62bb` `lsls r5, r6, #0x12`
+  - `0x2f62bd` `ldr r3, [sp, #0x118]`
+  - `0x2f62bf` `lsrs r0, r3, #1`
+  - `0x2f62c1` `lsls r3, r6, #0xc`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 2 at `0x5ffdd5` (THUMB)
+  - `0x5ffdd5` `lsls r5, r6, #0x12`
+  - `0x5ffdd7` `movw ip, #0x6ef4`
+  - `0x5ffddb` `movs r0, #0xfa`
+  - `0x5ffddd` `adr r5, #0x118`
+  - `0x5ffddf` `strb r6, [r6, #7]`
+  - `0x5ffde1` `movs r0, #0xf9`
+  - `0x5ffde3` `asrs r6, r0, #1`
+  - `0x5ffde5` `asrs r5, r7, #2`
+  - `0x5ffde7` `lsls r5, r6, #0x12`
+  - `0x5ffde9` `movw r3, #0x6ff4`
+  - `0x5ffded` `movs r0, #0xfa`
+  - `0x5ffdef` `adr r5, #0x118`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 3 at `0x5ffda9` (THUMB)
+  - `0x5ffda9` `lsls r7, r0, #1`
+  - `0x5ffdab` `orrs r3, r4`
+  - `0x5ffdad` `strb r0, [r4, #1]`
+  - `0x5ffdaf` `asrs r7, r0, #1`
+  - `0x5ffdb1` `lsls r5, r6, #0x12`
+  - `0x5ffdb3` `movw lr, #0x6ef4`
+  - `0x5ffdb7` `movs r0, #0xfa`
+  - `0x5ffdb9` `adr r5, #0x118`
+  - `0x5ffdbb` `strh r6, [r6, #0x1e]`
+  - `0x5ffdbd` `movs r0, #0xf9`
+  - `0x5ffdbf` `asrs r6, r0, #1`
+  - `0x5ffdc1` `asrs r5, r7, #2`
+- `N6Camera2LC23MarioAfcStateMoveToPeakE` slot 4 at `0x2f677d` (THUMB)
+  - `0x2f677d` `lsrs r5, r6, #0x12`
+  - `0x2f677f` `subs r6, r0, r1`
+  - `0x2f6781` `lsrs r1, r6, #2`
+  - `0x2f6783` `asrs r6, r0, #0x15`
+  - `0x2f6785` `ldrb r1, [r1, #5]`
+  - `0x2f6787` `movs r3, #0x44`
+  - `0x2f6789` `strb r0, [r4, r3]`
+  - `0x2f678b` `strb r7, [r6, #0x17]`
+  - `0x2f678d` `str r0, [sp, #0x3f0]`
+  - `0x2f678f` `stm r2!, {r3, r4, r5, r6, r7}`
+  - `0x2f6791` `stm r3!, {r0, r4, r5}`
+  - `0x2f6793` `strb r1, [r6, r2]`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 1 at `0x2f6375` (THUMB)
+  - `0x2f6375` `lsls r3, r1, #0x19`
+  - `0x2f6377` `ldrb r2, [r1, #0xd]`
+  - `0x2f6379` `asrs r4, r0, #1`
+  - `0x2f637b` `lsls r5, r6, #0x12`
+  - `0x2f637d` `ldr r3, [sp, #0x118]`
+  - `0x2f637f` `lsrs r0, r3, #1`
+  - `0x2f6381` `lsls r3, r6, #0xc`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 2 at `0x5ffe41` (THUMB)
+  - `0x5ffe41` `lsls r5, r6, #0x12`
+  - `0x5ffe43` `b.w #0xff846c2f`
+  - `0x5ffe47` `movs r0, #0xfa`
+  - `0x5ffe49` `adr r5, #0x118`
+  - `0x5ffe4b` `subs r3, #0xf6`
+  - `0x5ffe4d` `movs r0, #0xf9`
+  - `0x5ffe4f` `asrs r6, r0, #1`
+  - `0x5ffe51` `asrs r5, r7, #2`
+- `N6Camera2LC19MarioAfcStateSearchE` slot 3 at `0x2f691d` (THUMB)
+- `N6Camera2LC19MarioAfcStateSearchE` slot 4 at `0x2f6a8d` (THUMB)
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 1 at `0x2f6335` (THUMB)
+  - `0x2f6335` `lsls r3, r1, #0x19`
+  - `0x2f6337` `ldrb r2, [r1, #0xd]`
+  - `0x2f6339` `asrs r4, r0, #1`
+  - `0x2f633b` `lsls r5, r6, #0x12`
+  - `0x2f633d` `ldr r3, [sp, #0x118]`
+  - `0x2f633f` `lsrs r0, r3, #1`
+  - `0x2f6341` `lsls r3, r6, #0xc`
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 2 at `0x5ffe1d` (THUMB)
+  - `0x5ffe1d` `lsls r5, r6, #0x12`
+  - `0x5ffe1f` `bls.w #0x58600b`
+  - `0x5ffe23` `movs r0, #0xfa`
+  - `0x5ffe25` `adr r5, #0x118`
+  - `0x5ffe27` `ldr r5, [pc, #0x3d8]`
+  - `0x5ffe29` `movs r0, #0xf9`
+  - `0x5ffe2b` `asrs r6, r0, #1`
+  - `0x5ffe2d` `asrs r5, r7, #2`
+  - `0x5ffe2f` `lsls r5, r6, #0x12`
+  - `0x5ffe31` `bls.w #0x586e1d`
+  - `0x5ffe35` `movs r0, #0xfa`
+  - `0x5ffe37` `adr r5, #0x118`
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 3 at `0x5fffed` (THUMB)
+- `N6Camera2LC21MarioAfcStateTrackingE` slot 4 at `0x2f6c01` (THUMB)
+  - `0x2f6c01` `lsrs r5, r6, #0x12`
+  - `0x2f6c03` `adds r6, r0, #5`
+  - `0x2f6c05` `subs r6, r0, r1`
+  - `0x2f6c07` `lsrs r1, r6, #2`
+  - `0x2f6c09` `asrs r6, r0, #0x15`
+  - `0x2f6c0b` `ldrb r1, [r1, #5]`
+  - `0x2f6c0d` `lsrs r4, r0, #9`
+  - `0x2f6c0f` `lsls r0, r4, #0x1b`
+  - `0x2f6c11` `adds r0, #0x1d`
+- `N6Camera2LC17MarioAfcStateScanE` slot 1 at `0x2f6355` (THUMB)
+  - `0x2f6355` `lsls r3, r1, #0x19`
+  - `0x2f6357` `ldrb r2, [r1, #0xd]`
+  - `0x2f6359` `asrs r4, r0, #1`
+  - `0x2f635b` `lsls r5, r6, #0x12`
+  - `0x2f635d` `ldr r3, [sp, #0x118]`
+  - `0x2f635f` `lsrs r0, r3, #1`
+  - `0x2f6361` `lsls r3, r6, #0xc`
+- `N6Camera2LC17MarioAfcStateScanE` slot 2 at `0x5ffe2f` (THUMB)
+  - `0x5ffe2f` `lsls r5, r6, #0x12`
+  - `0x5ffe31` `bls.w #0x586e1d`
+  - `0x5ffe35` `movs r0, #0xfa`
+  - `0x5ffe37` `adr r5, #0x118`
+  - `0x5ffe39` `add lr, lr`
+  - `0x5ffe3b` `movs r0, #0xf9`
+  - `0x5ffe3d` `asrs r6, r0, #1`
+  - `0x5ffe3f` `asrs r5, r7, #2`
+  - `0x5ffe41` `lsls r5, r6, #0x12`
+  - `0x5ffe43` `b.w #0xff846c2f`
+  - `0x5ffe47` `movs r0, #0xfa`
+  - `0x5ffe49` `adr r5, #0x118`
+- `N6Camera2LC17MarioAfcStateScanE` slot 3 at `0x2f6855` (THUMB)
+  - `0x2f6855` `lsls r5, r6, #0x12`
+  - `0x2f6857` `lsrs r0, r6, #0x14`
+  - `0x2f6859` `lsrs r6, r0, #0x19`
+  - `0x2f685b` `lsrs r4, r1, #5`
+  - `0x2f685d` `pop {r0, r1, r4, r5, r6, r7, pc}`
+  - `0x2f685f` `cmp r0, #0xfb`
+  - `0x2f6861` `ldrb r6, [r0, #0x11]`
+  - `0x2f6863` `lsrs r4, r0, #5`
+  - `0x2f6865` `strb r3, [r6, #0xf]`
+  - `0x2f6867` `lsrs r3, r7`
+  - `0x2f6869` `cmp r0, #0xb1`
+  - `0x2f686b` `lsrs r6, r0, #5`
+- `N6Camera2LC17MarioAfcStateScanE` slot 4 at `0x2f6bb9` (THUMB)
+  - `0x2f6bb9` `lsrs r5, r6, #0x12`
+  - `0x2f6bbb` `subs r6, r0, r1`
+  - `0x2f6bbd` `lsrs r1, r6, #2`
+  - `0x2f6bbf` `lsrs r6, r0, #0x15`
+  - `0x2f6bc1` `ldrb r1, [r1, #5]`
+  - `0x2f6bc3` `asrs r4, r0, #1`
+  - `0x2f6bc5` `lsls r0, r4, #0x17`
+  - `0x2f6bc7` `cmp r0, #0x1d`
+- `N6Camera2LC16MarioAfcStateNopE` slot 1 at `0x2f6295` (THUMB)
+  - `0x2f6295` `lsls r3, r1, #0x19`
+  - `0x2f6297` `ldrb r2, [r1, #0xd]`
+  - `0x2f6299` `asrs r4, r0, #1`
+  - `0x2f629b` `lsls r5, r6, #0x12`
+  - `0x2f629d` `ldr r3, [sp, #0x118]`
+  - `0x2f629f` `lsrs r0, r3, #1`
+  - `0x2f62a1` `lsls r3, r6, #0xc`
+- `N6Camera2LC16MarioAfcStateNopE` slot 2 at `0x5ffdb1` (THUMB)
+  - `0x5ffdb1` `lsls r5, r6, #0x12`
+  - `0x5ffdb3` `movw lr, #0x6ef4`
+  - `0x5ffdb7` `movs r0, #0xfa`
+  - `0x5ffdb9` `adr r5, #0x118`
+  - `0x5ffdbb` `strh r6, [r6, #0x1e]`
+  - `0x5ffdbd` `movs r0, #0xf9`
+  - `0x5ffdbf` `asrs r6, r0, #1`
+  - `0x5ffdc1` `asrs r5, r7, #2`
+  - `0x5ffdc3` `lsls r5, r6, #0x12`
+  - `0x5ffdc5` `movw sb, #0x6df4`
+  - `0x5ffdc9` `movs r0, #0xfa`
+  - `0x5ffdcb` `adr r5, #0x118`
+- `N6Camera2LC16MarioAfcStateNopE` slot 3 at `0x5ffda5` (THUMB)
+  - `0x5ffda5` `strb r7, [r0, #1]`
+  - `0x5ffda7` `strb r7, [r0, #1]`
+  - `0x5ffda9` `lsls r7, r0, #1`
+  - `0x5ffdab` `orrs r3, r4`
+  - `0x5ffdad` `strb r0, [r4, #1]`
+  - `0x5ffdaf` `asrs r7, r0, #1`
+  - `0x5ffdb1` `lsls r5, r6, #0x12`
+  - `0x5ffdb3` `movw lr, #0x6ef4`
+  - `0x5ffdb7` `movs r0, #0xfa`
+  - `0x5ffdb9` `adr r5, #0x118`
+  - `0x5ffdbb` `strh r6, [r6, #0x1e]`
+  - `0x5ffdbd` `movs r0, #0xf9`
+- `N6Camera2LC16MarioAfcStateNopE` slot 4 at `0x5ffda7` (THUMB)
+  - `0x5ffda7` `strb r7, [r0, #1]`
+  - `0x5ffda9` `lsls r7, r0, #1`
+  - `0x5ffdab` `orrs r3, r4`
+  - `0x5ffdad` `strb r0, [r4, #1]`
+  - `0x5ffdaf` `asrs r7, r0, #1`
+  - `0x5ffdb1` `lsls r5, r6, #0x12`
+  - `0x5ffdb3` `movw lr, #0x6ef4`
+  - `0x5ffdb7` `movs r0, #0xfa`
+  - `0x5ffdb9` `adr r5, #0x118`
+  - `0x5ffdbb` `strh r6, [r6, #0x1e]`
+  - `0x5ffdbd` `movs r0, #0xf9`
+  - `0x5ffdbf` `asrs r6, r0, #1`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 1 at `0x2f6315` (THUMB)
+  - `0x2f6315` `lsls r3, r1, #0x19`
+  - `0x2f6317` `ldrb r2, [r1, #0xd]`
+  - `0x2f6319` `asrs r4, r0, #1`
+  - `0x2f631b` `lsls r5, r6, #0x12`
+  - `0x2f631d` `ldr r3, [sp, #0x118]`
+  - `0x2f631f` `lsrs r0, r3, #1`
+  - `0x2f6321` `lsls r3, r6, #0xc`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 2 at `0x5ffe0b` (THUMB)
+  - `0x5ffe0b` `lsls r5, r6, #0x12`
+  - `0x5ffe0d` `bls.w #0x5061f9`
+  - `0x5ffe11` `movs r0, #0xfa`
+  - `0x5ffe13` `adr r5, #0x118`
+  - `0x5ffe15` `ldrsb r6, [r6, r3]`
+  - `0x5ffe17` `movs r0, #0xf9`
+  - `0x5ffe19` `asrs r6, r0, #1`
+  - `0x5ffe1b` `asrs r5, r7, #2`
+  - `0x5ffe1d` `lsls r5, r6, #0x12`
+  - `0x5ffe1f` `bls.w #0x58600b`
+  - `0x5ffe23` `movs r0, #0xfa`
+  - `0x5ffe25` `adr r5, #0x118`
+- `N6Camera2LC21MarioAfcStateApproachE` slot 3 at `0x5ffff3` (THUMB)
+- `N6Camera2LC21MarioAfcStateApproachE` slot 4 at `0x2f6c71` (THUMB)
+- `N6Camera2LC17MarioAfcStateWaitE` slot 1 at `0x2f62d5` (THUMB)
+  - `0x2f62d5` `lsls r3, r1, #0x19`
+  - `0x2f62d7` `ldrb r2, [r1, #0xd]`
+  - `0x2f62d9` `asrs r4, r0, #1`
+  - `0x2f62db` `lsls r5, r6, #0x12`
+  - `0x2f62dd` `ldr r3, [sp, #0x118]`
+  - `0x2f62df` `lsrs r0, r3, #1`
+  - `0x2f62e1` `lsls r3, r6, #0xc`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 2 at `0x5ffde7` (THUMB)
+  - `0x5ffde7` `lsls r5, r6, #0x12`
+  - `0x5ffde9` `movw r3, #0x6ff4`
+  - `0x5ffded` `movs r0, #0xfa`
+  - `0x5ffdef` `adr r5, #0x118`
+  - `0x5ffdf1` `ldr r6, [r6, #0xc]`
+  - `0x5ffdf3` `movs r0, #0xf9`
+  - `0x5ffdf5` `asrs r6, r0, #1`
+  - `0x5ffdf7` `asrs r5, r7, #2`
+  - `0x5ffdf9` `lsls r5, r6, #0x12`
+  - `0x5ffdfb` `movw sl, #0x6ff4`
+  - `0x5ffdff` `movs r0, #0xfa`
+  - `0x5ffe01` `adr r5, #0x118`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 3 at `0x5ffdab` (THUMB)
+  - `0x5ffdab` `orrs r3, r4`
+  - `0x5ffdad` `strb r0, [r4, #1]`
+  - `0x5ffdaf` `asrs r7, r0, #1`
+  - `0x5ffdb1` `lsls r5, r6, #0x12`
+  - `0x5ffdb3` `movw lr, #0x6ef4`
+  - `0x5ffdb7` `movs r0, #0xfa`
+  - `0x5ffdb9` `adr r5, #0x118`
+  - `0x5ffdbb` `strh r6, [r6, #0x1e]`
+  - `0x5ffdbd` `movs r0, #0xf9`
+  - `0x5ffdbf` `asrs r6, r0, #1`
+  - `0x5ffdc1` `asrs r5, r7, #2`
+  - `0x5ffdc3` `lsls r5, r6, #0x12`
+- `N6Camera2LC17MarioAfcStateWaitE` slot 4 at `0x2f66f9` (THUMB)
+- `N6Camera2LC7PhaseAF5State14CPafStateSmileE` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State14CPafStateSmileE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State14CPafStateSmileE` slot 3 at `0x618e5f` (THUMB)
+  - `0x618e5f` `strb r0, [r4]`
+  - `0x618e61` `lsrs r7, r0, #5`
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+- `N6Camera2LC7PhaseAF5State14CPafStateSmileE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE` slot 1 at `0x35cea9` (THUMB)
+  - `0x35cea9` `asrs r0, r5, #1`
+  - `0x35ceab` `lsls r5, r6, #0x12`
+  - `0x35cead` `ldr r6, [r0, #0x34]`
+  - `0x35ceaf` `lsls r1, r6, #0xa`
+  - `0x35ceb1` `lsls r3, r4, #8`
+  - `0x35ceb3` `muls r1, r5, r1`
+  - `0x35ceb5` `lsls r0, r4, #0x19`
+  - `0x35ceb7` `ldr r2, [sp, #0x12c]`
+  - `0x35ceb9` `lsls r2, r0, #0x15`
+  - `0x35cebb` `lsls r1, r2, #0x13`
+  - `0x35cebd` `strh r3, [r4, #0x18]`
+  - `0x35cebf` `adr r2, #0x180`
+- `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE` slot 3 at `0x618e57` (THUMB)
+  - `0x618e57` `strb r0, [r4]`
+  - `0x618e59` `lsls r7, r0, #0x1d`
+  - `0x618e5b` `strb r0, [r4]`
+  - `0x618e5d` `lsrs r7, r0, #1`
+  - `0x618e5f` `strb r0, [r4]`
+  - `0x618e61` `lsrs r7, r0, #5`
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+- `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State13CPafStateNoneE` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State13CPafStateNoneE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State13CPafStateNoneE` slot 3 at `0x618e31` (THUMB)
+  - `0x618e31` `strb r0, [r4]`
+  - `0x618e33` `strb r7, [r0, #1]`
+  - `0x618e35` `lsls r7, r0, #1`
+  - `0x618e37` `strb r0, [r4]`
+  - `0x618e39` `lsls r7, r0, #9`
+  - `0x618e3b` `strb r0, [r4]`
+  - `0x618e3d` `str r0, [sp, #0x11c]`
+  - `0x618e3f` `movs r6, #0xf8`
+  - `0x618e41` `strb r0, [r0]`
+  - `0x618e43` `lsls r7, r0, #0xd`
+  - `0x618e45` `strb r0, [r4]`
+  - `0x618e47` `str r0, [sp, #0x11c]`
+- `N6Camera2LC7PhaseAF5State13CPafStateNoneE` slot 4 at `0x618e35` (THUMB)
+  - `0x618e35` `lsls r7, r0, #1`
+  - `0x618e37` `strb r0, [r4]`
+  - `0x618e39` `lsls r7, r0, #9`
+  - `0x618e3b` `strb r0, [r4]`
+  - `0x618e3d` `str r0, [sp, #0x11c]`
+  - `0x618e3f` `movs r6, #0xf8`
+  - `0x618e41` `strb r0, [r0]`
+  - `0x618e43` `lsls r7, r0, #0xd`
+  - `0x618e45` `strb r0, [r4]`
+  - `0x618e47` `str r0, [sp, #0x11c]`
+  - `0x618e49` `movs r5, #0xf8`
+  - `0x618e4b` `strb r0, [r0]`
+- `N6Camera2LC7PhaseAF5State11CPafStateS1E` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State11CPafStateS1E` slot 2 at `0x618e3f` (THUMB)
+  - `0x618e3f` `movs r6, #0xf8`
+  - `0x618e41` `strb r0, [r0]`
+  - `0x618e43` `lsls r7, r0, #0xd`
+  - `0x618e45` `strb r0, [r4]`
+  - `0x618e47` `str r0, [sp, #0x11c]`
+  - `0x618e49` `movs r5, #0xf8`
+  - `0x618e4b` `strb r0, [r0]`
+  - `0x618e4d` `lsls r7, r0, #0x11`
+  - `0x618e4f` `strb r0, [r4]`
+  - `0x618e51` `lsls r7, r0, #0x15`
+  - `0x618e53` `strb r0, [r4]`
+  - `0x618e55` `lsls r7, r0, #0x19`
+- `N6Camera2LC7PhaseAF5State11CPafStateS1E` slot 3 at `0x618e45` (THUMB)
+  - `0x618e45` `strb r0, [r4]`
+  - `0x618e47` `str r0, [sp, #0x11c]`
+  - `0x618e49` `movs r5, #0xf8`
+  - `0x618e4b` `strb r0, [r0]`
+  - `0x618e4d` `lsls r7, r0, #0x11`
+  - `0x618e4f` `strb r0, [r4]`
+  - `0x618e51` `lsls r7, r0, #0x15`
+  - `0x618e53` `strb r0, [r4]`
+  - `0x618e55` `lsls r7, r0, #0x19`
+  - `0x618e57` `strb r0, [r4]`
+  - `0x618e59` `lsls r7, r0, #0x1d`
+  - `0x618e5b` `strb r0, [r4]`
+- `N6Camera2LC7PhaseAF5State11CPafStateS1E` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0x618e3b` (THUMB)
+  - `0x618e3b` `strb r0, [r4]`
+  - `0x618e3d` `str r0, [sp, #0x11c]`
+  - `0x618e3f` `movs r6, #0xf8`
+  - `0x618e41` `strb r0, [r0]`
+  - `0x618e43` `lsls r7, r0, #0xd`
+  - `0x618e45` `strb r0, [r4]`
+  - `0x618e47` `str r0, [sp, #0x11c]`
+  - `0x618e49` `movs r5, #0xf8`
+  - `0x618e4b` `strb r0, [r0]`
+  - `0x618e4d` `lsls r7, r0, #0x11`
+  - `0x618e4f` `strb r0, [r4]`
+  - `0x618e51` `lsls r7, r0, #0x15`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfd2e` (ARM)
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb74990` (ARM)
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+  - `0xb749a8` `strmi r3, [r7], #-0xdb8`
+  - `0xb749ac` `bicsmi r0, r2, #0x3940`
+  - `0xb749b0` `strmi r5, [fp], #-0x978`
+  - `0xb749b4` `strmi r3, [r7], #-0xed8`
+  - `0xb749b8` `bicsmi r0, r2, #0xc30`
+  - `0xb749bc` `strmi r3, [r7], #-0xed8`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfe13` (THUMB)
+  - `0x7dfe13` `adds r6, #0x4e`
+  - `0x7dfe15` `str r3, [r0, #0x14]`
+  - `0x7dfe17` `str r5, [r5, #0x54]`
+  - `0x7dfe19` `str r2, [r6, #0x14]`
+  - `0x7dfe1b` `ldr r4, [pc, #0xc8]`
+  - `0x7dfe1d` `adds r7, #0x43`
+  - `0x7dfe1f` `ldr r0, [r2, #4]`
+  - `0x7dfe21` `strb r1, [r4, #0xd]`
+  - `0x7dfe23` `adcs r5, r4`
+  - `0x7dfe25` `adds r5, #0x46`
+  - `0x7dfe27` `strb r3, [r2, #0x11]`
+  - `0x7dfe29` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb749b4` (ARM)
+  - `0xb749b4` `strmi r3, [r7], #-0xed8`
+  - `0xb749b8` `bicsmi r0, r2, #0xc30`
+  - `0xb749bc` `strmi r3, [r7], #-0xed8`
+  - `0xb749c0` `bicsmi r0, r2, #232, #28`
+  - `0xb749c4` `strmi r3, [r7], #-0xdb8`
+  - `0xb749c8` `bicsmi r0, r2, #6, #30`
+  - `0xb749cc` `strmi r5, [fp], #-0x9bc`
+  - `0xb749d0` `strmi r3, [r7], #-0xed8`
+  - `0xb749d4` `bicsmi r0, r2, #0x118`
+  - `0xb749d8` `strmi r3, [r7], #-0xdb8`
+  - `0xb749dc` `bicsmi r0, r2, #0x17c`
+  - `0xb749e0` `strmi r5, [fp], #-0x9d0`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfe3f` (THUMB)
+  - `0x7dfe3f` `adds r6, #0x4e`
+  - `0x7dfe41` `str r3, [r0, #0x14]`
+  - `0x7dfe43` `str r5, [r5, #0x54]`
+  - `0x7dfe45` `str r2, [r6, #0x14]`
+  - `0x7dfe47` `ldr r4, [pc, #0xc8]`
+  - `0x7dfe49` `adds r7, #0x43`
+  - `0x7dfe4b` `ldr r0, [r2, #4]`
+  - `0x7dfe4d` `strb r1, [r4, #0xd]`
+  - `0x7dfe4f` `adcs r5, r4`
+  - `0x7dfe51` `adds r5, #0x46`
+  - `0x7dfe53` `strb r3, [r2, #0x11]`
+  - `0x7dfe55` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb74978` (ARM)
+  - `0xb74978` `strmi r3, [r7], #-0xdb8`
+  - `0xb7497c` `bicsmi r0, r2, #0x130`
+  - `0xb74980` `strmi r5, [fp], #-0x9b4`
+  - `0xb74984` `strmi r3, [r7], #-0xdb8`
+  - `0xb74988` `bicsmi r0, r2, #0x2dc0`
+  - `0xb7498c` `strmi r5, [fp], #-0x978`
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfe6a` (ARM)
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb74978` (ARM)
+  - `0xb74978` `strmi r3, [r7], #-0xdb8`
+  - `0xb7497c` `bicsmi r0, r2, #0x130`
+  - `0xb74980` `strmi r5, [fp], #-0x9b4`
+  - `0xb74984` `strmi r3, [r7], #-0xdb8`
+  - `0xb74988` `bicsmi r0, r2, #0x2dc0`
+  - `0xb7498c` `strmi r5, [fp], #-0x978`
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfde5` (THUMB)
+  - `0x7dfde5` `adds r6, #0x4e`
+  - `0x7dfde7` `str r3, [r0, #0x14]`
+  - `0x7dfde9` `str r5, [r5, #0x54]`
+  - `0x7dfdeb` `str r2, [r6, #0x14]`
+  - `0x7dfded` `ldr r4, [pc, #0xc8]`
+  - `0x7dfdef` `adds r7, #0x43`
+  - `0x7dfdf1` `ldr r0, [r2, #4]`
+  - `0x7dfdf3` `strb r1, [r4, #0xd]`
+  - `0x7dfdf5` `adcs r5, r4`
+  - `0x7dfdf7` `adds r5, #0x46`
+  - `0x7dfdf9` `strb r3, [r2, #0x11]`
+  - `0x7dfdfb` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb74978` (ARM)
+  - `0xb74978` `strmi r3, [r7], #-0xdb8`
+  - `0xb7497c` `bicsmi r0, r2, #0x130`
+  - `0xb74980` `strmi r5, [fp], #-0x9b4`
+  - `0xb74984` `strmi r3, [r7], #-0xdb8`
+  - `0xb74988` `bicsmi r0, r2, #0x2dc0`
+  - `0xb7498c` `strmi r5, [fp], #-0x978`
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0xb32ed8` (ARM)
+  - `0xb32ed8` `orrsmi r6, lr, #0x1e40000`
+  - `0xb32edc` `orrsmi r6, lr, #0x2740000`
+  - `0xb32ee0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32ee4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32ee8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32eec` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32ef0` `orrsmi r6, lr, #0xdd00000`
+  - `0xb32ef4` `orrsmi r6, lr, #0xf900000`
+  - `0xb32ef8` `orrsmi r6, lr, #0xc900000`
+  - `0xb32efc` `andeq r0, r0, r0`
+  - `0xb32f00` `andeq r0, r0, r0`
+  - `0xb32f04` `strmi r2, [ip], #-0xbbc`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 1 at `0xb32ed8` (ARM)
+  - `0xb32ed8` `orrsmi r6, lr, #0x1e40000`
+  - `0xb32edc` `orrsmi r6, lr, #0x2740000`
+  - `0xb32ee0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32ee4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32ee8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32eec` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32ef0` `orrsmi r6, lr, #0xdd00000`
+  - `0xb32ef4` `orrsmi r6, lr, #0xf900000`
+  - `0xb32ef8` `orrsmi r6, lr, #0xc900000`
+  - `0xb32efc` `andeq r0, r0, r0`
+  - `0xb32f00` `andeq r0, r0, r0`
+  - `0xb32f04` `strmi r2, [ip], #-0xbbc`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 2 at `0x7dfec3` (THUMB)
+  - `0x7dfec3` `adds r6, #0x4e`
+  - `0x7dfec5` `str r3, [r0, #0x14]`
+  - `0x7dfec7` `str r5, [r5, #0x54]`
+  - `0x7dfec9` `str r2, [r6, #0x14]`
+  - `0x7dfecb` `ldr r4, [pc, #0xc8]`
+  - `0x7dfecd` `adds r7, #0x43`
+  - `0x7dfecf` `ldr r0, [r2, #4]`
+  - `0x7dfed1` `strb r1, [r4, #0xd]`
+  - `0x7dfed3` `adcs r5, r4`
+  - `0x7dfed5` `adds r5, #0x46`
+  - `0x7dfed7` `strb r3, [r2, #0x11]`
+  - `0x7dfed9` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 3 at `0xb32ed8` (ARM)
+  - `0xb32ed8` `orrsmi r6, lr, #0x1e40000`
+  - `0xb32edc` `orrsmi r6, lr, #0x2740000`
+  - `0xb32ee0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32ee4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32ee8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32eec` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32ef0` `orrsmi r6, lr, #0xdd00000`
+  - `0xb32ef4` `orrsmi r6, lr, #0xf900000`
+  - `0xb32ef8` `orrsmi r6, lr, #0xc900000`
+  - `0xb32efc` `andeq r0, r0, r0`
+  - `0xb32f00` `andeq r0, r0, r0`
+  - `0xb32f04` `strmi r2, [ip], #-0xbbc`
+- `N6Camera2LC7PhaseAF5State15CPafStateNormalE` slot 4 at `0x7dfee8` (ARM)
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE` slot 3 at `0x618e5b` (THUMB)
+  - `0x618e5b` `strb r0, [r4]`
+  - `0x618e5d` `lsrs r7, r0, #1`
+  - `0x618e5f` `strb r0, [r4]`
+  - `0x618e61` `lsrs r7, r0, #5`
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 1 at `0x618f87` (THUMB)
+  - `0x618f87` `lsrs r5, r6, #6`
+  - `0x618f89` `strh r3, [r4, #0x18]`
+  - `0x618f8b` `lsls r0, r4, #0x11`
+  - `0x618f8d` `b #0x618a1d`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 3 at `0x618e4f` (THUMB)
+  - `0x618e4f` `strb r0, [r4]`
+  - `0x618e51` `lsls r7, r0, #0x15`
+  - `0x618e53` `strb r0, [r4]`
+  - `0x618e55` `lsls r7, r0, #0x19`
+  - `0x618e57` `strb r0, [r4]`
+  - `0x618e59` `lsls r7, r0, #0x1d`
+  - `0x618e5b` `strb r0, [r4]`
+  - `0x618e5d` `lsrs r7, r0, #1`
+  - `0x618e5f` `strb r0, [r4]`
+  - `0x618e61` `lsrs r7, r0, #5`
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 2 at `0x7dfe99` (THUMB)
+  - `0x7dfe99` `adds r6, #0x4e`
+  - `0x7dfe9b` `str r3, [r0, #0x14]`
+  - `0x7dfe9d` `str r5, [r5, #0x54]`
+  - `0x7dfe9f` `str r2, [r6, #0x14]`
+  - `0x7dfea1` `ldr r4, [pc, #0xc8]`
+  - `0x7dfea3` `adds r7, #0x43`
+  - `0x7dfea5` `ldr r0, [r2, #4]`
+  - `0x7dfea7` `strb r1, [r4, #0xd]`
+  - `0x7dfea9` `adcs r5, r4`
+  - `0x7dfeab` `adds r5, #0x46`
+  - `0x7dfead` `strb r3, [r2, #0x11]`
+  - `0x7dfeaf` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 3 at `0xb749b4` (ARM)
+  - `0xb749b4` `strmi r3, [r7], #-0xed8`
+  - `0xb749b8` `bicsmi r0, r2, #0xc30`
+  - `0xb749bc` `strmi r3, [r7], #-0xed8`
+  - `0xb749c0` `bicsmi r0, r2, #232, #28`
+  - `0xb749c4` `strmi r3, [r7], #-0xdb8`
+  - `0xb749c8` `bicsmi r0, r2, #6, #30`
+  - `0xb749cc` `strmi r5, [fp], #-0x9bc`
+  - `0xb749d0` `strmi r3, [r7], #-0xed8`
+  - `0xb749d4` `bicsmi r0, r2, #0x118`
+  - `0xb749d8` `strmi r3, [r7], #-0xdb8`
+  - `0xb749dc` `bicsmi r0, r2, #0x17c`
+  - `0xb749e0` `strmi r5, [fp], #-0x9d0`
+- `N6Camera2LC7PhaseAF5State14CPafStateEnterE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE` slot 1 at `0x618ee5` (THUMB)
+  - `0x618ee5` `lsls r5, r6, #0x12`
+- `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE` slot 3 at `0x618e53` (THUMB)
+  - `0x618e53` `strb r0, [r4]`
+  - `0x618e55` `lsls r7, r0, #0x19`
+  - `0x618e57` `strb r0, [r4]`
+  - `0x618e59` `lsls r7, r0, #0x1d`
+  - `0x618e5b` `strb r0, [r4]`
+  - `0x618e5d` `lsrs r7, r0, #1`
+  - `0x618e5f` `strb r0, [r4]`
+  - `0x618e61` `lsrs r7, r0, #5`
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+- `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE` slot 1 at `0x618f75` (THUMB)
+  - `0x618f75` `cmp r3, #0x68`
+  - `0x618f77` `lsls r1, r6, #0x12`
+  - `0x618f79` `lsls r3, r5, #4`
+  - `0x618f7b` `lsls r1, r2, #0xb`
+  - `0x618f7d` `orrs r3, r7`
+  - `0x618f7f` `lsls r0, r4, #1`
+  - `0x618f81` `strh r3, [r4, #0x18]`
+  - `0x618f83` `strb r0, [r4, #1]`
+  - `0x618f85` `asrs r7, r0, #1`
+  - `0x618f87` `lsrs r5, r6, #6`
+  - `0x618f89` `strh r3, [r4, #0x18]`
+  - `0x618f8b` `lsls r0, r4, #0x11`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE` slot 3 at `0x618e63` (THUMB)
+  - `0x618e63` `strb r0, [r4]`
+  - `0x618e65` `lsrs r7, r0, #0xd`
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+- `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE` slot 4 at `0x618e9b` (THUMB)
+  - `0x618e9b` `movs r3, #0xf8`
+  - `0x618e9d` `strb r0, [r2]`
+  - `0x618e9f` `str r0, [sp, #0x11c]`
+  - `0x618ea1` `movs r3, #0xf8`
+  - `0x618ea3` `strb r0, [r0]`
+  - `0x618ea5` `muls r7, r0, r7`
+  - `0x618ea7` `lsrs r0, r5, #0xd`
+  - `0x618ea9` `lsls r1, r7, #6`
+  - `0x618eab` `adds r3, r6, r0`
+  - `0x618ead` `str r0, [sp, #0x380]`
+  - `0x618eaf` `movs r0, #0xf8`
+  - `0x618eb1` `adr r2, #0x80`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 1 at `0x618e67` (THUMB)
+  - `0x618e67` `asrs r1, r5, #1`
+  - `0x618e69` `lsls r5, r6, #0x12`
+  - `0x618e6b` `subs r6, r0, r5`
+  - `0x618e6d` `lsls r1, r7, #0xe`
+  - `0x618e6f` `ldrh r0, [r5, r5]`
+  - `0x618e71` `ldr r0, [sp, #0x1a0]`
+  - `0x618e73` `adds r0, #0x47`
+  - `0x618e75` `str r1, [r6, #0x38]`
+  - `0x618e77` `lsls r0, r5, #0x11`
+  - `0x618e79` `lsls r3, r5, #4`
+  - `0x618e7b` `lsls r1, r2, #7`
+  - `0x618e7d` `str r3, [r7, #0x30]`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 2 at `0x618e19` (THUMB)
+  - `0x618e19` `strb r0, [r4]`
+  - `0x618e1b` `lsls r7, r0, #1`
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 3 at `0x618e1d` (THUMB)
+  - `0x618e1d` `strb r0, [r4]`
+  - `0x618e1f` `strb r7, [r0, #1]`
+  - `0x618e21` `strb r7, [r0, #1]`
+  - `0x618e23` `lsls r7, r0, #1`
+  - `0x618e25` `strb r0, [r4]`
+  - `0x618e27` `lsls r7, r0, #1`
+  - `0x618e29` `strb r0, [r4]`
+  - `0x618e2b` `lsls r7, r0, #1`
+  - `0x618e2d` `strb r0, [r4]`
+  - `0x618e2f` `lsls r7, r0, #5`
+  - `0x618e31` `strb r0, [r4]`
+  - `0x618e33` `strb r7, [r0, #1]`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 4 at `0x4a4fd9` (THUMB)
+  - `0x4a4fd9` `subs r1, r1, r5`
+  - `0x4a4fdb` `strh r2, [r4]`
+  - `0x4a4fdd` `ldrb r5, [r6, #6]`
+  - `0x4a4fdf` `lsls r4, r0, #1`
+  - `0x4a4fe1` `lsls r7, r5, #0xa`
+  - `0x4a4fe3` `asrs r0, r4, #0xc`
+  - `0x4a4fe5` `ldrsb r0, [r6, r3]`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 2 at `0x7dfd8a` (ARM)
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 3 at `0xb74978` (ARM)
+  - `0xb74978` `strmi r3, [r7], #-0xdb8`
+  - `0xb7497c` `bicsmi r0, r2, #0x130`
+  - `0xb74980` `strmi r5, [fp], #-0x9b4`
+  - `0xb74984` `strmi r3, [r7], #-0xdb8`
+  - `0xb74988` `bicsmi r0, r2, #0x2dc0`
+  - `0xb7498c` `strmi r5, [fp], #-0x978`
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 1 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 2 at `0x7dfdb7` (THUMB)
+  - `0x7dfdb7` `adds r6, #0x4e`
+  - `0x7dfdb9` `str r3, [r0, #0x14]`
+  - `0x7dfdbb` `str r5, [r5, #0x54]`
+  - `0x7dfdbd` `str r2, [r6, #0x14]`
+  - `0x7dfdbf` `ldr r4, [pc, #0xc8]`
+  - `0x7dfdc1` `adds r7, #0x43`
+  - `0x7dfdc3` `ldr r0, [r2, #4]`
+  - `0x7dfdc5` `strb r1, [r4, #0xd]`
+  - `0x7dfdc7` `adcs r5, r4`
+  - `0x7dfdc9` `adds r5, #0x46`
+  - `0x7dfdcb` `strb r3, [r2, #0x11]`
+  - `0x7dfdcd` `strb r1, [r4, #0x11]`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 3 at `0xb74978` (ARM)
+  - `0xb74978` `strmi r3, [r7], #-0xdb8`
+  - `0xb7497c` `bicsmi r0, r2, #0x130`
+  - `0xb74980` `strmi r5, [fp], #-0x9b4`
+  - `0xb74984` `strmi r3, [r7], #-0xdb8`
+  - `0xb74988` `bicsmi r0, r2, #0x2dc0`
+  - `0xb7498c` `strmi r5, [fp], #-0x978`
+  - `0xb74990` `strmi r3, [r7], #-0xdb8`
+  - `0xb74994` `bicsmi r0, r2, #0x3f0`
+  - `0xb74998` `strmi r5, [fp], #-0x978`
+  - `0xb7499c` `strmi r3, [r7], #-0xdb8`
+  - `0xb749a0` `bicsmi r0, r2, #0x6a0`
+  - `0xb749a4` `strmi r5, [fp], #-0x978`
+- `N6Camera2LC7PhaseAF5State9CPafStateE` slot 4 at `0xb32db8` (ARM)
+  - `0xb32db8` `orrsmi r5, lr, #0x290000`
+  - `0xb32dbc` `orrsmi r5, lr, #0x4d0000`
+  - `0xb32dc0` `orrsmi r6, lr, #0xd00000`
+  - `0xb32dc4` `orrsmi r6, lr, #0x1900000`
+  - `0xb32dc8` `orrsmi r6, lr, #0x1140000`
+  - `0xb32dcc` `orrsmi r6, lr, #0x8d00000`
+  - `0xb32dd0` `orrsmi r5, lr, #0xa40000`
+  - `0xb32dd4` `orrsmi r5, lr, #0x1640000`
+  - `0xb32dd8` `orrsmi r5, lr, #0x3b40000`
+  - `0xb32ddc` `andeq r0, r0, r0`
+  - `0xb32de0` `andeq r0, r0, r0`
+  - `0xb32de4` `strmi r2, [ip], #-0xb48`
