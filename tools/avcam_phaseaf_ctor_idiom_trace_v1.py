@@ -31,10 +31,6 @@ EXPECTED_BASE = 0x43541000
 
 # Stable Thumb-16 encodings from the observed MarioAfcState ctor-like pattern:
 # LDR r3,[PC,#imm]; LDR r2,[PC,#imm]; ADD r3,PC; PUSH {r4,lr}.
-PREFILTER = (("ldr_r3_pc", 0xFF00, 0x4B00),
-             ("ldr_r2_pc", 0xFF00, 0x4A00),
-             ("add_r3_pc", 0xFFFF, 0x447B),
-             ("push_r4_lr", 0xFFFF, 0xB510))
 SEQUENCE = (
     ("ldr", "r3"),
     ("ldr", "r2"),
@@ -139,21 +135,6 @@ def resolve_table_vptr(
     return result
 
 
-def prefilter_offsets(image: bytes) -> list[int]:
-    """Find only candidate instruction starts; do not sweep-disassemble the blob."""
-    hits: list[int] = []
-    for offset in range(0, max(0, len(image) - 7), 2):
-        words = struct.unpack_from("<HHHH", image, offset)
-        valid = True
-        for word, (_, mask, expected) in zip(words, PREFILTER):
-            if word & mask != expected:
-                valid = False
-                break
-        if valid:
-            hits.append(offset)
-    return hits
-
-
 def _normalise_operand(op: str) -> str:
     return re.sub(r"\s+", "", op.lower())
 
@@ -253,11 +234,13 @@ def extract_catalogue_classes(catalogue: dict[str, Any], model: str, image: dict
                 continue
             ap_offset = int(ap_text, 0)
             methods = {}
+            method_modes = {}
             for method in ref.get("method_pointer_candidates", []):
                 slot = method.get("slot_index")
                 code = method.get("code_offset_hex")
                 if slot is not None and code:
                     methods[int(slot)] = int(code, 0)
+                    method_modes[int(slot)] = bool(method.get("thumb_bit", False))
             base_offset_text = str(item.get("base_typeinfo_offset_candidate") or "").lower()
             base_object = by_typeinfo_offset.get(base_offset_text)
             base_name = base_object.get("name") if base_object else item.get("base_type_name_candidate")
@@ -284,10 +267,67 @@ def extract_catalogue_classes(catalogue: dict[str, Any], model: str, image: dict
                 "base_type_name": base_name,
                 "base_slot1_code_offset": ("0x%x" % base_slot1) if base_slot1 is not None else None,
                 "methods": {str(k): "0x%x" % v for k, v in sorted(methods.items())},
+                "method_modes": {str(k): method_modes[k] for k in sorted(method_modes)},
             })
     if not result:
         raise ValueError(model + " catalogue yielded no PhaseAF or MarioAfc vtable candidates")
     return result
+
+
+def collect_seed_entries(
+    classes: list[dict[str, Any]],
+    codeflow: dict[str, Any],
+    image_size: int,
+) -> list[dict[str, Any]]:
+    """Collect only RTTI vtable method entries and direct BL targets from seeded codeflow."""
+    seeds: dict[int, dict[str, Any]] = {}
+
+    def add(offset: int, source: dict[str, Any]) -> None:
+        if offset < 0 or offset >= image_size or offset & 1:
+            return
+        entry = seeds.setdefault(offset, {"offset": offset, "sources": []})
+        if source not in entry["sources"]:
+            entry["sources"].append(source)
+
+    for cls in classes:
+        for slot_text, code_text in cls["methods"].items():
+            slot = int(slot_text)
+            if not cls.get("method_modes", {}).get(slot_text, False):
+                continue
+            add(int(code_text, 0), {
+                "kind": "rtti_vtable_method",
+                "class": cls["name"],
+                "family": cls["family"],
+                "slot": slot,
+            })
+
+    for function in codeflow.get("functions", []):
+        if str(function.get("mode", "")).upper() != "THUMB":
+            continue
+        for call in function.get("direct_calls", []):
+            if call.get("call_kind") != "direct" or call.get("mnemonic", "").lower() != "bl":
+                continue
+            if call.get("target_in_image") is not True or not call.get("target"):
+                continue
+            try:
+                target = int(call["target"], 0)
+            except (TypeError, ValueError):
+                continue
+            add(target, {
+                "kind": "seeded_direct_bl_target",
+                "caller_seed": function.get("seed"),
+                "instruction": call.get("instruction"),
+            })
+
+    return [
+        {
+            "offset": row["offset"],
+            "offset_hex": "0x%x" % row["offset"],
+            "sources": row["sources"],
+            "source_kinds": sorted({x["kind"] for x in row["sources"]}),
+        }
+        for _, row in sorted(seeds.items())
+    ]
 
 
 def _decode_candidate(md: Any, image: bytes, offset: int, link_base: int,
