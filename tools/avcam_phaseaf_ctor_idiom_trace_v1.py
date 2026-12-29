@@ -523,8 +523,13 @@ def make_markdown(report: dict[str, Any]) -> str:
 
 
 
-def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
-            output_prefix: Path) -> dict[str, Any]:
+def analyze(
+    a7_path: Path,
+    a7ii_path: Path,
+    catalogue_path: Path,
+    codeflow_path: Path,
+    output_prefix: Path,
+) -> dict[str, Any]:
     try:
         from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs, __version__ as capstone_version
     except ImportError as exc:
@@ -532,8 +537,12 @@ def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
 
     catalogue_raw = catalogue_path.read_bytes()
     catalogue = json.loads(catalogue_raw.decode("utf-8-sig"))
+    codeflow_raw = codeflow_path.read_bytes()
+    codeflow_report = json.loads(codeflow_raw.decode("utf-8-sig"))
     images: dict[str, tuple[bytes, dict[str, Any]]] = {}
     classes_by_model: dict[str, list[dict[str, Any]]] = {}
+    codeflow_by_model: dict[str, dict[str, Any]] = {}
+
     for model, path in (("a7", a7_path), ("a7ii", a7ii_path)):
         if not path.is_file():
             raise ValueError(model + " AV-CAM image not found")
@@ -554,12 +563,18 @@ def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
         blob = path.read_bytes()
         images[model] = (blob, image)
         classes_by_model[model] = extract_catalogue_classes(catalogue, model, image)
+        codeflow = codeflow_report[model]
+        if int(codeflow["avcam_size"]) != size:
+            raise ValueError(model + " seeded code-flow size does not match the verified AV-CAM")
+        if str(codeflow["sha256"]).lower() != digest:
+            raise ValueError(model + " seeded code-flow hash does not match the verified AV-CAM")
+        codeflow_by_model[model] = codeflow
 
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
     md.detail = False
     result: dict[str, Any] = {
         "schema_version": 1,
-        "analysis": "A7/A7 II constrained PC-relative Thumb vptr-construction pattern scan",
+        "analysis": "A7/A7 II RTTI- and seeded-control-flow-only PC-relative Thumb vptr-construction trace",
         "tool": {
             "name": Path(__file__).name,
             "version": TOOL_VERSION,
@@ -570,15 +585,26 @@ def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
             "sha256": sha256_bytes(catalogue_raw),
             "linked_base": "0x%08x" % EXPECTED_BASE,
         },
+        "codeflow": {
+            "name": codeflow_path.name,
+            "sha256": sha256_bytes(codeflow_raw),
+        },
         "capstone_version": capstone_version,
-        "scope": "Read-only static analysis. AV-CAM images are verified and never modified.",
-        "a7": analyse_model(md, images["a7"][0], images["a7"][1], classes_by_model["a7"]),
-        "a7ii": analyse_model(md, images["a7ii"][0], images["a7ii"][1], classes_by_model["a7ii"]),
+        "scope": "Read-only static analysis. No whole-image raw opcode scan is performed; AV-CAM images are verified and never modified.",
+        "a7": analyse_model(
+            md, images["a7"][0], images["a7"][1], classes_by_model["a7"],
+            codeflow_by_model["a7"], "a7"
+        ),
+        "a7ii": analyse_model(
+            md, images["a7ii"][0], images["a7ii"][1], classes_by_model["a7ii"],
+            codeflow_by_model["a7ii"], "a7ii"
+        ),
         "limitations": [
-            "No complete AV-CAM executable/data map is available to this scanner.",
-            "Raw prefilter hits are decoded only in a bounded window; candidate locations are not independently proven to be executable.",
+            "Candidate seeds are limited to RTTI-derived AF/Mario state method entries and direct BL targets reached by the existing vtable-seeded code-flow trace.",
+            "No complete AV-CAM executable-section/function-boundary map is available.",
+            "Bounded Capstone decoding at a justified seed does not prove that the candidate sequence executes.",
             "A vptr match and parent-slot-1 call match do not prove caller reachability or runtime activation.",
-            "Only the specific observed MarioAfcState-style PC-relative vptr constructor idiom is searched.",
+            "Constructors outside the seed set or using another compiler idiom are not searched.",
         ],
     }
     output_prefix.parent.mkdir(parents=True, exist_ok=True)
@@ -593,6 +619,7 @@ def analyze(a7_path: Path, a7ii_path: Path, catalogue_path: Path,
     json_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     markdown_path.write_text(make_markdown(result) + "\n", encoding="utf-8")
     return result
+
 
 
 def main() -> int:
