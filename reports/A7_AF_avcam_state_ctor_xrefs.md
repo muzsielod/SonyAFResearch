@@ -1,0 +1,1832 @@
+# Sony A7 / A7 II AV-CAM PhaseAF state method and vtable-literal xrefs
+
+Read-only static inspection. Firmware images were not modified or executed.
+Vtable pointer literals and nearby PC-relative loads are candidate construction/use references, not proof of runtime execution.
+
+| Metric | A7 | A7 II |
+|---|---:|---:|
+| PhaseAF state type tables | 9 | 10 |
+| Primary vtable candidates | 9 | 10 |
+| Unique virtual method addresses | 28 | 41 |
+
+## A7
+
+- AV-CAM SHA-256: `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`
+- Linked-base candidate: `0x43541000`
+
+### Vtable address-point references
+- **N6Camera2LC14CPafStateEnterE** (None)
+  - RTTI slot `0xa0aa0c`, address point `0xa0aa10` / absolute `0x43f4ba10`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x570204, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c23c, 10=0x570314
+- **N6Camera2LC11CPafStateS1E** (None)
+  - RTTI slot `0xa0aa3c`, address point `0xa0aa40` / absolute `0x43f4ba40`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x570242, 3=0x57025e, 4=0x5701fe, 5=0x570204, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c23c, 10=0x5701d0
+- **N6Camera2LC9CPafStateE** (None)
+  - RTTI slot `0xa0aa9c`, address point `0xa0aaa0` / absolute `0x43f4baa0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x447230, 2=0x447230, 3=0x447230, 4=0x447230, 5=0x447230, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x447230, 10=0x5701d0
+- **N6Camera2LC15CPafStateNormalE** (None)
+  - RTTI slot `0xa0aafc`, address point `0xa0ab00` / absolute `0x43f4bb00`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x570204, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c23c, 10=0x5701d0
+- **N6Camera2LC14CPafStateSmileE** (None)
+  - RTTI slot `0xa0ab2c`, address point `0xa0ab30` / absolute `0x43f4bb30`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x5702fc, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c28c, 10=0x5701d0
+- **N6Camera2LC18CPafStateSelfTimerE** (None)
+  - RTTI slot `0xa0aacc`, address point `0xa0aad0` / absolute `0x43f4bad0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x570204, 6=0x570340, 7=0x57026e, 8=0x5702b2, 9=0x20c23c, 10=0x570264
+- **N6Camera2LC13CPafStateNoneE** (None)
+  - RTTI slot `0xa0a9dc`, address point `0xa0a9e0` / absolute `0x43f4b9e0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701d2, 2=0x5701d4, 3=0x5701d6, 4=0x5701da, 5=0x5701e4, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c1f8, 10=0x5701d0
+- **N6Camera2LC17CPafStateEyeStartE** (None)
+  - RTTI slot `0xa0a9ac`, address point `0xa0a9b0` / absolute `0x43f4b9b0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x5702e4, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x20c23c, 10=0x5701d0
+- **N6Camera2LC20CPafStateTrackSelectE** (None)
+  - RTTI slot `0xa0aa6c`, address point `0xa0aa70` / absolute `0x43f4ba70`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x5701f8, 2=0x5701de, 3=0x5701e0, 4=0x5701fe, 5=0x570204, 6=0x570340, 7=0x5701ca, 8=0x5701cc, 9=0x5702dc, 10=0x5702b6
+
+### Distinct method disassembly
+- `0x20c1f8` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 9
+  - `0x20c1f8` `ldrb.w r3, [r0, #0x40]`
+  - `0x20c1fc` `cbz r3, #0x20c22c`
+  - `0x20c1fe` `cbz r1, #0x20c210`
+  - `0x20c200` `movs r3, #1`
+  - `0x20c202` `strb.w r3, [r0, #0x42]`
+  - `0x20c206` `ldr r3, [pc, #0x28]`
+  - `0x20c208` `movs r2, #0`
+  - `0x20c20a` `add r3, pc`
+  - `0x20c20c` `str r2, [r3]`
+  - `0x20c20e` `bx lr`
+  - `0x20c210` `ldr r3, [pc, #0x20]`
+  - `0x20c212` `movw r2, #0xbb8`
+  - `0x20c216` `add r3, pc`
+  - `0x20c218` `ldr r3, [r3]`
+  - `0x20c21a` `cmp.w r2, r3, lsl #4`
+  - `0x20c21e` `ldr r2, [pc, #0x18]`
+  - `0x20c220` `it lo`
+  - `0x20c222` `strblo.w r1, [r0, #0x42]`
+  - `0x20c226` `adds r3, #1`
+  - `0x20c228` `add r2, pc`
+  - `0x20c22a` `str r3, [r2]`
+  - `0x20c22c` `bx lr`
+  - `0x20c22e` `nop `
+  - `0x20c230` `ldr r6, [sp, #0x1c8]`
+- `0x20c23c` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 9, N6Camera2LC14CPafStateEnterE slot 9, N6Camera2LC15CPafStateNormalE slot 9, N6Camera2LC17CPafStateEyeStartE slot 9, N6Camera2LC18CPafStateSelfTimerE slot 9
+  - `0x20c23c` `ldrb.w r3, [r0, #0x40]`
+  - `0x20c240` `cbnz r3, #0x20c24e`
+  - `0x20c242` `ldrb.w r3, [r0, #0x42]`
+  - `0x20c246` `orrs r1, r3`
+  - `0x20c248` `strb.w r1, [r0, #0x42]`
+  - `0x20c24c` `bx lr`
+  - `0x20c24e` `cbz r1, #0x20c260`
+  - `0x20c250` `movs r3, #1`
+  - `0x20c252` `strb.w r3, [r0, #0x42]`
+  - `0x20c256` `ldr r3, [pc, #0x28]`
+  - `0x20c258` `movs r2, #0`
+  - `0x20c25a` `add r3, pc`
+  - `0x20c25c` `str r2, [r3]`
+  - `0x20c25e` `bx lr`
+  - `0x20c260` `ldr r3, [pc, #0x20]`
+  - `0x20c262` `movw r2, #0xbb8`
+  - `0x20c266` `add r3, pc`
+  - `0x20c268` `ldr r3, [r3]`
+  - `0x20c26a` `cmp.w r2, r3, lsl #4`
+  - `0x20c26e` `ldr r2, [pc, #0x18]`
+  - `0x20c270` `it lo`
+  - `0x20c272` `strblo.w r1, [r0, #0x42]`
+  - `0x20c276` `adds r3, #1`
+  - `0x20c278` `add r2, pc`
+- `0x20c28c` (THUMB) — used by: N6Camera2LC14CPafStateSmileE slot 9
+  - `0x20c28c` `cbz r1, #0x20c29e`
+  - `0x20c28e` `movs r3, #1`
+  - `0x20c290` `strb.w r3, [r0, #0x42]`
+  - `0x20c294` `ldr r3, [pc, #0x24]`
+  - `0x20c296` `movs r2, #0`
+  - `0x20c298` `add r3, pc`
+  - `0x20c29a` `str r2, [r3]`
+  - `0x20c29c` `bx lr`
+  - `0x20c29e` `ldr r3, [pc, #0x20]`
+  - `0x20c2a0` `movw r2, #0xbb8`
+  - `0x20c2a4` `add r3, pc`
+  - `0x20c2a6` `ldr r3, [r3]`
+  - `0x20c2a8` `cmp.w r2, r3, lsl #4`
+  - `0x20c2ac` `ldr r2, [pc, #0x14]`
+  - `0x20c2ae` `it lo`
+  - `0x20c2b0` `strblo.w r1, [r0, #0x42]`
+  - `0x20c2b4` `adds r3, #1`
+  - `0x20c2b6` `add r2, pc`
+  - `0x20c2b8` `str r3, [r2]`
+  - `0x20c2ba` `bx lr`
+  - `0x20c2bc` `ldr r5, [sp, #0x3a0]`
+  - `0x20c2be` `lsls r5, r5, #1`
+  - `0x20c2c0` `ldr r5, [sp, #0x370]`
+  - `0x20c2c2` `lsls r5, r5, #1`
+- `0x447230` (THUMB) — used by: N6Camera2LC9CPafStateE slot 1, N6Camera2LC9CPafStateE slot 2, N6Camera2LC9CPafStateE slot 3, N6Camera2LC9CPafStateE slot 4, N6Camera2LC9CPafStateE slot 5, N6Camera2LC9CPafStateE slot 9
+  - `0x447230` `ldr r1, [pc, #0x10]`
+  - `0x447232` `movs r2, #0x1b`
+  - `0x447234` `push {r7, lr}`
+  - `0x447236` `add r1, pc`
+  - `0x447238` `add r7, sp, #0`
+  - `0x44723a` `movs r0, #2`
+  - `0x44723c` `blx #0x45a150`
+  - `0x447240` `bl #0x44693c`
+  - `0x447244` `strh r2, [r4, #0x18]`
+  - `0x447246` `movs r1, r4`
+  - `0x447248` `push {r7, lr}`
+  - `0x44724a` `add r7, sp, #0`
+  - `0x44724c` `bl #0x446280`
+  - `0x447250` `pop {r7, pc}`
+  - `0x447252` `cmp.w r1, #-1`
+  - `0x447256` `beq #0x44725c`
+  - `0x447258` `bl #0x5ef4d8`
+  - `0x44725c` `bl #0x446b08`
+  - `0x447260` `push {r3, r4, r7, lr}`
+  - `0x447262` `adds r3, #2`
+  - `0x447264` `ldr r4, [r0, #0xc]`
+  - `0x447266` `add r7, sp, #0`
+  - `0x447268` `ldr r1, [r1, #0xc]`
+  - `0x44726a` `mov r0, r4`
+- `0x5701ca` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 7, N6Camera2LC13CPafStateNoneE slot 7, N6Camera2LC14CPafStateEnterE slot 7, N6Camera2LC14CPafStateSmileE slot 7, N6Camera2LC15CPafStateNormalE slot 7, N6Camera2LC17CPafStateEyeStartE slot 7, N6Camera2LC20CPafStateTrackSelectE slot 7, N6Camera2LC9CPafStateE slot 7
+  - `0x5701ca` `bx lr`
+  - `0x5701cc` `movs r0, #0`
+  - `0x5701ce` `bx lr`
+  - `0x5701d0` `bx lr`
+  - `0x5701d2` `bx lr`
+  - `0x5701d4` `bx lr`
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+- `0x5701cc` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 8, N6Camera2LC13CPafStateNoneE slot 8, N6Camera2LC14CPafStateEnterE slot 8, N6Camera2LC14CPafStateSmileE slot 8, N6Camera2LC15CPafStateNormalE slot 8, N6Camera2LC17CPafStateEyeStartE slot 8, N6Camera2LC20CPafStateTrackSelectE slot 8, N6Camera2LC9CPafStateE slot 8
+  - `0x5701cc` `movs r0, #0`
+  - `0x5701ce` `bx lr`
+  - `0x5701d0` `bx lr`
+  - `0x5701d2` `bx lr`
+  - `0x5701d4` `bx lr`
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+- `0x5701d0` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 10, N6Camera2LC13CPafStateNoneE slot 10, N6Camera2LC14CPafStateSmileE slot 10, N6Camera2LC15CPafStateNormalE slot 10, N6Camera2LC17CPafStateEyeStartE slot 10, N6Camera2LC9CPafStateE slot 10
+  - `0x5701d0` `bx lr`
+  - `0x5701d2` `bx lr`
+  - `0x5701d4` `bx lr`
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+- `0x5701d2` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 1
+  - `0x5701d2` `bx lr`
+  - `0x5701d4` `bx lr`
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+- `0x5701d4` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 2
+  - `0x5701d4` `bx lr`
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+- `0x5701d6` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 3
+  - `0x5701d6` `movs r0, #0`
+  - `0x5701d8` `bx lr`
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+- `0x5701da` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 4
+  - `0x5701da` `movs r0, #0`
+  - `0x5701dc` `bx lr`
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+- `0x5701de` (THUMB) — used by: N6Camera2LC14CPafStateEnterE slot 2, N6Camera2LC14CPafStateSmileE slot 2, N6Camera2LC15CPafStateNormalE slot 2, N6Camera2LC17CPafStateEyeStartE slot 2, N6Camera2LC18CPafStateSelfTimerE slot 2, N6Camera2LC20CPafStateTrackSelectE slot 2
+  - `0x5701de` `bx lr`
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+- `0x5701e0` (THUMB) — used by: N6Camera2LC14CPafStateEnterE slot 3, N6Camera2LC14CPafStateSmileE slot 3, N6Camera2LC15CPafStateNormalE slot 3, N6Camera2LC17CPafStateEyeStartE slot 3, N6Camera2LC18CPafStateSelfTimerE slot 3, N6Camera2LC20CPafStateTrackSelectE slot 3
+  - `0x5701e0` `movs r0, #0`
+  - `0x5701e2` `bx lr`
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+  - `0x570216` `bhi #0x570238`
+- `0x5701e4` (THUMB) — used by: N6Camera2LC13CPafStateNoneE slot 5
+  - `0x5701e4` `ldr r3, [r0, #4]`
+  - `0x5701e6` `cbnz r3, #0x5701ec`
+  - `0x5701e8` `adds r3, #1`
+  - `0x5701ea` `b #0x5701f4`
+  - `0x5701ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5701f0` `cbz r3, #0x5701f4`
+  - `0x5701f2` `movs r3, #9`
+  - `0x5701f4` `str r3, [r0, #0x34]`
+  - `0x5701f6` `bx lr`
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+  - `0x570216` `bhi #0x570238`
+  - `0x570218` `tbb [pc, r3]`
+  - `0x57021c` `lsls r0, r2, #0x10`
+- `0x5701f8` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 1, N6Camera2LC14CPafStateEnterE slot 1, N6Camera2LC14CPafStateSmileE slot 1, N6Camera2LC15CPafStateNormalE slot 1, N6Camera2LC17CPafStateEyeStartE slot 1, N6Camera2LC18CPafStateSelfTimerE slot 1, N6Camera2LC20CPafStateTrackSelectE slot 1
+  - `0x5701f8` `strb.w r1, [r0, #0x43]`
+  - `0x5701fc` `bx lr`
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+  - `0x570216` `bhi #0x570238`
+  - `0x570218` `tbb [pc, r3]`
+  - `0x57021c` `lsls r0, r2, #0x10`
+  - `0x57021e` `lsrs r2, r1, #0x20`
+  - `0x570220` `lsls r6, r1, #0x18`
+  - `0x570222` `movs r4, r1`
+  - `0x570224` `movs r3, #2`
+  - `0x570226` `b #0x57023e`
+  - `0x570228` `movs r3, #5`
+  - `0x57022a` `b #0x57023e`
+  - `0x57022c` `movs r3, #4`
+  - `0x57022e` `b #0x57023e`
+- `0x5701fe` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 4, N6Camera2LC14CPafStateEnterE slot 4, N6Camera2LC14CPafStateSmileE slot 4, N6Camera2LC15CPafStateNormalE slot 4, N6Camera2LC17CPafStateEyeStartE slot 4, N6Camera2LC18CPafStateSelfTimerE slot 4, N6Camera2LC20CPafStateTrackSelectE slot 4
+  - `0x5701fe` `ldrb.w r0, [r0, #0x43]`
+  - `0x570202` `bx lr`
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+  - `0x570216` `bhi #0x570238`
+  - `0x570218` `tbb [pc, r3]`
+  - `0x57021c` `lsls r0, r2, #0x10`
+  - `0x57021e` `lsrs r2, r1, #0x20`
+  - `0x570220` `lsls r6, r1, #0x18`
+  - `0x570222` `movs r4, r1`
+  - `0x570224` `movs r3, #2`
+  - `0x570226` `b #0x57023e`
+  - `0x570228` `movs r3, #5`
+  - `0x57022a` `b #0x57023e`
+  - `0x57022c` `movs r3, #4`
+  - `0x57022e` `b #0x57023e`
+  - `0x570230` `movs r3, #3`
+  - `0x570232` `b #0x57023e`
+- `0x570204` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 5, N6Camera2LC14CPafStateEnterE slot 5, N6Camera2LC15CPafStateNormalE slot 5, N6Camera2LC18CPafStateSelfTimerE slot 5, N6Camera2LC20CPafStateTrackSelectE slot 5
+  - `0x570204` `ldr r3, [r0, #4]`
+  - `0x570206` `cbnz r3, #0x57020c`
+  - `0x570208` `adds r3, #1`
+  - `0x57020a` `b #0x57023e`
+  - `0x57020c` `ldrb.w r2, [r0, #0x40]`
+  - `0x570210` `cbnz r2, #0x57023c`
+  - `0x570212` `subs r3, #1`
+  - `0x570214` `cmp r3, #6`
+  - `0x570216` `bhi #0x570238`
+  - `0x570218` `tbb [pc, r3]`
+  - `0x57021c` `lsls r0, r2, #0x10`
+  - `0x57021e` `lsrs r2, r1, #0x20`
+  - `0x570220` `lsls r6, r1, #0x18`
+  - `0x570222` `movs r4, r1`
+  - `0x570224` `movs r3, #2`
+  - `0x570226` `b #0x57023e`
+  - `0x570228` `movs r3, #5`
+  - `0x57022a` `b #0x57023e`
+  - `0x57022c` `movs r3, #4`
+  - `0x57022e` `b #0x57023e`
+  - `0x570230` `movs r3, #3`
+  - `0x570232` `b #0x57023e`
+  - `0x570234` `movs r3, #0xa`
+  - `0x570236` `b #0x57023e`
+- `0x570242` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 2
+  - `0x570242` `cmp r1, #2`
+  - `0x570244` `bne #0x57025c`
+  - `0x570246` `ldr r3, [r0, #4]`
+  - `0x570248` `cmp r3, #3`
+  - `0x57024a` `beq #0x570250`
+  - `0x57024c` `cmp r3, #7`
+  - `0x57024e` `bne #0x57025c`
+  - `0x570250` `ldr r3, [r0, #0x3c]`
+  - `0x570252` `cmp r3, #4`
+  - `0x570254` `bne #0x57025c`
+  - `0x570256` `subs r3, #3`
+  - `0x570258` `strb.w r3, [r0, #0x44]`
+  - `0x57025c` `bx lr`
+  - `0x57025e` `ldrb.w r0, [r0, #0x44]`
+  - `0x570262` `bx lr`
+  - `0x570264` `ldr r3, [r0, #4]`
+  - `0x570266` `cbz r3, #0x57026c`
+  - `0x570268` `movs r3, #2`
+  - `0x57026a` `str r3, [r0, #4]`
+  - `0x57026c` `bx lr`
+  - `0x57026e` `push {r4, r5, r6, lr}`
+  - `0x570270` `ldr r6, [r0, #0x44]`
+  - `0x570272` `ldr r4, [sp, #0x10]`
+  - `0x570274` `cmp r6, #1`
+- `0x57025e` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 3
+  - `0x57025e` `ldrb.w r0, [r0, #0x44]`
+  - `0x570262` `bx lr`
+  - `0x570264` `ldr r3, [r0, #4]`
+  - `0x570266` `cbz r3, #0x57026c`
+  - `0x570268` `movs r3, #2`
+  - `0x57026a` `str r3, [r0, #4]`
+  - `0x57026c` `bx lr`
+  - `0x57026e` `push {r4, r5, r6, lr}`
+  - `0x570270` `ldr r6, [r0, #0x44]`
+  - `0x570272` `ldr r4, [sp, #0x10]`
+  - `0x570274` `cmp r6, #1`
+  - `0x570276` `ldrb.w r5, [sp, #0x14]`
+  - `0x57027a` `beq #0x5702b0`
+  - `0x57027c` `ldr r6, [r0, #4]`
+  - `0x57027e` `cbz r6, #0x570296`
+  - `0x570280` `cmp r1, #1`
+  - `0x570282` `beq #0x570296`
+  - `0x570284` `cmp r2, #1`
+  - `0x570286` `beq #0x570296`
+  - `0x570288` `cbnz r3, #0x570296`
+  - `0x57028a` `ldr r3, [r0, #0x3c]`
+  - `0x57028c` `cbz r4, #0x57029a`
+  - `0x57028e` `cmp r3, #1`
+  - `0x570290` `beq #0x570296`
+- `0x570264` (THUMB) — used by: N6Camera2LC18CPafStateSelfTimerE slot 10
+  - `0x570264` `ldr r3, [r0, #4]`
+  - `0x570266` `cbz r3, #0x57026c`
+  - `0x570268` `movs r3, #2`
+  - `0x57026a` `str r3, [r0, #4]`
+  - `0x57026c` `bx lr`
+  - `0x57026e` `push {r4, r5, r6, lr}`
+  - `0x570270` `ldr r6, [r0, #0x44]`
+  - `0x570272` `ldr r4, [sp, #0x10]`
+  - `0x570274` `cmp r6, #1`
+  - `0x570276` `ldrb.w r5, [sp, #0x14]`
+  - `0x57027a` `beq #0x5702b0`
+  - `0x57027c` `ldr r6, [r0, #4]`
+  - `0x57027e` `cbz r6, #0x570296`
+  - `0x570280` `cmp r1, #1`
+  - `0x570282` `beq #0x570296`
+  - `0x570284` `cmp r2, #1`
+  - `0x570286` `beq #0x570296`
+  - `0x570288` `cbnz r3, #0x570296`
+  - `0x57028a` `ldr r3, [r0, #0x3c]`
+  - `0x57028c` `cbz r4, #0x57029a`
+  - `0x57028e` `cmp r3, #1`
+  - `0x570290` `beq #0x570296`
+  - `0x570292` `cmp r3, #4`
+  - `0x570294` `bne #0x5702a8`
+- `0x57026e` (THUMB) — used by: N6Camera2LC18CPafStateSelfTimerE slot 7
+  - `0x57026e` `push {r4, r5, r6, lr}`
+  - `0x570270` `ldr r6, [r0, #0x44]`
+  - `0x570272` `ldr r4, [sp, #0x10]`
+  - `0x570274` `cmp r6, #1`
+  - `0x570276` `ldrb.w r5, [sp, #0x14]`
+  - `0x57027a` `beq #0x5702b0`
+  - `0x57027c` `ldr r6, [r0, #4]`
+  - `0x57027e` `cbz r6, #0x570296`
+  - `0x570280` `cmp r1, #1`
+  - `0x570282` `beq #0x570296`
+  - `0x570284` `cmp r2, #1`
+  - `0x570286` `beq #0x570296`
+  - `0x570288` `cbnz r3, #0x570296`
+  - `0x57028a` `ldr r3, [r0, #0x3c]`
+  - `0x57028c` `cbz r4, #0x57029a`
+  - `0x57028e` `cmp r3, #1`
+  - `0x570290` `beq #0x570296`
+  - `0x570292` `cmp r3, #4`
+  - `0x570294` `bne #0x5702a8`
+  - `0x570296` `movs r3, #1`
+  - `0x570298` `b #0x5702aa`
+  - `0x57029a` `cmp r3, #1`
+  - `0x57029c` `beq #0x5702aa`
+  - `0x57029e` `cmp r3, #2`
+- `0x5702b2` (THUMB) — used by: N6Camera2LC18CPafStateSelfTimerE slot 8
+  - `0x5702b2` `ldr r0, [r0, #0x44]`
+  - `0x5702b4` `bx lr`
+  - `0x5702b6` `ldr r3, [r0, #4]`
+  - `0x5702b8` `cbz r3, #0x5702da`
+  - `0x5702ba` `movs r3, #2`
+  - `0x5702bc` `str r3, [r0, #4]`
+  - `0x5702be` `ldrh r3, [r0, #0x16]`
+  - `0x5702c0` `cmp.w r3, #0x140`
+  - `0x5702c4` `bne #0x5702d6`
+  - `0x5702c6` `ldrh r3, [r0, #0x18]`
+  - `0x5702c8` `cmp r3, #0xf0`
+  - `0x5702ca` `bne #0x5702d6`
+  - `0x5702cc` `subs r3, #0xec`
+  - `0x5702ce` `str r3, [r0, #8]`
+  - `0x5702d0` `movs r3, #1`
+  - `0x5702d2` `strh r3, [r0, #0xc]`
+  - `0x5702d4` `bx lr`
+  - `0x5702d6` `movs r3, #0`
+  - `0x5702d8` `str r3, [r0, #8]`
+  - `0x5702da` `bx lr`
+  - `0x5702dc` `movs r3, #0`
+  - `0x5702de` `strb.w r3, [r0, #0x42]`
+  - `0x5702e2` `bx lr`
+  - `0x5702e4` `ldr r3, [r0, #4]`
+- `0x5702b6` (THUMB) — used by: N6Camera2LC20CPafStateTrackSelectE slot 10
+  - `0x5702b6` `ldr r3, [r0, #4]`
+  - `0x5702b8` `cbz r3, #0x5702da`
+  - `0x5702ba` `movs r3, #2`
+  - `0x5702bc` `str r3, [r0, #4]`
+  - `0x5702be` `ldrh r3, [r0, #0x16]`
+  - `0x5702c0` `cmp.w r3, #0x140`
+  - `0x5702c4` `bne #0x5702d6`
+  - `0x5702c6` `ldrh r3, [r0, #0x18]`
+  - `0x5702c8` `cmp r3, #0xf0`
+  - `0x5702ca` `bne #0x5702d6`
+  - `0x5702cc` `subs r3, #0xec`
+  - `0x5702ce` `str r3, [r0, #8]`
+  - `0x5702d0` `movs r3, #1`
+  - `0x5702d2` `strh r3, [r0, #0xc]`
+  - `0x5702d4` `bx lr`
+  - `0x5702d6` `movs r3, #0`
+  - `0x5702d8` `str r3, [r0, #8]`
+  - `0x5702da` `bx lr`
+  - `0x5702dc` `movs r3, #0`
+  - `0x5702de` `strb.w r3, [r0, #0x42]`
+  - `0x5702e2` `bx lr`
+  - `0x5702e4` `ldr r3, [r0, #4]`
+  - `0x5702e6` `cbnz r3, #0x5702ec`
+  - `0x5702e8` `adds r3, #1`
+- `0x5702dc` (THUMB) — used by: N6Camera2LC20CPafStateTrackSelectE slot 9
+  - `0x5702dc` `movs r3, #0`
+  - `0x5702de` `strb.w r3, [r0, #0x42]`
+  - `0x5702e2` `bx lr`
+  - `0x5702e4` `ldr r3, [r0, #4]`
+  - `0x5702e6` `cbnz r3, #0x5702ec`
+  - `0x5702e8` `adds r3, #1`
+  - `0x5702ea` `b #0x5702f8`
+  - `0x5702ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5702f0` `cbnz r3, #0x5702f6`
+  - `0x5702f2` `adds r3, #7`
+  - `0x5702f4` `b #0x5702f8`
+  - `0x5702f6` `movs r3, #9`
+  - `0x5702f8` `str r3, [r0, #0x34]`
+  - `0x5702fa` `bx lr`
+  - `0x5702fc` `ldr r3, [r0, #4]`
+  - `0x5702fe` `cbnz r3, #0x570304`
+  - `0x570300` `adds r3, #1`
+  - `0x570302` `b #0x570310`
+  - `0x570304` `ldrb.w r3, [r0, #0x40]`
+  - `0x570308` `cbnz r3, #0x57030e`
+  - `0x57030a` `adds r3, #8`
+  - `0x57030c` `b #0x570310`
+  - `0x57030e` `movs r3, #9`
+  - `0x570310` `str r3, [r0, #0x34]`
+- `0x5702e4` (THUMB) — used by: N6Camera2LC17CPafStateEyeStartE slot 5
+  - `0x5702e4` `ldr r3, [r0, #4]`
+  - `0x5702e6` `cbnz r3, #0x5702ec`
+  - `0x5702e8` `adds r3, #1`
+  - `0x5702ea` `b #0x5702f8`
+  - `0x5702ec` `ldrb.w r3, [r0, #0x40]`
+  - `0x5702f0` `cbnz r3, #0x5702f6`
+  - `0x5702f2` `adds r3, #7`
+  - `0x5702f4` `b #0x5702f8`
+  - `0x5702f6` `movs r3, #9`
+  - `0x5702f8` `str r3, [r0, #0x34]`
+  - `0x5702fa` `bx lr`
+  - `0x5702fc` `ldr r3, [r0, #4]`
+  - `0x5702fe` `cbnz r3, #0x570304`
+  - `0x570300` `adds r3, #1`
+  - `0x570302` `b #0x570310`
+  - `0x570304` `ldrb.w r3, [r0, #0x40]`
+  - `0x570308` `cbnz r3, #0x57030e`
+  - `0x57030a` `adds r3, #8`
+  - `0x57030c` `b #0x570310`
+  - `0x57030e` `movs r3, #9`
+  - `0x570310` `str r3, [r0, #0x34]`
+  - `0x570312` `bx lr`
+  - `0x570314` `push {r3, r4, r5, lr}`
+  - `0x570316` `mov r4, r0`
+- `0x5702fc` (THUMB) — used by: N6Camera2LC14CPafStateSmileE slot 5
+  - `0x5702fc` `ldr r3, [r0, #4]`
+  - `0x5702fe` `cbnz r3, #0x570304`
+  - `0x570300` `adds r3, #1`
+  - `0x570302` `b #0x570310`
+  - `0x570304` `ldrb.w r3, [r0, #0x40]`
+  - `0x570308` `cbnz r3, #0x57030e`
+  - `0x57030a` `adds r3, #8`
+  - `0x57030c` `b #0x570310`
+  - `0x57030e` `movs r3, #9`
+  - `0x570310` `str r3, [r0, #0x34]`
+  - `0x570312` `bx lr`
+  - `0x570314` `push {r3, r4, r5, lr}`
+  - `0x570316` `mov r4, r0`
+  - `0x570318` `mov r5, r1`
+  - `0x57031a` `movs r3, #9`
+  - `0x57031c` `adds r1, r4, #4`
+  - `0x57031e` `str r3, [r0, #8]`
+  - `0x570320` `movs r3, #1`
+  - `0x570322` `strh r3, [r0, #0xc]`
+  - `0x570324` `add.w r0, r0, #0x1c`
+  - `0x570328` `bl #0x56ee78`
+  - `0x57032c` `ldrb r3, [r5, #0x18]`
+  - `0x57032e` `cbz r3, #0x57033e`
+  - `0x570330` `ldr r3, [r4, #4]`
+- `0x570314` (THUMB) — used by: N6Camera2LC14CPafStateEnterE slot 10
+  - `0x570314` `push {r3, r4, r5, lr}`
+  - `0x570316` `mov r4, r0`
+  - `0x570318` `mov r5, r1`
+  - `0x57031a` `movs r3, #9`
+  - `0x57031c` `adds r1, r4, #4`
+  - `0x57031e` `str r3, [r0, #8]`
+  - `0x570320` `movs r3, #1`
+  - `0x570322` `strh r3, [r0, #0xc]`
+  - `0x570324` `add.w r0, r0, #0x1c`
+  - `0x570328` `bl #0x56ee78`
+  - `0x57032c` `ldrb r3, [r5, #0x18]`
+  - `0x57032e` `cbz r3, #0x57033e`
+  - `0x570330` `ldr r3, [r4, #4]`
+  - `0x570332` `cmp r3, #4`
+  - `0x570334` `bne #0x57033a`
+  - `0x570336` `subs r3, #1`
+  - `0x570338` `str r3, [r4, #4]`
+  - `0x57033a` `movs r3, #0`
+  - `0x57033c` `str r3, [r4, #8]`
+  - `0x57033e` `pop {r3, r4, r5, pc}`
+  - `0x570340` `push {r3, r4, r5, lr}`
+  - `0x570342` `mov r5, r1`
+  - `0x570344` `mov r4, r0`
+  - `0x570346` `adds r0, #4`
+- `0x570340` (THUMB) — used by: N6Camera2LC11CPafStateS1E slot 6, N6Camera2LC13CPafStateNoneE slot 6, N6Camera2LC14CPafStateEnterE slot 6, N6Camera2LC14CPafStateSmileE slot 6, N6Camera2LC15CPafStateNormalE slot 6, N6Camera2LC17CPafStateEyeStartE slot 6, N6Camera2LC18CPafStateSelfTimerE slot 6, N6Camera2LC20CPafStateTrackSelectE slot 6, N6Camera2LC9CPafStateE slot 6
+  - `0x570340` `push {r3, r4, r5, lr}`
+  - `0x570342` `mov r5, r1`
+  - `0x570344` `mov r4, r0`
+  - `0x570346` `adds r0, #4`
+  - `0x570348` `bl #0x56ee78`
+  - `0x57034c` `add.w r0, r4, #0x1c`
+  - `0x570350` `mov r1, r5`
+  - `0x570352` `bl #0x56ee78`
+  - `0x570356` `ldrb r3, [r5, #0x1a]`
+  - `0x570358` `cbz r3, #0x570372`
+  - `0x57035a` `ldr r3, [r5, #0x1c]`
+  - `0x57035c` `cmp r3, #1`
+  - `0x57035e` `bne #0x570370`
+  - `0x570360` `ldrh r2, [r5, #0x20]`
+  - `0x570362` `sub.w r2, r2, #0x24c`
+  - `0x570366` `uxth r2, r2`
+  - `0x570368` `cmp r2, #1`
+  - `0x57036a` `it hi`
+  - `0x57036c` `movhi r3, #0`
+  - `0x57036e` `b #0x570372`
+  - `0x570370` `movs r3, #1`
+  - `0x570372` `strb.w r3, [r4, #0x40]`
+  - `0x570376` `mov r0, r4`
+  - `0x570378` `ldr r3, [r4]`
+
+## A7 II
+
+- AV-CAM SHA-256: `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`
+- Linked-base candidate: `0x43541000`
+
+### Vtable address-point references
+- **N6Camera2LC7PhaseAF5State14CPafStateSmileE** (None)
+  - RTTI slot `0xb2ff8c`, address point `0xb2ff90` / absolute `0x44070f90`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e18, 3=0x618e5e, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618f5c, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35ce68
+- **N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE** (None)
+  - RTTI slot `0xb2fdcc`, address point `0xb2fdd0` / absolute `0x44070dd0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x35cea8, 2=0x618e18, 3=0x618e56, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x618f3c
+- **N6Camera2LC7PhaseAF5State13CPafStateNoneE** (None)
+  - RTTI slot `0xb2fecc`, address point `0xb2fed0` / absolute `0x44070ed0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e18, 3=0x618e30, 4=0x618e34, 5=0x618e20, 6=0x618e36, 7=0x618e86, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35cdcc
+- **N6Camera2LC7PhaseAF5State11CPafStateS1E** (None)
+  - RTTI slot `0xb2fe0c`, address point `0xb2fe10` / absolute `0x44070e10`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e3e, 3=0x618e44, 4=0x618e9a, 5=0x35ced4, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e48, 12=0x618f96, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State15CPafStateNormalE** (None)
+  - RTTI slot `0xb2ffcc`, address point `0xb2ffd0` / absolute `0x44070fd0`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e18, 3=0x618e3a, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State17CPafStateEyeStartE** (None)
+  - RTTI slot `0xb2fe4c`, address point `0xb2fe50` / absolute `0x44070e50`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e18, 3=0x618e5a, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618f44, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State14CPafStateEnterE** (None)
+  - RTTI slot `0xb2ff0c`, address point `0xb2ff10` / absolute `0x44070f10`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618f86, 2=0x618e18, 3=0x618e4e, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE** (None)
+  - RTTI slot `0xb3000c`, address point `0xb30010` / absolute `0x44071010`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618ee4, 2=0x618e18, 3=0x618e52, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618ef6, 10=0x618f38, 11=0x618e28, 12=0x618e2c, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE** (None)
+  - RTTI slot `0xb2fe8c`, address point `0xb2fe90` / absolute `0x44070e90`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618f74, 2=0x618e18, 3=0x618e62, 4=0x618e9a, 5=0x618e20, 6=0x618ea0, 7=0x618ea6, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x35ce10
+- **N6Camera2LC7PhaseAF5State9CPafStateE** (None)
+  - RTTI slot `0xb2ff4c`, address point `0xb2ff50` / absolute `0x44070f50`, offset-to-top `0`
+    - No aligned absolute address-point literal found in the image.
+    - Virtual methods: 1=0x618e66, 2=0x618e18, 3=0x618e1c, 4=0x4a4fd8, 5=0x618e20, 6=0x4a4fd8, 7=0x4a4fd8, 8=0x618fc8, 9=0x618e22, 10=0x618e24, 11=0x618e28, 12=0x618e2c, 13=0x4a4fd8
+
+### Distinct method disassembly
+- `0x35cdcc` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 13
+  - `0x35cdcc` `ldrb.w r3, [r0, #0x20]`
+  - `0x35cdd0` `cbz r3, #0x35ce02`
+  - `0x35cdd2` `cmp r1, #1`
+  - `0x35cdd4` `bne #0x35cde4`
+  - `0x35cdd6` `ldr r3, [pc, #0x2c]`
+  - `0x35cdd8` `movs r2, #0`
+  - `0x35cdda` `strb.w r1, [r0, #0x22]`
+  - `0x35cdde` `add r3, pc`
+  - `0x35cde0` `str r2, [r3]`
+  - `0x35cde2` `bx lr`
+  - `0x35cde4` `ldr r3, [pc, #0x20]`
+  - `0x35cde6` `movw r2, #0xbb8`
+  - `0x35cdea` `add r3, pc`
+  - `0x35cdec` `ldr r3, [r3]`
+  - `0x35cdee` `cmp.w r2, r3, lsl #4`
+  - `0x35cdf2` `bhs #0x35cdfa`
+  - `0x35cdf4` `movs r2, #0`
+  - `0x35cdf6` `strb.w r2, [r0, #0x22]`
+  - `0x35cdfa` `ldr r2, [pc, #0x10]`
+  - `0x35cdfc` `adds r3, #1`
+  - `0x35cdfe` `add r2, pc`
+  - `0x35ce00` `str r3, [r2]`
+  - `0x35ce02` `bx lr`
+- `0x35ce10` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 13, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 13, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 13, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 13, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 13, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 13
+  - `0x35ce10` `ldrb.w r3, [r0, #0x20]`
+  - `0x35ce14` `cbnz r3, #0x35ce2a`
+  - `0x35ce16` `ldrb.w r3, [r0, #0x22]`
+  - `0x35ce1a` `cmp r1, #1`
+  - `0x35ce1c` `ite ne`
+  - `0x35ce1e` `movne r1, r3`
+  - `0x35ce20` `orreq r1, r3, #1`
+  - `0x35ce24` `strb.w r1, [r0, #0x22]`
+  - `0x35ce28` `bx lr`
+  - `0x35ce2a` `cmp r1, #1`
+  - `0x35ce2c` `bne #0x35ce3c`
+  - `0x35ce2e` `ldr r3, [pc, #0x2c]`
+  - `0x35ce30` `movs r2, #0`
+  - `0x35ce32` `strb.w r1, [r0, #0x22]`
+  - `0x35ce36` `add r3, pc`
+  - `0x35ce38` `str r2, [r3]`
+  - `0x35ce3a` `bx lr`
+  - `0x35ce3c` `ldr r3, [pc, #0x20]`
+  - `0x35ce3e` `movw r2, #0xbb8`
+  - `0x35ce42` `add r3, pc`
+  - `0x35ce44` `ldr r3, [r3]`
+  - `0x35ce46` `cmp.w r2, r3, lsl #4`
+  - `0x35ce4a` `bhs #0x35ce52`
+  - `0x35ce4c` `movs r2, #0`
+- `0x35ce68` (THUMB) — used by: N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 13
+  - `0x35ce68` `cmp r1, #1`
+  - `0x35ce6a` `bne #0x35ce7a`
+  - `0x35ce6c` `ldr r3, [pc, #0x2c]`
+  - `0x35ce6e` `movs r2, #0`
+  - `0x35ce70` `strb.w r1, [r0, #0x22]`
+  - `0x35ce74` `add r3, pc`
+  - `0x35ce76` `str r2, [r3]`
+  - `0x35ce78` `bx lr`
+  - `0x35ce7a` `ldr r3, [pc, #0x24]`
+  - `0x35ce7c` `movw r2, #0xbb8`
+  - `0x35ce80` `add r3, pc`
+  - `0x35ce82` `ldr r3, [r3]`
+  - `0x35ce84` `cmp.w r2, r3, lsl #4`
+  - `0x35ce88` `bhs #0x35ce90`
+  - `0x35ce8a` `movs r2, #0`
+  - `0x35ce8c` `strb.w r2, [r0, #0x22]`
+  - `0x35ce90` `ldr r2, [pc, #0x10]`
+  - `0x35ce92` `adds r3, #1`
+  - `0x35ce94` `add r2, pc`
+  - `0x35ce96` `str r3, [r2]`
+  - `0x35ce98` `bx lr`
+  - `0x35ce9a` `nop `
+- `0x35cea8` (THUMB) — used by: N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 1
+  - `0x35cea8` `ldr r3, [r0, #4]`
+  - `0x35ceaa` `push {r4, lr}`
+  - `0x35ceac` `mov r4, r0`
+  - `0x35ceae` `cbz r3, #0x35cecc`
+  - `0x35ceb0` `movs r3, #2`
+  - `0x35ceb2` `ldr r2, [r0, #0x10]`
+  - `0x35ceb4` `str r3, [r0, #4]`
+  - `0x35ceb6` `ldr r3, [pc, #0x18]`
+  - `0x35ceb8` `cmp r2, r3`
+  - `0x35ceba` `bne #0x35cec8`
+  - `0x35cebc` `movs r3, #4`
+  - `0x35cebe` `str r3, [r0, #8]`
+  - `0x35cec0` `bl #0x5fef66`
+  - `0x35cec4` `strh r0, [r4, #0xc]`
+  - `0x35cec6` `pop {r4, pc}`
+  - `0x35cec8` `movs r3, #0`
+  - `0x35ceca` `str r3, [r0, #8]`
+  - `0x35cecc` `pop {r4, pc}`
+  - `0x35cece` `nop `
+  - `0x35ced0` `lsls r0, r0, #5`
+  - `0x35ced2` `lsls r0, r6, #3`
+  - `0x35ced4` `ldr r2, [r1]`
+  - `0x35ced6` `push.w {r4, r5, r6, r7, r8, lr}`
+  - `0x35ceda` `subs r3, r2, #3`
+- `0x35ced4` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 5
+  - `0x35ced4` `ldr r2, [r1]`
+  - `0x35ced6` `push.w {r4, r5, r6, r7, r8, lr}`
+  - `0x35ceda` `subs r3, r2, #3`
+  - `0x35cedc` `cmp r3, #4`
+  - `0x35cede` `mov r4, r0`
+  - `0x35cee0` `mov r5, r1`
+  - `0x35cee2` `bhi #0x35cf16`
+  - `0x35cee4` `ldr r3, [pc, #0x88]`
+  - `0x35cee6` `add r3, pc`
+  - `0x35cee8` `adds r3, r3, r2`
+  - `0x35ceea` `ldrb r6, [r3, #-0x3]`
+  - `0x35ceee` `cbz r6, #0x35cf18`
+  - `0x35cef0` `ldr r7, [r1, #0x24]`
+  - `0x35cef2` `cmp r7, #1`
+  - `0x35cef4` `bne #0x35cf1c`
+  - `0x35cef6` `ldrb.w r8, [r1, #0x28]`
+  - `0x35cefa` `bl #0x2f09d0`
+  - `0x35cefe` `cmp r8, r0`
+  - `0x35cf00` `bhs #0x35cf1c`
+  - `0x35cf02` `ldrb.w r2, [r4, #0x24]`
+  - `0x35cf06` `cbnz r2, #0x35cf1e`
+  - `0x35cf08` `strb.w r7, [r4, #0x24]`
+  - `0x35cf0c` `movs r0, #3`
+  - `0x35cf0e` `ldr r1, [pc, #0x54]`
+- `0x4a4fd8` (THUMB) — used by: N6Camera2LC7PhaseAF5State9CPafStateE slot 13, N6Camera2LC7PhaseAF5State9CPafStateE slot 4, N6Camera2LC7PhaseAF5State9CPafStateE slot 6, N6Camera2LC7PhaseAF5State9CPafStateE slot 7
+  - `0x4a4fd8` `ldr r1, [pc, #0x10]`
+  - `0x4a4fda` `movs r2, #0x1b`
+  - `0x4a4fdc` `push {r7, lr}`
+  - `0x4a4fde` `add r1, pc`
+  - `0x4a4fe0` `add r7, sp, #0`
+  - `0x4a4fe2` `movs r0, #2`
+  - `0x4a4fe4` `blx #0x4b8094`
+  - `0x4a4fe8` `bl #0x4a46e4`
+  - `0x4a4fec` `ldr r5, [pc, #0x1a8]`
+  - `0x4a4fee` `movs r4, r4`
+  - `0x4a4ff0` `push {r7, lr}`
+  - `0x4a4ff2` `add r7, sp, #0`
+  - `0x4a4ff4` `bl #0x4a4028`
+  - `0x4a4ff8` `pop {r7, pc}`
+  - `0x4a4ffa` `cmp.w r1, #-1`
+  - `0x4a4ffe` `beq #0x4a5004`
+  - `0x4a5000` `bl #0x670552`
+  - `0x4a5004` `bl #0x4a48b0`
+  - `0x4a5008` `push {r3, r4, r7, lr}`
+  - `0x4a500a` `adds r3, #2`
+  - `0x4a500c` `ldr r4, [r0, #0xc]`
+  - `0x4a500e` `add r7, sp, #0`
+  - `0x4a5010` `ldr r1, [r1, #0xc]`
+  - `0x4a5012` `mov r0, r4`
+- `0x618e18` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 2, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 2, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 2, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 2, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 2, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 2, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 2, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 2, N6Camera2LC7PhaseAF5State9CPafStateE slot 2
+  - `0x618e18` `movs r0, #0`
+  - `0x618e1a` `bx lr`
+  - `0x618e1c` `movs r0, #0`
+  - `0x618e1e` `bx lr`
+  - `0x618e20` `bx lr`
+  - `0x618e22` `bx lr`
+  - `0x618e24` `movs r0, #0`
+  - `0x618e26` `bx lr`
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+- `0x618e1c` (THUMB) — used by: N6Camera2LC7PhaseAF5State9CPafStateE slot 3
+  - `0x618e1c` `movs r0, #0`
+  - `0x618e1e` `bx lr`
+  - `0x618e20` `bx lr`
+  - `0x618e22` `bx lr`
+  - `0x618e24` `movs r0, #0`
+  - `0x618e26` `bx lr`
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+- `0x618e20` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 5, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 5, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 5, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 5, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 5, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 5, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 5, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 5, N6Camera2LC7PhaseAF5State9CPafStateE slot 5
+  - `0x618e20` `bx lr`
+  - `0x618e22` `bx lr`
+  - `0x618e24` `movs r0, #0`
+  - `0x618e26` `bx lr`
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+- `0x618e22` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 9, N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 9, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 9, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 9, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 9, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 9, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 9, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 9, N6Camera2LC7PhaseAF5State9CPafStateE slot 9
+  - `0x618e22` `bx lr`
+  - `0x618e24` `movs r0, #0`
+  - `0x618e26` `bx lr`
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+- `0x618e24` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 10, N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 10, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 10, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 10, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 10, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 10, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 10, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 10, N6Camera2LC7PhaseAF5State9CPafStateE slot 10
+  - `0x618e24` `movs r0, #0`
+  - `0x618e26` `bx lr`
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+- `0x618e28` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 11, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 11, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 11, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 11, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 11, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 11, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 11, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 11, N6Camera2LC7PhaseAF5State9CPafStateE slot 11
+  - `0x618e28` `movs r0, #0`
+  - `0x618e2a` `bx lr`
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+- `0x618e2c` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 12, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 12, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 12, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 12, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 12, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 12, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 12, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 12, N6Camera2LC7PhaseAF5State9CPafStateE slot 12
+  - `0x618e2c` `movs r0, #0`
+  - `0x618e2e` `bx lr`
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+- `0x618e30` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 3
+  - `0x618e30` `movs r0, #1`
+  - `0x618e32` `bx lr`
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+- `0x618e34` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 4
+  - `0x618e34` `bx lr`
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+- `0x618e36` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 6
+  - `0x618e36` `movs r0, #0`
+  - `0x618e38` `bx lr`
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+- `0x618e3a` (THUMB) — used by: N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 3
+  - `0x618e3a` `movs r0, #2`
+  - `0x618e3c` `bx lr`
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+- `0x618e3e` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 2
+  - `0x618e3e` `ldrb.w r0, [r0, #0x26]`
+  - `0x618e42` `bx lr`
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+- `0x618e44` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 3
+  - `0x618e44` `movs r0, #3`
+  - `0x618e46` `bx lr`
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+- `0x618e48` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 11
+  - `0x618e48` `ldrb.w r0, [r0, #0x25]`
+  - `0x618e4c` `bx lr`
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+- `0x618e4e` (THUMB) — used by: N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 3
+  - `0x618e4e` `movs r0, #4`
+  - `0x618e50` `bx lr`
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+- `0x618e52` (THUMB) — used by: N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 3
+  - `0x618e52` `movs r0, #5`
+  - `0x618e54` `bx lr`
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+- `0x618e56` (THUMB) — used by: N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 3
+  - `0x618e56` `movs r0, #6`
+  - `0x618e58` `bx lr`
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+  - `0x618e82` `str r3, [r4, #8]`
+  - `0x618e84` `pop {r4, pc}`
+- `0x618e5a` (THUMB) — used by: N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 3
+  - `0x618e5a` `movs r0, #7`
+  - `0x618e5c` `bx lr`
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+  - `0x618e82` `str r3, [r4, #8]`
+  - `0x618e84` `pop {r4, pc}`
+  - `0x618e86` `ldr r3, [r0, #4]`
+  - `0x618e88` `cbnz r3, #0x618e8e`
+- `0x618e5e` (THUMB) — used by: N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 3
+  - `0x618e5e` `movs r0, #8`
+  - `0x618e60` `bx lr`
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+  - `0x618e82` `str r3, [r4, #8]`
+  - `0x618e84` `pop {r4, pc}`
+  - `0x618e86` `ldr r3, [r0, #4]`
+  - `0x618e88` `cbnz r3, #0x618e8e`
+  - `0x618e8a` `adds r3, #1`
+  - `0x618e8c` `b #0x618e96`
+- `0x618e62` (THUMB) — used by: N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 3
+  - `0x618e62` `movs r0, #9`
+  - `0x618e64` `bx lr`
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+  - `0x618e82` `str r3, [r4, #8]`
+  - `0x618e84` `pop {r4, pc}`
+  - `0x618e86` `ldr r3, [r0, #4]`
+  - `0x618e88` `cbnz r3, #0x618e8e`
+  - `0x618e8a` `adds r3, #1`
+  - `0x618e8c` `b #0x618e96`
+  - `0x618e8e` `ldrb.w r3, [r0, #0x20]`
+  - `0x618e92` `cbz r3, #0x618e96`
+- `0x618e66` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 1, N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 1, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 1, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 1, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 1, N6Camera2LC7PhaseAF5State9CPafStateE slot 1
+  - `0x618e66` `ldr r3, [r1, #0x10]`
+  - `0x618e68` `push {r4, lr}`
+  - `0x618e6a` `mov r4, r0`
+  - `0x618e6c` `cbnz r3, #0x618e76`
+  - `0x618e6e` `ldr r3, [r0]`
+  - `0x618e70` `ldr r3, [r3, #4]`
+  - `0x618e72` `blx r3`
+  - `0x618e74` `cbz r0, #0x618e84`
+  - `0x618e76` `ldr r3, [r4, #4]`
+  - `0x618e78` `cmp r3, #4`
+  - `0x618e7a` `bne #0x618e80`
+  - `0x618e7c` `subs r3, #1`
+  - `0x618e7e` `str r3, [r4, #4]`
+  - `0x618e80` `movs r3, #0`
+  - `0x618e82` `str r3, [r4, #8]`
+  - `0x618e84` `pop {r4, pc}`
+  - `0x618e86` `ldr r3, [r0, #4]`
+  - `0x618e88` `cbnz r3, #0x618e8e`
+  - `0x618e8a` `adds r3, #1`
+  - `0x618e8c` `b #0x618e96`
+  - `0x618e8e` `ldrb.w r3, [r0, #0x20]`
+  - `0x618e92` `cbz r3, #0x618e96`
+  - `0x618e94` `movs r3, #9`
+  - `0x618e96` `str r3, [r0, #0x14]`
+- `0x618e86` (THUMB) — used by: N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 7
+  - `0x618e86` `ldr r3, [r0, #4]`
+  - `0x618e88` `cbnz r3, #0x618e8e`
+  - `0x618e8a` `adds r3, #1`
+  - `0x618e8c` `b #0x618e96`
+  - `0x618e8e` `ldrb.w r3, [r0, #0x20]`
+  - `0x618e92` `cbz r3, #0x618e96`
+  - `0x618e94` `movs r3, #9`
+  - `0x618e96` `str r3, [r0, #0x14]`
+  - `0x618e98` `bx lr`
+  - `0x618e9a` `strb.w r1, [r0, #0x23]`
+  - `0x618e9e` `bx lr`
+  - `0x618ea0` `ldrb.w r0, [r0, #0x23]`
+  - `0x618ea4` `bx lr`
+  - `0x618ea6` `ldr r3, [r0, #4]`
+  - `0x618ea8` `cbnz r3, #0x618eae`
+  - `0x618eaa` `adds r3, #1`
+  - `0x618eac` `b #0x618ee0`
+  - `0x618eae` `ldrb.w r2, [r0, #0x20]`
+  - `0x618eb2` `cbnz r2, #0x618ede`
+  - `0x618eb4` `subs r3, #1`
+  - `0x618eb6` `cmp r3, #6`
+  - `0x618eb8` `bhi #0x618eda`
+  - `0x618eba` `tbb [pc, r3]`
+  - `0x618ebe` `lsls r0, r2, #0x10`
+- `0x618e9a` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 4, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 4, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 4, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 4, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 4, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 4, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 4, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 4
+  - `0x618e9a` `strb.w r1, [r0, #0x23]`
+  - `0x618e9e` `bx lr`
+  - `0x618ea0` `ldrb.w r0, [r0, #0x23]`
+  - `0x618ea4` `bx lr`
+  - `0x618ea6` `ldr r3, [r0, #4]`
+  - `0x618ea8` `cbnz r3, #0x618eae`
+  - `0x618eaa` `adds r3, #1`
+  - `0x618eac` `b #0x618ee0`
+  - `0x618eae` `ldrb.w r2, [r0, #0x20]`
+  - `0x618eb2` `cbnz r2, #0x618ede`
+  - `0x618eb4` `subs r3, #1`
+  - `0x618eb6` `cmp r3, #6`
+  - `0x618eb8` `bhi #0x618eda`
+  - `0x618eba` `tbb [pc, r3]`
+  - `0x618ebe` `lsls r0, r2, #0x10`
+  - `0x618ec0` `lsrs r2, r1, #0x20`
+  - `0x618ec2` `lsls r6, r1, #0x18`
+  - `0x618ec4` `movs r4, r1`
+  - `0x618ec6` `movs r3, #2`
+  - `0x618ec8` `b #0x618ee0`
+  - `0x618eca` `movs r3, #5`
+  - `0x618ecc` `b #0x618ee0`
+  - `0x618ece` `movs r3, #4`
+  - `0x618ed0` `b #0x618ee0`
+- `0x618ea0` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 6, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 6, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 6, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 6, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 6, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 6, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 6, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 6
+  - `0x618ea0` `ldrb.w r0, [r0, #0x23]`
+  - `0x618ea4` `bx lr`
+  - `0x618ea6` `ldr r3, [r0, #4]`
+  - `0x618ea8` `cbnz r3, #0x618eae`
+  - `0x618eaa` `adds r3, #1`
+  - `0x618eac` `b #0x618ee0`
+  - `0x618eae` `ldrb.w r2, [r0, #0x20]`
+  - `0x618eb2` `cbnz r2, #0x618ede`
+  - `0x618eb4` `subs r3, #1`
+  - `0x618eb6` `cmp r3, #6`
+  - `0x618eb8` `bhi #0x618eda`
+  - `0x618eba` `tbb [pc, r3]`
+  - `0x618ebe` `lsls r0, r2, #0x10`
+  - `0x618ec0` `lsrs r2, r1, #0x20`
+  - `0x618ec2` `lsls r6, r1, #0x18`
+  - `0x618ec4` `movs r4, r1`
+  - `0x618ec6` `movs r3, #2`
+  - `0x618ec8` `b #0x618ee0`
+  - `0x618eca` `movs r3, #5`
+  - `0x618ecc` `b #0x618ee0`
+  - `0x618ece` `movs r3, #4`
+  - `0x618ed0` `b #0x618ee0`
+  - `0x618ed2` `movs r3, #3`
+  - `0x618ed4` `b #0x618ee0`
+- `0x618ea6` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 7, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 7, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 7, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 7, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 7, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 7
+  - `0x618ea6` `ldr r3, [r0, #4]`
+  - `0x618ea8` `cbnz r3, #0x618eae`
+  - `0x618eaa` `adds r3, #1`
+  - `0x618eac` `b #0x618ee0`
+  - `0x618eae` `ldrb.w r2, [r0, #0x20]`
+  - `0x618eb2` `cbnz r2, #0x618ede`
+  - `0x618eb4` `subs r3, #1`
+  - `0x618eb6` `cmp r3, #6`
+  - `0x618eb8` `bhi #0x618eda`
+  - `0x618eba` `tbb [pc, r3]`
+  - `0x618ebe` `lsls r0, r2, #0x10`
+  - `0x618ec0` `lsrs r2, r1, #0x20`
+  - `0x618ec2` `lsls r6, r1, #0x18`
+  - `0x618ec4` `movs r4, r1`
+  - `0x618ec6` `movs r3, #2`
+  - `0x618ec8` `b #0x618ee0`
+  - `0x618eca` `movs r3, #5`
+  - `0x618ecc` `b #0x618ee0`
+  - `0x618ece` `movs r3, #4`
+  - `0x618ed0` `b #0x618ee0`
+  - `0x618ed2` `movs r3, #3`
+  - `0x618ed4` `b #0x618ee0`
+  - `0x618ed6` `movs r3, #0xa`
+  - `0x618ed8` `b #0x618ee0`
+- `0x618ee4` (THUMB) — used by: N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 1
+  - `0x618ee4` `push {r4, lr}`
+  - `0x618ee6` `mov r4, r0`
+  - `0x618ee8` `bl #0x618e66`
+  - `0x618eec` `ldr r3, [r4, #4]`
+  - `0x618eee` `cbz r3, #0x618ef4`
+  - `0x618ef0` `movs r3, #2`
+  - `0x618ef2` `str r3, [r4, #4]`
+  - `0x618ef4` `pop {r4, pc}`
+  - `0x618ef6` `push {r4, r5, lr}`
+  - `0x618ef8` `ldr r5, [r0, #0x24]`
+  - `0x618efa` `ldr r4, [sp, #0xc]`
+  - `0x618efc` `cmp r5, #1`
+  - `0x618efe` `beq #0x618f36`
+  - `0x618f00` `ldr r5, [r0, #4]`
+  - `0x618f02` `cbz r5, #0x618f18`
+  - `0x618f04` `cbnz r1, #0x618f18`
+  - `0x618f06` `cmp r2, #1`
+  - `0x618f08` `beq #0x618f18`
+  - `0x618f0a` `cbnz r3, #0x618f18`
+  - `0x618f0c` `ldr r3, [r0, #0x1c]`
+  - `0x618f0e` `cbz r4, #0x618f1c`
+  - `0x618f10` `cmp r3, #1`
+  - `0x618f12` `beq #0x618f18`
+  - `0x618f14` `cmp r3, #4`
+- `0x618ef6` (THUMB) — used by: N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 9
+  - `0x618ef6` `push {r4, r5, lr}`
+  - `0x618ef8` `ldr r5, [r0, #0x24]`
+  - `0x618efa` `ldr r4, [sp, #0xc]`
+  - `0x618efc` `cmp r5, #1`
+  - `0x618efe` `beq #0x618f36`
+  - `0x618f00` `ldr r5, [r0, #4]`
+  - `0x618f02` `cbz r5, #0x618f18`
+  - `0x618f04` `cbnz r1, #0x618f18`
+  - `0x618f06` `cmp r2, #1`
+  - `0x618f08` `beq #0x618f18`
+  - `0x618f0a` `cbnz r3, #0x618f18`
+  - `0x618f0c` `ldr r3, [r0, #0x1c]`
+  - `0x618f0e` `cbz r4, #0x618f1c`
+  - `0x618f10` `cmp r3, #1`
+  - `0x618f12` `beq #0x618f18`
+  - `0x618f14` `cmp r3, #4`
+  - `0x618f16` `bne #0x618f2e`
+  - `0x618f18` `movs r3, #1`
+  - `0x618f1a` `b #0x618f30`
+  - `0x618f1c` `cmp r3, #1`
+  - `0x618f1e` `beq #0x618f30`
+  - `0x618f20` `cmp r3, #2`
+  - `0x618f22` `beq #0x618f34`
+  - `0x618f24` `ldr r3, [sp, #0x10]`
+- `0x618f38` (THUMB) — used by: N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 10
+  - `0x618f38` `ldr r0, [r0, #0x24]`
+  - `0x618f3a` `bx lr`
+  - `0x618f3c` `movs r3, #0`
+  - `0x618f3e` `strb.w r3, [r0, #0x22]`
+  - `0x618f42` `bx lr`
+  - `0x618f44` `ldr r3, [r0, #4]`
+  - `0x618f46` `cbnz r3, #0x618f4c`
+  - `0x618f48` `adds r3, #1`
+  - `0x618f4a` `b #0x618f58`
+  - `0x618f4c` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f50` `cbnz r3, #0x618f56`
+  - `0x618f52` `adds r3, #7`
+  - `0x618f54` `b #0x618f58`
+  - `0x618f56` `movs r3, #9`
+  - `0x618f58` `str r3, [r0, #0x14]`
+  - `0x618f5a` `bx lr`
+  - `0x618f5c` `ldr r3, [r0, #4]`
+  - `0x618f5e` `cbnz r3, #0x618f64`
+  - `0x618f60` `adds r3, #1`
+  - `0x618f62` `b #0x618f70`
+  - `0x618f64` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f68` `cbnz r3, #0x618f6e`
+  - `0x618f6a` `adds r3, #8`
+  - `0x618f6c` `b #0x618f70`
+- `0x618f3c` (THUMB) — used by: N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 13
+  - `0x618f3c` `movs r3, #0`
+  - `0x618f3e` `strb.w r3, [r0, #0x22]`
+  - `0x618f42` `bx lr`
+  - `0x618f44` `ldr r3, [r0, #4]`
+  - `0x618f46` `cbnz r3, #0x618f4c`
+  - `0x618f48` `adds r3, #1`
+  - `0x618f4a` `b #0x618f58`
+  - `0x618f4c` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f50` `cbnz r3, #0x618f56`
+  - `0x618f52` `adds r3, #7`
+  - `0x618f54` `b #0x618f58`
+  - `0x618f56` `movs r3, #9`
+  - `0x618f58` `str r3, [r0, #0x14]`
+  - `0x618f5a` `bx lr`
+  - `0x618f5c` `ldr r3, [r0, #4]`
+  - `0x618f5e` `cbnz r3, #0x618f64`
+  - `0x618f60` `adds r3, #1`
+  - `0x618f62` `b #0x618f70`
+  - `0x618f64` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f68` `cbnz r3, #0x618f6e`
+  - `0x618f6a` `adds r3, #8`
+  - `0x618f6c` `b #0x618f70`
+  - `0x618f6e` `movs r3, #9`
+  - `0x618f70` `str r3, [r0, #0x14]`
+- `0x618f44` (THUMB) — used by: N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 7
+  - `0x618f44` `ldr r3, [r0, #4]`
+  - `0x618f46` `cbnz r3, #0x618f4c`
+  - `0x618f48` `adds r3, #1`
+  - `0x618f4a` `b #0x618f58`
+  - `0x618f4c` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f50` `cbnz r3, #0x618f56`
+  - `0x618f52` `adds r3, #7`
+  - `0x618f54` `b #0x618f58`
+  - `0x618f56` `movs r3, #9`
+  - `0x618f58` `str r3, [r0, #0x14]`
+  - `0x618f5a` `bx lr`
+  - `0x618f5c` `ldr r3, [r0, #4]`
+  - `0x618f5e` `cbnz r3, #0x618f64`
+  - `0x618f60` `adds r3, #1`
+  - `0x618f62` `b #0x618f70`
+  - `0x618f64` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f68` `cbnz r3, #0x618f6e`
+  - `0x618f6a` `adds r3, #8`
+  - `0x618f6c` `b #0x618f70`
+  - `0x618f6e` `movs r3, #9`
+  - `0x618f70` `str r3, [r0, #0x14]`
+  - `0x618f72` `bx lr`
+  - `0x618f74` `ldr r3, [r0, #4]`
+  - `0x618f76` `cbz r3, #0x618f84`
+- `0x618f5c` (THUMB) — used by: N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 7
+  - `0x618f5c` `ldr r3, [r0, #4]`
+  - `0x618f5e` `cbnz r3, #0x618f64`
+  - `0x618f60` `adds r3, #1`
+  - `0x618f62` `b #0x618f70`
+  - `0x618f64` `ldrb.w r3, [r0, #0x20]`
+  - `0x618f68` `cbnz r3, #0x618f6e`
+  - `0x618f6a` `adds r3, #8`
+  - `0x618f6c` `b #0x618f70`
+  - `0x618f6e` `movs r3, #9`
+  - `0x618f70` `str r3, [r0, #0x14]`
+  - `0x618f72` `bx lr`
+  - `0x618f74` `ldr r3, [r0, #4]`
+  - `0x618f76` `cbz r3, #0x618f84`
+  - `0x618f78` `cmp r3, #4`
+  - `0x618f7a` `bne #0x618f80`
+  - `0x618f7c` `subs r3, #2`
+  - `0x618f7e` `str r3, [r0, #4]`
+  - `0x618f80` `movs r3, #0`
+  - `0x618f82` `str r3, [r0, #8]`
+  - `0x618f84` `bx lr`
+  - `0x618f86` `push {r4, lr}`
+  - `0x618f88` `movs r3, #9`
+  - `0x618f8a` `str r3, [r0, #8]`
+  - `0x618f8c` `mov r4, r0`
+- `0x618f74` (THUMB) — used by: N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 1
+  - `0x618f74` `ldr r3, [r0, #4]`
+  - `0x618f76` `cbz r3, #0x618f84`
+  - `0x618f78` `cmp r3, #4`
+  - `0x618f7a` `bne #0x618f80`
+  - `0x618f7c` `subs r3, #2`
+  - `0x618f7e` `str r3, [r0, #4]`
+  - `0x618f80` `movs r3, #0`
+  - `0x618f82` `str r3, [r0, #8]`
+  - `0x618f84` `bx lr`
+  - `0x618f86` `push {r4, lr}`
+  - `0x618f88` `movs r3, #9`
+  - `0x618f8a` `str r3, [r0, #8]`
+  - `0x618f8c` `mov r4, r0`
+  - `0x618f8e` `bl #0x5fef66`
+  - `0x618f92` `strh r0, [r4, #0xc]`
+  - `0x618f94` `pop {r4, pc}`
+  - `0x618f96` `push {r3, r4, r5, lr}`
+  - `0x618f98` `mov r4, r0`
+  - `0x618f9a` `mov r5, r1`
+  - `0x618f9c` `bl #0x62a910`
+  - `0x618fa0` `cbz r0, #0x618fc6`
+  - `0x618fa2` `ldrb.w r3, [r4, #0x25]`
+  - `0x618fa6` `cbnz r3, #0x618fb4`
+  - `0x618fa8` `ldrb.w r0, [r4, #0x24]`
+- `0x618f86` (THUMB) — used by: N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 1
+  - `0x618f86` `push {r4, lr}`
+  - `0x618f88` `movs r3, #9`
+  - `0x618f8a` `str r3, [r0, #8]`
+  - `0x618f8c` `mov r4, r0`
+  - `0x618f8e` `bl #0x5fef66`
+  - `0x618f92` `strh r0, [r4, #0xc]`
+  - `0x618f94` `pop {r4, pc}`
+  - `0x618f96` `push {r3, r4, r5, lr}`
+  - `0x618f98` `mov r4, r0`
+  - `0x618f9a` `mov r5, r1`
+  - `0x618f9c` `bl #0x62a910`
+  - `0x618fa0` `cbz r0, #0x618fc6`
+  - `0x618fa2` `ldrb.w r3, [r4, #0x25]`
+  - `0x618fa6` `cbnz r3, #0x618fb4`
+  - `0x618fa8` `ldrb.w r0, [r4, #0x24]`
+  - `0x618fac` `cbz r0, #0x618fc6`
+  - `0x618fae` `ldrb.w r0, [r4, #0x26]`
+  - `0x618fb2` `cbz r0, #0x618fc6`
+  - `0x618fb4` `ldr r3, [r5]`
+  - `0x618fb6` `cbz r3, #0x618fc4`
+  - `0x618fb8` `ldr r0, [r5, #0x14]`
+  - `0x618fba` `rsbs.w r0, r0, #1`
+  - `0x618fbe` `it lo`
+  - `0x618fc0` `movlo r0, #0`
+- `0x618f96` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 12
+  - `0x618f96` `push {r3, r4, r5, lr}`
+  - `0x618f98` `mov r4, r0`
+  - `0x618f9a` `mov r5, r1`
+  - `0x618f9c` `bl #0x62a910`
+  - `0x618fa0` `cbz r0, #0x618fc6`
+  - `0x618fa2` `ldrb.w r3, [r4, #0x25]`
+  - `0x618fa6` `cbnz r3, #0x618fb4`
+  - `0x618fa8` `ldrb.w r0, [r4, #0x24]`
+  - `0x618fac` `cbz r0, #0x618fc6`
+  - `0x618fae` `ldrb.w r0, [r4, #0x26]`
+  - `0x618fb2` `cbz r0, #0x618fc6`
+  - `0x618fb4` `ldr r3, [r5]`
+  - `0x618fb6` `cbz r3, #0x618fc4`
+  - `0x618fb8` `ldr r0, [r5, #0x14]`
+  - `0x618fba` `rsbs.w r0, r0, #1`
+  - `0x618fbe` `it lo`
+  - `0x618fc0` `movlo r0, #0`
+  - `0x618fc2` `pop {r3, r4, r5, pc}`
+  - `0x618fc4` `movs r0, #1`
+  - `0x618fc6` `pop {r3, r4, r5, pc}`
+  - `0x618fc8` `push {r3, r4, r5, lr}`
+  - `0x618fca` `mov r5, r1`
+  - `0x618fcc` `mov r4, r0`
+  - `0x618fce` `adds r0, #4`
+- `0x618fc8` (THUMB) — used by: N6Camera2LC7PhaseAF5State11CPafStateS1E slot 8, N6Camera2LC7PhaseAF5State13CPafStateNoneE slot 8, N6Camera2LC7PhaseAF5State14CPafStateEnterE slot 8, N6Camera2LC7PhaseAF5State14CPafStateSmileE slot 8, N6Camera2LC7PhaseAF5State15CPafStateNormalE slot 8, N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE slot 8, N6Camera2LC7PhaseAF5State17CPafStateEyeStartE slot 8, N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE slot 8, N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE slot 8, N6Camera2LC7PhaseAF5State9CPafStateE slot 8
+  - `0x618fc8` `push {r3, r4, r5, lr}`
+  - `0x618fca` `mov r5, r1`
+  - `0x618fcc` `mov r4, r0`
+  - `0x618fce` `adds r0, #4`
+  - `0x618fd0` `bl #0x5ff824`
+  - `0x618fd4` `ldrb r3, [r5, #0x18]`
+  - `0x618fd6` `cbz r3, #0x618ff0`
+  - `0x618fd8` `ldr r3, [r5, #0x1c]`
+  - `0x618fda` `cmp r3, #1`
+  - `0x618fdc` `bne #0x618fee`
+  - `0x618fde` `ldrh r2, [r5, #0x20]`
+  - `0x618fe0` `sub.w r2, r2, #0x24c`
+  - `0x618fe4` `uxth r2, r2`
+  - `0x618fe6` `cmp r2, #1`
+  - `0x618fe8` `it hi`
+  - `0x618fea` `movhi r3, #0`
+  - `0x618fec` `b #0x618ff0`
+  - `0x618fee` `movs r3, #1`
+  - `0x618ff0` `strb.w r3, [r4, #0x20]`
+  - `0x618ff4` `mov r0, r4`
+  - `0x618ff6` `ldr r3, [r4]`
+  - `0x618ff8` `ldr r1, [r5, #0x14]`
+  - `0x618ffa` `ldr r3, [r3, #0x30]`
+  - `0x618ffc` `blx r3`
+
+## Interpretation limits
+
+- A pointer literal equal to a vtable address point is compatible with a constructor or vptr assignment, but may also be data used for another purpose.
+- Nearby PC-relative LDRs that resolve to that literal are stronger code-reference candidates; they still need full function/control-flow analysis.
+- Disassembly is decoded at the correct ARM/Thumb alignment, but the AV-CAM executable-section map and runtime state transitions must be validated independently.
