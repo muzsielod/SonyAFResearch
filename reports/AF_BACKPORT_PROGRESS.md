@@ -34,7 +34,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | State constructor/factory reachability | Not established | The `+0x14` tag consumer and runtime activation remain unproven. The full-image vtable probe found no direct address or MOVW/MOVT initialization references; other addressing and loader/fixup paths remain open. |
-| LIRO loader and module analysis | Initial inventory complete; control-flow trace prepared | Both generations expose `adr` and `load` parameters. The runtime address and AV-CAM relocation/fixup path remain unproven. |
+| LIRO loader and module analysis | Initial control-flow trace reviewed; upstream address producer unresolved | Both versions expose `adr`, `load`, and `fn`; LIRO consumes the supplied `adr` as a destination. The `im.elf` producer and final runtime address remain unresolved. A7 `os_init_mapping` is 384 bytes versus a 16-byte A7 II stub; this is loader/platform evidence, not an AF improvement. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
@@ -275,6 +275,29 @@ Its xref scan is deliberately bounded: an ARM/Thumb decode candidate is not auto
 
 **Next:** run the new tracer locally, review its output for the code that constructs and supplies `adr`, and follow the LIRO load/entry path far enough to determine whether AV-CAM addresses are fixed, dynamically selected, or adjusted after loading. Then revisit the AV-CAM vtable/factory search with those constraints.
 
+
+### 13. LIRO configuration and initialization trace — run and review
+
+The A7 / A7 II tracer output was already present on the research branch and was reviewed rather than overwritten. The raw report pair was committed in `2302dbf859f88348fa2203f1638ee7c389e48ca0`:
+
+- `reports/A7II_LIRO_loader_trace_v1.json`
+- `reports/A7II_LIRO_loader_trace_v1.md`
+- Tool SHA-256: `b35dddf4306a164ffb568c15eb933006c453abb7a0ca507eebe0db161c60bb4b`.
+- Review: `reports/A7II_LIRO_loader_trace_v1_review.md`, commit `aa38548aa907a51b5fd7ca5bd1ac4e1090160851`.
+
+The report records the four input sizes and SHA-256 values from section 11. Findings supported by the saved disassembly:
+
+- A7 `im.elf` has PC-relative literal-pointer references to the AV-CAM configuration string and `adr` format string at `0xB3DC` and `0xB3E2`; A7 II has corresponding references at `0xB50C` and `0xB512`.
+- The respective call paths include PLT calls at A7 `0x909C` and A7 II `0x9160`. The trace did not resolve these entries to imported symbol names or trace the source of the `adr` argument.
+- Both LIRO modules expose `adr:uint`, `load:int`, and `fn:string` parameters.
+- Both versions have matching 348-byte `liro_init` and 940-byte `tsk_entry` functions in the inspected implementation. `liro_init` reads the supplied address from the LIRO parameter block, skips loading if it is zero, and otherwise adds `0xC0000000` before storing the converted address in task context. `tsk_entry` opens the configured filename, reads with `vfs_read`, and uses the address field as the destination.
+- A7 `os_init_mapping` is 384 bytes and contains a nontrivial mapping routine; the A7 II counterpart is a 16-byte prologue/return stub. The trigger and relevance to AV-CAM fixups remain unresolved. This is a loader/platform difference, not evidence of an AF improvement.
+
+Interpretation: LIRO's externally supplied destination parameter and the file-loading path are supported by instruction-level evidence. The report does not identify who supplies `adr`, the final runtime address selected on either camera, or any AV-CAM relocation/fixup mechanism. It does not resolve PhaseAF constructors, the `+0x14` tag consumer, or EyeFocus runtime reachability.
+
+The later logging-runner attempt stopped at its no-overwrite guard because both v1 report files were already tracked in the worktree. It stopped before regression tests or analysis and did not generate a new LIRO run log. The existing report pair was preserved; the failed attempt is not counted as a successful test run.
+
+**Next:** return to the AF-specific investigation. Establish credible readers of the A7 II state tag written at `+0x14`, trace any consumer into its callers, state manager, and factory, and compare the corresponding A7 path. Do not infer reachability from raw instruction candidates or vtable metadata alone.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
@@ -305,7 +328,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** trace the A7/A7 II `im.elf` configuration references and LIRO module initialization/relocation path to establish how the runtime AV-CAM address is supplied. Then return to the unresolved PhaseAF tag consumer and EyeFocus construction/activation.
+- **Current focus:** identify credible A7 II PhaseAF `+0x14` tag consumers and trace the state-manager/factory path, then compare the A7 implementation. LIRO's `adr` destination path is partly understood, but its upstream producer and final runtime value remain unresolved.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
