@@ -10,6 +10,7 @@ $Python = Join-Path $ProjectRoot 'tools\fwtool-venv\Scripts\python.exe'
 $A7Image = Join-Path $ProjectRoot 'extracted\A7\decrypted\firmware.tar_unpacked\0700_part_image\dev\nflasha3_unpacked_unpacked\av-cam.bin'
 $A7IIImage = Join-Path $ProjectRoot 'extracted\A7M2\decrypted\fwtool_unpack_20261228_225805\firmware.tar_unpacked\0700_part_image\dev\nflasha3_unpacked_unpacked\av-cam.bin'
 $Catalogue = Join-Path $Worktree 'reports\A7_AF_avcam_rtti_trace_v2.json'
+$Codeflow = Join-Path $Worktree 'reports\A7_AF_avcam_state_codeflow_xrefs_v1.json'
 $OutputPrefix = Join-Path $Worktree 'reports\A7II_PhaseAF_ctor_idiom_trace_v1'
 $JsonPath = "$OutputPrefix.json"
 $MarkdownPath = "$OutputPrefix.md"
@@ -33,7 +34,7 @@ if ($Untracked.Count -ne 0) {
 if (Test-Path $JsonPath) { throw "Refusing to overwrite existing report: $JsonPath" }
 if (Test-Path $MarkdownPath) { throw "Refusing to overwrite existing report: $MarkdownPath" }
 if (-not (Test-Path $Python -PathType Leaf)) { throw "Python environment not found: $Python" }
-foreach ($InputPath in @($A7Image, $A7IIImage, $Catalogue)) {
+foreach ($InputPath in @($A7Image, $A7IIImage, $Catalogue, $Codeflow)) {
     if (-not (Test-Path $InputPath -PathType Leaf)) {
         throw "Required input is missing: $InputPath"
     }
@@ -79,6 +80,7 @@ try {
         '--a7', $A7Image,
         '--a7ii', $A7IIImage,
         '--catalogue', $Catalogue,
+        '--codeflow', $Codeflow,
         '--output-prefix', $OutputPrefix
     )
     & $Python @TraceArguments
@@ -102,14 +104,14 @@ for model in ("a7", "a7ii"):
     assert item["input"]["size"] == size, (model, item["input"]["size"])
     assert item["input"]["sha256"] == digest, (model, item["input"]["sha256"])
     assert item["validated_sequence_count"] >= 0
-    assert item["candidate_prefilter_count"] >= item["validated_sequence_count"]
+    assert item["seed_entry_count"] >= item["validated_sequence_count"]
 print("Input identities and report structure validated.")
 print("RTTI catalogue SHA256:", report["catalogue"]["sha256"])
 for model in ("a7", "a7ii"):
     item = report[model]
     print(
         item["label"],
-        "prefilter =", item["candidate_prefilter_count"],
+        "seeds =", item["seed_entry_count"],
         "; validated =", item["validated_sequence_count"],
         "; PhaseAF vptr matches =", item["phaseaf_vptr_match_count"],
         "; MarioAfc calibrations =", item["marioafc_vptr_match_count"],
