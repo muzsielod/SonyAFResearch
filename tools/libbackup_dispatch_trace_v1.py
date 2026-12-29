@@ -145,6 +145,11 @@ def nearest_symbols(symbols, section_index: int, target: int, radius: int = 0x80
     return nearby[:12]
 
 
+def arm_plt_got_slot(address: int, add_pc_imm: int, add_ip_imm: int, ldr_disp: int) -> int:
+    """Resolve the GOT effective address for the ARM PLT sequence used here."""
+    return (address + 8 + add_pc_imm + add_ip_imm + ldr_disp) & 0xFFFFFFFF
+
+
 def resolve_arm_plt_entry(elf: ELFFile, address: int):
     section = section_for_address(elf, address)
     if section is None or section.name not in (".plt", ".plt.sec", ".iplt"):
@@ -208,7 +213,7 @@ def resolve_arm_plt_entry(elf: ELFFile, address: int):
     add_pc = int(first_ops[2].imm)
     add_ip = int(second_ops[2].imm)
     ldr_disp = int(third_ops[1].mem.disp)
-    got_slot = (pc_base + add_pc + add_ip + ldr_disp) & 0xFFFFFFFF
+    got_slot = arm_plt_got_slot(address, add_pc, add_ip, ldr_disp)
 
     relocations = []
     for rel_section in elf.iter_sections():
@@ -572,7 +577,9 @@ def make_md(report):
                             relocation["symbol_index"],
                         )
                     )
-            if helper.get("symbol"):
+            if is_plt:
+                lines.append("- This is a PLT trampoline, not a standalone function body.")
+            elif helper.get("symbol"):
                 sym = helper["symbol"]
                 lines.append(
                     "- Function symbol: %s at %s; %d bytes; matched by %s." % (
