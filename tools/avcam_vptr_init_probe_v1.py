@@ -7,6 +7,7 @@ candidate-finding pass, not a complete code/data map or reachability proof.
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import json
 import struct
@@ -79,28 +80,45 @@ def _find_pairs_from_scan(
     high = (target_value >> 16) & 0xFFFF
     lows = [x for x in movws if x["imm16"] == low]
     highs = [x for x in movts if x["imm16"] == high]
+    movw_by_reg: dict[int, list[int]] = {}
+    movt_by_reg: dict[int, list[int]] = {}
+    for item in lows:
+        movw_by_reg.setdefault(item["rd"], []).append(item["offset"])
+    for item in highs:
+        movt_by_reg.setdefault(item["rd"], []).append(item["offset"])
+    for offsets in (*movw_by_reg.values(), *movt_by_reg.values()):
+        offsets.sort()
+
     pairs: list[dict[str, Any]] = []
+    # MOVW followed by MOVT.
     for movw in lows:
-        for movt in highs:
-            if movw["rd"] != movt["rd"]:
-                continue
-            gap = movt["offset"] - movw["offset"]
-            if 4 <= gap <= max_gap:
-                pairs.append({
-                    "order": "MOVW_then_MOVT",
-                    "movw_offset": movw["offset"],
-                    "movt_offset": movt["offset"],
-                    "destination_register": f"r{movw['rd']}",
-                    "gap_bytes": gap,
-                })
-            elif 4 <= -gap <= max_gap:
-                pairs.append({
-                    "order": "MOVT_then_MOVW",
-                    "movw_offset": movw["offset"],
-                    "movt_offset": movt["offset"],
-                    "destination_register": f"r{movw['rd']}",
-                    "gap_bytes": -gap,
-                })
+        offsets = movt_by_reg.get(movw["rd"], [])
+        first = bisect.bisect_left(offsets, movw["offset"] + 4)
+        last = bisect.bisect_right(offsets, movw["offset"] + max_gap)
+        for movt_offset in offsets[first:last]:
+            pairs.append({
+                "order": "MOVW_then_MOVT",
+                "movw_offset": movw["offset"],
+                "movt_offset": movt_offset,
+                "destination_register": f"r{movw['rd']}",
+                "gap_bytes": movt_offset - movw["offset"],
+            })
+            if len(pairs) >= limit:
+                return pairs
+
+    # MOVT followed by MOVW.
+    for movt in highs:
+        offsets = movw_by_reg.get(movt["rd"], [])
+        first = bisect.bisect_left(offsets, movt["offset"] + 4)
+        last = bisect.bisect_right(offsets, movt["offset"] + max_gap)
+        for movw_offset in offsets[first:last]:
+            pairs.append({
+                "order": "MOVT_then_MOVW",
+                "movw_offset": movw_offset,
+                "movt_offset": movt["offset"],
+                "destination_register": f"r{movt['rd']}",
+                "gap_bytes": movw_offset - movt["offset"],
+            })
             if len(pairs) >= limit:
                 return pairs
     return sorted(pairs, key=lambda x: min(x["movw_offset"], x["movt_offset"]))
