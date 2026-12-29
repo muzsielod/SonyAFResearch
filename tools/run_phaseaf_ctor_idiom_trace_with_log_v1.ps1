@@ -147,6 +147,9 @@ finally {
     try { Stop-Transcript | Out-Null } catch {}
 }
 
+if (-not (Test-Path $LogPath -PathType Leaf)) {
+    throw "Transcript was not created; no run log can be published. Cause: $RunError"
+}
 $TranscriptText = [System.IO.File]::ReadAllText($LogPath)
 $TranscriptText = $TranscriptText.Replace($Worktree, '<WORKTREE>')
 $TranscriptText = $TranscriptText.Replace($ProjectRoot, '<PROJECT_ROOT>')
