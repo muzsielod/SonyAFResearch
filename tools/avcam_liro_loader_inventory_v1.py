@@ -338,7 +338,7 @@ def analyze(a7_root: Path, a7ii_root: Path, output_prefix: Path) -> dict[str, An
             ]
             if elf["interesting_strings"]:
                 for s in elf["interesting_strings"][:100]:
-                    lines.append(f"- {s['offset']} {s['text']}")
+                    lines.append(f"- {s['offset']} {s['text'].rstrip()}")
             else:
                 lines.append("- None found.")
             lines += ["", "#### Relevant symbols", ""]
