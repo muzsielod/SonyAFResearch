@@ -15,6 +15,7 @@ from capstone import (
 from capstone.arm_const import ARM_REG_PC
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import SymbolTableSection
+from elftools.elf.relocation import RelocationSection
 
 EXPECTED = {
     "a7": ("A7", 11180, "029f6e15a0716f5bd065c1bd3bc5e742664120a4a367babee1918fe0d9c55f45"),
@@ -144,6 +145,116 @@ def nearest_symbols(symbols, section_index: int, target: int, radius: int = 0x80
     return nearby[:12]
 
 
+def resolve_arm_plt_entry(elf: ELFFile, address: int):
+    section = section_for_address(elf, address)
+    if section is None or section.name not in (".plt", ".plt.sec", ".iplt"):
+        return None
+
+    section_start = int(section["sh_addr"])
+    section_offset = address - section_start
+    raw = section.data()[section_offset:section_offset + 12]
+    md = Cs(CS_ARCH_ARM, CS_MODE_ARM | CS_MODE_LITTLE_ENDIAN)
+    md.detail = True
+    instructions = list(md.disasm(raw, address, count=3))
+    if len(instructions) != 3:
+        return {
+            "status": "incomplete_plt_stub",
+            "section": section.name,
+            "instructions": [
+                "0x%08X: %-9s %s [%s]" % (
+                    ins.address, ins.mnemonic, ins.op_str, ins.bytes.hex()
+                ) for ins in instructions
+            ],
+        }
+
+    first, second, third = instructions
+    try:
+        first_ops = first.operands
+        second_ops = second.operands
+        third_ops = third.operands
+        valid = (
+            first.mnemonic.lower() == "add"
+            and second.mnemonic.lower() == "add"
+            and third.mnemonic.lower() == "ldr"
+            and len(first_ops) >= 3
+            and len(second_ops) >= 3
+            and len(third_ops) >= 2
+            and first.reg_name(first_ops[0].reg) == "ip"
+            and first.reg_name(first_ops[1].reg) == "pc"
+            and first_ops[2].type == CS_OP_IMM
+            and second.reg_name(second_ops[0].reg) == "ip"
+            and second.reg_name(second_ops[1].reg) == "ip"
+            and second_ops[2].type == CS_OP_IMM
+            and third.reg_name(third_ops[0].reg) == "pc"
+            and third_ops[1].type == CS_OP_MEM
+            and third.reg_name(third_ops[1].mem.base) == "ip"
+        )
+    except (AttributeError, IndexError):
+        valid = False
+
+    instruction_text = [
+        "0x%08X: %-9s %s [%s]" % (
+            ins.address, ins.mnemonic, ins.op_str, ins.bytes.hex()
+        ) for ins in instructions
+    ]
+    if not valid:
+        return {
+            "status": "unrecognized_plt_stub",
+            "section": section.name,
+            "instructions": instruction_text,
+        }
+
+    pc_base = address + 8
+    add_pc = int(first_ops[2].imm)
+    add_ip = int(second_ops[2].imm)
+    ldr_disp = int(third_ops[1].mem.disp)
+    got_slot = (pc_base + add_pc + add_ip + ldr_disp) & 0xFFFFFFFF
+
+    relocations = []
+    for rel_section in elf.iter_sections():
+        if not isinstance(rel_section, RelocationSection):
+            continue
+        linked_symbols = elf.get_section(int(rel_section["sh_link"]))
+        for relocation in rel_section.iter_relocations():
+            if int(relocation["r_offset"]) != got_slot:
+                continue
+            symbol_index = int(relocation["r_info_sym"])
+            symbol = linked_symbols.get_symbol(symbol_index) if symbol_index else None
+            relocations.append({
+                "relocation_section": rel_section.name,
+                "relocation_type": int(relocation["r_info_type"]),
+                "relocation_offset": "0x%x" % int(relocation["r_offset"]),
+                "symbol_index": symbol_index,
+                "symbol_name": symbol.name if symbol is not None else "",
+                "symbol_value": (
+                    "0x%x" % int(symbol["st_value"]) if symbol is not None else None
+                ),
+                "symbol_section_index": (
+                    str(symbol["st_shndx"]) if symbol is not None else None
+                ),
+                "symbol_type": (
+                    symbol["st_info"]["type"] if symbol is not None else None
+                ),
+                "symbol_binding": (
+                    symbol["st_info"]["bind"] if symbol is not None else None
+                ),
+            })
+
+    return {
+        "status": "plt_stub_resolved" if relocations else "plt_stub_unresolved",
+        "section": section.name,
+        "instructions": instruction_text,
+        "got_slot": "0x%x" % got_slot,
+        "calculation": {
+            "instruction_pc_base": "0x%x" % pc_base,
+            "add_pc_immediate": "0x%x" % add_pc,
+            "add_ip_immediate": "0x%x" % add_ip,
+            "ldr_displacement": "0x%x" % ldr_disp,
+        },
+        "relocations": relocations,
+    }
+
+
 def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
     section = section_for_address(elf, address)
     if section is None:
@@ -152,6 +263,25 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
             "instructions": [],
             "calls": [],
             "literal_details": [],
+        }
+
+    if section.name in (".plt", ".plt.sec", ".iplt"):
+        plt = resolve_arm_plt_entry(elf, address)
+        return {
+            "status": plt["status"] if plt else "unresolved_plt_entry",
+            "section": section.name,
+            "address": "0x%x" % address,
+            "mode": mode,
+            "symbol": None,
+            "window_bytes": 12,
+            "boundary": "single_plt_stub",
+            "instructions": plt.get("instructions", []) if plt else [],
+            "instruction_rows": [],
+            "calls": [],
+            "indirect_calls": [],
+            "system_calls": [],
+            "literal_details": [],
+            "plt_resolution": plt,
         }
 
     section_start = int(section["sh_addr"])
@@ -306,6 +436,7 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
         "indirect_calls": indirect_calls_out,
         "system_calls": system_calls_out,
         "literal_details": literal_details,
+        "plt_resolution": None,
     }
 
 
@@ -418,15 +549,29 @@ def make_md(report):
             ] or ["- No direct calls decoded."]
             lines.append("")
         for idx, helper in enumerate(model["helpers"], start=1):
+            is_plt = helper.get("section") in (".plt", ".plt.sec", ".iplt")
+            heading = "PLT entry" if is_plt else "Internal helper"
             lines += [
-                "### Internal helper %d: %s (%s)" % (
-                    idx, helper.get("address", "unknown"), helper.get("mode", "unknown")
+                "### %s %d: %s (%s)" % (
+                    heading, idx, helper.get("address", "unknown"), helper.get("mode", "unknown")
                 ),
                 "",
                 "- Decode status: %s; section: %s; boundary: %s." % (
                     helper["status"], helper.get("section", "none"), helper.get("boundary", "none")
                 ),
             ]
+            if is_plt and helper.get("plt_resolution"):
+                resolution = helper["plt_resolution"]
+                lines.append("- GOT slot: %s." % resolution.get("got_slot", "unresolved"))
+                for relocation in resolution.get("relocations", []):
+                    lines.append(
+                        "- Relocation: %s type %s resolves symbol %s (index %s)." % (
+                            relocation["relocation_section"],
+                            relocation["relocation_type"],
+                            relocation["symbol_name"] or "(unnamed)",
+                            relocation["symbol_index"],
+                        )
+                    )
             if helper.get("symbol"):
                 sym = helper["symbol"]
                 lines.append(
@@ -520,6 +665,15 @@ def main():
             print("  helper %s (%s): %s" % (
                 helper.get("address"), helper.get("mode"), helper.get("status")
             ))
+            if helper.get("plt_resolution"):
+                resolution = helper["plt_resolution"]
+                print("    GOT slot=%s" % resolution.get("got_slot"))
+                for relocation in resolution.get("relocations", []):
+                    print("    relocation=%s type=%s symbol=%s" % (
+                        relocation["relocation_section"],
+                        relocation["relocation_type"],
+                        relocation["symbol_name"],
+                    ))
             if helper.get("symbol"):
                 print("    symbol=%s size=%s" % (
                     helper["symbol"]["name"], helper["symbol"]["size"]
