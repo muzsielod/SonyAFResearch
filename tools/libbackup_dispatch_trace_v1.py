@@ -78,8 +78,14 @@ def section_for_address(elf: ELFFile, address: int, size: int = 1):
 
 
 def get_section_index(elf: ELFFile, wanted):
+    wanted_addr = int(wanted["sh_addr"])
+    wanted_offset = int(wanted["sh_offset"])
     for index, section in enumerate(elf.iter_sections()):
-        if section is wanted:
+        if (
+            section.name == wanted.name
+            and int(section["sh_addr"]) == wanted_addr
+            and int(section["sh_offset"]) == wanted_offset
+        ):
             return index
     raise ValueError("Could not resolve ELF section index")
 
