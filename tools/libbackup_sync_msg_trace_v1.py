@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import io
 import json
+import traceback
 from pathlib import Path
 
 from capstone import (
@@ -559,6 +560,8 @@ def main():
         md_path.write_text(make_md(report), encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print("ERROR: %s" % error)
+        print("TRACEBACK:")
+        traceback.print_exc()
         return 2
 
     print("backup_sync_msg trace complete.")
