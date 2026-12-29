@@ -21,13 +21,13 @@ TOOL_VERSION = "1.0.0"
 EXPECTED = {
     "a7": {
         "label": "A7",
-        "im.elf": {"relative": "nflasha15_unpacked_unpacked/bin/im.elf", "size": 23_108},
-        "liro.ko": {"relative": "nflasha15_unpacked_unpacked/kmod/liro.ko", "size": 65_160},
+        "im.elf": {"relative": "nflasha15_unpacked_unpacked/bin/im.elf", "size": 23_108, "elf_type": 2},
+        "liro.ko": {"relative": "nflasha15_unpacked_unpacked/kmod/liro.ko", "size": 65_160, "elf_type": 1},
     },
     "a7ii": {
         "label": "A7 II",
-        "im.elf": {"relative": "nflasha15_unpacked_unpacked/bin/im.elf", "size": 23_168},
-        "liro.ko": {"relative": "nflasha15_unpacked_unpacked/kmod/liro.ko", "size": 64_632},
+        "im.elf": {"relative": "nflasha15_unpacked_unpacked/bin/im.elf", "size": 23_168, "elf_type": 2},
+        "liro.ko": {"relative": "nflasha15_unpacked_unpacked/kmod/liro.ko", "size": 64_632, "elf_type": 1},
     },
 }
 
@@ -39,7 +39,7 @@ ELF32_RELA = struct.Struct("<IIi")
 
 INTERESTING = re.compile(
     r"liro|av.?cam|bkid|ram_addr|firmware|/proc|module|"
-    r"\badr\b|\bload\b|address|reloc|memcpy|memmove|copy|"
+    r"__param_(?:adr|load)|\badr\b|\bload\b|address|reloc|memcpy|memmove|copy|"
     r"liro_addr|imcore|start",
     re.IGNORECASE,
 )
@@ -257,6 +257,11 @@ def inspect_file(dev_root: Path, model: str, filename: str) -> dict[str, Any]:
         )
     raw = path.read_bytes()
     parsed = parse_elf(raw)
+    if parsed["header"]["type"] != spec["elf_type"]:
+        raise ValueError(
+            f"{model} {filename} ELF type mismatch: "
+            f"{parsed['header']['type']}; expected {spec['elf_type']}"
+        )
     return {
         "filename": filename,
         "relative_path": spec["relative"],
