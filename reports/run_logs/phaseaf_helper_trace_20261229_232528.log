@@ -1,0 +1,59 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261229232528
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 26000
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PhaseAF helper trace; base HEAD 9cabb874816e5ba57533cb73a67a0e966a00dcc3
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+Tool SHA-256: 3af72d2fd4205ff2b16001c904bb4955c9a8259cb97e298ab2daa00cb01d962b
+A7 roots 4 validated methods 2 validated call edges 3 slot-8 candidates 0
+  0x570204 S1_slot5 insns 15 blocks 5 calls 0
+  0x570340 selector_slot6 insns 42 blocks 5 calls 4
+  0x570314 Enter_slot10 insns 20 blocks 3 calls 1
+  0x56ee78 copy_helper insns 15 blocks 1 calls 0
+A7 II roots 7 validated methods 4 validated call edges 5 slot-8 candidates 0
+  0x35ced4 S1_slot5 insns 55 blocks 8 calls 3
+  0x2f09d0 S1_helper_2F09D0 insns 4 blocks 1 calls 0
+  0x230cf4 S1_helper_230CF4 insns 103 blocks 6 calls 11
+  0x5fef66 state_init_5FEF66 insns 4 blocks 1 calls 1
+  0x35cea8 TrackSelect_slot1 insns 18 blocks 3 calls 1
+  0x618f86 Enter_slot1 insns 7 blocks 1 calls 1
+  0x618fc8 shared_dispatcher_slot8 insns 35 blocks 3 calls 4
+JSON: <WORKTREE>\reports\A7II_PhaseAF_helper_trace_v1.json
+Markdown: <WORKTREE>\reports\A7II_PhaseAF_helper_trace_v1.md
+AV-CAM inputs read-only.
+Validated both image identities, RTTI methods and known direct-call edges.
+A7 roots 4 slot-8 candidates 0
+0x570204 S1_slot5 15 5 calls 0
+0x570340 selector_slot6 42 5 calls 4
+0x570314 Enter_slot10 20 3 calls 1
+0x56ee78 copy_helper 15 1 calls 0
+A7 II roots 7 slot-8 candidates 0
+0x35ced4 S1_slot5 55 8 calls 3
+0x2f09d0 S1_helper_2F09D0 4 1 calls 0
+0x230cf4 S1_helper_230CF4 103 6 calls 11
+0x5fef66 state_init_5FEF66 4 1 calls 1
+0x35cea8 TrackSelect_slot1 18 3 calls 1
+0x618f86 Enter_slot1 7 1 calls 1
+0x618fc8 shared_dispatcher_slot8 35 3 calls 4
+**********************
+Windows PowerShell transcript end
+End time: 20261229232529
+**********************
