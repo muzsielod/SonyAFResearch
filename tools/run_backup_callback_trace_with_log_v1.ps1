@@ -155,6 +155,18 @@ finally {
     try { Stop-Transcript | Out-Null } catch {}
 }
 
+# Remove machine-specific identifiers from the transcript before publishing it.
+$TranscriptText = [System.IO.File]::ReadAllText($LogPath)
+$TranscriptText = $TranscriptText.Replace($Worktree, '<WORKTREE>')
+$TranscriptText = $TranscriptText.Replace($ProjectRoot, '<PROJECT_ROOT>')
+if ($env:USERNAME) { $TranscriptText = $TranscriptText.Replace($env:USERNAME, '<WINDOWS_USER>') }
+if ($env:COMPUTERNAME) { $TranscriptText = $TranscriptText.Replace($env:COMPUTERNAME, '<COMPUTER>') }
+[System.IO.File]::WriteAllText(
+    $LogPath,
+    $TranscriptText,
+    [System.Text.UTF8Encoding]::new($false)
+)
+
 $LogRelative = "reports/run_logs/$(Split-Path -Leaf $LogPath)"
 $FilesToAdd = @($ExpectedReports) + @($LogRelative)
 
@@ -178,7 +190,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git commit failed. The local staged commit inp
 
 Write-Host ''
 Write-Host '=== PUSH TO RESEARCH BRANCH ==='
-git push origin $Branch
+git push origin "HEAD:refs/heads/$Branch"
 if ($LASTEXITCODE -ne 0) { throw 'git push failed. The local commit is retained and can be pushed later.' }
 
 Write-Host ''
