@@ -145,8 +145,27 @@ def nearest_symbols(symbols, section_index: int, target: int, radius: int = 0x80
     return nearby[:12]
 
 
+def arm_modified_immediate(instruction_bytes: bytes):
+    """Decode ARM data-processing modified immediate (imm8 ROR (2 * rotate))."""
+    if len(instruction_bytes) != 4:
+        raise ValueError("ARM instruction must be exactly four bytes")
+    word = int.from_bytes(instruction_bytes, "little")
+    if ((word >> 25) & 0x7) != 0x1:
+        raise ValueError("Instruction does not use ARM modified-immediate encoding")
+    imm8 = word & 0xFF
+    rotate_field = (word >> 8) & 0xF
+    rotate_bits = rotate_field * 2
+    if rotate_bits:
+        immediate = (
+            (imm8 >> rotate_bits) | (imm8 << (32 - rotate_bits))
+        ) & 0xFFFFFFFF
+    else:
+        immediate = imm8
+    return immediate, rotate_field, rotate_bits
+
+
 def arm_plt_got_slot(address: int, add_pc_imm: int, add_ip_imm: int, ldr_disp: int) -> int:
-    """Resolve the GOT effective address for the ARM PLT sequence used here."""
+    """Resolve the GOT effective address for this ARM PLT sequence."""
     return (address + 8 + add_pc_imm + add_ip_imm + ldr_disp) & 0xFFFFFFFF
 
 
@@ -210,7 +229,7 @@ def resolve_arm_plt_entry(elf: ELFFile, address: int):
         }
 
     pc_base = address + 8
-    add_pc = int(first_ops[2].imm)
+    add_pc, rotate_field, rotate_bits = arm_modified_immediate(first.bytes)
     add_ip = int(second_ops[2].imm)
     ldr_disp = int(third_ops[1].mem.disp)
     got_slot = arm_plt_got_slot(address, add_pc, add_ip, ldr_disp)
@@ -253,6 +272,8 @@ def resolve_arm_plt_entry(elf: ELFFile, address: int):
         "calculation": {
             "instruction_pc_base": "0x%x" % pc_base,
             "add_pc_immediate": "0x%x" % add_pc,
+            "add_pc_rotation_field": rotate_field,
+            "add_pc_rotation_bits": rotate_bits,
             "add_ip_immediate": "0x%x" % add_ip,
             "ldr_displacement": "0x%x" % ldr_disp,
         },
