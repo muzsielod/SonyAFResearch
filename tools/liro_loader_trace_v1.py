@@ -315,7 +315,7 @@ def make_markdown(report: dict) -> str:
               "- ET_REL relocation entries are inventoried only; they are not applied.",
               "- This report does not yet establish the final runtime address passed to LIRO or the AV-CAM vtable construction path.",
               "- Mixed ARM/Thumb sweep candidates must be checked against surrounding control flow before reachability is claimed.", ""]
-    return "\n".join(lines)
+    return "\n".join(line.rstrip() for line in lines)
 
 
 def main() -> int:
