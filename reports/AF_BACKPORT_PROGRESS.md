@@ -33,8 +33,9 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | Lens communicator comparison | Initial comparison complete | 18 selected normalized methods matched; no clear low-level lens-communicator improvement established. |
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
+| MarioAfc state-family comparison | New constructor-pattern lead | Both generations have the same nine MarioAfc state class names. Their derived slot-1 methods contain a PC-relative table-based vptr setup pattern; A7 II Scan has an additional vtable slot. This provides a calibration pattern for PhaseAF constructor discovery, not evidence of an AF gain. |
 | State constructor/factory reachability | Not established | The `+0x14` tag consumer and runtime activation remain unproven. The full-image vtable probe found no direct address or MOVW/MOVT initialization references; other addressing and loader/fixup paths remain open. |
-| LIRO loader and module analysis | Initial control-flow trace reviewed; upstream address producer unresolved | Both versions expose `adr`, `load`, and `fn`; LIRO consumes the supplied `adr` as a destination. The `im.elf` producer and final runtime address remain unresolved. A7 `os_init_mapping` is 384 bytes versus a 16-byte A7 II stub; this is loader/platform evidence, not an AF improvement. |
+| LIRO loader and module analysis | Address source narrowed to backup/config reads; exact PLT imports and runtime value unresolved | `im.elf` reads a stack field through two keyed PLT calls (`0xFA007C`, fallback `0xFA0076`) and uses `0xC2F00000` if both fail. The format call is snprintf-compatible, but PLT layout alternatives remain. LIRO consumes `adr` as its destination. This remains loader plumbing, not an AF improvement. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
@@ -298,6 +299,31 @@ Interpretation: LIRO's externally supplied destination parameter and the file-lo
 The later logging-runner attempt stopped at its no-overwrite guard because both v1 report files were already tracked in the worktree. It stopped before regression tests or analysis and did not generate a new LIRO run log. The existing report pair was preserved; the failed attempt is not counted as a successful test run.
 
 **Next:** return to the AF-specific investigation. Establish credible readers of the A7 II state tag written at `+0x14`, trace any consumer into its callers, state manager, and factory, and compare the corresponding A7 path. Do not infer reachability from raw instruction candidates or vtable metadata alone.
+
+### 14. Address-source refinement and state-constructor pattern discovery
+
+Supplementary LIRO address-source reports were already present on the research branch and were reviewed:
+
+- `reports/A7II_im_elf_adr_source_trace_v1.md` / `.json`, commit `8631847912b5b43b5a8c134365695a41f41e513f`; tool SHA-256 `4205d7aa7aa7d8de52158f7271aa85ff990a31145a6e3b8c56c894f23499ac40`.
+- `reports/A7II_im_elf_plt_adr_source_v1.md` / `.json`, commit `51466612e08a15d587df7ff27b2db61bde044426`; tool SHA-256 `ab527676a77ed45720fbe8aa146f73fb1780e3c398723c996f4851fe1fadddbd`.
+- Their interpretation and limitations are appended to `reports/A7II_LIRO_loader_trace_v1_review.md` (commit `1950a1744c9cdf297988a28b44e84b8c44ca11a3`).
+
+Address-source findings:
+
+- A7 EHABI-bounded caller range: `0xB368..0xB430`; A7 II: `0xB498..0xB560`.
+- Both caller functions initialize stack field `[r7+0x404]`, pass it as an output buffer to a PLT call, and later read the returned value. The first call uses literal key `0xFA007C`; if the result is `0xFFFFFFFF`, a second keyed read uses `0xFA0076`. If the fallback also fails, the code stores literal `0xC2F00000`.
+- The selected field is passed to the `%x` conversion in `%s adr=0x%x %s %s`, then the formatted string reaches a wrapper that performs the LIRO setup.
+- The candidate PLT layout maps the read calls to `Backup_read` and the format call to `snprintf`, but alternate header/stride interpretations produce competing symbols. Keep those names as candidates, not confirmed imports. The key meanings and final runtime address are still unknown.
+
+An additional structural comparison was made from `reports/A7_AF_avcam_rtti_trace_v2.json`:
+
+- A7 has 18 catalogued AF state type names: nine `CPafState` classes and nine `MarioAfcState` classes.
+- A7 II has 19: ten PhaseAF `CPafState` classes (including the distinct `CPafStateEyeFocus`) and the same nine `MarioAfcState` class names.
+- Both generations' derived `MarioAfcState` slot-1 methods show the same constructor-like Thumb sequence: PC-relative literals are combined with a table lookup, the result is incremented by 8 and stored to `[r0]`, then the method calls the base `MarioAfcState` slot-1 method and returns. Representative entries are A7 `0x228210` (Tracking) and A7 II `0x2F6334` (Tracking).
+- This is a credible example of vptr construction via PC-relative table lookup and explains why a probe limited to literal vptr values or MOVW/MOVT pairs could miss a constructor. It is not yet a PhaseAF match, and it does not prove that the derived state entry runs at runtime.
+- A7 II `MarioAfcStateScan` exposes an additional vtable slot 7 (`0x5FFE52`) that is absent from the A7 Scan vtable catalogue. Its meaning and behavioral impact have not been traced.
+
+**Next:** use the MarioAfcState constructor pattern as a calibration template for a constrained, instruction-validated scan of the existing A7 and A7 II AV-CAM images. Match computed vptr candidates against the RTTI-derived PhaseAF address points, especially A7 II EyeFocus, and retain constructor reachability as a separate unresolved question. Then trace the callers and compare the equivalent A7 state-machine paths.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
@@ -328,7 +354,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** identify credible A7 II PhaseAF `+0x14` tag consumers and trace the state-manager/factory path, then compare the A7 implementation. LIRO's `adr` destination path is partly understood, but its upstream producer and final runtime value remain unresolved.
+- **Current focus:** use the shared MarioAfcState PC-relative vptr-construction idiom to find and validate PhaseAF constructor candidates, then trace their callers and the `+0x14` tag consumer. Compare A7/A7 II state-manager paths; do not infer EyeFocus activation from vtable matches alone.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
