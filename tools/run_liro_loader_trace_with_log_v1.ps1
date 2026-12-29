@@ -49,6 +49,12 @@ foreach ($InputPath in $RequiredInputs) {
 }
 
 $env:PYTHONDONTWRITEBYTECODE = '1'
+$ExistingPythonPath = $env:PYTHONPATH
+if ([string]::IsNullOrWhiteSpace($ExistingPythonPath)) {
+    $env:PYTHONPATH = $Worktree
+} else {
+    $env:PYTHONPATH = $Worktree + [System.IO.Path]::PathSeparator + $ExistingPythonPath
+}
 $LogDirectory = Join-Path $Worktree 'reports\run_logs'
 New-Item -ItemType Directory -Force -Path $LogDirectory | Out-Null
 $Timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
