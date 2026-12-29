@@ -1,5 +1,9 @@
 import struct
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.avcam_liro_loader_inventory_v1 import (
     ELF_HEADER,
