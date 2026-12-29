@@ -399,3 +399,26 @@ At the end of each meaningful investigation:
 5. Record the next concrete action.
 
 Keep this document concise enough to scan; put detailed disassembly, raw inventories, and large result sets in separate reports.
+
+### 15. PhaseAF helper and virtual-dispatch trace preparation
+
+Added and pushed a bounded read-only helper trace:
+
+- `tools/avcam_phaseaf_helper_trace_v1.py`
+- `tests/test_avcam_phaseaf_helper_trace_v1.py`
+- `tools/run_phaseaf_helper_trace_with_log_v1.ps1`
+- Tool SHA-256: `d3613990afef6d6c9cef2ec40846f21edc34c14488f2f32fbdb4173821454575`
+- Commit: `0ccc222dcc701fdf8d85ba9f842b6b99e47266ca`
+
+The analysis roots are tied to the existing, hash-verified RTTI and seeded direct-call evidence:
+
+- A7: S1 slot 5 at `0x570204`, selector slot 6 at `0x570340`, Enter slot 10 at `0x570314`, and the called copy helper `0x56EE78`.
+- A7 II: S1 slot 5 at `0x35CED4`, its direct BL targets `0x2F09D0` and `0x230CF4`, state-init helper `0x5FEF66`, TrackSelect slot 1 at `0x35CEA8`, Enter slot 1 at `0x618F86`, and shared PhaseAF slot 8 at `0x618FC8`.
+
+The tracer validates the relevant RTTI method entries and previously observed direct-call edges before decoding. Each Thumb CFG is bounded to 48 basic blocks, 420 instructions, and a 0x20000-byte span from its justified root. Direct calls are recorded but are not recursively followed unless explicitly seeded. PC-relative literal references are recorded as candidates.
+
+A slot-8 virtual-dispatch candidate scan checks a narrow register-linked sequence (`LDR vptr`, `LDR [vptr+0x1C]`, `BLX`) across the prior seeded AF state-method disassembly and newly traced roots. It permits the receiver in a general register and de-duplicates overlapping instruction rows. This is not a complete inbound-caller census: callers outside those seeds, other compiler idioms, or cross-module callers remain outside the scope.
+
+The six synthetic regression tests cover Thumb literal-PC alignment, conditional-branch classification, a positive slot-8 dispatch pattern, a receiver held in a non-`r0` register, and negative cases for the wrong vtable slot and mismatched call register. They are included in the repository runner; the local firmware-backed analysis has not yet been run.
+
+**Next:** run `tools/run_phaseaf_helper_trace_with_log_v1.ps1` from the dedicated worktree after fetching this commit. Review the published JSON/Markdown/run log directly, compare the A7/A7 II helper behavior, and determine whether any slot-8 caller candidates warrant deeper caller-side tracing. No runtime reachability, algorithm semantics, AF performance gain, or backport compatibility is claimed at this preparation stage.
