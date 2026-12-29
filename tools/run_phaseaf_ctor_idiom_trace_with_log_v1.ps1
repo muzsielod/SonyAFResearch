@@ -53,6 +53,7 @@ $Timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
 $LogPath = Join-Path $LogDirectory "phaseaf_ctor_idiom_trace_$Timestamp.log"
 if (Test-Path $LogPath) { throw "Refusing to overwrite existing run log: $LogPath" }
 
+$RunError = $null
 try {
     Start-Transcript -LiteralPath $LogPath -Force | Out-Null
 
@@ -74,7 +75,7 @@ try {
     }
 
     Write-Host ''
-    Write-Host '=== PC-RELATIVE THUMB V_PTR CONSTRUCTION SCAN ==='
+    Write-Host '=== SEEDED PC-RELATIVE THUMB V_PTR CONSTRUCTION TRACE ==='
     $TraceArguments = @(
         (Join-Path $Worktree 'tools\avcam_phaseaf_ctor_idiom_trace_v1.py'),
         '--a7', $A7Image,
@@ -107,6 +108,7 @@ for model in ("a7", "a7ii"):
     assert item["seed_entry_count"] >= item["validated_sequence_count"]
 print("Input identities and report structure validated.")
 print("RTTI catalogue SHA256:", report["catalogue"]["sha256"])
+print("Seeded code-flow SHA256:", report["codeflow"]["sha256"])
 for model in ("a7", "a7ii"):
     item = report[model]
     print(
@@ -134,8 +136,12 @@ print("Tool SHA256:", report["tool"]["sha256"])
     if ($LASTEXITCODE -ne 0) { throw 'Report validation failed.' }
 
     Write-Host ''
-    Write-Host 'The raw candidate locations are not independently proven to be executable code.'
+    Write-Host 'Only RTTI method entries and direct Thumb BL targets from the existing seeded trace were examined.'
     Write-Host 'Vptr and parent-slot matches are static constructor-pattern evidence only, not caller reachability.'
+}
+catch {
+    $RunError = $_.Exception.Message
+    Write-Host "RUN FAILED: $RunError"
 }
 finally {
     try { Stop-Transcript | Out-Null } catch {}
@@ -153,26 +159,24 @@ if ($env:COMPUTERNAME) { $TranscriptText = $TranscriptText.Replace($env:COMPUTER
 )
 
 $LogRelative = "reports/run_logs/$(Split-Path -Leaf $LogPath)"
-$FilesToAdd = @(
-    'reports/A7II_PhaseAF_ctor_idiom_trace_v1.json',
-    'reports/A7II_PhaseAF_ctor_idiom_trace_v1.md',
-    $LogRelative
-)
-foreach ($relative in $FilesToAdd) {
-    $full = Join-Path $Worktree ($relative -replace '/', '\')
-    if (-not (Test-Path $full -PathType Leaf)) { throw "File to publish is missing: $relative" }
+if (-not (Test-Path $LogPath -PathType Leaf)) {
+    throw 'The transcript was not created; there is no run log to publish.'
+}
+$FilesToAdd = @($LogRelative)
+foreach ($ReportPath in @('reports/A7II_PhaseAF_ctor_idiom_trace_v1.json',
+                          'reports/A7II_PhaseAF_ctor_idiom_trace_v1.md')) {
+    $full = Join-Path $Worktree ($ReportPath -replace '/', '\')
+    if (Test-Path $full -PathType Leaf) { $FilesToAdd += $ReportPath }
 }
 
-git diff --check
-if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
-
-Write-Host ''
-Write-Host '=== STAGE EXACT TEXTUAL REPORTS AND RUN LOG ==='
 git add -- $FilesToAdd
 if ($LASTEXITCODE -ne 0) { throw 'git add failed.' }
 
+git diff --cached --check
+if ($LASTEXITCODE -ne 0) { throw 'git diff --cached --check failed.' }
+
 Write-Host ''
-Write-Host '=== COMMIT REPORTS AND LOG ==='
+Write-Host '=== COMMIT RUN LOG AND ANY GENERATED REPORTS ==='
 git commit -m 'Add PhaseAF constructor idiom trace and run log'
 if ($LASTEXITCODE -ne 0) { throw 'git commit failed. The local staged inputs are retained.' }
 
@@ -190,9 +194,11 @@ if ($Remaining.Count -ne 0) {
     throw 'The post-push worktree is not clean.'
 }
 
-Write-Host ''
 Write-Host 'SUCCESS: PhaseAF constructor-idiom JSON, Markdown, and sanitized full run log committed and pushed.'
 Write-Host "Commit: $Commit"
 Write-Host "Log: $LogRelative"
 Write-Host "Branch: $Branch"
 Write-Host 'No proprietary firmware binaries were added; AV-CAM inputs were opened read-only.'
+if ($RunError) {
+    throw "Run failed, but the sanitized transcript was committed and pushed: $LogRelative. Cause: $RunError"
+}
