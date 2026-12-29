@@ -1,0 +1,836 @@
+# Sony A7 / A7 II av-cam AF string and reference trace
+
+Read-only static inspection. Raw firmware bytes were read, never modified or executed.
+The linked base encoded by the ORIL header is accepted only when every header pointer yields the same value; LIRO may relocate the image at runtime.
+Linear ARM/Thumb decode can produce false positives in mixed code/data; references are leads, not proof of execution.
+
+## Coverage
+
+| Metric | A7 | A7 II |
+|---|---:|---:|
+| av-cam.bin bytes | 10884172 | 12127544 |
+| Header-derived linked base | 0x43541000 | 0x43541000 |
+| AF-related strings | 814 | 904 |
+| Strings selected for xref | 814 | 904 |
+| Pointer hits | 184 | 235 |
+| ARM literal-load candidates | 0 | 0 |
+| Thumb literal-load candidates | 8 | 12 |
+
+## Header/load-base validation
+
+### A7
+
+- SHA-256: `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`
+- Header-derived linked base: `0x43541000`
+- Header `0xc`: `0x43541044` minus image offset `0x44` = `0x43541000`
+- Header `0x10`: `0x43541058` minus image offset `0x58` = `0x43541000`
+- Header `0x14`: `0x435410b4` minus image offset `0xb4` = `0x43541000`
+- Header `0x18`: `0x43541068` minus image offset `0x68` = `0x43541000`
+- Header `0x1c`: `0x43541078` minus image offset `0x78` = `0x43541000`
+- Header `0x20`: `0x43541088` minus image offset `0x88` = `0x43541000`
+- Header `0x24`: `0x43541098` minus image offset `0x98` = `0x43541000`
+- Header `0x28`: `0x4354109c` minus image offset `0x9c` = `0x43541000`
+- Header `0x2c`: `0x435410a0` minus image offset `0xa0` = `0x43541000`
+
+### A7 II
+
+- SHA-256: `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`
+- Header-derived linked base: `0x43541000`
+- Header `0xc`: `0x43541044` minus image offset `0x44` = `0x43541000`
+- Header `0x10`: `0x43541058` minus image offset `0x58` = `0x43541000`
+- Header `0x14`: `0x435410b4` minus image offset `0xb4` = `0x43541000`
+- Header `0x18`: `0x43541068` minus image offset `0x68` = `0x43541000`
+- Header `0x1c`: `0x43541078` minus image offset `0x78` = `0x43541000`
+- Header `0x20`: `0x43541088` minus image offset `0x88` = `0x43541000`
+- Header `0x24`: `0x43541098` minus image offset `0x98` = `0x43541000`
+- Header `0x28`: `0x4354109c` minus image offset `0x9c` = `0x43541000`
+- Header `0x2c`: `0x435410a0` minus image offset `0xa0` = `0x43541000`
+
+## A7 II-only AF-related strings
+
+- `0x7c4ba4` ` 4!"5#$6SCANLESS Data ympc %d csum %d cpeak %d defocus %d analoggain %x`
+- `0x7cf571` `!!!!!!!!!!TRACKING  LOST !!!!!!!!!!!!!! %d `
+- `0x80e209` `%s GetAddr error hndl_for_focus_16th_ycc`
+- `0x80e232` `%s GetAddr error hndl_for_focus_64th_ycc`
+- `0x80e1e1` `%s GetAddr error hndl_for_focus_8th_ycc`
+- `0x80e137` `%s GetAddr error hndl_for_focus_full_ycc`
+- `0x80e05d` `%s GetAddr error hndl_for_focus_raw`
+- `0x80e18a` `%s GetAddr error hndl_for_focus_roughly_raw`
+- `0x80e0a4` `%s GetAddr error hndl_for_focus_roughly_ycc`
+- `0x7edab6` `%s start: face_num: %d`
+- `0x7c2ddf` `%s: AllocLensAberrationData error (0x%x)`
+- `0x7c2db7` `%s: FreeLensAberrationData error (0x%x)`
+- `0x7c2d8f` `%s: LoadLensAberrationData error (0x%x)`
+- `0x7ec9b0` `%s: MEM_UNIT_TYPE_CAM_SA_BOKS_MINI_YC(Focus) Allocation error`
+- `0x29c67f` `(AF{DzD[h`
+- `0x7eda39` `*****After Normalize FACE_ID[%d], FACE_POS[%d,%d], FACE_SIZE[%d, %d], FACE_CENTER[%d %d], FACE_SIZE[%d]`
+- `0x7ed9d0` `*****Before Normalize FACE_ID[%d], FACE_POS[%d,%d], FACE_SIZE[%d, %d], FACE_CENTER[%d %d], FACE_SIZE[%d]`
+- `0x7edad9` `*****Debug_InsertDebugFrame FACE_ID[%d], SIZE[%d,%d], OFFSET[%d, %d]`
+- `0x7ed9be` `*****FACE_NUM[%d]`
+- `0x73ef1a` `/lens/LSV1600A_lensfile.bin`
+- `0x73efe0` `/lens/VX8903_lensfile.bin`
+- `0x73f0a6` `/lens/VX8904_lensfile.bin`
+- `0x73f484` `/lens/VX8905_lensfile.bin`
+- `0x73ef9e` `/lens/VX8913_lensfile.bin`
+- `0x73ef5c` `/lens/VX8916_lensfile.bin`
+- `0x73f022` `/lens/VX8928_lensfile.bin`
+- `0x73f232` `/lens/VX8932_lensfile.bin`
+- `0x73f0e8` `/lens/VX8935_lensfile.bin`
+- `0x73f12a` `/lens/VX8936_lensfile.bin`
+- `0x73f1ae` `/lens/VX8937_lensfile.bin`
+- `0x73f16c` `/lens/VX8938_lensfile.bin`
+- `0x73f1f0` `/lens/VX8942_lensfile.bin`
+- `0x73f33a` `/lens/VX8943_lensfile.bin`
+- `0x73f2b6` `/lens/VX8944_lensfile.bin`
+- `0x73f274` `/lens/VX8945_lensfile.bin`
+- `0x73f2f8` `/lens/VX8946_lensfile.bin`
+- `0x73f37c` `/lens/VX8948_lensfile.bin`
+- `0x73f4c6` `/lens/VX8949_lensfile.bin`
+- `0x73f442` `/lens/VX9200_lensfile.bin`
+- `0x73f400` `/lens/VX9201_lensfile.bin`
+- `0x73f3be` `/lens/VX9202_lensfile.bin`
+- `0x3d85fa` `@ AF"FW`
+- `0x342536` `AF "8Fs`
+- `0x15f2da` `AF F2FV`
+- `0x2a73e0` `AF"HZF`
+- `0x11d1e2` `AF$JxD$KzD{D`
+- `0xec3b2` `AF("HF`
+- `0x158bb2` `AF(F:F`
+- `0x16a0f0` `AF*F#F`
+- `0x15b20a` `AF*F#FV`
+- `0x4e4b76` `AF:F3F F7`
+- `0x15d5f6` `AF:FSF(F`
+- `0x119264` `AF<JxD<KzD{D`
+- `0x137ade` `AF_JxD_KDFzD{D`
+- `0x3f29a8` `AF``0FA`
+- `0x7c8e6b` `CHANGE_AF_MF_MODE[%d]`
+- `0x7cd2f1` `Can't get sds face mem`
+- `0x7dbac4` `CheckSetBackgroundDefocusControl`
+- `0x7db9d8` `CheckSetBackgroundDefocusLevel`
+- `0x7db34b` `CheckSetConvertLensMode`
+- `0x7db71d` `CheckSetExpandFocusSpinal`
+- `0x7d5bc6` `CheckSetExpandFocusTime`
+- `0x7db56a` `CheckSetEyeStartAF`
+- `0x7dafa6` `CheckSetFacePriorityTrackingMode`
+- `0x7dafe8` `CheckSetFaceRecordMode`
+- `0x7dafc7` `CheckSetFocalPlanePhaseDetection`
+- `0x7dbccc` `CheckSetFocusContDrive`
+- `0x7db508` `CheckSetFocusDrive`
+- `0x7db9ab` `CheckSetFocusHoldMode`
+- `0x7d5bde` `CheckSetFocusInfinity`
+- `0x7db0f4` `CheckSetFocusMacroMode`
+- `0x7db39b` `CheckSetFocusZoomCautionReq`
+- `0x7db09d` `CheckSetInternalFaceDetectionMode`
+- `0x7db975` `CheckSetLensCorrecionData`
+- `0x7db98f` `CheckSetManualLensCorrecion`
+- `0x7db79d` `CheckSetNoLensRelease`
+- `0x7db5c9` `CheckSetObjectTrackingMode`
+- `0x7d5ce4` `CheckSetPushAutoFocusMode`
+- `0x7dbd2f` `CheckSetRedEyeReductionMode`
+- `0x7db640` `CheckSetSpotMeterFocus`
+- `0x7d5c6d` `CheckSetTouchSpotFocus`
+- `0x7e2635` `DCV::job_YC_CalcParam: FocusPosPrivate = 0x%x`
+- `0x7e2749` `DCV::job_YC_CalcParam: FocusPosPublic  = 0x%x`
+- `0x7e2e53` `DCV::job_YC_SetParam: FocusPosPrivate = 0x%x`
+- `0x7e2f61` `DCV::job_YC_SetParam: FocusPosPublic  = 0x%x`
+- `0x7e2d43` `DCV::job_YC_SetPreParam: focus_pos = 0x%x`
+- `0x7e2a4b` `DCV::job_YC_SetSaCamDspParam (BAYER): focus_pos    = 0x%x`
+- `0x7e2bd6` `DCV::job_YC_SetSaCamDspParam (CV): focus_pos    = 0x%x`
+- `0x7ecb47` `Exp Cancel! Lens State Error!(%x->%x)`
+- `0x8156ff` `FC/Alg/fc_alg_track_init.cpp`
+- `0x7c4bec` `FOCUS MODE is not AF-A`
+- `0x7c9ac2` `FOCUS_HOLD_MODE[%d]`
+- `0x7dc604` `Face Memory Alloc Error :%d`
+- `0x7d3fdd` `FaceMiniIMage RC Err`
+- `0x7d3fab` `FaceMiniIMage dmm Err: unit_type[0x%08x], err[%d]`
+- `0x7c88da` `FocusInfinity[%d]`
+- `0x2da204` `HMRW\af`
+- `0x7c412a` `I don't know this FOCUS_SWITCH_MODE. Please check init_cam_SetCamParam.cpp %d`
+- `0x7ef913` `IE     Hold SCAN AF etc`
+- `0x7c0582` `LENS_ASSERT %s:%d`
+- `0x7cbb8e` `Lens::HS_M_L S`
+- `0x7b8f0e` `LensUpdate`
+- `0x81798f` `Lens_AdjFNo_Cam.cpp`
+- `0x7c0594` `Lens_IrisInitStepper_Cam.cpp`
+- `0x7c05d6` `Lens_IrisMKGetBear3_Cam.cpp`
+- `0x7c05f2` `Lens_IrisStepper_Dsc.cpp`
+- `0x7c062e` `Lens_MKStepper_Dsc.cpp`
+- `0x7d8170` `LiroSeq ParamCheckErr@%s[PP_color_correct_phase1] cur:%d req:%d`
+- `0x7d82c0` `LiroSeq ParamCheckErr@%s[PP_color_correct_phase2] cur:%d req:%d`
+- `0x7d674e` `LiroSeq ParamCheckErr@%s[RedEyeReductionMode] cur:%d req:%d`
+- `0x7d8881` `LiroSeq ParamCheckErr@%s[af_adjust_mode] cur:%d req:%d`
+- `0x7d88f5` `LiroSeq ParamCheckErr@%s[af_adjust_value_service] cur:%d req:%d`
+- `0x7d88b8` `LiroSeq ParamCheckErr@%s[af_adjust_value_user] cur:%d req:%d`
+- `0x7d6e0c` `LiroSeq ParamCheckErr@%s[af_area] cur:%d req:%d`
+- `0x7d6e3c` `LiroSeq ParamCheckErr@%s[af_area_alt] cur:%d req:%d`
+- `0x7da367` `LiroSeq ParamCheckErr@%s[af_area_point_ctrl] cur:%d req:%d`
+- `0x7d6dd5` `LiroSeq ParamCheckErr@%s[af_drive_speed] cur:%d req:%d`
+- `0x7d744c` `LiroSeq ParamCheckErr@%s[af_light] cur:%d req:%d`
+- `0x7d7074` `LiroSeq ParamCheckErr@%s[af_mode] cur:%d req:%d`
+- `0x7d9fab` `LiroSeq ParamCheckErr@%s[af_range_limit_drive_near] cur:%d req:%d`
+- `0x7d70d8` `LiroSeq ParamCheckErr@%s[af_request] cur:%d req:%d`
+- `0x7d7040` `LiroSeq ParamCheckErr@%s[app_af_mode] cur:%d req:%d`
+- `0x7d7822` `LiroSeq ParamCheckErr@%s[bg_focus_level] cur:%d req:%d`
+- `0x7d89ee` `LiroSeq ParamCheckErr@%s[change_af_mf_mode] cur:%d req:%d`
+- `0x7d653f` `LiroSeq ParamCheckErr@%s[conv_lens] cur:%d req:%d`
+- `0x7d87d3` `LiroSeq ParamCheckErr@%s[defocus_cont] cur:%d req:%d`
+- `0x7d90b3` `LiroSeq ParamCheckErr@%s[expand_focus_spinal] cur:%d req:%d`
+- `0x7d9079` `LiroSeq ParamCheckErr@%s[expand_focus_time] cur:%d req:%d`
+- `0x7d75ff` `LiroSeq ParamCheckErr@%s[eye_start_af] cur:%d req:%d`
+- `0x7daa87` `LiroSeq ParamCheckErr@%s[face_det_on_internal] cur:%d req:%d`
+- `0x7d93d4` `LiroSeq ParamCheckErr@%s[face_priority_tracking_mode] cur:%d req:%d`
+- `0x7d8ed7` `LiroSeq ParamCheckErr@%s[face_record_on] cur:%d req:%d`
+- `0x7d6ecc` `LiroSeq ParamCheckErr@%s[focus_area_local_num] cur:%d req:%d`
+- `0x7d6f8c` `LiroSeq ParamCheckErr@%s[focus_area_semimulti_num] cur:%d req:%d`
+- `0x7d6f09` `LiroSeq ParamCheckErr@%s[focus_area_semiwide_num] cur:%d req:%d`
+- `0x7d6f49` `LiroSeq ParamCheckErr@%s[focus_area_semiwide_num_ex] cur:%d req:%d`
+- `0x7d6fff` `LiroSeq ParamCheckErr@%s[focus_area_tracking_mode] cur:%d req:%d`
+- `0x7d6d98` `LiroSeq ParamCheckErr@%s[focus_cont_drive_dir] cur:%d req:%d`
+- `0x7d8a28` `LiroSeq ParamCheckErr@%s[focus_hold_mode] cur:%d req:%d`
+- `0x7da486` `LiroSeq ParamCheckErr@%s[focus_infinity] cur:%d req:%d`
+- `0x7d77ee` `LiroSeq ParamCheckErr@%s[focus_macro] cur:%d req:%d`
+- `0x7d6d64` `LiroSeq ParamCheckErr@%s[focus_speed] cur:%d req:%d`
+- `0x7d8842` `LiroSeq ParamCheckErr@%s[focus_zoom_caution_req] cur:%d req:%d`
+- `0x7d919d` `LiroSeq ParamCheckErr@%s[lens_chroma_aberr_data] cur:%d req:%d`
+- `0x7d9126` `LiroSeq ParamCheckErr@%s[lens_distortion_data] cur:%d req:%d`
+- `0x7d91dc` `LiroSeq ParamCheckErr@%s[lens_pfr_data] cur:%d req:%d`
+- `0x7d9163` `LiroSeq ParamCheckErr@%s[lens_shading_data] cur:%d req:%d`
+- `0x7d9690` `LiroSeq ParamCheckErr@%s[manual_lens_correction_sw] cur:%d req:%d`
+- `0x7d8d9f` `LiroSeq ParamCheckErr@%s[miniature_focus_area] cur:%d req:%d`
+- `0x7da4bd` `LiroSeq ParamCheckErr@%s[movie_af_drive_speed] cur:%d req:%d`
+- `0x7d9dd8` `LiroSeq ParamCheckErr@%s[movie_af_sensibility] cur:%d req:%d`
+- `0x7d903c` `LiroSeq ParamCheckErr@%s[object_tracking_mode] cur:%d req:%d`
+- `0x7da3df` `LiroSeq ParamCheckErr@%s[push_auto_focus_mode] cur:%d req:%d`
+- `0x7d70a4` `LiroSeq ParamCheckErr@%s[rev_af_mode] cur:%d req:%d`
+- `0x7d9f70` `LiroSeq ParamCheckErr@%s[set_af_range_limit] cur:%d req:%d`
+- `0x7d9f28` `LiroSeq ParamCheckErr@%s[set_focal_plane_phase_detection] cur:%d req:%d`
+- `0x7d9eed` `LiroSeq ParamCheckErr@%s[set_hybrid_af_mode] cur:%d req:%d`
+- `0x7d8d22` `LiroSeq ParamCheckErr@%s[soft_focus_effect_level] cur:%d req:%d`
+- `0x7da3a2` `LiroSeq ParamCheckErr@%s[still_af_sensibility] cur:%d req:%d`
+- `0x7d7589` `LiroSeq ParamCheckErr@%s[us_SpotMeterFocusX] cur:%d req:%d`
+- `0x7d75c4` `LiroSeq ParamCheckErr@%s[us_SpotMeterFocusY] cur:%d req:%d`
+- `0x7d9954` `LiroSeq ParamCheckErr@%s[us_color_correct_phase1] cur:%d req:%d`
+- `0x7d9a99` `LiroSeq ParamCheckErr@%s[us_color_correct_phase2] cur:%d req:%d`
+- `0x7a6e85` `N4tcub20TcInModeEventTrackerE`
+- `0x7a6f51` `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- `0x7a7048` `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- `0x7aa3a4` `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_19BcdDateTimeNextDateEEEEE`
+- `0x7a9dca` `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_27BackupTcNotificationCommandEEEEE`
+- `0x7aa826` `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_9VFIWithFREEEEE`
+- `0x7aa1d7` `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_17BufferingLogEntryEEEEE`
+- `0x7aa2af` `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_20TemplateBufferingMsgILm8EEEEEEE`
+- `0x7a9d4e` `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_23RecFIFOAccessLogCommandEEEEE`
+- `0x7aa739` `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_24OuCrankRecTriggerCommandEEEEE`
+- `0x7a8f0b` `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_3msg15ResponseCommandEEEEE`
+- `0x7aa182` `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_17BufferingLogEntryEEEEE`
+- `0x7aa251` `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_20TemplateBufferingMsgILm8EEEEEEE`
+- `0x7a8eb4` `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_3msg15ResponseCommandEEEEE`
+- `0x7a6f01` `N4tcub4fifo18DictionarySwitcherINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- `0x7a6ff8` `N4tcub4fifo18DictionarySwitcherINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- `0x7aa464` `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- `0x7aa4b4` `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- `0x7aa34a` `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_19BcdDateTimeNextDateEEEEE`
+- `0x7a9cef` `N4tcub4fifo19LockableCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_23RecFIFOAccessLogCommandEEEEE`
+- `0x7aa6d9` `N4tcub4fifo19LockableCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_24OuCrankRecTriggerCommandEEEEE`
+- `0x7aa561` `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- `0x7aa5b8` `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- `0x7aa7d0` `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_9VFIWithFREEEEE`
+- `0x7a6f99` `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS0_9TCWithVFIEEEEE`
+- `0x7a7090` `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS0_9UBWithVFIEEEEE`
+- `0x7aa3f6` `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_19BcdDateTimeNextDateEEEEE`
+- `0x7a9e24` `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_27BackupTcNotificationCommandEEEEE`
+- `0x7aa86d` `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_9VFIWithFREEEEE`
+- `0x7dfd8a` `N6Camera2LC7PhaseAF5State11CPafStateS1E`
+- `0x7dfe99` `N6Camera2LC7PhaseAF5State13CPafStateNoneE`
+- `0x7dfe3f` `N6Camera2LC7PhaseAF5State14CPafStateEnterE`
+- `0x7dfd5f` `N6Camera2LC7PhaseAF5State14CPafStateSmileE`
+- `0x7dfe13` `N6Camera2LC7PhaseAF5State15CPafStateNormalE`
+- `0x7dfde5` `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE`
+- `0x7dfdb7` `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE`
+- `0x7dfe6a` `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE`
+- `0x7dfd2e` `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE`
+- `0x7dfec3` `N6Camera2LC7PhaseAF5State9CPafStateE`
+- `0x7d577c` `PAF_bestshot_choose_one Error`
+- `0x7cd014` `PIN_YC_FACE face param error:%d, %d`
+- `0x7cd038` `PIN_YC_FACE trackingdata param error:%d, %d`
+- `0x7c84d1` `Pseudo AF Stop %d`
+- `0x7ce88e` `SB_Async/SB_Face.cpp`
+- `0x7c8eef` `SET_AF_ADJUST[%d: %d: %d:]`
+- `0x7c93c0` `SET_AF_AREA[%d: %d: %d: %d: %d: %d: %d: %d]`
+- `0x7c93ec` `SET_AF_DRIVE_SPEED[%d]`
+- `0x7c9266` `SET_AF_LIGHT[%d]`
+- `0x7c9ad6` `SET_AF_MODE[%d: %d: %d]`
+- `0x7c93a9` `SET_AF_MODE_UPDATE[%d]`
+- `0x7c9342` `SET_AF_REQUEST[%d %d]`
+- `0x7c9396` `SET_AF_REQUEST[%d]`
+- `0x7c91a4` `SET_BACKGROUND_DEFOCUS_LEVEL[%d]`
+- `0x7c9721` `SET_CONVERT_LENS_MODE[%d]`
+- `0x7c8f4a` `SET_DEFOCUS_CONTROL[%d]`
+- `0x7c8c45` `SET_EXPAND_FOCUS_SPINAL[%d]`
+- `0x7c8c61` `SET_EXPAND_FOCUS_TIME[%d]`
+- `0x7c923c` `SET_EYE_START_AF[%d]`
+- `0x7c984a` `SET_FACE_DETECTION_MODE[%d: %d: %d: %d]`
+- `0x7c8b4a` `SET_FACE_PRIORITY_TRACKING_MODE[%d]`
+- `0x7c9836` `SET_FACE_RECORD[%d]`
+- `0x7c9a9c` `SET_FACE_SELECT[%d]`
+- `0x7c9403` `SET_FOCUS_CONT_DRIVE[%d %d]`
+- `0x7c941f` `SET_FOCUS_DRIVE[%d: %d: %d]`
+- `0x7c91c5` `SET_FOCUS_MACRO_MODE[%d]`
+- `0x7c9c95` `SET_FOCUS_ZOOM_CAUTION_REQ[%d]`
+- `0x7c8f0a` `SET_FOCUS_ZOOM_CAUTION_REQ_COMP[0x%x]`
+- `0x7c8778` `SET_INTERNAL_FACE_DETECTION_MODE[%d]`
+- `0x7c99fc` `SET_LENS_CORRECTION_DATA[%d],[%d],[%d],[%d]`
+- `0x7c88bd` `SET_MOVIE_AF_DRIVE_SPEED[%d]`
+- `0x7c8eba` `SET_NO_LENS_RELEASE_MODE[%d]`
+- `0x7c9659` `SET_RED_EYE_REDUCTION_MODE[%d]`
+- `0x7c9bed` `SET_SPOT_METER_FOCUS[%d:%d]`
+- `0x7c98e6` `SET_SPOT_METER_FOCUS_COMP[0x%x]`
+- `0x7c953e` `SET_TOUCH_SPOT_FOCUS[%d, %d, %d]`
+- `0x7c9aee` `SET_TRACKING_OFF,[is_delete_registered_face:%d]`
+- `0x7c9b1e` `SET_object_tracking_mode[%d]`
+- `0x7f1126` `SHD::CalcLensShdGain: lens_shd_mode = 0x%x`
+- `0x7f10d6` `SHD::CalcLensShdGainAdj: ShdMode = 0x%x`
+- `0x7f10fe` `SHD::CalcLensShdGainAdj: ShdSync = 0x%x`
+- `0x7f0beb` `SHD::CalcLensShdGainToy: ShdMode = 0x%x`
+- `0x7f0b97` `SHD::GetLensShdGain: uc_Color = 0x%x`
+- `0x7f0a0f` `SHD::JudgeShdOn: (LensShdOn: 0x%x to OFF, PzShdOn: 0x%x to OFF)`
+- `0x7f0a8d` `SHD::JudgeShdOn: (LensShdOn: 0x%x to OFF, PzShdOn: 0x%x to ON)`
+- `0x7f0acc` `SHD::JudgeShdOn: (LensShdOn: 0x%x to ON, PzShdOn: 0x%x to OFF)`
+- `0x7f0a4f` `SHD::JudgeShdOn: (LensShdOn: 0x%x to ON, PzShdOn: 0x%x to ON)`
+- `0x7f0b0b` `SHD::JudgeShdOn: (LensShdOn: 0x%x, PzShdOn: 0x%x)`
+- `0x7f0bbc` `SHD::job_LensMountSHD_GainCalc: ShdMode = 0x%x`
+- `0x7e694a` `SHD::job_YC_CalcParam (SYNC): lens_shd_mode = 0x%x`
+- `0x7e82c0` `SHD::job_YC_SetParam (CAP): lens_shd_mode = 0x%x`
+- `0x7e7975` `SHD::job_YC_SetParam (PRELIGHT): lens_shd_mode = 0x%x`
+- `0x7e8bfd` `SHD::job_YC_SetParamOff: lens_shd_mode = 0x%x`
+- `0x7f0ccd` `SHD:GetTrackMode: LensShdMode = 0x%x`
+- `0x7f0cf2` `SHD:GetTrackMode: ShdMode = 0x%x`
+- `0x7f0d13` `SHD:GetTrackMode: TrackMode = 0x%x`
+- `0x7c4c22` `Scanless NG because of CenterOnlyLens`
+- `0x7c4c03` `Scanless NG because of Face AF`
+- `0x7c4c48` `Select AF Area is out of SCANLESS-RANGE x %d y %d`
+- `0x7cd2bf` `SendFaceFocusYCPin0 IsHSRecGolfshotRec() is true!`
+- `0x7cd328` `SendFaceFocusYCPin0 is error2 %x!`
+- `0x7cd308` `SendFaceFocusYCPin0 is success!`
+- `0x7cd29c` `SendFaceFocusYCPin0 state invalid!`
+- `0x7dcb19` `Sequence_Face exec time: %dusec, from camv: %dusec`
+- `0x7dca5b` `Sequence_Face.cpp`
+- `0x7cf3ae` `Set data afa_tracking_area %d : [%d %d %d %d] `
+- `0x7c99cf` `SetManualLensCorrecion[%d:%d:%d:%d:%d:%d:%d]`
+- `0x7c86f1` `SetMountAdapterFocusType[%d]`
+- `0x7c82dc` `Unexpected ExpFocusTransition : message [%x] timing [%d]`
+- `0x7dca6d` `WARNING! Sequence_Face terminated by delay > %dtimes`
+- `0x7eca72` `Warning! Wait E-MountLens ReduceVoltage Wait(%d ms)`
+- `0x7c0c19` `[BL]CommState/LensState %02X%02X`
+- `0x7c24d3` `[BL]FORCE LENS DETACH count:%d debug:%d`
+- `0x7c2344` `[BL]GetLensVersion Error : ERRCD_FIRM_ERROR`
+- `0x7c2370` `[BL]GetLensVersion Error : ERRCD_LENS_UNMOUNT`
+- `0x7c22aa` `[BL]LENS FIRMERR`
+- `0x7c22bb` `[BL]LENS UNKNOWN`
+- `0x7c22eb` `[BL]LENS_TYPE_UNKNOWN`
+- `0x7c24fb` `[BL]LastLensError %02X%02X`
+- `0x7c0cb6` `[BL]LensErr             %02X%02X`
+- `0x7c2231` `[BL]LensFirmUpdateResult : Error Code = %d`
+- `0x7c225c` `[BL]LensFirmUpdateResult : Illegal Error Code = %d`
+- `0x7c0cd7` `[BL]LensTransErrCnt     %04X`
+- `0x7eefe7` `[EN->CA]CAIF Send Error! Defocus %s:%d`
+- `0x813dd9` `[IDT]: AF_param not correct! %d %d`
+- `0x7ef170` `[LC->FW]ZAF_REQ_ORDER Receive ERROR! TimeOut %d ms`
+- `0x7b80de` `[VEF] face No!`
+- `0x7cf59d` `[][][][][][][][][]TRACKING RESTART [][][][][][][][][][][]`
+- `0x7c4827` `agus_debug_dmaf_fc_inf:%d`
+- `0x7c4841` `agus_debug_dmaf_fc_pos_set:%d`
+- `0x7c0168` `b32_lens_serial_no`
+- `0x7bf9b2` `b8_lens_power`
+- `0x7bfaa8` `b8_menu_convlens`
+- `0x7cf396` `determine_defocus_group`
+- `0x81addb` `dgim_zpd_scc_dc setEyePtnOffset: parameter err %d %d %d`
+- `0x7cf53a` `exist_near_defocus_threshold %d`
+- `0x7bbc2d` `eyePtn:%d is unusable in driveMode:%d.`
+- `0x7cf4a4` `focus suit : %d [%d %d][%d %d]`
+- `0x7e0fb8` `focus_ratio  =%x`
+- `0x7cf377` `multi select defocus : %d [%d]`
+- `0x155a51` `pAF"FKF`
+- `0x14d9c1` `pAF*F;F`
+- `0x7c4c8f` `this lens is not permitted`
+- `0x7bffc5` `uc_AfInFocus`
+- `0x7c0248` `uc_AlphaLensTotalAdjustOffsetGain`
+- `0x7bff5f` `uc_BetaLens`
+- `0x7bff9e` `uc_ChkInFocusHold`
+- `0x7bff8b` `uc_ChkInPowerFocus`
+- `0x7bffb0` `uc_DvEnNoCopulerLens`
+- `0x7bff55` `uc_DvLens`
+- `0x7c02bf` `uc_LensData0Type`
+- `0x7c0297` `uc_LensData0TypeReq`
+- `0x7c02d0` `uc_LensData1Type`
+- `0x7c02ab` `uc_LensData1TypeReq`
+- `0x7c017b` `uc_LensMountStatus`
+- `0x7c0008` `uc_MountIrisLensConnect`
+- `0x768f7f` `virtual __int32_t McAvcEncVideoBestEffortStateEncMovie::SetFaceInfoComp(const PARAM_AVC_ENC_VIDEO_SET_FACE_INFO_COMP*)`
+- `0x76d5ee` `virtual __int32_t McAvcEncVideoOuCrankStateEncMovie::SetFaceInfoComp(const PARAM_AVC_ENC_VIDEO_SET_FACE_INFO_COMP*)`
+- `0x7b17b2` `virtual bool VDF::VdfSrvcDrawOsdManager::IsSameFocusArea(VDF::MsgAccessorIf*, VDF::SubsystemAccessorIf*)`
+- `0x7b16ba` `virtual bool VDF::VdfSrvcDrawOsdManager::IsSameValOfFocusArea(DataflowInfra_StdYc::PIN_YC_FOCUS_AF_AREA, VDF::WINDOW_STRUCT_FOCUS_AREA)`
+- `0x7c46f9` `waku : [%d %d] [%d %d] tracking : [%d %d] [%d %d]`
+
+## Direct pointer hits
+
+### A7
+
+- pointer cell `0xa16648` -> `0x6b4367` (absolute, `0x43bf5367`): `[PRC]SetLinearPhase`
+- pointer cell `0xa166a8` -> `0x6b4447` (absolute, `0x43bf5447`): `[PRC]LinearPhaseSetSaPrint`
+- pointer cell `0x132aff` -> `0x6b4447` (image_relative, `0x6b4447`): `[PRC]LinearPhaseSetSaPrint`
+- pointer cell `0x147ba1` -> `0x6b4447` (image_relative, `0x6b4447`): `[PRC]LinearPhaseSetSaPrint`
+- pointer cell `0xa166b4` -> `0x6b4468` (absolute, `0x43bf5468`): `[PRC]LinearPhaseSetMbPrint`
+- pointer cell `0xa166c0` -> `0x6b448a` (absolute, `0x43bf548a`): `[PRC]LinearPhaseGetPin0Print`
+- pointer cell `0xa166cc` -> `0x6b44ae` (absolute, `0x43bf54ae`): `[PRC]LinearPhaseGetSa0Print`
+- pointer cell `0xa166d8` -> `0x6b44d1` (absolute, `0x43bf54d1`): `[PRC]LinearPhaseSetAip0Print`
+- pointer cell `0xa166e4` -> `0x6b44f5` (absolute, `0x43bf54f5`): `[PRC]LinearPhaseNomatch1Print`
+- pointer cell `0xa16714` -> `0x6b44f5` (absolute, `0x43bf54f5`): `[PRC]LinearPhaseNomatch1Print`
+- pointer cell `0xa166f0` -> `0x6b451a` (absolute, `0x43bf551a`): `[PRC]LinearPhaseGetPin1Print`
+- pointer cell `0xa166fc` -> `0x6b453e` (absolute, `0x43bf553e`): `[PRC]LinearPhaseGetSa1Print`
+- pointer cell `0xa16708` -> `0x6b4561` (absolute, `0x43bf5561`): `[PRC]LinearPhaseSetAip1Print`
+- pointer cell `0xa16720` -> `0x6b458c` (absolute, `0x43bf558c`): `[PRC]LinearPhaseSetDec0Print`
+- pointer cell `0xa1672c` -> `0x6b45b0` (absolute, `0x43bf55b0`): `[PRC]LinearPhaseSetDec1Print`
+- pointer cell `0xa16738` -> `0x6b45d3` (absolute, `0x43bf55d3`): `[PRC]LinearPhaseExeOnOff`
+- pointer cell `0xa16750` -> `0x6b45f1` (absolute, `0x43bf55f1`): `[PRC]LinearPhaseMemPrint`
+- pointer cell `0xa1711c` -> `0x6b86d3` (absolute, `0x43bf96d3`): `19ProcSysvCtrlWrapperIP24ProcMsgSetLinearPhaseMgrMS0_FvvEE`
+- pointer cell `0xa17124` -> `0x6b8961` (absolute, `0x43bf9961`): `21ProcMsgSetLinearPhase`
+- pointer cell `0xa17370` -> `0x6ba89a` (absolute, `0x43bfb89a`): `26ProcPinLinearPhaseExecBase`
+- pointer cell `0xa176c8` -> `0x6bd95d` (absolute, `0x43bfe95d`): `30ProcPinLinearPhaseExecAudio0Lp`
+- pointer cell `0xa176e0` -> `0x6bdd6e` (absolute, `0x43bfed6e`): `30ProcPinLinearPhaseExecAudio1Lp`
+- pointer cell `0xa20420` -> `0x6fe7d1` (absolute, `0x43c3f7d1`): `9ApiRedEye`
+- pointer cell `0xa21e1c` -> `0x7093ac` (absolute, `0x43c4a3ac`): `N3VDF23VdfInputCmdFocusInfoPinE`
+- pointer cell `0xa22208` -> `0x70a865` (absolute, `0x43c4b865`): `N3VDF31VdfSrvcCmdSetFocusLockFrameInfoE`
+- pointer cell `0xa2554c` -> `0x7126f8` (absolute, `0x43c536f8`): `<DefocusValueNotify`
+- pointer cell `0x1cb790` -> `0x714e74` (image_relative, `0x714e74`): `[DFECore]: eyePtn:%d is unusable in driveMode:%d.`
+- pointer cell `0xa283d8` -> `0x71b8fc` (absolute, `0x43c5c8fc`): `ZoomFocusEMG`
+- pointer cell `0xa28f28` -> `0x71bf7f` (absolute, `0x43c5cf7f`): `uc_AB_phase_en`
+- pointer cell `0xa28f68` -> `0x71bfb2` (absolute, `0x43c5cfb2`): `us_AB_Phase`
+- pointer cell `0xa28858` -> `0x71c4ba` (absolute, `0x43c5d4ba`): `rw1_O_AB_Phase_En1`
+- pointer cell `0xa28898` -> `0x71c4fd` (absolute, `0x43c5d4fd`): `rw10_O_AB_Phase1`
+- pointer cell `0xa299f4` -> `0x71c870` (absolute, `0x43c5d870`): `SOFTFOCUS 100mm F2.8`
+- pointer cell `0xa2e434` -> `0x71fee5` (absolute, `0x43c60ee5`): `N6Camera2LC20CPafStateTrackSelectE`
+- pointer cell `0xa2e428` -> `0x71ff08` (absolute, `0x43c60f08`): `N6Camera2LC17CPafStateEyeStartE`
+- pointer cell `0xa2e56c` -> `0x72055c` (absolute, `0x43c6155c`): `N6Camera2LC21MarioAfcStateTrackingE`
+- pointer cell `0xa2e75c` -> `0x7245df` (absolute, `0x43c655df`): `REQ_EXP_FOCUSED_ON`
+- pointer cell `0xa2e768` -> `0x7245f2` (absolute, `0x43c655f2`): `REQ_EXP_FOCUSED_OFF`
+- pointer cell `0xa2e934` -> `0x7248c9` (absolute, `0x43c658c9`): `N6Camera8Function17ExecExpFocusTransE`
+- pointer cell `0xa3ebc0` -> `0x72c3e0` (absolute, `0x43c6d3e0`): `uc_BB_phase`
+- pointer cell `0xa3ee90` -> `0x72c465` (absolute, `0x43c6d465`): `us_FocusPos`
+- pointer cell `0x1a0fcc` -> `0x73b2ee` (image_relative, `0x73b2ee`): `[CAMERA_MAIN_YC]: DCV::job_YC_SetParam: FocusPosPrivate = 0x%x`
+- pointer cell `0xa4b09c` -> `0x74cfd5` (absolute, `0x43c8dfd5`): `us_RedeyeIntervalVDCnt`
+- pointer cell `0xa4b3bc` -> `0x74cfd5` (absolute, `0x43c8dfd5`): `us_RedeyeIntervalVDCnt`
+- pointer cell `0xa4b0ac` -> `0x74cfec` (absolute, `0x43c8dfec`): `us_RedeyeTotalVDCnt`
+- pointer cell `0xa4b3dc` -> `0x74cfec` (absolute, `0x43c8dfec`): `us_RedeyeTotalVDCnt`
+- pointer cell `0xa4b0bc` -> `0x74d000` (absolute, `0x43c8e000`): `uc_InRedeye`
+- pointer cell `0xa4b3fc` -> `0x74d000` (absolute, `0x43c8e000`): `uc_InRedeye`
+- pointer cell `0x10d757` -> `0x74d000` (image_relative, `0x74d000`): `uc_InRedeye`
+- pointer cell `0x10d7a3` -> `0x74d000` (image_relative, `0x74d000`): `uc_InRedeye`
+- pointer cell `0x10d853` -> `0x74d000` (image_relative, `0x74d000`): `uc_InRedeye`
+- pointer cell `0x10daab` -> `0x74d000` (image_relative, `0x74d000`): `uc_InRedeye`
+- pointer cell `0xa4b0cc` -> `0x74d00c` (absolute, `0x43c8e00c`): `uc_RedeyeLightNum`
+- pointer cell `0xa4b40c` -> `0x74d00c` (absolute, `0x43c8e00c`): `uc_RedeyeLightNum`
+- pointer cell `0xa4b0dc` -> `0x74d01e` (absolute, `0x43c8e01e`): `uc_RedeyeEmitOn`
+- pointer cell `0xa4b41c` -> `0x74d01e` (absolute, `0x43c8e01e`): `uc_RedeyeEmitOn`
+- pointer cell `0xa4b3cc` -> `0x74d0c6` (absolute, `0x43c8e0c6`): `us_RedeyeIntervalVDThr`
+- pointer cell `0xa4b3ec` -> `0x74d0dd` (absolute, `0x43c8e0dd`): `us_RedeyeTotalSpanVDThr`
+- pointer cell `0xa4b42c` -> `0x74d0f5` (absolute, `0x43c8e0f5`): `us_RedeyeSaccRawSyncVD`
+- pointer cell `0xa4aedc` -> `0x74d241` (absolute, `0x43c8e241`): `uc_RedEyeEmitCounter`
+- pointer cell `0xa4b2fc` -> `0x74d241` (absolute, `0x43c8e241`): `uc_RedEyeEmitCounter`
+- pointer cell `0xa50124` -> `0x75b916` (absolute, `0x43c9c916`): `19SaDriverLinearPhase`
+- pointer cell `0xa54b60` -> `0x768ede` (absolute, `0x43ca9ede`): `31C_DataflowInfra_Entry_FocusInfo`
+- pointer cell `0xa54dc4` -> `0x76d5d4` (absolute, `0x43cae5d4`): `FC/Seq/fc_seq_mon_face.cpp`
+- pointer cell `0xa54de0` -> `0x76d693` (absolute, `0x43cae693`): `FC/Alg/fc_alg_tracking.cpp`
+- pointer cell `0xa54de8` -> `0x76d6c8` (absolute, `0x43cae6c8`): `FC/Feature/fc_feature_mon_face.cpp`
+- pointer cell `0xa54e14` -> `0x76d7d5` (absolute, `0x43cae7d5`): `FC/Alg/fc_alg_tracking_obj_color.cpp`
+- pointer cell `0xa54e18` -> `0x76d7fa` (absolute, `0x43cae7fa`): `FC/Alg/fc_alg_tracking_obj.cpp`
+- pointer cell `0xa54e48` -> `0x76d958` (absolute, `0x43cae958`): `FC/Alg/fc_alg_exif_face_data.cpp`
+- pointer cell `0xa54e60` -> `0x76da23` (absolute, `0x43caea23`): `FC/Feature/fc_feature_panorama_face_meta.cpp`
+- pointer cell `0x744764` -> `0x87866` (image_relative, `0x87866`): `AF:F3F`
+- pointer cell `0x745100` -> `0x87866` (image_relative, `0x87866`): `AF:F3F`
+- pointer cell `0x661c2c` -> `0x661c10` (absolute, `0x43ba2c10`): `NSt6locale5facetE`
+- pointer cell `0xa17434` -> `0x6bb71d` (absolute, `0x43bfc71d`): `23ProcPinCtrlYcRcvWrapperIP17ProcMsgSetFaceMgrMS0_FvPN15ProcPinCtrlBase13PIN_EXEC_DATAEEE`
+- pointer cell `0xa1887c` -> `0x6cc604` (absolute, `0x43c0d604`): `6FaceIf`
+- pointer cell `0xa1888c` -> `0x6cc612` (absolute, `0x43c0d612`): `N4Face10callback_tE`
+- pointer cell `0xa188a0` -> `0x6cc64a` (absolute, `0x43c0d64a`): `7FaceDet`
+- pointer cell `0xa188a8` -> `0x6cc653` (absolute, `0x43c0d653`): `7FaceSet`
+- pointer cell `0xa188b0` -> `0x6cc65c` (absolute, `0x43c0d65c`): `7FacePst`
+- pointer cell `0x21bcb8` -> `0x6cc65c` (image_relative, `0x6cc65c`): `7FacePst`
+- pointer cell `0xa188b8` -> `0x6cc665` (absolute, `0x43c0d665`): `8FaceMcmd`
+- pointer cell `0xa18948` -> `0x6cc781` (absolute, `0x43c0d781`): `13McMsgAvscFace`
+- pointer cell `0xa18f68` -> `0x6cd5fb` (absolute, `0x43c0e5fb`): `15CdcMgrEncFaceIf`
+- pointer cell `0xa1dcc8` -> `0x6f9de2` (absolute, `0x43c3ade2`): `Camera FaceIndex data`
+- pointer cell `0xa1dcd8` -> `0x6f9e04` (absolute, `0x43c3ae04`): `Camera FaceIndex data Ipic Timing`
+- pointer cell `0xa1dce8` -> `0x6f9e34` (absolute, `0x43c3ae34`): `Camera FaceTouch data Ipic Timing`
+- pointer cell `0xa1dcf8` -> `0x6f9e61` (absolute, `0x43c3ae61`): `Camera FaceAttribute data`
+- pointer cell `0xa35cc6` -> `0x6ff002` (absolute, `0x43c40002`): `[SDF] CMP MSG faceYcSdsUnitHandleC     : %#x `
+- pointer cell `0xa3853e` -> `0x6ff002` (absolute, `0x43c40002`): `[SDF] CMP MSG faceYcSdsUnitHandleC     : %#x `
+- pointer cell `0xa385d6` -> `0x6ff002` (absolute, `0x43c40002`): `[SDF] CMP MSG faceYcSdsUnitHandleC     : %#x `
+- pointer cell `0xa3a04e` -> `0x6ff002` (absolute, `0x43c40002`): `[SDF] CMP MSG faceYcSdsUnitHandleC     : %#x `
+- pointer cell `0xa20a38` -> `0x70231f` (absolute, `0x43c4331f`): `13ApiFaceResize`
+- pointer cell `0xa21620` -> `0x70657d` (absolute, `0x43c4757d`): `face log on/off`
+- pointer cell `0xa221e4` -> `0x70a759` (absolute, `0x43c4b759`): `N3VDF34VdfSrvcCmdSetFaceFrameCommonDesignE`
+- pointer cell `0xa221f0` -> `0x70a784` (absolute, `0x43c4b784`): `N3VDF22VdfSrvcCmdSetFaceFrameE`
+- pointer cell `0xa221fc` -> `0x70a7a3` (absolute, `0x43c4b7a3`): `N3VDF34VdfSrvcCmdSetFaceFrameOptionDesignE`
+- pointer cell `0xa229fc` -> `0x70d804` (absolute, `0x43c4e804`): `N3VDF29VdfInputCmdUpdateFaceFramePinE`
+- pointer cell `0x1c4df0` -> `0x71aa32` (image_relative, `0x71aa32`): `[MOUNT_DEBUG]: [BL]PREPARE UPDATE CHECK NG LENS_NONE`
+- pointer cell `0x1c4b1c` -> `0x71aece` (image_relative, `0x71aece`): `[MOUNT_DEBUG]: LENS_WEAR_END`
+- pointer cell `0xa28c98` -> `0x71c5cf` (absolute, `0x43c5d5cf`): `LensTempAD`
+- pointer cell `0xa2e798` -> `0x724633` (absolute, `0x43c65633`): `REQ_AF_START`
+- pointer cell `0xa2e7a4` -> `0x724640` (absolute, `0x43c65640`): `REQ_AF_STOP`
+- pointer cell `0xa2e7c8` -> `0x724665` (absolute, `0x43c65665`): `REQ_AF_CHANGE`
+- pointer cell `0xa2e90c` -> `0x7247f5` (absolute, `0x43c657f5`): `REPLY_FACE_DET_OFF`
+- pointer cell `0xa2ec4c` -> `0x724b14` (absolute, `0x43c65b14`): `N6Camera8Function4FaceE`
+- pointer cell `0xa3ee10` -> `0x72c1f7` (absolute, `0x43c6d1f7`): `uc_SyncLensShdOn`
+- pointer cell `0xa3ee60` -> `0x72c1f7` (absolute, `0x43c6d1f7`): `uc_SyncLensShdOn`
+- pointer cell `0xa3eec0` -> `0x72c487` (absolute, `0x43c6d487`): `ss_LensMountShdValue[0]`
+- pointer cell `0xa3eed0` -> `0x72c49f` (absolute, `0x43c6d49f`): `ss_LensMountShdValue[1]`
+- pointer cell `0xa3eee0` -> `0x72c4b7` (absolute, `0x43c6d4b7`): `ss_LensMountShdValue[2]`
+- pointer cell `0xa3eef0` -> `0x72c4cf` (absolute, `0x43c6d4cf`): `ss_LensMountShdValue[3]`
+- pointer cell `0xa3ef00` -> `0x72c4e7` (absolute, `0x43c6d4e7`): `ss_LensMountShdValue[4]`
+- pointer cell `0xa3ef10` -> `0x72c4ff` (absolute, `0x43c6d4ff`): `ss_LensMountShdValue[5]`
+- pointer cell `0xa3ef20` -> `0x72c517` (absolute, `0x43c6d517`): `ss_LensMountShdValue[6]`
+- pointer cell `0xa3ef30` -> `0x72c52f` (absolute, `0x43c6d52f`): `ss_LensMountShdValue[7]`
+- pointer cell `0xa3ef40` -> `0x72c547` (absolute, `0x43c6d547`): `ss_LensMountShdValue[8]`
+- pointer cell `0xa3ef50` -> `0x72c55f` (absolute, `0x43c6d55f`): `ss_LensMountShdValue[9]`
+- pointer cell `0xa3ef60` -> `0x72c577` (absolute, `0x43c6d577`): `ss_LensMountShdValue[10]`
+- pointer cell `0xa3ef70` -> `0x72c590` (absolute, `0x43c6d590`): `us_LensMountShdGain[0]`
+- pointer cell `0xa3ef80` -> `0x72c5a7` (absolute, `0x43c6d5a7`): `us_LensMountShdGain[1]`
+- pointer cell `0xa3ef90` -> `0x72c5be` (absolute, `0x43c6d5be`): `us_LensMountShdGain[2]`
+- pointer cell `0xa3efa0` -> `0x72c5d5` (absolute, `0x43c6d5d5`): `us_LensMountShdGain[3]`
+- pointer cell `0xa3efb0` -> `0x72c5ec` (absolute, `0x43c6d5ec`): `us_LensMountShdGain[4]`
+- pointer cell `0xa3efc0` -> `0x72c603` (absolute, `0x43c6d603`): `us_LensMountShdGain[5]`
+- pointer cell `0xa3efd0` -> `0x72c61a` (absolute, `0x43c6d61a`): `us_LensMountShdGain[6]`
+- pointer cell `0xa3efe0` -> `0x72c631` (absolute, `0x43c6d631`): `us_LensMountShdGain[7]`
+- pointer cell `0xa3eff0` -> `0x72c648` (absolute, `0x43c6d648`): `us_LensMountShdGain[8]`
+- pointer cell `0xa3f000` -> `0x72c65f` (absolute, `0x43c6d65f`): `us_LensMountShdGain[9]`
+- pointer cell `0xa3f010` -> `0x72c676` (absolute, `0x43c6d676`): `us_LensMountShdGain[10]`
+- pointer cell `0xa3f020` -> `0x72c68e` (absolute, `0x43c6d68e`): `us_LensMountShdGain[11]`
+- pointer cell `0xa3f030` -> `0x72c6a6` (absolute, `0x43c6d6a6`): `us_LensMountShdGain[12]`
+- pointer cell `0xa3f040` -> `0x72c6be` (absolute, `0x43c6d6be`): `us_LensMountShdGain[13]`
+- pointer cell `0xa3f050` -> `0x72c6d6` (absolute, `0x43c6d6d6`): `us_LensMountShdGain[14]`
+- pointer cell `0xa3f060` -> `0x72c6ee` (absolute, `0x43c6d6ee`): `us_LensMountShdGain[15]`
+- pointer cell `0xa3f070` -> `0x72c706` (absolute, `0x43c6d706`): `us_LensMountShdGain[16]`
+- pointer cell `0xa3f080` -> `0x72c71e` (absolute, `0x43c6d71e`): `us_LensMountShdGain[17]`
+- pointer cell `0xa3f090` -> `0x72c736` (absolute, `0x43c6d736`): `us_LensMountShdGain[18]`
+- pointer cell `0xa3f0a0` -> `0x72c74e` (absolute, `0x43c6d74e`): `us_LensMountShdGain[19]`
+- pointer cell `0xa3f0b0` -> `0x72c766` (absolute, `0x43c6d766`): `us_LensMountShdGain[20]`
+- pointer cell `0xa3f0c0` -> `0x72c77e` (absolute, `0x43c6d77e`): `us_LensMountShdGain[21]`
+- pointer cell `0xa3f0d0` -> `0x72c796` (absolute, `0x43c6d796`): `us_LensMountShdGain[22]`
+- pointer cell `0xa3f0e0` -> `0x72c7ae` (absolute, `0x43c6d7ae`): `us_LensMountShdGain[23]`
+- pointer cell `0xa3f0f0` -> `0x72c7c6` (absolute, `0x43c6d7c6`): `us_LensMountShdGain[24]`
+- pointer cell `0xa3f100` -> `0x72c7de` (absolute, `0x43c6d7de`): `us_LensMountShdGain[25]`
+- pointer cell `0xa3f110` -> `0x72c7f6` (absolute, `0x43c6d7f6`): `us_LensMountShdGain[26]`
+- pointer cell `0xa3f120` -> `0x72c80e` (absolute, `0x43c6d80e`): `us_LensMountShdGain[27]`
+- pointer cell `0xa3f130` -> `0x72c826` (absolute, `0x43c6d826`): `us_LensMountShdGain[28]`
+- pointer cell `0xa3f140` -> `0x72c83e` (absolute, `0x43c6d83e`): `us_LensMountShdGain[29]`
+- pointer cell `0xa3f150` -> `0x72c856` (absolute, `0x43c6d856`): `us_LensMountShdGain[30]`
+- pointer cell `0xa3f160` -> `0x72c86e` (absolute, `0x43c6d86e`): `us_LensMountShdGain[31]`
+- pointer cell `0xa3f1c0` -> `0x72c8cd` (absolute, `0x43c6d8cd`): `us_LensMountShdEffect`
+- pointer cell `0x1abb18` -> `0x732ee4` (image_relative, `0x732ee4`): `Start_FaceNr`
+- pointer cell `0x117997` -> `0x733c00` (image_relative, `0x733c00`): `[CAMERA_MAIN_SYNC]: WARNING! Sequence_Face terminated by delay > %dtimes`
+- pointer cell `0xa4a87c` -> `0x74ccd9` (absolute, `0x43c8dcd9`): `18FaceObjectOperator`
+- pointer cell `0xa4af1c` -> `0x74d281` (absolute, `0x43c8e281`): `uc_LensAttach`
+- pointer cell `0xa4b33c` -> `0x74d281` (absolute, `0x43c8e281`): `uc_LensAttach`
+- pointer cell `0xa4af2c` -> `0x74d28f` (absolute, `0x43c8e28f`): `uc_LensAttachFixed`
+- pointer cell `0xa4b34c` -> `0x74d28f` (absolute, `0x43c8e28f`): `uc_LensAttachFixed`
+- pointer cell `0xa4df08` -> `0x74f8a2` (absolute, `0x43c908a2`): `N6Camera3ZPD4Lens20LensInterpretChunkEdE`
+- pointer cell `0xa4df14` -> `0x74f8cb` (absolute, `0x43c908cb`): `N6Camera3ZPD4Lens18LensInterpretChunkE`
+- pointer cell `0xa54b54` -> `0x768ebd` (absolute, `0x43ca9ebd`): `30C_DataflowInfra_Entry_FaceInfo`
+- pointer cell `0xa54c94` -> `0x76c861` (absolute, `0x43cad861`): `N6Camera2FC11FeatureBaseINS0_11DataMonFaceEEE`
+- pointer cell `0xa54cbc` -> `0x76caaf` (absolute, `0x43cadaaf`): `N6Camera2FC12SequencePoolINS0_17SequenceTrackInitELi1EEE`
+- pointer cell `0xa54cc8` -> `0x76cae8` (absolute, `0x43cadae8`): `N6Camera2FC11FeatureBaseINS0_13DataTrackInitEEE`
+- pointer cell `0xa54d20` -> `0x76cecd` (absolute, `0x43cadecd`): `N6Camera2FC14FeatureMonFaceE`
+- pointer cell `0xa54d2c` -> `0x76ceea` (absolute, `0x43cadeea`): `N6Camera2FC20FeatureMonObjForFaceE`
+- pointer cell `0xa54d38` -> `0x76cf56` (absolute, `0x43cadf56`): `N6Camera2FC23FeaturePanoramaFaceMetaE`
+- pointer cell `0x163e9c` -> `0x76d234` (image_relative, `0x76d234`): ` FeatureTrackInit::Execute`
+- pointer cell `0xa54d8c` -> `0x76d24f` (absolute, `0x43cae24f`): `N6Camera2FC16FeatureTrackInitE`
+- pointer cell `0xa54e28` -> `0x76d87a` (absolute, `0x43cae87a`): `FC/Seq/fc_data_track_human_frame.cpp`
+- pointer cell `0xa54e2c` -> `0x76d89f` (absolute, `0x43cae89f`): `FC/Seq/fc_data_track_object_frame.cpp`
+- pointer cell `0xa54fe8` -> `0x76e2a5` (absolute, `0x43caf2a5`): `N6Camera2FC17SequenceTrackInitE`
+- pointer cell `0x162cf4` -> `0x76e31a` (image_relative, `0x76e31a`): `[IDT]: AF Gain over2 %x %x`
+- pointer cell `0x160994` -> `0x76fac0` (image_relative, `0x76fac0`): `[IDT]: Out Of spec yet. int calc with face %d num %d`
+- pointer cell `0xa5517c` -> `0x77302e` (absolute, `0x43cb402e`): `N6Camera2FC12SequencePoolINS0_15SequenceMonFaceELi1EEE`
+- pointer cell `0xa551a0` -> `0x7730d1` (absolute, `0x43cb40d1`): `N6Camera2FC12SequencePoolINS0_15SequenceRecFaceELi1EEE`
+- pointer cell `0xa5569c` -> `0x773386` (absolute, `0x43cb4386`): `N6Camera2FC15SequenceMonFaceE`
+- pointer cell `0xa55bcc` -> `0x7735ec` (absolute, `0x43cb45ec`): `N6Camera2FC15SequenceRecFaceE`
+- pointer cell `0x235620` -> `0x773aac` (image_relative, `0x773aac`): `update cursor face: %d`
+- pointer cell `0xa55dbc` -> `0x773be0` (absolute, `0x43cb4be0`): `N6Camera2FC11FeatureBaseINS0_11DataRecFaceEEE`
+- pointer cell `0xa55df4` -> `0x774119` (absolute, `0x43cb5119`): `N6Camera2FC14FeatureRecFaceE`
+- pointer cell `0xa55de8` -> `0x774159` (absolute, `0x43cb5159`): `N6Camera2FC17FeaturePrcRecFaceE`
+- pointer cell `0x230c00` -> `0x77870e` (image_relative, `0x77870e`): `[FACE]: [INT ATTR] SA Return Error : %08x`
+- pointer cell `0x230b68` -> `0x778aca` (image_relative, `0x778aca`): `[FACE]: [IMME] TIME OUT %d`
+
+### A7 II
+
+- pointer cell `0xb3abe0` -> `0x7465f3` (absolute, `0x43c875f3`): `[PRC]SetLinearPhase`
+- pointer cell `0xb3ac40` -> `0x7466b5` (absolute, `0x43c876b5`): `[PRC]LinearPhaseSetSaPrint`
+- pointer cell `0xb3ac4c` -> `0x7466d6` (absolute, `0x43c876d6`): `[PRC]LinearPhaseSetMbPrint`
+- pointer cell `0xb3ac58` -> `0x7466f8` (absolute, `0x43c876f8`): `[PRC]LinearPhaseGetPin0Print`
+- pointer cell `0xb3ac64` -> `0x74671c` (absolute, `0x43c8771c`): `[PRC]LinearPhaseGetSa0Print`
+- pointer cell `0x2a7048` -> `0x74671c` (image_relative, `0x74671c`): `[PRC]LinearPhaseGetSa0Print`
+- pointer cell `0xb3ac70` -> `0x74673f` (absolute, `0x43c8773f`): `[PRC]LinearPhaseSetAip0Print`
+- pointer cell `0xb3ac7c` -> `0x746763` (absolute, `0x43c87763`): `[PRC]LinearPhaseNomatch1Print`
+- pointer cell `0xb3acac` -> `0x746763` (absolute, `0x43c87763`): `[PRC]LinearPhaseNomatch1Print`
+- pointer cell `0xb3ac88` -> `0x746788` (absolute, `0x43c87788`): `[PRC]LinearPhaseGetPin1Print`
+- pointer cell `0xb3ac94` -> `0x7467ac` (absolute, `0x43c877ac`): `[PRC]LinearPhaseGetSa1Print`
+- pointer cell `0xb3aca0` -> `0x7467cf` (absolute, `0x43c877cf`): `[PRC]LinearPhaseSetAip1Print`
+- pointer cell `0xb3acb8` -> `0x7467fa` (absolute, `0x43c877fa`): `[PRC]LinearPhaseSetDec0Print`
+- pointer cell `0xb3acc4` -> `0x74681e` (absolute, `0x43c8781e`): `[PRC]LinearPhaseSetDec1Print`
+- pointer cell `0xb3acd0` -> `0x746841` (absolute, `0x43c87841`): `[PRC]LinearPhaseExeOnOff`
+- pointer cell `0xb3ace8` -> `0x74685f` (absolute, `0x43c8785f`): `[PRC]LinearPhaseMemPrint`
+- pointer cell `0xb3b7e0` -> `0x74aec4` (absolute, `0x43c8bec4`): `19ProcSysvCtrlWrapperIP24ProcMsgSetLinearPhaseMgrMS0_FvvEE`
+- pointer cell `0x29e494` -> `0x74af2e` (image_relative, `0x74af2e`): `[ADF]SET LINEAR_PHASE COMP to Biz dst=%x, err=%x`
+- pointer cell `0xb3b7e8` -> `0x74b152` (absolute, `0x43c8c152`): `21ProcMsgSetLinearPhase`
+- pointer cell `0xb3ba80` -> `0x74d700` (absolute, `0x43c8e700`): `26ProcPinLinearPhaseExecBase`
+- pointer cell `0xb3be04` -> `0x750c9f` (absolute, `0x43c91c9f`): `30ProcPinLinearPhaseExecAudio0Lp`
+- pointer cell `0xb3be1c` -> `0x7510b0` (absolute, `0x43c920b0`): `30ProcPinLinearPhaseExecAudio1Lp`
+- pointer cell `0xb45860` -> `0x79b292` (absolute, `0x43cdc292`): `9ApiRedEye`
+- pointer cell `0xb47990` -> `0x7a6f01` (absolute, `0x43ce7f01`): `N4tcub4fifo18DictionarySwitcherINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- pointer cell `0xb4799c` -> `0x7a6f51` (absolute, `0x43ce7f51`): `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- pointer cell `0xb479a8` -> `0x7a6f99` (absolute, `0x43ce7f99`): `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS0_9TCWithVFIEEEEE`
+- pointer cell `0xb479b8` -> `0x7a6ff8` (absolute, `0x43ce7ff8`): `N4tcub4fifo18DictionarySwitcherINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- pointer cell `0xb479c4` -> `0x7a7048` (absolute, `0x43ce8048`): `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- pointer cell `0xb479d0` -> `0x7a7090` (absolute, `0x43ce8090`): `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS0_9UBWithVFIEEEEE`
+- pointer cell `0xb4879c` -> `0x7a8eb4` (absolute, `0x43ce9eb4`): `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_3msg15ResponseCommandEEEEE`
+- pointer cell `0xb487a8` -> `0x7a8f0b` (absolute, `0x43ce9f0b`): `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_3msg15ResponseCommandEEEEE`
+- pointer cell `0xb48bc8` -> `0x7a9cef` (absolute, `0x43ceacef`): `N4tcub4fifo19LockableCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_23RecFIFOAccessLogCommandEEEEE`
+- pointer cell `0xb48bd4` -> `0x7a9d4e` (absolute, `0x43cead4e`): `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_23RecFIFOAccessLogCommandEEEEE`
+- pointer cell `0xb48bfc` -> `0x7a9dca` (absolute, `0x43ceadca`): `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_27BackupTcNotificationCommandEEEEE`
+- pointer cell `0xb48c08` -> `0x7a9e24` (absolute, `0x43ceae24`): `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_27BackupTcNotificationCommandEEEEE`
+- pointer cell `0xb48d4c` -> `0x7aa182` (absolute, `0x43ceb182`): `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_17BufferingLogEntryEEEEE`
+- pointer cell `0xb48d58` -> `0x7aa1d7` (absolute, `0x43ceb1d7`): `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_17BufferingLogEntryEEEEE`
+- pointer cell `0xb48d80` -> `0x7aa251` (absolute, `0x43ceb251`): `N4tcub4fifo15TinyCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_20TemplateBufferingMsgILm8EEEEEEE`
+- pointer cell `0xb48d8c` -> `0x7aa2af` (absolute, `0x43ceb2af`): `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_20TemplateBufferingMsgILm8EEEEEEE`
+- pointer cell `0xb48dc0` -> `0x7aa34a` (absolute, `0x43ceb34a`): `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_19BcdDateTimeNextDateEEEEE`
+- pointer cell `0xb48dcc` -> `0x7aa3a4` (absolute, `0x43ceb3a4`): `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_19BcdDateTimeNextDateEEEEE`
+- pointer cell `0xb48dd8` -> `0x7aa3f6` (absolute, `0x43ceb3f6`): `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_19BcdDateTimeNextDateEEEEE`
+- pointer cell `0xb48e08` -> `0x7aa464` (absolute, `0x43ceb464`): `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- pointer cell `0xb48e14` -> `0x7aa4b4` (absolute, `0x43ceb4b4`): `N4tcub4fifo18LockableDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- pointer cell `0xb48e58` -> `0x7aa561` (absolute, `0x43ceb561`): `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9TCWithVFIEEEEE`
+- pointer cell `0xb48e64` -> `0x7aa5b8` (absolute, `0x43ceb5b8`): `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS0_9UBWithVFIEEEEE`
+- pointer cell `0xb48ee4` -> `0x7aa6d9` (absolute, `0x43ceb6d9`): `N4tcub4fifo19LockableCommandListINS0_6VFCKeyENS0_7ElementIS2_NS_24OuCrankRecTriggerCommandEEEEE`
+- pointer cell `0xb48ef0` -> `0x7aa739` (absolute, `0x43ceb739`): `N4tcub4fifo11CommandListINS0_6VFCKeyENS0_7ElementIS2_NS_24OuCrankRecTriggerCommandEEEEE`
+- pointer cell `0xb48f40` -> `0x7aa7d0` (absolute, `0x43ceb7d0`): `N4tcub4fifo25LastAccessCacheDictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_9VFIWithFREEEEE`
+- pointer cell `0xb48f4c` -> `0x7aa826` (absolute, `0x43ceb826`): `N4tcub4fifo10DictionaryINS0_6VFCKeyENS0_7ElementIS2_NS_9VFIWithFREEEEE`
+- pointer cell `0xb48f58` -> `0x7aa86d` (absolute, `0x43ceb86d`): `N4tcub4fifo6DumperINS0_7ElementINS0_6VFCKeyENS_9VFIWithFREEEEE`
+- pointer cell `0xb4a744` -> `0x7afd57` (absolute, `0x43cf0d57`): `N3VDF23VdfInputCmdFocusInfoPinE`
+- pointer cell `0xb4ab78` -> `0x7b132a` (absolute, `0x43cf232a`): `N3VDF31VdfSrvcCmdSetFocusLockFrameInfoE`
+- pointer cell `0xb4dda8` -> `0x7b9186` (absolute, `0x43cfa186`): `<DefocusValueNotify`
+- pointer cell `0xb50f1c` -> `0x7bea6a` (absolute, `0x43cffa6a`): `ZoomFocusEMG`
+- pointer cell `0xb525dc` -> `0x7bf1b6` (absolute, `0x43d001b6`): `uc_AB_phase_en`
+- pointer cell `0xb5261c` -> `0x7bf1e9` (absolute, `0x43d001e9`): `us_AB_Phase`
+- pointer cell `0xb513ac` -> `0x7bf7f5` (absolute, `0x43d007f5`): `rw1_O_AB_Phase_En1`
+- pointer cell `0xb513ec` -> `0x7bf838` (absolute, `0x43d00838`): `rw10_O_AB_Phase1`
+- pointer cell `0xb51c0c` -> `0x7bff8b` (absolute, `0x43d00f8b`): `uc_ChkInPowerFocus`
+- pointer cell `0xb51c1c` -> `0x7bff9e` (absolute, `0x43d00f9e`): `uc_ChkInFocusHold`
+- pointer cell `0xb51c3c` -> `0x7bffc5` (absolute, `0x43d00fc5`): `uc_AfInFocus`
+- pointer cell `0xb530e8` -> `0x7c06ef` (absolute, `0x43d016ef`): `SOFTFOCUS 100mm F2.8`
+- pointer cell `0xb587a4` -> `0x7c803b` (absolute, `0x43d0903b`): `REQ_EXP_FOCUSED_ON`
+- pointer cell `0xb587b0` -> `0x7c804e` (absolute, `0x43d0904e`): `REQ_EXP_FOCUSED_OFF`
+- pointer cell `0xb5897c` -> `0x7c8315` (absolute, `0x43d09315`): `N6Camera8Function17ExecExpFocusTransE`
+- pointer cell `0xb69758` -> `0x7cf8b2` (absolute, `0x43d108b2`): `N6Camera2LC21MarioAfcStateTrackingE`
+- pointer cell `0x373332` -> `0x7cf8b2` (image_relative, `0x7cf8b2`): `N6Camera2LC21MarioAfcStateTrackingE`
+- pointer cell `0xb6a3d4` -> `0x7d0405` (absolute, `0x43d11405`): `uc_BB_phase`
+- pointer cell `0xb6a6a4` -> `0x7d048a` (absolute, `0x43d1148a`): `us_FocusPos`
+- pointer cell `0x1f9ab0` -> `0x7d6d98` (image_relative, `0x7d6d98`): `LiroSeq ParamCheckErr@%s[focus_cont_drive_dir] cur:%d req:%d`
+- pointer cell `0x1f5808` -> `0x7dafa6` (image_relative, `0x7dafa6`): `CheckSetFacePriorityTrackingMode`
+- pointer cell `0xb74958` -> `0x7dfd2e` (absolute, `0x43d20d2e`): `N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE`
+- pointer cell `0xb7494c` -> `0x7dfd5f` (absolute, `0x43d20d5f`): `N6Camera2LC7PhaseAF5State14CPafStateSmileE`
+- pointer cell `0xb74970` -> `0x7dfd8a` (absolute, `0x43d20d8a`): `N6Camera2LC7PhaseAF5State11CPafStateS1E`
+- pointer cell `0xb74988` -> `0x7dfdb7` (absolute, `0x43d20db7`): `N6Camera2LC7PhaseAF5State17CPafStateEyeStartE`
+- pointer cell `0xb749ac` -> `0x7dfde5` (absolute, `0x43d20de5`): `N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE`
+- pointer cell `0xb7497c` -> `0x7dfe13` (absolute, `0x43d20e13`): `N6Camera2LC7PhaseAF5State15CPafStateNormalE`
+- pointer cell `0xb74994` -> `0x7dfe3f` (absolute, `0x43d20e3f`): `N6Camera2LC7PhaseAF5State14CPafStateEnterE`
+- pointer cell `0xb749a0` -> `0x7dfe6a` (absolute, `0x43d20e6a`): `N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE`
+- pointer cell `0xb74964` -> `0x7dfe99` (absolute, `0x43d20e99`): `N6Camera2LC7PhaseAF5State13CPafStateNoneE`
+- pointer cell `0xb749b8` -> `0x7dfec3` (absolute, `0x43d20ec3`): `N6Camera2LC7PhaseAF5State9CPafStateE`
+- pointer cell `0xb77e04` -> `0x7f17d7` (absolute, `0x43d327d7`): `us_RedeyeIntervalVDCnt`
+- pointer cell `0xb78124` -> `0x7f17d7` (absolute, `0x43d327d7`): `us_RedeyeIntervalVDCnt`
+- pointer cell `0xb77e14` -> `0x7f17ee` (absolute, `0x43d327ee`): `us_RedeyeTotalVDCnt`
+- pointer cell `0xb78144` -> `0x7f17ee` (absolute, `0x43d327ee`): `us_RedeyeTotalVDCnt`
+- pointer cell `0xb77e24` -> `0x7f1802` (absolute, `0x43d32802`): `uc_InRedeye`
+- pointer cell `0xb78164` -> `0x7f1802` (absolute, `0x43d32802`): `uc_InRedeye`
+- pointer cell `0xb77e34` -> `0x7f180e` (absolute, `0x43d3280e`): `uc_RedeyeLightNum`
+- pointer cell `0xb78174` -> `0x7f180e` (absolute, `0x43d3280e`): `uc_RedeyeLightNum`
+- pointer cell `0xb77e44` -> `0x7f1820` (absolute, `0x43d32820`): `uc_RedeyeEmitOn`
+- pointer cell `0xb78184` -> `0x7f1820` (absolute, `0x43d32820`): `uc_RedeyeEmitOn`
+- pointer cell `0xb78134` -> `0x7f18c8` (absolute, `0x43d328c8`): `us_RedeyeIntervalVDThr`
+- pointer cell `0xb78154` -> `0x7f18df` (absolute, `0x43d328df`): `us_RedeyeTotalSpanVDThr`
+- pointer cell `0xb78194` -> `0x7f18f7` (absolute, `0x43d328f7`): `us_RedeyeSaccRawSyncVD`
+- pointer cell `0xb77c44` -> `0x7f1a43` (absolute, `0x43d32a43`): `uc_RedEyeEmitCounter`
+- pointer cell `0xb78064` -> `0x7f1a43` (absolute, `0x43d32a43`): `uc_RedEyeEmitCounter`
+- pointer cell `0xb7d450` -> `0x7ffd47` (absolute, `0x43d40d47`): `19SaDriverLinearPhase`
+- pointer cell `0x8629cd` -> `0x7ffd47` (image_relative, `0x7ffd47`): `19SaDriverLinearPhase`
+- pointer cell `0xb82428` -> `0x80d3cc` (absolute, `0x43d4e3cc`): `31C_DataflowInfra_Entry_FocusInfo`
+- pointer cell `0x2ee834` -> `0x80e0a4` (image_relative, `0x80e0a4`): `%s GetAddr error hndl_for_focus_roughly_ycc`
+- pointer cell `0x2ee838` -> `0x80e0a4` (image_relative, `0x80e0a4`): `%s GetAddr error hndl_for_focus_roughly_ycc`
+- pointer cell `0xb82bbc` -> `0x81167e` (absolute, `0x43d5267e`): `FC/Seq/fc_seq_mon_face.cpp`
+- pointer cell `0xb82bd8` -> `0x81173d` (absolute, `0x43d5273d`): `FC/Alg/fc_alg_tracking.cpp`
+- pointer cell `0xb82be0` -> `0x811772` (absolute, `0x43d52772`): `FC/Feature/fc_feature_mon_face.cpp`
+- pointer cell `0xb82c0c` -> `0x81187f` (absolute, `0x43d5287f`): `FC/Alg/fc_alg_tracking_obj_color.cpp`
+- pointer cell `0xb82c10` -> `0x8118a4` (absolute, `0x43d528a4`): `FC/Alg/fc_alg_tracking_obj.cpp`
+- pointer cell `0xb82c40` -> `0x811a02` (absolute, `0x43d52a02`): `FC/Alg/fc_alg_exif_face_data.cpp`
+- pointer cell `0xb82c58` -> `0x811acd` (absolute, `0x43d52acd`): `FC/Feature/fc_feature_panorama_face_meta.cpp`
+- pointer cell `0x6ec2b4` -> `0x6ec298` (absolute, `0x43c2d298`): `NSt6locale5facetE`
+- pointer cell `0x30c71f` -> `0x73f400` (image_relative, `0x73f400`): `/lens/VX9201_lensfile.bin`
+- pointer cell `0x43e824` -> `0x73f442` (image_relative, `0x73f442`): `/lens/VX9200_lensfile.bin`
+- pointer cell `0xb3bb6c` -> `0x74e9fe` (absolute, `0x43c8f9fe`): `23ProcPinCtrlYcRcvWrapperIP17ProcMsgSetFaceMgrMS0_FvPN15ProcPinCtrlBase13PIN_EXEC_DATAEEE`
+- pointer cell `0xb3d038` -> `0x75da23` (absolute, `0x43c9ea23`): `6FaceIf`
+- pointer cell `0xb3d048` -> `0x75da31` (absolute, `0x43c9ea31`): `N4Face10callback_tE`
+- pointer cell `0xb3d05c` -> `0x75da69` (absolute, `0x43c9ea69`): `7FaceDet`
+- pointer cell `0xb3d064` -> `0x75da72` (absolute, `0x43c9ea72`): `7FaceSet`
+- pointer cell `0xb3d06c` -> `0x75da7b` (absolute, `0x43c9ea7b`): `7FacePst`
+- pointer cell `0xb3d074` -> `0x75da84` (absolute, `0x43c9ea84`): `8FaceMcmd`
+- pointer cell `0xb3d0fc` -> `0x75db95` (absolute, `0x43c9eb95`): `13McMsgAvscFace`
+- pointer cell `0xb3d7ec` -> `0x75ec0d` (absolute, `0x43c9fc0d`): `15CdcMgrEncFaceIf`
+- pointer cell `0xb42f58` -> `0x798aa0` (absolute, `0x43cd9aa0`): `Camera FaceIndex data`
+- pointer cell `0xb42f68` -> `0x798ac2` (absolute, `0x43cd9ac2`): `Camera FaceIndex data Ipic Timing`
+- pointer cell `0xb42f78` -> `0x798af2` (absolute, `0x43cd9af2`): `Camera FaceTouch data Ipic Timing`
+- pointer cell `0xb42f88` -> `0x798b1f` (absolute, `0x43cd9b1f`): `Camera FaceAttribute data`
+- pointer cell `0xb45e7c` -> `0x79f696` (absolute, `0x43ce0696`): `13ApiFaceResize`
+- pointer cell `0xb47948` -> `0x7a6e85` (absolute, `0x43ce7e85`): `N4tcub20TcInModeEventTrackerE`
+- pointer cell `0xb49f18` -> `0x7ad72b` (absolute, `0x43cee72b`): `face log on/off`
+- pointer cell `0xb4ab54` -> `0x7b121e` (absolute, `0x43cf221e`): `N3VDF34VdfSrvcCmdSetFaceFrameCommonDesignE`
+- pointer cell `0x22197c` -> `0x7b121e` (image_relative, `0x7b121e`): `N3VDF34VdfSrvcCmdSetFaceFrameCommonDesignE`
+- pointer cell `0xb4ab60` -> `0x7b1249` (absolute, `0x43cf2249`): `N3VDF22VdfSrvcCmdSetFaceFrameE`
+- pointer cell `0xb4ab6c` -> `0x7b1268` (absolute, `0x43cf2268`): `N3VDF34VdfSrvcCmdSetFaceFrameOptionDesignE`
+- pointer cell `0xb4b060` -> `0x7b428a` (absolute, `0x43cf528a`): `N3VDF29VdfInputCmdUpdateFaceFramePinE`
+- pointer cell `0xb4db80` -> `0x7b8f0e` (absolute, `0x43cf9f0e`): `LensUpdate`
+- pointer cell `0xb516ac` -> `0x7bf9b2` (absolute, `0x43d009b2`): `b8_lens_power`
+- pointer cell `0xb517cc` -> `0x7bfaa8` (absolute, `0x43d00aa8`): `b8_menu_convlens`
+- pointer cell `0xb51bbc` -> `0x7bff55` (absolute, `0x43d00f55`): `uc_DvLens`
+- pointer cell `0xb51bcc` -> `0x7bff5f` (absolute, `0x43d00f5f`): `uc_BetaLens`
+- pointer cell `0xb51c2c` -> `0x7bffb0` (absolute, `0x43d00fb0`): `uc_DvEnNoCopulerLens`
+- pointer cell `0xb51c8c` -> `0x7c0008` (absolute, `0x43d01008`): `uc_MountIrisLensConnect`
+- pointer cell `0xb51d9c` -> `0x7c0168` (absolute, `0x43d01168`): `b32_lens_serial_no`
+- pointer cell `0xb51dac` -> `0x7c017b` (absolute, `0x43d0117b`): `uc_LensMountStatus`
+- pointer cell `0xb51e4c` -> `0x7c0248` (absolute, `0x43d01248`): `uc_AlphaLensTotalAdjustOffsetGain`
+- pointer cell `0xb51e7c` -> `0x7c0297` (absolute, `0x43d01297`): `uc_LensData0TypeReq`
+- pointer cell `0xb51e8c` -> `0x7c02ab` (absolute, `0x43d012ab`): `uc_LensData1TypeReq`
+- pointer cell `0x6c3892` -> `0x7c02ab` (image_relative, `0x7c02ab`): `uc_LensData1TypeReq`
+- pointer cell `0xb51e9c` -> `0x7c02bf` (absolute, `0x43d012bf`): `uc_LensData0Type`
+- pointer cell `0xb51eac` -> `0x7c02d0` (absolute, `0x43d012d0`): `uc_LensData1Type`
+- pointer cell `0xb5234c` -> `0x7c0373` (absolute, `0x43d01373`): `LensTempAD`
+- pointer cell `0xb587e0` -> `0x7c808f` (absolute, `0x43d0908f`): `REQ_AF_START`
+- pointer cell `0xb587ec` -> `0x7c809c` (absolute, `0x43d0909c`): `REQ_AF_STOP`
+- pointer cell `0xb58810` -> `0x7c80c1` (absolute, `0x43d090c1`): `REQ_AF_CHANGE`
+- pointer cell `0xb58954` -> `0x7c8251` (absolute, `0x43d09251`): `REPLY_FACE_DET_OFF`
+- pointer cell `0xb58c94` -> `0x7c8527` (absolute, `0x43d09527`): `N6Camera8Function4FaceE`
+- pointer cell `0xb6a624` -> `0x7d021c` (absolute, `0x43d1121c`): `uc_SyncLensShdOn`
+- pointer cell `0xb6a674` -> `0x7d021c` (absolute, `0x43d1121c`): `uc_SyncLensShdOn`
+- pointer cell `0xcd8c` -> `0x7d021c` (image_relative, `0x7d021c`): `uc_SyncLensShdOn`
+- pointer cell `0xb6a6d4` -> `0x7d04ac` (absolute, `0x43d114ac`): `ss_LensMountShdValue[0]`
+- pointer cell `0xb6a6e4` -> `0x7d04c4` (absolute, `0x43d114c4`): `ss_LensMountShdValue[1]`
+- pointer cell `0xb6a6f4` -> `0x7d04dc` (absolute, `0x43d114dc`): `ss_LensMountShdValue[2]`
+- pointer cell `0xb6a704` -> `0x7d04f4` (absolute, `0x43d114f4`): `ss_LensMountShdValue[3]`
+- pointer cell `0xb6a714` -> `0x7d050c` (absolute, `0x43d1150c`): `ss_LensMountShdValue[4]`
+- pointer cell `0x200da0` -> `0x7d050c` (image_relative, `0x7d050c`): `ss_LensMountShdValue[4]`
+- pointer cell `0xb6a724` -> `0x7d0524` (absolute, `0x43d11524`): `ss_LensMountShdValue[5]`
+- pointer cell `0xb6a734` -> `0x7d053c` (absolute, `0x43d1153c`): `ss_LensMountShdValue[6]`
+- pointer cell `0xb6a744` -> `0x7d0554` (absolute, `0x43d11554`): `ss_LensMountShdValue[7]`
+- pointer cell `0xb6a754` -> `0x7d056c` (absolute, `0x43d1156c`): `ss_LensMountShdValue[8]`
+- pointer cell `0xb6a764` -> `0x7d0584` (absolute, `0x43d11584`): `ss_LensMountShdValue[9]`
+- pointer cell `0xb6a774` -> `0x7d059c` (absolute, `0x43d1159c`): `ss_LensMountShdValue[10]`
+- pointer cell `0xb6a784` -> `0x7d05b5` (absolute, `0x43d115b5`): `us_LensMountShdGain[0]`
+- pointer cell `0xb6a794` -> `0x7d05cc` (absolute, `0x43d115cc`): `us_LensMountShdGain[1]`
+- pointer cell `0xb6a7a4` -> `0x7d05e3` (absolute, `0x43d115e3`): `us_LensMountShdGain[2]`
+- pointer cell `0xb6a7b4` -> `0x7d05fa` (absolute, `0x43d115fa`): `us_LensMountShdGain[3]`
+- pointer cell `0xb6a7c4` -> `0x7d0611` (absolute, `0x43d11611`): `us_LensMountShdGain[4]`
+- pointer cell `0xb6a7d4` -> `0x7d0628` (absolute, `0x43d11628`): `us_LensMountShdGain[5]`
+- pointer cell `0xb6a7e4` -> `0x7d063f` (absolute, `0x43d1163f`): `us_LensMountShdGain[6]`
+- pointer cell `0xb6a7f4` -> `0x7d0656` (absolute, `0x43d11656`): `us_LensMountShdGain[7]`
+- pointer cell `0xb6a804` -> `0x7d066d` (absolute, `0x43d1166d`): `us_LensMountShdGain[8]`
+- pointer cell `0xb6a814` -> `0x7d0684` (absolute, `0x43d11684`): `us_LensMountShdGain[9]`
+- pointer cell `0xb6a824` -> `0x7d069b` (absolute, `0x43d1169b`): `us_LensMountShdGain[10]`
+- pointer cell `0xb6a834` -> `0x7d06b3` (absolute, `0x43d116b3`): `us_LensMountShdGain[11]`
+- pointer cell `0xb6a844` -> `0x7d06cb` (absolute, `0x43d116cb`): `us_LensMountShdGain[12]`
+- pointer cell `0xb6a854` -> `0x7d06e3` (absolute, `0x43d116e3`): `us_LensMountShdGain[13]`
+- pointer cell `0xb6a864` -> `0x7d06fb` (absolute, `0x43d116fb`): `us_LensMountShdGain[14]`
+- pointer cell `0xb6a874` -> `0x7d0713` (absolute, `0x43d11713`): `us_LensMountShdGain[15]`
+- pointer cell `0x614697` -> `0x7d072b` (absolute, `0x43d1172b`): `us_LensMountShdGain[16]`
+- pointer cell `0x66add7` -> `0x7d072b` (absolute, `0x43d1172b`): `us_LensMountShdGain[16]`
+- pointer cell `0xb6a884` -> `0x7d072b` (absolute, `0x43d1172b`): `us_LensMountShdGain[16]`
+- pointer cell `0xb6a894` -> `0x7d0743` (absolute, `0x43d11743`): `us_LensMountShdGain[17]`
+- pointer cell `0xb6a8a4` -> `0x7d075b` (absolute, `0x43d1175b`): `us_LensMountShdGain[18]`
+- pointer cell `0xb6a8b4` -> `0x7d0773` (absolute, `0x43d11773`): `us_LensMountShdGain[19]`
+- pointer cell `0xb6a8c4` -> `0x7d078b` (absolute, `0x43d1178b`): `us_LensMountShdGain[20]`
+- pointer cell `0xb6a8d4` -> `0x7d07a3` (absolute, `0x43d117a3`): `us_LensMountShdGain[21]`
+- pointer cell `0xb6a8e4` -> `0x7d07bb` (absolute, `0x43d117bb`): `us_LensMountShdGain[22]`
+- pointer cell `0xb6a8f4` -> `0x7d07d3` (absolute, `0x43d117d3`): `us_LensMountShdGain[23]`
+- pointer cell `0xb6a904` -> `0x7d07eb` (absolute, `0x43d117eb`): `us_LensMountShdGain[24]`
+- pointer cell `0xb6a914` -> `0x7d0803` (absolute, `0x43d11803`): `us_LensMountShdGain[25]`
+- pointer cell `0xb6a924` -> `0x7d081b` (absolute, `0x43d1181b`): `us_LensMountShdGain[26]`
+- pointer cell `0xb6a934` -> `0x7d0833` (absolute, `0x43d11833`): `us_LensMountShdGain[27]`
+- pointer cell `0xb6a944` -> `0x7d084b` (absolute, `0x43d1184b`): `us_LensMountShdGain[28]`
+- pointer cell `0xb6a954` -> `0x7d0863` (absolute, `0x43d11863`): `us_LensMountShdGain[29]`
+- pointer cell `0xb6a964` -> `0x7d087b` (absolute, `0x43d1187b`): `us_LensMountShdGain[30]`
+- pointer cell `0xb6a974` -> `0x7d0893` (absolute, `0x43d11893`): `us_LensMountShdGain[31]`
+- pointer cell `0xb6a9d4` -> `0x7d08f2` (absolute, `0x43d118f2`): `us_LensMountShdEffect`
+- pointer cell `0xb775ec` -> `0x7f14e5` (absolute, `0x43d324e5`): `18FaceObjectOperator`
+- pointer cell `0xb77c84` -> `0x7f1a83` (absolute, `0x43d32a83`): `uc_LensAttach`
+- pointer cell `0xb780a4` -> `0x7f1a83` (absolute, `0x43d32a83`): `uc_LensAttach`
+- pointer cell `0xb77c94` -> `0x7f1a91` (absolute, `0x43d32a91`): `uc_LensAttachFixed`
+- pointer cell `0xb780b4` -> `0x7f1a91` (absolute, `0x43d32a91`): `uc_LensAttachFixed`
+- pointer cell `0xb7ac70` -> `0x7f3496` (absolute, `0x43d34496`): `N6Camera3ZPD4Lens20LensInterpretChunkEdE`
+- pointer cell `0xb7ac7c` -> `0x7f34bf` (absolute, `0x43d344bf`): `N6Camera3ZPD4Lens18LensInterpretChunkE`
+- pointer cell `0xb8241c` -> `0x80d3ab` (absolute, `0x43d4e3ab`): `30C_DataflowInfra_Entry_FaceInfo`
+- pointer cell `0xb8255c` -> `0x810799` (absolute, `0x43d51799`): `N6Camera2FC11FeatureBaseINS0_11DataMonFaceEEE`
+- pointer cell `0x2ec198` -> `0x810799` (image_relative, `0x810799`): `N6Camera2FC11FeatureBaseINS0_11DataMonFaceEEE`
+- pointer cell `0xb82584` -> `0x8109f9` (absolute, `0x43d519f9`): `N6Camera2FC12SequencePoolINS0_17SequenceTrackInitELi1EEE`
+- pointer cell `0xb82590` -> `0x810a32` (absolute, `0x43d51a32`): `N6Camera2FC11FeatureBaseINS0_13DataTrackInitEEE`
+- pointer cell `0xb825ac` -> `0x810d1e` (absolute, `0x43d51d1e`): `N6Camera2FC12SequencePoolINS0_15SequenceMonFaceELi1EEE`
+- pointer cell `0x2bae58` -> `0x810d1e` (image_relative, `0x810d1e`): `N6Camera2FC12SequencePoolINS0_15SequenceMonFaceELi1EEE`
+- pointer cell `0xb825d0` -> `0x810dc1` (absolute, `0x43d51dc1`): `N6Camera2FC12SequencePoolINS0_15SequenceRecFaceELi1EEE`
+- pointer cell `0xb82b18` -> `0x810fa4` (absolute, `0x43d51fa4`): `N6Camera2FC14FeatureMonFaceE`
+- pointer cell `0xb82b24` -> `0x810fc1` (absolute, `0x43d51fc1`): `N6Camera2FC20FeatureMonObjForFaceE`
+- pointer cell `0xb82b30` -> `0x81102d` (absolute, `0x43d5202d`): `N6Camera2FC23FeaturePanoramaFaceMetaE`
+- pointer cell `0xb82b84` -> `0x811326` (absolute, `0x43d52326`): `N6Camera2FC16FeatureTrackInitE`
+- pointer cell `0xb82c20` -> `0x811924` (absolute, `0x43d52924`): `FC/Seq/fc_data_track_human_frame.cpp`
+- pointer cell `0xb82c24` -> `0x811949` (absolute, `0x43d52949`): `FC/Seq/fc_data_track_object_frame.cpp`
+- pointer cell `0xb82d38` -> `0x81246a` (absolute, `0x43d5346a`): `N6Camera2FC15SequenceMonFaceE`
+- pointer cell `0xb832fc` -> `0x8127a0` (absolute, `0x43d537a0`): `N6Camera2FC15SequenceRecFaceE`
+- pointer cell `0xb83360` -> `0x81288a` (absolute, `0x43d5388a`): `N6Camera2FC17SequenceTrackInitE`
+- pointer cell `0x4418bf` -> `0x8154f2` (image_relative, `0x8154f2`): `void Camera::FC::Alg::CalcVelocity(Camera::FC::DataMonFace&)`
+- pointer cell `0x176d4d` -> `0x8156f0` (image_relative, `0x8156f0`): `add face ID:%d`
+- pointer cell `0xb834fc` -> `0x815776` (absolute, `0x43d56776`): `N6Camera2FC11FeatureBaseINS0_11DataRecFaceEEE`
+- pointer cell `0xb83534` -> `0x815fc8` (absolute, `0x43d56fc8`): `N6Camera2FC14FeatureRecFaceE`
+- pointer cell `0xb83528` -> `0x816008` (absolute, `0x43d57008`): `N6Camera2FC17FeaturePrcRecFaceE`
+- pointer cell `0x36f244` -> `0x8180b8` (image_relative, `0x8180b8`): `[FACE]: [INT ATTR] Call Back Func is NULL Type1`
+- pointer cell `0x1a8238` -> `0x81838c` (image_relative, `0x81838c`): `[FACE]: [ATTR] Face Num Error`
+
+## ARM PC-relative literal-load candidates
+
+### A7
+
+
+### A7 II
+
+
+## Thumb PC-relative literal-load candidates
+
+### A7
+
+- `0x1606a0` `ldr r2, [pc, #0x2f0]` -> literal `0x160994` -> `[IDT]: Out Of spec yet. int calc with face %d num %d`
+- `0x1a0fc0` `ldr r3, [pc, #8]` -> literal `0x1a0fcc` -> `[CAMERA_MAIN_YC]: DCV::job_YC_SetParam: FocusPosPrivate = 0x%x`
+- `0x1aba48` `ldr r3, [pc, #0xcc]` -> literal `0x1abb18` -> `Start_FaceNr`
+- `0x1c47f4` `ldr r7, [pc, #0x324]` -> literal `0x1c4b1c` -> `[MOUNT_DEBUG]: LENS_WEAR_END`
+- `0x1c4c84` `ldr r2, [pc, #0x168]` -> literal `0x1c4df0` -> `[MOUNT_DEBUG]: [BL]PREPARE UPDATE CHECK NG LENS_NONE`
+- `0x1cb5d4` `ldr r3, [pc, #0x1b8]` -> literal `0x1cb790` -> `[DFECore]: eyePtn:%d is unusable in driveMode:%d.`
+- `0x2353f0` `ldr r3, [pc, #0x22c]` -> literal `0x235620` -> `update cursor face: %d`
+- `0xa280bc` `ldr r0, [pc, #0x318]` -> literal `0xa283d8` -> `ZoomFocusEMG`
+
+### A7 II
+
+- `0x1a81dc` `ldr r4, [pc, #0x58]` -> literal `0x1a8238` -> `[FACE]: [ATTR] Face Num Error`
+- `0x1f99ae` `ldr r4, [pc, #0x100]` -> literal `0x1f9ab0` -> `LiroSeq ParamCheckErr@%s[focus_cont_drive_dir] cur:%d req:%d`
+- `0x200cd6` `ldr r3, [pc, #0xc8]` -> literal `0x200da0` -> `ss_LensMountShdValue[4]`
+- `0x2218c8` `ldr r3, [pc, #0xb0]` -> literal `0x22197c` -> `N3VDF34VdfSrvcCmdSetFaceFrameCommonDesignE`
+- `0x29e154` `ldr r3, [pc, #0x33c]` -> literal `0x29e494` -> `[ADF]SET LINEAR_PHASE COMP to Biz dst=%x, err=%x`
+- `0x2ebf52` `ldr r3, [pc, #0x244]` -> literal `0x2ec198` -> `N6Camera2FC11FeatureBaseINS0_11DataMonFaceEEE`
+- `0x2ee666` `ldr r3, [pc, #0x1cc]` -> literal `0x2ee834` -> `%s GetAddr error hndl_for_focus_roughly_ycc`
+- `0x2ee66c` `ldr r3, [pc, #0x1c8]` -> literal `0x2ee838` -> `%s GetAddr error hndl_for_focus_roughly_ycc`
+- `0x36f1c0` `ldr r3, [pc, #0x80]` -> literal `0x36f244` -> `[FACE]: [INT ATTR] Call Back Func is NULL Type1`
+- `0x43e7f0` `ldr r4, [pc, #0x30]` -> literal `0x43e824` -> `/lens/VX9200_lensfile.bin`
+- `0xb3acb0` `ldr r6, [pc, #0x34]` -> literal `0xb3ace8` -> `[PRC]LinearPhaseMemPrint`
+- `0xb77d90` `ldr r3, [pc, #0xb0]` -> literal `0xb77e44` -> `uc_RedeyeEmitOn`
