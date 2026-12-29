@@ -13,6 +13,7 @@ from tools.libbackup_sync_msg_trace_v1 import (
     literal_address,
     arm_modified_immediate,
     is_return,
+    call_targets_symbol,
 )
 
 
@@ -51,6 +52,23 @@ class BackupSyncMessageTraceTests(unittest.TestCase):
 
     def test_arm_modified_immediate_rotation(self):
         self.assertEqual(arm_modified_immediate(bytes.fromhex("00c68fe2")), 0)
+
+    def test_call_matches_target_from_direct_symbol(self):
+        self.assertTrue(call_targets_symbol({"symbol": "backup_sync_msg"}, "backup_sync_msg"))
+
+    def test_call_matches_target_through_plt_relocation(self):
+        call = {
+            "symbol": None,
+            "plt": {
+                "status": "resolved",
+                "relocations": [{"symbol_name": "backup_sync_msg"}],
+            },
+        }
+        self.assertTrue(call_targets_symbol(call, "backup_sync_msg"))
+
+    def test_unrelated_or_unresolved_call_does_not_match(self):
+        self.assertFalse(call_targets_symbol({"symbol": "memcpy"}, "backup_sync_msg"))
+        self.assertFalse(call_targets_symbol({"symbol": None, "plt": {"status": "unresolved", "relocations": []}}, "backup_sync_msg"))
 
     def test_return_recognition(self):
         self.assertTrue(is_return(FakeInstruction("bx", "lr", True)))
