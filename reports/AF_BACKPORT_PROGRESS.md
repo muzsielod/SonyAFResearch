@@ -34,7 +34,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | State constructor/factory reachability | Not established | Existing scanners have not proven runtime construction/activation paths. |
-| Seeded control-flow xref analysis | First pass completed; review published | 28 A7 and 41 A7 II method entries decoded; EyeFocus state handling inspected; construction and runtime reachability remain unresolved. |
+| Seeded control-flow xref analysis | First pass completed; TBB dispatch resolved | 28 A7 and 41 A7 II method entries decoded. The A7 II `0x618EBA` TBB maps selector inputs to PhaseAF state-like numeric tags, including EyeFocus tag 9; the flag's meaning and downstream state construction/activation remain unresolved. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
 | Performance/hardware validation | Not started | No measured improvement. |
@@ -160,7 +160,24 @@ Interpretation: the A7 II EyeFocus class and some distinct state-management sema
 
 The review and limitations are recorded in `reports/A7_AF_avcam_state_codeflow_xrefs_v1_review.md`.
 
-**Next targeted work:** resolve the `0x618EA6` TBB table; disassemble `0x5FF824` and the indirect virtual-call targets reached from shared method `0x618FC8`; then pursue EyeFocus construction/activation using validated references. Keep backport design and silent-shutter work deferred.
+**Next targeted work:** trace the state-tag value written at object offset `+0x14` to its consumer/factory; identify the writer and meaning of the byte at `+0x20`; inspect `0x5FF824` and the three indirect virtual calls from shared method `0x618FC8`; then establish whether the EyeFocus state can be constructed and activated. Keep backport design and silent-shutter work deferred.
+### 9. A7 II PhaseAF TBB dispatch resolution
+
+The targeted resolver was run against the A7 II AV-CAM image. Its file size and SHA-256 matched the established inventory (`12,127,544` bytes; `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`). The `TBB [PC, R3]` at `0x618EBA` uses table base `0x618EBE`; the seven table bytes are `10 04 0A 08 0E 06 0C`.
+
+- The bounded index sequence is `SUBS r3,#1; CMP r3,#6; BHI 0x618EDA`; valid table indices are 0–6, with out-of-range values falling back to output tag 1.
+- The seven cases write `[9, 2, 3, 4, 1, 5, 10]` to object offset `+0x14`.
+- The enclosing method at `0x618EA6` writes 1 directly when `[object + 0x4]` is zero. When it is nonzero, a nonzero byte at `[object + 0x20]` selects 9 directly; otherwise the bounded lookup maps the decremented `+0x4` value.
+- These output values correlate exactly with the constants returned by slot-3 methods for known PhaseAF states: None=1, Normal=2, S1=3, Enter=4, SelfTimer=5, TrackSelect=6, EyeStart=7, Smile=8, EyeFocus=9. Value 10 has no match among the nine identified derived state classes.
+- This is strong evidence that the method writes a PhaseAF state-type/tag value. It also establishes a static selection route to numeric value 9, matching EyeFocus. The semantic meaning of `[object + 0x20]`, the `+0x14` consumer, and actual EyeFocus construction/activation remain unproven.
+
+Supporting reports:
+- `reports/A7II_AF_TBB_618EBA_v1.md`
+- `reports/A7II_AF_TBB_618EBA_v1.json`
+- `reports/A7II_AF_TBB_618EBA_v1_review.md`
+- Resolver: `reports/avcam_tbb_resolve_v1.py`
+
+**Next:** trace reads of `[object + 0x14]` and writers of `[object + 0x20]`; inspect the `0x5FF824` call and three indirect calls from shared method `0x618FC8`; then search for the validated factory/activation path.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
@@ -191,7 +208,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** complete the seeded AV-CAM state code-flow analysis and use its results to decide the next targeted investigation.
+- **Current focus:** trace the A7 II PhaseAF state-tag consumer and the `+0x20` selection flag, then resolve the shared `0x618FC8` call path and EyeFocus construction/activation.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
