@@ -282,7 +282,7 @@ def analyze_backup_module(path: Path, key: str):
             "containing_symbols": [
                 symbol_summary(item) for item in containing_functions(symbols, offset)
             ],
-            "relocations_at_offset": relocations.get(text_addr + offset, []) + relocations.get(offset, []),
+            "relocations_at_offset": relocations.get(offset, []),
         })
 
     literal_xrefs = []
@@ -327,7 +327,7 @@ def analyze_backup_module(path: Path, key: str):
         (item["name"], item["table"]): item for item in undefined
     }
     return {
-        "path": str(path),
+        "path": str(RELATIVE_DIR / "backup.ko"),
         "size": len(raw),
         "sha256": actual_hash,
         "elf_type": str(elf["e_type"]),
@@ -371,7 +371,7 @@ def analyze_osal_module(path: Path, key: str):
         functions[name] = disassemble_symbol(elf, matches[0], relocations)
 
     return {
-        "path": str(path),
+        "path": str(RELATIVE_DIR / "osal_uipc.ko"),
         "size": len(raw),
         "sha256": actual_hash,
         "elf_type": str(elf["e_type"]),
