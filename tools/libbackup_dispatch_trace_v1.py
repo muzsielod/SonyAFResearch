@@ -161,7 +161,8 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
     symbol = matches[0] if matches else None
 
     if symbol and symbol["size"] > 0:
-        byte_count = min(symbol["size"], section_end - address)
+        symbol_end = symbol["start"] + symbol["size"]
+        byte_count = min(symbol_end - address, section_end - address)
         boundary = "function_symbol_size"
     else:
         later = [
@@ -188,10 +189,13 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
     rows = []
     for ins in md.disasm(raw, address, count=MAX_INSTRUCTIONS):
         calls = []
+        indirect_call = None
         literals = []
         for op in ins.operands:
             if op.type == CS_OP_IMM and ins.mnemonic.lower() in ("bl", "blx"):
                 calls.append(int(op.imm) & 0xFFFFFFFF)
+            elif ins.mnemonic.lower() == "blx" and op.type != CS_OP_IMM:
+                indirect_call = ins.op_str
             elif op.type == CS_OP_MEM and op.mem.base == ARM_REG_PC:
                 literals.append(literal_address(ins.address, int(op.mem.disp), mode))
         rows.append({
@@ -207,6 +211,8 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
                 }
                 for target in calls
             ],
+            "indirect_call": indirect_call,
+            "system_call": ins.mnemonic.lower() in ("svc", "swi"),
             "literals": ["0x%x" % target for target in literals],
         })
         if is_return_instruction(ins):
@@ -215,6 +221,8 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
 
     literal_details = []
     calls_out = []
+    indirect_calls_out = []
+    system_calls_out = []
     for row in rows:
         for literal in row["literals"]:
             lit_address = int(literal, 16)
@@ -243,6 +251,17 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
                 "target": call["address"],
                 "target_mode": call["mode"],
                 "target_section": target_section.name if target_section else None,
+            })
+        if row.get("indirect_call"):
+            indirect_calls_out.append({
+                "instruction": "0x%x" % row["address"],
+                "operands": row["indirect_call"],
+            })
+        if row.get("system_call"):
+            system_calls_out.append({
+                "instruction": "0x%x" % row["address"],
+                "mnemonic": row["mnemonic"],
+                "operands": row["operands"],
             })
 
     symbol_data = None
@@ -284,6 +303,8 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
         ],
         "instruction_rows": rows,
         "calls": calls_out,
+        "indirect_calls": indirect_calls_out,
+        "system_calls": system_calls_out,
         "literal_details": literal_details,
     }
 
@@ -423,6 +444,18 @@ def make_md(report):
                 )
                 for call in helper.get("calls", [])
             ] or ["- No direct calls decoded."]
+            lines += ["", "Indirect calls:"]
+            lines += [
+                "- %s: %s" % (call["instruction"], call["operands"])
+                for call in helper.get("indirect_calls", [])
+            ] or ["- None identified."]
+            lines += ["", "Supervisor calls:"]
+            lines += [
+                "- %s: %s %s" % (
+                    call["instruction"], call["mnemonic"], call["operands"]
+                )
+                for call in helper.get("system_calls", [])
+            ] or ["- None identified."]
             lines += ["", "PC-relative literals:"]
             lines += [
                 "- %s -> %s (%s), word=%s" % (
