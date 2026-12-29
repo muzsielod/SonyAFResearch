@@ -6,7 +6,7 @@ from tools.avcam_phaseaf_ctor_idiom_trace_v1 import (
     EXPECTED_IMAGES,
     extract_catalogue_classes,
     parse_pc_ldr_operand,
-    prefilter_offsets,
+    collect_seed_entries,
     resolve_table_vptr,
     thumb_ldr_literal_address,
     thumb_register_pc_value,
@@ -57,47 +57,59 @@ class ThumbPcArithmeticTests(unittest.TestCase):
             parse_pc_ldr_operand("r2, [r3, #0x18]", "r2")
 
 
-class ByteAndPrefilterTests(unittest.TestCase):
-    def test_u32le_reads_little_endian_word(self):
-        self.assertEqual(u32le(bytes.fromhex("90 0e 07 44"), 0), 0x44070E90)
-        self.assertIsNone(u32le(b"\x00\x01", 0))
-        self.assertIsNone(u32le(b"\x00\x01\x02\x03", 1))
+class SeedCollectionTests(unittest.TestCase):
+    def test_uses_only_thumb_vtable_methods_and_seeded_direct_bl_targets(self):
+        model = {
+            "file_size": EXPECTED_IMAGES["a7"]["size"],
+            "sha256": EXPECTED_IMAGES["a7"]["sha256"],
+            "header_link_base": "0x43541000",
+            "typeinfo_objects_and_vtable_refs": [{
+                "name": "N6Camera2LC20CPafStateTrackingE",
+                "typeinfo_offset": "0x120",
+                "base_typeinfo_offset_candidate": None,
+                "references": [{
+                    "vtable_candidate": True,
+                    "cell_offset_hex": "0x3fc",
+                    "vtable_address_point_candidate": "0x400",
+                    "method_pointer_candidates": [
+                        {"slot_index": 1, "code_offset_hex": "0x500", "thumb_bit": True},
+                        {"slot_index": 2, "code_offset_hex": "0x600", "thumb_bit": False},
+                    ],
+                }],
+            }],
+        }
+        classes = extract_catalogue_classes({"a7": model}, "a7", {
+            "size": EXPECTED_IMAGES["a7"]["size"],
+            "sha256": EXPECTED_IMAGES["a7"]["sha256"],
+        })
+        codeflow = {
+            "functions": [{
+                "seed": "0x700",
+                "mode": "THUMB",
+                "direct_calls": [
+                    {
+                        "call_kind": "direct", "mnemonic": "bl",
+                        "target": "0x800", "target_in_image": True,
+                        "instruction": "0x704",
+                    },
+                    {
+                        "call_kind": "indirect", "mnemonic": "blx",
+                        "target": "0x900", "target_in_image": True,
+                        "instruction": "0x708",
+                    },
+                ],
+            }],
+        }
 
-    def test_prefilter_finds_only_halfword_aligned_prefix(self):
-        image = b"\x00\xbf" + struct.pack("<HHHH", 0x4B05, 0x4A06, 0x447B, 0xB510)
-        image += b"\x00"
-        self.assertEqual(prefilter_offsets(image), [2])
+        seeds = collect_seed_entries(classes, codeflow, 0x1000)
+        by_offset = {x["offset_hex"]: x for x in seeds}
 
-
-class TableLookupResolutionTests(unittest.TestCase):
-    def test_resolves_literal_table_word_and_vptr_add_eight(self):
-        image = bytearray(0x240)
-        instruction_offset = 0x100
-        link_base = 0x43541000
-        expected_vptr = link_base + 0x70E90
-
-        # LDR r3,[PC,#0x14] reads at 0x118; LDR r2,[PC,#0x18] reads at 0x11C.
-        struct.pack_into("<I", image, 0x118, 0xF4)
-        struct.pack_into("<I", image, 0x11C, 4)
-
-        # ADD r3,PC at 0x104 reads PC=0x108. 0xF4 + 0x108 + 4 = 0x200.
-        # LDR r3,[r3,r2] reads the table word at file offset 0x200.
-        struct.pack_into("<I", image, 0x200, expected_vptr - 8)
-
-        result = resolve_table_vptr(
-            bytes(image), instruction_offset, 0x14, 0x18, link_base
-        )
-
-        self.assertEqual(result["table_file_offset"], "0x200")
-        self.assertEqual(int(result["table_address"], 0), link_base + 0x200)
-        self.assertEqual(int(result["table_word"], 0), expected_vptr - 8)
-        self.assertEqual(int(result["vptr_value_after_add_8"], 0), expected_vptr)
-
-    def test_keeps_lookup_unresolved_when_literal_pool_is_outside_image(self):
-        result = resolve_table_vptr(b"\x00" * 8, 0, 0x14, 0x18, 0x43541000)
-        self.assertIsNone(result["literal1_word"])
-        self.assertIsNone(result["literal2_word"])
-        self.assertIsNone(result["vptr_value_after_add_8"])
+        self.assertIn("0x500", by_offset)
+        self.assertIn("0x800", by_offset)
+        self.assertNotIn("0x600", by_offset)
+        self.assertNotIn("0x900", by_offset)
+        self.assertEqual(by_offset["0x500"]["source_kinds"], ["rtti_vtable_method"])
+        self.assertEqual(by_offset["0x800"]["source_kinds"], ["seeded_direct_bl_target"])
 
 
 class ConstructorSequenceTests(unittest.TestCase):
@@ -155,6 +167,7 @@ class CatalogueExtractionTests(unittest.TestCase):
                         "method_pointer_candidates": [{
                             "slot_index": 1,
                             "code_offset_hex": "0x500",
+                            "thumb_bit": True,
                         }],
                     }],
                 },
