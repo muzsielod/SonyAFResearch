@@ -1,0 +1,4897 @@
+{
+  "schema_version": 1,
+  "analysis": "A7/A7 II LIRO loader ELF and relocation inventory",
+  "tool": {
+    "name": "avcam_liro_loader_inventory_v1.py",
+    "version": "1.0.0",
+    "sha256": "956eea38d4fe65ad0f2e336d969a31bf383173698d6bf3328157c20ab728bae4"
+  },
+  "scope": "Read-only structural inventory of im.elf and liro.ko. No code execution, relocation application, or firmware modification.",
+  "a7": {
+    "label": "A7",
+    "files": [
+      {
+        "filename": "im.elf",
+        "relative_path": "nflasha15_unpacked_unpacked/bin/im.elf",
+        "size": 23108,
+        "sha256": "1878e474c04fea3599657e60e67b12ac529195d74244a50884d7f6a5ff179a7d",
+        "elf": {
+          "header": {
+            "class": "ELF32",
+            "endianness": "little",
+            "type": 2,
+            "machine": 40,
+            "entry": "0x9119",
+            "program_header_offset": "0x34",
+            "program_header_count": 8,
+            "section_header_offset": "0x560c",
+            "section_count": 27,
+            "flags": "0x5000002"
+          },
+          "sections": [
+            {
+              "index": 0,
+              "name": "",
+              "type": 0,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 1,
+              "name": ".interp",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x8134",
+              "file_offset": "0x134",
+              "size": 20,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 2,
+              "name": ".note.ABI-tag",
+              "type": 7,
+              "flags": "0x2",
+              "address": "0x8148",
+              "file_offset": "0x148",
+              "size": 32,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 3,
+              "name": ".gnu.hash",
+              "type": 1879048182,
+              "flags": "0x2",
+              "address": "0x8168",
+              "file_offset": "0x168",
+              "size": 492,
+              "link": 4,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 4,
+              "name": ".dynsym",
+              "type": 11,
+              "flags": "0x2",
+              "address": "0x8354",
+              "file_offset": "0x354",
+              "size": 1136,
+              "link": 5,
+              "info": 1,
+              "entry_size": 16
+            },
+            {
+              "index": 5,
+              "name": ".dynstr",
+              "type": 3,
+              "flags": "0x2",
+              "address": "0x87c4",
+              "file_offset": "0x7c4",
+              "size": 888,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 6,
+              "name": ".gnu.version",
+              "type": 1879048191,
+              "flags": "0x2",
+              "address": "0x8b3c",
+              "file_offset": "0xb3c",
+              "size": 142,
+              "link": 4,
+              "info": 0,
+              "entry_size": 2
+            },
+            {
+              "index": 7,
+              "name": ".gnu.version_r",
+              "type": 1879048190,
+              "flags": "0x2",
+              "address": "0x8bcc",
+              "file_offset": "0xbcc",
+              "size": 128,
+              "link": 5,
+              "info": 4,
+              "entry_size": 0
+            },
+            {
+              "index": 8,
+              "name": ".rel.dyn",
+              "type": 9,
+              "flags": "0x2",
+              "address": "0x8c4c",
+              "file_offset": "0xc4c",
+              "size": 8,
+              "link": 4,
+              "info": 0,
+              "entry_size": 8
+            },
+            {
+              "index": 9,
+              "name": ".rel.plt",
+              "type": 9,
+              "flags": "0x2",
+              "address": "0x8c54",
+              "file_offset": "0xc54",
+              "size": 464,
+              "link": 4,
+              "info": 11,
+              "entry_size": 8
+            },
+            {
+              "index": 10,
+              "name": ".init",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x8e24",
+              "file_offset": "0xe24",
+              "size": 10,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 11,
+              "name": ".plt",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x8e30",
+              "file_offset": "0xe30",
+              "size": 744,
+              "link": 0,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 12,
+              "name": ".text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x9118",
+              "file_offset": "0x1118",
+              "size": 11752,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 13,
+              "name": ".fini",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0xbf00",
+              "file_offset": "0x3f00",
+              "size": 6,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 14,
+              "name": ".rodata",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0xbf08",
+              "file_offset": "0x3f08",
+              "size": 2243,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 15,
+              "name": ".ARM.extab",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0xc7cc",
+              "file_offset": "0x47cc",
+              "size": 252,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 16,
+              "name": ".ARM.exidx",
+              "type": 1879048193,
+              "flags": "0x82",
+              "address": "0xc8c8",
+              "file_offset": "0x48c8",
+              "size": 632,
+              "link": 12,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 17,
+              "name": ".init_array",
+              "type": 14,
+              "flags": "0x3",
+              "address": "0x15000",
+              "file_offset": "0x5000",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 18,
+              "name": ".fini_array",
+              "type": 15,
+              "flags": "0x3",
+              "address": "0x15004",
+              "file_offset": "0x5004",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 19,
+              "name": ".jcr",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x15008",
+              "file_offset": "0x5008",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 20,
+              "name": ".dynamic",
+              "type": 6,
+              "flags": "0x3",
+              "address": "0x1500c",
+              "file_offset": "0x500c",
+              "size": 312,
+              "link": 5,
+              "info": 0,
+              "entry_size": 8
+            },
+            {
+              "index": 21,
+              "name": ".got",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x15144",
+              "file_offset": "0x5144",
+              "size": 252,
+              "link": 0,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 22,
+              "name": ".data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x15240",
+              "file_offset": "0x5240",
+              "size": 628,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 23,
+              "name": ".bss",
+              "type": 8,
+              "flags": "0x3",
+              "address": "0x154b4",
+              "file_offset": "0x54b4",
+              "size": 48,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 24,
+              "name": ".ARM.attributes",
+              "type": 1879048195,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x54b4",
+              "size": 49,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 25,
+              "name": ".comment",
+              "type": 1,
+              "flags": "0x30",
+              "address": "0x0",
+              "file_offset": "0x54e5",
+              "size": 63,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 26,
+              "name": ".shstrtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x5524",
+              "size": 232,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            }
+          ],
+          "symbol_tables": [
+            {
+              "section": ".dynsym",
+              "count": 71,
+              "defined": 9
+            }
+          ],
+          "interesting_symbols": [
+            {
+              "index": 2,
+              "name": "__gmon_start__",
+              "value": "0x0",
+              "size": 0,
+              "info": 32,
+              "type": 0,
+              "bind": 2,
+              "section_index": 0
+            },
+            {
+              "index": 20,
+              "name": "__libc_start_main",
+              "value": "0x8e68",
+              "size": 0,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 0
+            },
+            {
+              "index": 47,
+              "name": "__bss_start",
+              "value": "0x154b4",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 65521
+            },
+            {
+              "index": 70,
+              "name": "__bss_start__",
+              "value": "0x154b4",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 65521
+            }
+          ],
+          "relocation_summary": {
+            "total_relocations": 59,
+            "named_symbol_counts": [
+              [
+                "__gmon_start__",
+                2
+              ],
+              [
+                "open",
+                1
+              ],
+              [
+                "mmap",
+                1
+              ],
+              [
+                "abort",
+                1
+              ],
+              [
+                "__libc_start_main",
+                1
+              ],
+              [
+                "signal",
+                1
+              ],
+              [
+                "Backup_read",
+                1
+              ],
+              [
+                "osal_wait_thread_exit",
+                1
+              ],
+              [
+                "osal_reg_sync_msg_queue_cb",
+                1
+              ],
+              [
+                "osal_thread_id",
+                1
+              ],
+              [
+                "system",
+                1
+              ],
+              [
+                "strchr",
+                1
+              ],
+              [
+                "__cxa_atexit",
+                1
+              ],
+              [
+                "dlclose",
+                1
+              ],
+              [
+                "memset",
+                1
+              ],
+              [
+                "statfs",
+                1
+              ],
+              [
+                "dlopen",
+                1
+              ],
+              [
+                "IMDB_find_entry",
+                1
+              ],
+              [
+                "osal_set_cpu",
+                1
+              ],
+              [
+                "usleep",
+                1
+              ],
+              [
+                "umount",
+                1
+              ],
+              [
+                "free",
+                1
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                1
+              ],
+              [
+                "IMDB_find_target_bit",
+                1
+              ],
+              [
+                "osal_rcv_msg_tmo",
+                1
+              ],
+              [
+                "ioctl",
+                1
+              ],
+              [
+                "osal_valloc_msg_wait",
+                1
+              ],
+              [
+                "osal_unreg_msg_queue_cb",
+                1
+              ],
+              [
+                "osal_sig_sem",
+                1
+              ],
+              [
+                "Backup_write",
+                1
+              ],
+              [
+                "osal_snd_msg",
+                1
+              ],
+              [
+                "waitpid",
+                1
+              ],
+              [
+                "printf",
+                1
+              ],
+              [
+                "osal_create_waitable_thread",
+                1
+              ],
+              [
+                "putenv",
+                1
+              ],
+              [
+                "close",
+                1
+              ],
+              [
+                "mount",
+                1
+              ],
+              [
+                "osal_wai_sem_tmo",
+                1
+              ],
+              [
+                "malloc",
+                1
+              ],
+              [
+                "dlerror",
+                1
+              ],
+              [
+                "sleep",
+                1
+              ],
+              [
+                "puts",
+                1
+              ],
+              [
+                "getpid",
+                1
+              ],
+              [
+                "fork",
+                1
+              ],
+              [
+                "osal_dynamic_id",
+                1
+              ],
+              [
+                "munmap",
+                1
+              ],
+              [
+                "__fxstat",
+                1
+              ],
+              [
+                "snprintf",
+                1
+              ],
+              [
+                "strncmp",
+                1
+              ],
+              [
+                "syscall",
+                1
+              ],
+              [
+                "osal_snd_sync_direct",
+                1
+              ],
+              [
+                "strcmp",
+                1
+              ],
+              [
+                "exit",
+                1
+              ],
+              [
+                "dlsym",
+                1
+              ],
+              [
+                "IMDB_get_entries",
+                1
+              ],
+              [
+                "osal_snd_sync_msg",
+                1
+              ],
+              [
+                "osal_free_msg",
+                1
+              ]
+            ],
+            "relocation_type_counts": [
+              [
+                "22",
+                58
+              ],
+              [
+                "21",
+                1
+              ]
+            ],
+            "interesting_relocation_count": 3,
+            "interesting_relocations": [
+              {
+                "relocation_section": ".rel.dyn",
+                "target_section": "",
+                "offset": "0x15238",
+                "type": 21,
+                "symbol": "__gmon_start__",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.plt",
+                "target_section": ".plt",
+                "offset": "0x1515c",
+                "type": 22,
+                "symbol": "__libc_start_main",
+                "symbol_value": "0x8e68"
+              },
+              {
+                "relocation_section": ".rel.plt",
+                "target_section": ".plt",
+                "offset": "0x1516c",
+                "type": 22,
+                "symbol": "__gmon_start__",
+                "symbol_value": "0x0"
+              }
+            ]
+          },
+          "interesting_strings": [
+            {
+              "offset": "0x7d0",
+              "text": "__gmon_start__"
+            },
+            {
+              "offset": "0xaaf",
+              "text": "__libc_start_main"
+            },
+            {
+              "offset": "0xaf7",
+              "text": "__bss_start"
+            },
+            {
+              "offset": "0xb03",
+              "text": "__bss_start__"
+            },
+            {
+              "offset": "0x3fc4",
+              "text": "/proc/udm/upm_bootmode"
+            },
+            {
+              "offset": "0x4163",
+              "text": "/proc"
+            },
+            {
+              "offset": "0x43b3",
+              "text": "fn=/system/av-cam.bin load=1 debug=1"
+            },
+            {
+              "offset": "0x43d8",
+              "text": "%s adr=0x%x %s %s"
+            }
+          ]
+        }
+      },
+      {
+        "filename": "liro.ko",
+        "relative_path": "nflasha15_unpacked_unpacked/kmod/liro.ko",
+        "size": 65160,
+        "sha256": "7846c11c02d81397284abe6822d00749c45797a3abbb04369004a4b041016a1d",
+        "elf": {
+          "header": {
+            "class": "ELF32",
+            "endianness": "little",
+            "type": 1,
+            "machine": 40,
+            "entry": "0x0",
+            "program_header_offset": "0x0",
+            "program_header_count": 0,
+            "section_header_offset": "0xa814",
+            "section_count": 30,
+            "flags": "0x5000000"
+          },
+          "sections": [
+            {
+              "index": 0,
+              "name": "",
+              "type": 0,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 1,
+              "name": ".text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x34",
+              "size": 33132,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 2,
+              "name": ".rel.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xd288",
+              "size": 6480,
+              "link": 28,
+              "info": 1,
+              "entry_size": 8
+            },
+            {
+              "index": 3,
+              "name": ".exit.text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x81a0",
+              "size": 668,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 4,
+              "name": ".rel.exit.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xebd8",
+              "size": 328,
+              "link": 28,
+              "info": 3,
+              "entry_size": 8
+            },
+            {
+              "index": 5,
+              "name": ".init.text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x843c",
+              "size": 1928,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 6,
+              "name": ".rel.init.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xed20",
+              "size": 968,
+              "link": 28,
+              "info": 5,
+              "entry_size": 8
+            },
+            {
+              "index": 7,
+              "name": ".note.gnu.build-id",
+              "type": 7,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8bc4",
+              "size": 36,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 8,
+              "name": "__ksymtab",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x24",
+              "file_offset": "0x8be8",
+              "size": 880,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 9,
+              "name": ".rel__ksymtab",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf0e8",
+              "size": 1760,
+              "link": 28,
+              "info": 8,
+              "entry_size": 8
+            },
+            {
+              "index": 10,
+              "name": ".rodata",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8f58",
+              "size": 119,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 11,
+              "name": ".rel.rodata",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf7c8",
+              "size": 8,
+              "link": 28,
+              "info": 10,
+              "entry_size": 8
+            },
+            {
+              "index": 12,
+              "name": ".modinfo",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8fcf",
+              "size": 274,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 13,
+              "name": ".rodata.str1.1",
+              "type": 1,
+              "flags": "0x32",
+              "address": "0x0",
+              "file_offset": "0x90e1",
+              "size": 1898,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 14,
+              "name": "__ksymtab_strings",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x984b",
+              "size": 950,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 15,
+              "name": "__param",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x9c04",
+              "size": 128,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 16,
+              "name": ".rel__param",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf7d0",
+              "size": 192,
+              "link": 28,
+              "info": 15,
+              "entry_size": 8
+            },
+            {
+              "index": 17,
+              "name": ".data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0x9ca0",
+              "size": 392,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 18,
+              "name": ".rel.data",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf890",
+              "size": 104,
+              "link": 28,
+              "info": 17,
+              "entry_size": 8
+            },
+            {
+              "index": 19,
+              "name": ".init.data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0x9e28",
+              "size": 836,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 20,
+              "name": ".rel.init.data",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf8f8",
+              "size": 1408,
+              "link": 28,
+              "info": 19,
+              "entry_size": 8
+            },
+            {
+              "index": 21,
+              "name": ".gnu.linkonce.this_module",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0xa16c",
+              "size": 300,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 22,
+              "name": ".rel.gnu.linkonce.this_module",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xfe78",
+              "size": 16,
+              "link": 28,
+              "info": 21,
+              "entry_size": 8
+            },
+            {
+              "index": 23,
+              "name": ".bss",
+              "type": 8,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0xa2a0",
+              "size": 6788,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 24,
+              "name": ".note.GNU-stack",
+              "type": 1,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa2a0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 25,
+              "name": ".ARM.attributes",
+              "type": 1879048195,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa2a0",
+              "size": 47,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 26,
+              "name": ".comment",
+              "type": 1,
+              "flags": "0x30",
+              "address": "0x0",
+              "file_offset": "0xa2cf",
+              "size": 1081,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 27,
+              "name": ".shstrtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa708",
+              "size": 267,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 28,
+              "name": ".symtab",
+              "type": 2,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xacc4",
+              "size": 5424,
+              "link": 29,
+              "info": 42,
+              "entry_size": 16
+            },
+            {
+              "index": 29,
+              "name": ".strtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xc1f4",
+              "size": 4244,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            }
+          ],
+          "symbol_tables": [
+            {
+              "section": ".symtab",
+              "count": 339,
+              "defined": 220
+            }
+          ],
+          "interesting_symbols": [
+            {
+              "index": 7,
+              "name": "get_cp_start",
+              "value": "0x30",
+              "size": 36,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 12,
+              "name": "liro_resume",
+              "value": "0xe8",
+              "size": 608,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 13,
+              "name": "liro_suspend",
+              "value": "0x348",
+              "size": 452,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 17,
+              "name": "liro_exit",
+              "value": "0x0",
+              "size": 452,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 3
+            },
+            {
+              "index": 18,
+              "name": "liro_init",
+              "value": "0x0",
+              "size": 348,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 5
+            },
+            {
+              "index": 22,
+              "name": "liro_osal_rcv_msg_tmo",
+              "value": "0x9d4",
+              "size": 60,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 52,
+              "name": "udif_liro",
+              "value": "0x6c",
+              "size": 100,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 17
+            },
+            {
+              "index": 60,
+              "name": "liro_enable_hook",
+              "value": "0x8104",
+              "size": 104,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 63,
+              "name": "liro_proc_dir",
+              "value": "0x130",
+              "size": 4,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 23
+            },
+            {
+              "index": 74,
+              "name": "__this_module",
+              "value": "0x0",
+              "size": 300,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 21
+            },
+            {
+              "index": 86,
+              "name": "liro_proc_init",
+              "value": "0x6e8",
+              "size": 44,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 5
+            },
+            {
+              "index": 90,
+              "name": "cleanup_module",
+              "value": "0x1f4",
+              "size": 48,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 3
+            },
+            {
+              "index": 95,
+              "name": "memcpy",
+              "value": "0x0",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 0
+            },
+            {
+              "index": 123,
+              "name": "init_module",
+              "value": "0x538",
+              "size": 48,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 5
+            },
+            {
+              "index": 158,
+              "name": "liro_proc_exit",
+              "value": "0x234",
+              "size": 32,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 3
+            },
+            {
+              "index": 175,
+              "name": "liro_free",
+              "value": "0x7f90",
+              "size": 76,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 205,
+              "name": "liro_remove_entry",
+              "value": "0x1194",
+              "size": 32,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 213,
+              "name": "liro_debug",
+              "value": "0x24",
+              "size": 4,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 23
+            },
+            {
+              "index": 291,
+              "name": "liro_create_entry",
+              "value": "0x1170",
+              "size": 36,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 293,
+              "name": "liro_malloc",
+              "value": "0x7f38",
+              "size": 88,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 310,
+              "name": "liro_disable_hook",
+              "value": "0x8098",
+              "size": 108,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            }
+          ],
+          "relocation_summary": {
+            "total_relocations": 1408,
+            "named_symbol_counts": [
+              [
+                "<no-symbol>",
+                389
+              ],
+              [
+                "os_unlock",
+                99
+              ],
+              [
+                "printk",
+                80
+              ],
+              [
+                "os_lock",
+                74
+              ],
+              [
+                "__free_res",
+                51
+              ],
+              [
+                "wake_up_process",
+                28
+              ],
+              [
+                "boot_time_add",
+                24
+              ],
+              [
+                "__alloc_res",
+                24
+              ],
+              [
+                "memcpy",
+                18
+              ],
+              [
+                "schedule",
+                17
+              ],
+              [
+                "ltron_do_hook",
+                17
+              ],
+              [
+                "sns_ctx",
+                16
+              ],
+              [
+                "vfree",
+                10
+              ],
+              [
+                "hwtimer_schedule_timeout",
+                9
+              ],
+              [
+                "pm_get_state",
+                8
+              ],
+              [
+                "set_tsk_state",
+                8
+              ],
+              [
+                "set_prio",
+                8
+              ],
+              [
+                "os_this_cpu",
+                7
+              ],
+              [
+                "clr_tsk_state",
+                7
+              ],
+              [
+                "os_prepare_schedule",
+                7
+              ],
+              [
+                "os_tsk_setprio",
+                6
+              ],
+              [
+                "vmalloc",
+                6
+              ],
+              [
+                "param_ops_int",
+                6
+              ],
+              [
+                "__init_waitqueue_head",
+                5
+              ],
+              [
+                "wait_for_completion",
+                5
+              ],
+              [
+                "complete",
+                5
+              ],
+              [
+                "arch_phys_to_cache",
+                5
+              ],
+              [
+                "os_get_tid",
+                5
+              ],
+              [
+                "hwtimer_read_clock_cpu",
+                5
+              ],
+              [
+                "___dma_single_cpu_to_dev",
+                4
+              ],
+              [
+                "kthread_create_on_node",
+                4
+              ],
+              [
+                "liro_debug",
+                4
+              ],
+              [
+                "__aeabi_uidiv",
+                4
+              ],
+              [
+                "hwtimer_init_timer",
+                4
+              ],
+              [
+                "hwtimer_del_timer",
+                4
+              ],
+              [
+                "kthread_bind",
+                3
+              ],
+              [
+                "thread_resume",
+                3
+              ],
+              [
+                "liro_create_entry",
+                3
+              ],
+              [
+                "liro_remove_entry",
+                3
+              ],
+              [
+                "preempt_schedule",
+                3
+              ],
+              [
+                "__migrate_disable",
+                3
+              ],
+              [
+                "__migrate_enable",
+                3
+              ],
+              [
+                "memset",
+                3
+              ],
+              [
+                "snprintf",
+                3
+              ],
+              [
+                "os_sched_hook",
+                3
+              ],
+              [
+                "os_this_task",
+                3
+              ],
+              [
+                "arch_va_to_phys",
+                3
+              ],
+              [
+                "hwtimer_mod_timer",
+                3
+              ],
+              [
+                "sns_loc",
+                3
+              ],
+              [
+                "sns_dsp",
+                3
+              ],
+              [
+                "liro_free",
+                3
+              ],
+              [
+                "udif_liro",
+                3
+              ],
+              [
+                "pm_is_mem_alive",
+                2
+              ],
+              [
+                "daemonize",
+                2
+              ],
+              [
+                "osal_set_cpu",
+                2
+              ],
+              [
+                "cpu_online_mask",
+                2
+              ],
+              [
+                "_find_first_zero_bit_le",
+                2
+              ],
+              [
+                "remove_proc_entry",
+                2
+              ],
+              [
+                "os_disable_preempt",
+                2
+              ],
+              [
+                "os_enable_preempt",
+                2
+              ],
+              [
+                "os_phys_to_virt",
+                2
+              ],
+              [
+                "os_virt_to_phys",
+                2
+              ],
+              [
+                "__memzero",
+                2
+              ],
+              [
+                "buddy_init_pool",
+                2
+              ],
+              [
+                "alloc_entry",
+                2
+              ],
+              [
+                "buddy_free_entity",
+                2
+              ],
+              [
+                "cyc_hdr",
+                2
+              ],
+              [
+                "isr_loc_cpu",
+                2
+              ],
+              [
+                "isr_unl_cpu",
+                2
+              ],
+              [
+                "alm_hdr",
+                2
+              ],
+              [
+                "get_cp_start",
+                2
+              ],
+              [
+                "cpu_cache",
+                2
+              ],
+              [
+                "ref_sem",
+                2
+              ],
+              [
+                "del_sem",
+                2
+              ],
+              [
+                "cre_mpf",
+                2
+              ],
+              [
+                "CRE_MBX",
+                2
+              ],
+              [
+                "CRE_CYC",
+                2
+              ],
+              [
+                "cre_tsk",
+                2
+              ],
+              [
+                "CRE_ALM",
+                2
+              ],
+              [
+                "cre_mpl",
+                2
+              ],
+              [
+                "Vspin_trylock",
+                2
+              ],
+              [
+                "del_alm",
+                2
+              ],
+              [
+                "CRE_SEM",
+                2
+              ],
+              [
+                "stp_cyc",
+                2
+              ],
+              [
+                "ter_tsk",
+                2
+              ],
+              [
+                "ena_dsp",
+                2
+              ],
+              [
+                "liro_malloc",
+                2
+              ],
+              [
+                "ref_cyc",
+                2
+              ],
+              [
+                "Vcur_cpu",
+                2
+              ],
+              [
+                "del_cyc",
+                2
+              ],
+              [
+                "acre_tsk",
+                2
+              ],
+              [
+                "acre_mpl",
+                2
+              ],
+              [
+                "acre_mbx",
+                2
+              ],
+              [
+                "acre_cyc",
+                2
+              ],
+              [
+                "wup_tsk",
+                2
+              ],
+              [
+                "get_pri",
+                2
+              ],
+              [
+                "ref_cfg",
+                2
+              ],
+              [
+                "can_act",
+                2
+              ],
+              [
+                "ref_alm",
+                2
+              ],
+              [
+                "cre_mbf",
+                2
+              ]
+            ],
+            "relocation_type_counts": [
+              [
+                "2",
+                717
+              ],
+              [
+                "28",
+                691
+              ]
+            ],
+            "interesting_relocation_count": 50,
+            "interesting_relocations": [
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1c8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1d8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4b8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4cc",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x66c",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x680",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x760",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x770",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x9ec",
+                "type": 28,
+                "symbol": "liro_disable_hook",
+                "symbol_value": "0x8098"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa04",
+                "type": 28,
+                "symbol": "liro_enable_hook",
+                "symbol_value": "0x8104"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa44",
+                "type": 28,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1170"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa9c",
+                "type": 28,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x1194"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1414",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x2830",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x2bd0",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x46b0",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x46c0",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4ab4",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4e30",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4e40",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4ecc",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x800c",
+                "type": 28,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0xf0",
+                "type": 28,
+                "symbol": "get_cp_start",
+                "symbol_value": "0x30"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x15c",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x160",
+                "type": 28,
+                "symbol": "get_cp_start",
+                "symbol_value": "0x30"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x170",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x180",
+                "type": 28,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x1194"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x280",
+                "type": 28,
+                "symbol": "liro_proc_exit",
+                "symbol_value": "0x234"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0xf0",
+                "type": 28,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1170"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0x438",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0x770",
+                "type": 28,
+                "symbol": "liro_proc_init",
+                "symbol_value": "0x6e8"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x358",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x208",
+                "type": 2,
+                "symbol": "liro_malloc",
+                "symbol_value": "0x7f38"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x1f8",
+                "type": 2,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1170"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x200",
+                "type": 2,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x210",
+                "type": 2,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x1194"
+              },
+              {
+                "relocation_section": ".rel__param",
+                "target_section": "__param",
+                "offset": "0x3c",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xc0",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xc4",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xd0",
+                "type": 2,
+                "symbol": "liro_init",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xd4",
+                "type": 2,
+                "symbol": "liro_exit",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe0",
+                "type": 2,
+                "symbol": "liro_suspend",
+                "symbol_value": "0x348"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe4",
+                "type": 2,
+                "symbol": "liro_resume",
+                "symbol_value": "0xe8"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe8",
+                "type": 2,
+                "symbol": "liro_suspend",
+                "symbol_value": "0x348"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x188",
+                "type": 2,
+                "symbol": "liro_malloc",
+                "symbol_value": "0x7f38"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x18c",
+                "type": 2,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x1bc",
+                "type": 2,
+                "symbol": "liro_osal_rcv_msg_tmo",
+                "symbol_value": "0x9d4"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x2c8",
+                "type": 2,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.gnu.linkonce.this_module",
+                "target_section": ".gnu.linkonce.this_module",
+                "offset": "0xbc",
+                "type": 2,
+                "symbol": "init_module",
+                "symbol_value": "0x538"
+              },
+              {
+                "relocation_section": ".rel.gnu.linkonce.this_module",
+                "target_section": ".gnu.linkonce.this_module",
+                "offset": "0x124",
+                "type": 2,
+                "symbol": "cleanup_module",
+                "symbol_value": "0x1f4"
+              }
+            ]
+          },
+          "interesting_strings": [
+            {
+              "offset": "0x8f64",
+              "text": "liro_resume_async"
+            },
+            {
+              "offset": "0x8f92",
+              "text": "load"
+            },
+            {
+              "offset": "0x8ffb",
+              "text": "parmtype=liro_resume_async:int"
+            },
+            {
+              "offset": "0x906a",
+              "text": "parmtype=load:int"
+            },
+            {
+              "offset": "0x908f",
+              "text": "parmtype=adr:uint"
+            },
+            {
+              "offset": "0x90e4",
+              "text": "[LIRO]: liro resume"
+            },
+            {
+              "offset": "0x90f9",
+              "text": "LIRO resume start"
+            },
+            {
+              "offset": "0x910b",
+              "text": "[LIRO]: liro resume (WBI)"
+            },
+            {
+              "offset": "0x9162",
+              "text": "[LIRO]: liro resume error ft:%p cp:%p"
+            },
+            {
+              "offset": "0x9189",
+              "text": "cache maint start"
+            },
+            {
+              "offset": "0x91ab",
+              "text": "[LIRO]: entry_resume:%p(%d) "
+            },
+            {
+              "offset": "0x91c9",
+              "text": "liroapp resume start"
+            },
+            {
+              "offset": "0x91de",
+              "text": "LIRO: resume error(kthread_suspend)"
+            },
+            {
+              "offset": "0x9203",
+              "text": "[LIRO]: bind task_resume to cpu%d"
+            },
+            {
+              "offset": "0x9226",
+              "text": "wait for liroapp resume"
+            },
+            {
+              "offset": "0x923e",
+              "text": "liroapp resume end"
+            },
+            {
+              "offset": "0x9251",
+              "text": "[LIRO]: liro resume complete"
+            },
+            {
+              "offset": "0x926f",
+              "text": "LIRO resume end"
+            },
+            {
+              "offset": "0x927f",
+              "text": "[LIRO]: entry_suspend:%p(%d)"
+            },
+            {
+              "offset": "0x929d",
+              "text": "liro-RESUME"
+            },
+            {
+              "offset": "0x92a9",
+              "text": "LIRO: suspend error(kthread_create)"
+            },
+            {
+              "offset": "0x92ce",
+              "text": "[LIRO]: liro suspend (WBI)"
+            },
+            {
+              "offset": "0x92ea",
+              "text": "[LIRO]: liro suspend error!"
+            },
+            {
+              "offset": "0x9307",
+              "text": "[LIRO]: liro suspend complete!"
+            },
+            {
+              "offset": "0x9327",
+              "text": "liro thread_resume start"
+            },
+            {
+              "offset": "0x9340",
+              "text": "liro thread_resume end"
+            },
+            {
+              "offset": "0x9357",
+              "text": "liro start"
+            },
+            {
+              "offset": "0x9393",
+              "text": "LIRO (%s) rev:%s"
+            },
+            {
+              "offset": "0x93a5",
+              "text": "liro"
+            },
+            {
+              "offset": "0x93e6",
+              "text": "liro_init_start"
+            },
+            {
+              "offset": "0x93f6",
+              "text": "Address not set, firmware will no be loaded!"
+            },
+            {
+              "offset": "0x9436",
+              "text": "liro-%s"
+            },
+            {
+              "offset": "0x945c",
+              "text": "liro_init_end"
+            },
+            {
+              "offset": "0x946a",
+              "text": "Error creating /proc/susres!"
+            },
+            {
+              "offset": "0x9499",
+              "text": "start"
+            },
+            {
+              "offset": "0x949f",
+              "text": "Error creating /proc/liro/start!"
+            },
+            {
+              "offset": "0x94c1",
+              "text": "LIRO Waiting for writing /proc/liro/start"
+            },
+            {
+              "offset": "0x94ec",
+              "text": "LIRO start"
+            },
+            {
+              "offset": "0x94f8",
+              "text": "start entry_main(%p)"
+            },
+            {
+              "offset": "0x950e",
+              "text": "entry_main start"
+            },
+            {
+              "offset": "0x9545",
+              "text": "liro_entry"
+            },
+            {
+              "offset": "0x9564",
+              "text": "Load firmware %s to %x"
+            },
+            {
+              "offset": "0x96e8",
+              "text": "start entry_pre(%p)"
+            },
+            {
+              "offset": "0x975d",
+              "text": "/home4/jp10239/git-work/build/141H/141H.DSLR.IC_UUG.reco.LATEST.diadem.set/Etools-LIRO_131H/driver/os/os.c"
+            },
+            {
+              "offset": "0x97ce",
+              "text": "liro"
+            },
+            {
+              "offset": "0x97ea",
+              "text": "liro"
+            },
+            {
+              "offset": "0x97f5",
+              "text": "liro"
+            },
+            {
+              "offset": "0x982a",
+              "text": "kliro_%d"
+            },
+            {
+              "offset": "0x984b",
+              "text": "udif_liro"
+            },
+            {
+              "offset": "0x9867",
+              "text": "liro_remove_entry"
+            },
+            {
+              "offset": "0x9879",
+              "text": "liro_create_entry"
+            },
+            {
+              "offset": "0x988b",
+              "text": "liro_free"
+            },
+            {
+              "offset": "0x9895",
+              "text": "liro_malloc"
+            },
+            {
+              "offset": "0x9d14",
+              "text": "liro"
+            },
+            {
+              "offset": "0xa178",
+              "text": "liro"
+            },
+            {
+              "offset": "0xa7c7",
+              "text": ".rel.gnu.linkonce.this_module"
+            },
+            {
+              "offset": "0xc1f5",
+              "text": "get_cp_start"
+            },
+            {
+              "offset": "0xc225",
+              "text": "liro_resume"
+            },
+            {
+              "offset": "0xc231",
+              "text": "liro_suspend"
+            },
+            {
+              "offset": "0xc26a",
+              "text": "liro_exit"
+            },
+            {
+              "offset": "0xc274",
+              "text": "liro_init"
+            },
+            {
+              "offset": "0xc2aa",
+              "text": "liro_osal_rcv_msg_tmo"
+            },
+            {
+              "offset": "0xc39a",
+              "text": "udif_liro"
+            },
+            {
+              "offset": "0xc3f5",
+              "text": "liro_enable_hook"
+            },
+            {
+              "offset": "0xc422",
+              "text": "liro_proc_dir"
+            },
+            {
+              "offset": "0xc4cf",
+              "text": "__this_module"
+            },
+            {
+              "offset": "0xc58e",
+              "text": "liro_proc_init"
+            },
+            {
+              "offset": "0xc5c6",
+              "text": "cleanup_module"
+            },
+            {
+              "offset": "0xc604",
+              "text": "memcpy"
+            },
+            {
+              "offset": "0xc761",
+              "text": "init_module"
+            },
+            {
+              "offset": "0xc92d",
+              "text": "liro_proc_exit"
+            },
+            {
+              "offset": "0xca16",
+              "text": "liro_free"
+            },
+            {
+              "offset": "0xcb5e",
+              "text": "liro_remove_entry"
+            },
+            {
+              "offset": "0xcbcc",
+              "text": "liro_debug"
+            },
+            {
+              "offset": "0xcffb",
+              "text": "liro_create_entry"
+            },
+            {
+              "offset": "0xd017",
+              "text": "liro_malloc"
+            },
+            {
+              "offset": "0xd112",
+              "text": "liro_disable_hook"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "a7ii": {
+    "label": "A7 II",
+    "files": [
+      {
+        "filename": "im.elf",
+        "relative_path": "nflasha15_unpacked_unpacked/bin/im.elf",
+        "size": 23168,
+        "sha256": "33d629a30d02d5d3cc93ccd7efdabb6e68f39cda494d6f5765d043aa1ef295ff",
+        "elf": {
+          "header": {
+            "class": "ELF32",
+            "endianness": "little",
+            "type": 2,
+            "machine": 40,
+            "entry": "0x91e9",
+            "program_header_offset": "0x34",
+            "program_header_count": 8,
+            "section_header_offset": "0x5648",
+            "section_count": 27,
+            "flags": "0x5000002"
+          },
+          "sections": [
+            {
+              "index": 0,
+              "name": "",
+              "type": 0,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 1,
+              "name": ".interp",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x8134",
+              "file_offset": "0x134",
+              "size": 20,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 2,
+              "name": ".note.ABI-tag",
+              "type": 7,
+              "flags": "0x2",
+              "address": "0x8148",
+              "file_offset": "0x148",
+              "size": 32,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 3,
+              "name": ".gnu.hash",
+              "type": 1879048182,
+              "flags": "0x2",
+              "address": "0x8168",
+              "file_offset": "0x168",
+              "size": 616,
+              "link": 4,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 4,
+              "name": ".dynsym",
+              "type": 11,
+              "flags": "0x2",
+              "address": "0x83d0",
+              "file_offset": "0x3d0",
+              "size": 1152,
+              "link": 5,
+              "info": 1,
+              "entry_size": 16
+            },
+            {
+              "index": 5,
+              "name": ".dynstr",
+              "type": 3,
+              "flags": "0x2",
+              "address": "0x8850",
+              "file_offset": "0x850",
+              "size": 934,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 6,
+              "name": ".gnu.version",
+              "type": 1879048191,
+              "flags": "0x2",
+              "address": "0x8bf6",
+              "file_offset": "0xbf6",
+              "size": 144,
+              "link": 4,
+              "info": 0,
+              "entry_size": 2
+            },
+            {
+              "index": 7,
+              "name": ".gnu.version_r",
+              "type": 1879048190,
+              "flags": "0x2",
+              "address": "0x8c88",
+              "file_offset": "0xc88",
+              "size": 128,
+              "link": 5,
+              "info": 4,
+              "entry_size": 0
+            },
+            {
+              "index": 8,
+              "name": ".rel.dyn",
+              "type": 9,
+              "flags": "0x2",
+              "address": "0x8d08",
+              "file_offset": "0xd08",
+              "size": 8,
+              "link": 4,
+              "info": 0,
+              "entry_size": 8
+            },
+            {
+              "index": 9,
+              "name": ".rel.plt",
+              "type": 9,
+              "flags": "0x2",
+              "address": "0x8d10",
+              "file_offset": "0xd10",
+              "size": 472,
+              "link": 4,
+              "info": 11,
+              "entry_size": 8
+            },
+            {
+              "index": 10,
+              "name": ".init",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x8ee8",
+              "file_offset": "0xee8",
+              "size": 10,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 11,
+              "name": ".plt",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x8ef4",
+              "file_offset": "0xef4",
+              "size": 756,
+              "link": 0,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 12,
+              "name": ".text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x91e8",
+              "file_offset": "0x11e8",
+              "size": 11848,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 13,
+              "name": ".fini",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0xc030",
+              "file_offset": "0x4030",
+              "size": 6,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 14,
+              "name": ".rodata",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0xc038",
+              "file_offset": "0x4038",
+              "size": 2247,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 15,
+              "name": ".ARM.extab",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0xc900",
+              "file_offset": "0x4900",
+              "size": 252,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 16,
+              "name": ".ARM.exidx",
+              "type": 1879048193,
+              "flags": "0x82",
+              "address": "0xc9fc",
+              "file_offset": "0x49fc",
+              "size": 632,
+              "link": 12,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 17,
+              "name": ".init_array",
+              "type": 14,
+              "flags": "0x3",
+              "address": "0x15000",
+              "file_offset": "0x5000",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 18,
+              "name": ".fini_array",
+              "type": 15,
+              "flags": "0x3",
+              "address": "0x15004",
+              "file_offset": "0x5004",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 19,
+              "name": ".jcr",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x15008",
+              "file_offset": "0x5008",
+              "size": 4,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 20,
+              "name": ".dynamic",
+              "type": 6,
+              "flags": "0x3",
+              "address": "0x1500c",
+              "file_offset": "0x500c",
+              "size": 320,
+              "link": 5,
+              "info": 0,
+              "entry_size": 8
+            },
+            {
+              "index": 21,
+              "name": ".got",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x1514c",
+              "file_offset": "0x514c",
+              "size": 256,
+              "link": 0,
+              "info": 0,
+              "entry_size": 4
+            },
+            {
+              "index": 22,
+              "name": ".data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x1524c",
+              "file_offset": "0x524c",
+              "size": 628,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 23,
+              "name": ".bss",
+              "type": 8,
+              "flags": "0x3",
+              "address": "0x154c0",
+              "file_offset": "0x54c0",
+              "size": 48,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 24,
+              "name": ".ARM.attributes",
+              "type": 1879048195,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x54c0",
+              "size": 49,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 25,
+              "name": ".comment",
+              "type": 1,
+              "flags": "0x30",
+              "address": "0x0",
+              "file_offset": "0x54f1",
+              "size": 109,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 26,
+              "name": ".shstrtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x555e",
+              "size": 232,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            }
+          ],
+          "symbol_tables": [
+            {
+              "section": ".dynsym",
+              "count": 72,
+              "defined": 9
+            }
+          ],
+          "interesting_symbols": [
+            {
+              "index": 2,
+              "name": "__gmon_start__",
+              "value": "0x0",
+              "size": 0,
+              "info": 32,
+              "type": 0,
+              "bind": 2,
+              "section_index": 0
+            },
+            {
+              "index": 15,
+              "name": "__libc_start_main",
+              "value": "0x8f2c",
+              "size": 0,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 0
+            },
+            {
+              "index": 40,
+              "name": "__bss_start__",
+              "value": "0x154c0",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 65521
+            },
+            {
+              "index": 67,
+              "name": "__bss_start",
+              "value": "0x154c0",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 65521
+            }
+          ],
+          "relocation_summary": {
+            "total_relocations": 60,
+            "named_symbol_counts": [
+              [
+                "__gmon_start__",
+                2
+              ],
+              [
+                "open",
+                1
+              ],
+              [
+                "mmap",
+                1
+              ],
+              [
+                "abort",
+                1
+              ],
+              [
+                "__libc_start_main",
+                1
+              ],
+              [
+                "signal",
+                1
+              ],
+              [
+                "Backup_read",
+                1
+              ],
+              [
+                "osal_wait_thread_exit",
+                1
+              ],
+              [
+                "osal_reg_sync_msg_queue_cb",
+                1
+              ],
+              [
+                "osal_thread_id",
+                1
+              ],
+              [
+                "system",
+                1
+              ],
+              [
+                "strchr",
+                1
+              ],
+              [
+                "__cxa_atexit",
+                1
+              ],
+              [
+                "dlclose",
+                1
+              ],
+              [
+                "memset",
+                1
+              ],
+              [
+                "statfs",
+                1
+              ],
+              [
+                "dlopen",
+                1
+              ],
+              [
+                "IMDB_find_entry",
+                1
+              ],
+              [
+                "osal_set_cpu",
+                1
+              ],
+              [
+                "usleep",
+                1
+              ],
+              [
+                "umount",
+                1
+              ],
+              [
+                "free",
+                1
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                1
+              ],
+              [
+                "IMDB_find_target_bit",
+                1
+              ],
+              [
+                "osal_rcv_msg_tmo",
+                1
+              ],
+              [
+                "ioctl",
+                1
+              ],
+              [
+                "osal_valloc_msg_wait",
+                1
+              ],
+              [
+                "osal_unreg_msg_queue_cb",
+                1
+              ],
+              [
+                "osal_sig_sem",
+                1
+              ],
+              [
+                "Backup_write",
+                1
+              ],
+              [
+                "osal_snd_msg",
+                1
+              ],
+              [
+                "waitpid",
+                1
+              ],
+              [
+                "printf",
+                1
+              ],
+              [
+                "osal_create_waitable_thread",
+                1
+              ],
+              [
+                "putenv",
+                1
+              ],
+              [
+                "close",
+                1
+              ],
+              [
+                "mount",
+                1
+              ],
+              [
+                "osal_wai_sem_tmo",
+                1
+              ],
+              [
+                "malloc",
+                1
+              ],
+              [
+                "dlerror",
+                1
+              ],
+              [
+                "sleep",
+                1
+              ],
+              [
+                "puts",
+                1
+              ],
+              [
+                "getpid",
+                1
+              ],
+              [
+                "fork",
+                1
+              ],
+              [
+                "osal_dynamic_id",
+                1
+              ],
+              [
+                "munmap",
+                1
+              ],
+              [
+                "__fxstat",
+                1
+              ],
+              [
+                "snprintf",
+                1
+              ],
+              [
+                "strncmp",
+                1
+              ],
+              [
+                "jemalloc_show_simple_stat",
+                1
+              ],
+              [
+                "syscall",
+                1
+              ],
+              [
+                "osal_snd_sync_direct",
+                1
+              ],
+              [
+                "strcmp",
+                1
+              ],
+              [
+                "exit",
+                1
+              ],
+              [
+                "dlsym",
+                1
+              ],
+              [
+                "IMDB_get_entries",
+                1
+              ],
+              [
+                "osal_snd_sync_msg",
+                1
+              ],
+              [
+                "osal_free_msg",
+                1
+              ]
+            ],
+            "relocation_type_counts": [
+              [
+                "22",
+                59
+              ],
+              [
+                "21",
+                1
+              ]
+            ],
+            "interesting_relocation_count": 3,
+            "interesting_relocations": [
+              {
+                "relocation_section": ".rel.dyn",
+                "target_section": "",
+                "offset": "0x15244",
+                "type": 21,
+                "symbol": "__gmon_start__",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.plt",
+                "target_section": ".plt",
+                "offset": "0x15164",
+                "type": 22,
+                "symbol": "__libc_start_main",
+                "symbol_value": "0x8f2c"
+              },
+              {
+                "relocation_section": ".rel.plt",
+                "target_section": ".plt",
+                "offset": "0x15174",
+                "type": 22,
+                "symbol": "__gmon_start__",
+                "symbol_value": "0x0"
+              }
+            ]
+          },
+          "interesting_strings": [
+            {
+              "offset": "0x865",
+              "text": "__gmon_start__"
+            },
+            {
+              "offset": "0xb69",
+              "text": "__libc_start_main"
+            },
+            {
+              "offset": "0xbb1",
+              "text": "__bss_start"
+            },
+            {
+              "offset": "0xbbd",
+              "text": "__bss_start__"
+            },
+            {
+              "offset": "0x40f4",
+              "text": "/proc/udm/upm_bootmode"
+            },
+            {
+              "offset": "0x4293",
+              "text": "/proc"
+            },
+            {
+              "offset": "0x44e7",
+              "text": "fn=/system/av-cam.bin load=1 debug=1"
+            },
+            {
+              "offset": "0x450c",
+              "text": "%s adr=0x%x %s %s"
+            }
+          ]
+        }
+      },
+      {
+        "filename": "liro.ko",
+        "relative_path": "nflasha15_unpacked_unpacked/kmod/liro.ko",
+        "size": 64632,
+        "sha256": "901b1e9186680ca3660bb23863de85db073852fd0873b70b4cd4f3e34bb210c6",
+        "elf": {
+          "header": {
+            "class": "ELF32",
+            "endianness": "little",
+            "type": 1,
+            "machine": 40,
+            "entry": "0x0",
+            "program_header_offset": "0x0",
+            "program_header_count": 0,
+            "section_header_offset": "0xa654",
+            "section_count": 30,
+            "flags": "0x5000000"
+          },
+          "sections": [
+            {
+              "index": 0,
+              "name": "",
+              "type": 0,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0x0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 1,
+              "name": ".text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x34",
+              "size": 33132,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 2,
+              "name": ".rel.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xd0b0",
+              "size": 6480,
+              "link": 28,
+              "info": 1,
+              "entry_size": 8
+            },
+            {
+              "index": 3,
+              "name": ".exit.text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x81a0",
+              "size": 668,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 4,
+              "name": ".rel.exit.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xea00",
+              "size": 328,
+              "link": 28,
+              "info": 3,
+              "entry_size": 8
+            },
+            {
+              "index": 5,
+              "name": ".init.text",
+              "type": 1,
+              "flags": "0x6",
+              "address": "0x0",
+              "file_offset": "0x843c",
+              "size": 1560,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 6,
+              "name": ".rel.init.text",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xeb48",
+              "size": 912,
+              "link": 28,
+              "info": 5,
+              "entry_size": 8
+            },
+            {
+              "index": 7,
+              "name": ".note.gnu.build-id",
+              "type": 7,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8a54",
+              "size": 36,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 8,
+              "name": "__ksymtab",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x24",
+              "file_offset": "0x8a78",
+              "size": 880,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 9,
+              "name": ".rel__ksymtab",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xeed8",
+              "size": 1760,
+              "link": 28,
+              "info": 8,
+              "entry_size": 8
+            },
+            {
+              "index": 10,
+              "name": ".rodata",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8de8",
+              "size": 95,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 11,
+              "name": ".rel.rodata",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf5b8",
+              "size": 8,
+              "link": 28,
+              "info": 10,
+              "entry_size": 8
+            },
+            {
+              "index": 12,
+              "name": ".modinfo",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x8e47",
+              "size": 274,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 13,
+              "name": ".rodata.str1.1",
+              "type": 1,
+              "flags": "0x32",
+              "address": "0x0",
+              "file_offset": "0x8f59",
+              "size": 1853,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 14,
+              "name": "__ksymtab_strings",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x9696",
+              "size": 950,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 15,
+              "name": "__param",
+              "type": 1,
+              "flags": "0x2",
+              "address": "0x0",
+              "file_offset": "0x9a4c",
+              "size": 128,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 16,
+              "name": ".rel__param",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf5c0",
+              "size": 192,
+              "link": 28,
+              "info": 15,
+              "entry_size": 8
+            },
+            {
+              "index": 17,
+              "name": ".data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0x9ae0",
+              "size": 392,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 18,
+              "name": ".rel.data",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf680",
+              "size": 104,
+              "link": 28,
+              "info": 17,
+              "entry_size": 8
+            },
+            {
+              "index": 19,
+              "name": ".init.data",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0x9c68",
+              "size": 836,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 20,
+              "name": ".rel.init.data",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xf6e8",
+              "size": 1408,
+              "link": 28,
+              "info": 19,
+              "entry_size": 8
+            },
+            {
+              "index": 21,
+              "name": ".gnu.linkonce.this_module",
+              "type": 1,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0x9fac",
+              "size": 300,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 22,
+              "name": ".rel.gnu.linkonce.this_module",
+              "type": 9,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xfc68",
+              "size": 16,
+              "link": 28,
+              "info": 21,
+              "entry_size": 8
+            },
+            {
+              "index": 23,
+              "name": ".bss",
+              "type": 8,
+              "flags": "0x3",
+              "address": "0x0",
+              "file_offset": "0xa0e0",
+              "size": 6788,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 24,
+              "name": ".note.GNU-stack",
+              "type": 1,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa0e0",
+              "size": 0,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 25,
+              "name": ".ARM.attributes",
+              "type": 1879048195,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa0e0",
+              "size": 47,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 26,
+              "name": ".comment",
+              "type": 1,
+              "flags": "0x30",
+              "address": "0x0",
+              "file_offset": "0xa10f",
+              "size": 1081,
+              "link": 0,
+              "info": 0,
+              "entry_size": 1
+            },
+            {
+              "index": 27,
+              "name": ".shstrtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xa548",
+              "size": 267,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            },
+            {
+              "index": 28,
+              "name": ".symtab",
+              "type": 2,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xab04",
+              "size": 5408,
+              "link": 29,
+              "info": 42,
+              "entry_size": 16
+            },
+            {
+              "index": 29,
+              "name": ".strtab",
+              "type": 3,
+              "flags": "0x0",
+              "address": "0x0",
+              "file_offset": "0xc024",
+              "size": 4236,
+              "link": 0,
+              "info": 0,
+              "entry_size": 0
+            }
+          ],
+          "symbol_tables": [
+            {
+              "section": ".symtab",
+              "count": 338,
+              "defined": 220
+            }
+          ],
+          "interesting_symbols": [
+            {
+              "index": 7,
+              "name": "get_cp_start",
+              "value": "0x30",
+              "size": 36,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 12,
+              "name": "liro_resume",
+              "value": "0xe8",
+              "size": 608,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 13,
+              "name": "liro_suspend",
+              "value": "0x348",
+              "size": 452,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 17,
+              "name": "liro_exit",
+              "value": "0x0",
+              "size": 452,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 3
+            },
+            {
+              "index": 18,
+              "name": "liro_init",
+              "value": "0x0",
+              "size": 348,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 5
+            },
+            {
+              "index": 22,
+              "name": "liro_osal_rcv_msg_tmo",
+              "value": "0x9d4",
+              "size": 60,
+              "info": 2,
+              "type": 2,
+              "bind": 0,
+              "section_index": 1
+            },
+            {
+              "index": 52,
+              "name": "udif_liro",
+              "value": "0x6c",
+              "size": 100,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 17
+            },
+            {
+              "index": 60,
+              "name": "liro_enable_hook",
+              "value": "0x8104",
+              "size": 104,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 63,
+              "name": "liro_proc_dir",
+              "value": "0x130",
+              "size": 4,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 23
+            },
+            {
+              "index": 74,
+              "name": "__this_module",
+              "value": "0x0",
+              "size": 300,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 21
+            },
+            {
+              "index": 86,
+              "name": "liro_proc_init",
+              "value": "0x578",
+              "size": 44,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 5
+            },
+            {
+              "index": 90,
+              "name": "cleanup_module",
+              "value": "0x1f4",
+              "size": 48,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 3
+            },
+            {
+              "index": 95,
+              "name": "memcpy",
+              "value": "0x0",
+              "size": 0,
+              "info": 16,
+              "type": 0,
+              "bind": 1,
+              "section_index": 0
+            },
+            {
+              "index": 123,
+              "name": "init_module",
+              "value": "0x538",
+              "size": 48,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 5
+            },
+            {
+              "index": 157,
+              "name": "liro_proc_exit",
+              "value": "0x234",
+              "size": 32,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 3
+            },
+            {
+              "index": 174,
+              "name": "liro_free",
+              "value": "0x7f90",
+              "size": 76,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 204,
+              "name": "liro_remove_entry",
+              "value": "0x119c",
+              "size": 32,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 212,
+              "name": "liro_debug",
+              "value": "0x24",
+              "size": 4,
+              "info": 17,
+              "type": 1,
+              "bind": 1,
+              "section_index": 23
+            },
+            {
+              "index": 290,
+              "name": "liro_create_entry",
+              "value": "0x1178",
+              "size": 36,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 292,
+              "name": "liro_malloc",
+              "value": "0x7f38",
+              "size": 88,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            },
+            {
+              "index": 309,
+              "name": "liro_disable_hook",
+              "value": "0x8098",
+              "size": 108,
+              "info": 18,
+              "type": 2,
+              "bind": 1,
+              "section_index": 1
+            }
+          ],
+          "relocation_summary": {
+            "total_relocations": 1401,
+            "named_symbol_counts": [
+              [
+                "<no-symbol>",
+                387
+              ],
+              [
+                "os_unlock",
+                99
+              ],
+              [
+                "printk",
+                79
+              ],
+              [
+                "os_lock",
+                74
+              ],
+              [
+                "__free_res",
+                51
+              ],
+              [
+                "wake_up_process",
+                28
+              ],
+              [
+                "boot_time_add",
+                24
+              ],
+              [
+                "__alloc_res",
+                24
+              ],
+              [
+                "memcpy",
+                18
+              ],
+              [
+                "schedule",
+                17
+              ],
+              [
+                "ltron_do_hook",
+                17
+              ],
+              [
+                "sns_ctx",
+                16
+              ],
+              [
+                "vfree",
+                10
+              ],
+              [
+                "hwtimer_schedule_timeout",
+                9
+              ],
+              [
+                "pm_get_state",
+                8
+              ],
+              [
+                "set_tsk_state",
+                8
+              ],
+              [
+                "set_prio",
+                8
+              ],
+              [
+                "os_this_cpu",
+                7
+              ],
+              [
+                "clr_tsk_state",
+                7
+              ],
+              [
+                "os_prepare_schedule",
+                7
+              ],
+              [
+                "os_tsk_setprio",
+                6
+              ],
+              [
+                "vmalloc",
+                6
+              ],
+              [
+                "param_ops_int",
+                6
+              ],
+              [
+                "__init_waitqueue_head",
+                5
+              ],
+              [
+                "wait_for_completion",
+                5
+              ],
+              [
+                "complete",
+                5
+              ],
+              [
+                "arch_phys_to_cache",
+                5
+              ],
+              [
+                "os_get_tid",
+                5
+              ],
+              [
+                "hwtimer_read_clock_cpu",
+                5
+              ],
+              [
+                "___dma_single_cpu_to_dev",
+                4
+              ],
+              [
+                "kthread_create_on_node",
+                4
+              ],
+              [
+                "liro_debug",
+                4
+              ],
+              [
+                "__aeabi_uidiv",
+                4
+              ],
+              [
+                "hwtimer_init_timer",
+                4
+              ],
+              [
+                "hwtimer_del_timer",
+                4
+              ],
+              [
+                "kthread_bind",
+                3
+              ],
+              [
+                "thread_resume",
+                3
+              ],
+              [
+                "liro_create_entry",
+                3
+              ],
+              [
+                "liro_remove_entry",
+                3
+              ],
+              [
+                "preempt_schedule",
+                3
+              ],
+              [
+                "memset",
+                3
+              ],
+              [
+                "snprintf",
+                3
+              ],
+              [
+                "os_sched_hook",
+                3
+              ],
+              [
+                "os_this_task",
+                3
+              ],
+              [
+                "arch_va_to_phys",
+                3
+              ],
+              [
+                "hwtimer_mod_timer",
+                3
+              ],
+              [
+                "sns_loc",
+                3
+              ],
+              [
+                "sns_dsp",
+                3
+              ],
+              [
+                "liro_free",
+                3
+              ],
+              [
+                "udif_liro",
+                3
+              ],
+              [
+                "pm_is_mem_alive",
+                2
+              ],
+              [
+                "daemonize",
+                2
+              ],
+              [
+                "__migrate_disable",
+                2
+              ],
+              [
+                "__migrate_enable",
+                2
+              ],
+              [
+                "osal_set_cpu",
+                2
+              ],
+              [
+                "cpu_online_mask",
+                2
+              ],
+              [
+                "_find_first_zero_bit_le",
+                2
+              ],
+              [
+                "remove_proc_entry",
+                2
+              ],
+              [
+                "os_disable_preempt",
+                2
+              ],
+              [
+                "os_enable_preempt",
+                2
+              ],
+              [
+                "os_phys_to_virt",
+                2
+              ],
+              [
+                "os_virt_to_phys",
+                2
+              ],
+              [
+                "__memzero",
+                2
+              ],
+              [
+                "buddy_init_pool",
+                2
+              ],
+              [
+                "alloc_entry",
+                2
+              ],
+              [
+                "buddy_free_entity",
+                2
+              ],
+              [
+                "cyc_hdr",
+                2
+              ],
+              [
+                "isr_loc_cpu",
+                2
+              ],
+              [
+                "isr_unl_cpu",
+                2
+              ],
+              [
+                "alm_hdr",
+                2
+              ],
+              [
+                "get_cp_start",
+                2
+              ],
+              [
+                "ref_sem",
+                2
+              ],
+              [
+                "del_sem",
+                2
+              ],
+              [
+                "cre_mpf",
+                2
+              ],
+              [
+                "CRE_MBX",
+                2
+              ],
+              [
+                "CRE_CYC",
+                2
+              ],
+              [
+                "cre_tsk",
+                2
+              ],
+              [
+                "CRE_ALM",
+                2
+              ],
+              [
+                "cre_mpl",
+                2
+              ],
+              [
+                "Vspin_trylock",
+                2
+              ],
+              [
+                "del_alm",
+                2
+              ],
+              [
+                "CRE_SEM",
+                2
+              ],
+              [
+                "stp_cyc",
+                2
+              ],
+              [
+                "ter_tsk",
+                2
+              ],
+              [
+                "ena_dsp",
+                2
+              ],
+              [
+                "liro_malloc",
+                2
+              ],
+              [
+                "ref_cyc",
+                2
+              ],
+              [
+                "Vcur_cpu",
+                2
+              ],
+              [
+                "del_cyc",
+                2
+              ],
+              [
+                "acre_tsk",
+                2
+              ],
+              [
+                "acre_mpl",
+                2
+              ],
+              [
+                "acre_mbx",
+                2
+              ],
+              [
+                "acre_cyc",
+                2
+              ],
+              [
+                "wup_tsk",
+                2
+              ],
+              [
+                "get_pri",
+                2
+              ],
+              [
+                "ref_cfg",
+                2
+              ],
+              [
+                "can_act",
+                2
+              ],
+              [
+                "ref_alm",
+                2
+              ],
+              [
+                "cre_mbf",
+                2
+              ],
+              [
+                "twai_flg",
+                2
+              ]
+            ],
+            "relocation_type_counts": [
+              [
+                "2",
+                713
+              ],
+              [
+                "28",
+                688
+              ]
+            ],
+            "interesting_relocation_count": 50,
+            "interesting_relocations": [
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1c8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1d8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4b8",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4cc",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x66c",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x680",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x760",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x770",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x9ec",
+                "type": 28,
+                "symbol": "liro_disable_hook",
+                "symbol_value": "0x8098"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa04",
+                "type": 28,
+                "symbol": "liro_enable_hook",
+                "symbol_value": "0x8104"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa44",
+                "type": 28,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1178"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0xa9c",
+                "type": 28,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x119c"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x1418",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x2830",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x2bd0",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x46b0",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x46c0",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4ab4",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4e30",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4e40",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x4ecc",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.text",
+                "target_section": ".text",
+                "offset": "0x800c",
+                "type": 28,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0xf0",
+                "type": 28,
+                "symbol": "get_cp_start",
+                "symbol_value": "0x30"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x15c",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x160",
+                "type": 28,
+                "symbol": "get_cp_start",
+                "symbol_value": "0x30"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x170",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x180",
+                "type": 28,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x119c"
+              },
+              {
+                "relocation_section": ".rel.exit.text",
+                "target_section": ".exit.text",
+                "offset": "0x280",
+                "type": 28,
+                "symbol": "liro_proc_exit",
+                "symbol_value": "0x234"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0xf0",
+                "type": 28,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1178"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0x438",
+                "type": 28,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.init.text",
+                "target_section": ".init.text",
+                "offset": "0x600",
+                "type": 28,
+                "symbol": "liro_proc_init",
+                "symbol_value": "0x578"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x358",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x208",
+                "type": 2,
+                "symbol": "liro_malloc",
+                "symbol_value": "0x7f38"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x1f8",
+                "type": 2,
+                "symbol": "liro_create_entry",
+                "symbol_value": "0x1178"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x200",
+                "type": 2,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel__ksymtab",
+                "target_section": "__ksymtab",
+                "offset": "0x210",
+                "type": 2,
+                "symbol": "liro_remove_entry",
+                "symbol_value": "0x119c"
+              },
+              {
+                "relocation_section": ".rel__param",
+                "target_section": "__param",
+                "offset": "0x3c",
+                "type": 2,
+                "symbol": "liro_debug",
+                "symbol_value": "0x24"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xc0",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xc4",
+                "type": 2,
+                "symbol": "udif_liro",
+                "symbol_value": "0x6c"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xd0",
+                "type": 2,
+                "symbol": "liro_init",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xd4",
+                "type": 2,
+                "symbol": "liro_exit",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe0",
+                "type": 2,
+                "symbol": "liro_suspend",
+                "symbol_value": "0x348"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe4",
+                "type": 2,
+                "symbol": "liro_resume",
+                "symbol_value": "0xe8"
+              },
+              {
+                "relocation_section": ".rel.data",
+                "target_section": ".data",
+                "offset": "0xe8",
+                "type": 2,
+                "symbol": "liro_suspend",
+                "symbol_value": "0x348"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x188",
+                "type": 2,
+                "symbol": "liro_malloc",
+                "symbol_value": "0x7f38"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x18c",
+                "type": 2,
+                "symbol": "liro_free",
+                "symbol_value": "0x7f90"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x1bc",
+                "type": 2,
+                "symbol": "liro_osal_rcv_msg_tmo",
+                "symbol_value": "0x9d4"
+              },
+              {
+                "relocation_section": ".rel.init.data",
+                "target_section": ".init.data",
+                "offset": "0x2c8",
+                "type": 2,
+                "symbol": "memcpy",
+                "symbol_value": "0x0"
+              },
+              {
+                "relocation_section": ".rel.gnu.linkonce.this_module",
+                "target_section": ".gnu.linkonce.this_module",
+                "offset": "0xbc",
+                "type": 2,
+                "symbol": "init_module",
+                "symbol_value": "0x538"
+              },
+              {
+                "relocation_section": ".rel.gnu.linkonce.this_module",
+                "target_section": ".gnu.linkonce.this_module",
+                "offset": "0x124",
+                "type": 2,
+                "symbol": "cleanup_module",
+                "symbol_value": "0x1f4"
+              }
+            ]
+          },
+          "interesting_strings": [
+            {
+              "offset": "0x8df4",
+              "text": "liro_resume_async"
+            },
+            {
+              "offset": "0x8e22",
+              "text": "load"
+            },
+            {
+              "offset": "0x8e73",
+              "text": "parmtype=liro_resume_async:int"
+            },
+            {
+              "offset": "0x8ee2",
+              "text": "parmtype=load:int"
+            },
+            {
+              "offset": "0x8f07",
+              "text": "parmtype=adr:uint"
+            },
+            {
+              "offset": "0x8f5c",
+              "text": "[LIRO]: liro resume"
+            },
+            {
+              "offset": "0x8f71",
+              "text": "LIRO resume start"
+            },
+            {
+              "offset": "0x8f83",
+              "text": "[LIRO]: liro resume (WBI)"
+            },
+            {
+              "offset": "0x8fda",
+              "text": "[LIRO]: liro resume error ft:%p cp:%p"
+            },
+            {
+              "offset": "0x9001",
+              "text": "cache maint start"
+            },
+            {
+              "offset": "0x9023",
+              "text": "[LIRO]: entry_resume:%p(%d) "
+            },
+            {
+              "offset": "0x9041",
+              "text": "liroapp resume start"
+            },
+            {
+              "offset": "0x9056",
+              "text": "LIRO: resume error(kthread_suspend)"
+            },
+            {
+              "offset": "0x907b",
+              "text": "[LIRO]: bind task_resume to cpu%d"
+            },
+            {
+              "offset": "0x909e",
+              "text": "wait for liroapp resume"
+            },
+            {
+              "offset": "0x90b6",
+              "text": "liroapp resume end"
+            },
+            {
+              "offset": "0x90c9",
+              "text": "[LIRO]: liro resume complete"
+            },
+            {
+              "offset": "0x90e7",
+              "text": "LIRO resume end"
+            },
+            {
+              "offset": "0x90f7",
+              "text": "[LIRO]: entry_suspend:%p(%d)"
+            },
+            {
+              "offset": "0x9115",
+              "text": "liro-RESUME"
+            },
+            {
+              "offset": "0x9121",
+              "text": "LIRO: suspend error(kthread_create)"
+            },
+            {
+              "offset": "0x9146",
+              "text": "[LIRO]: liro suspend (WBI)"
+            },
+            {
+              "offset": "0x9162",
+              "text": "[LIRO]: liro suspend error!"
+            },
+            {
+              "offset": "0x917f",
+              "text": "[LIRO]: liro suspend complete!"
+            },
+            {
+              "offset": "0x919f",
+              "text": "liro thread_resume start"
+            },
+            {
+              "offset": "0x91b8",
+              "text": "liro thread_resume end"
+            },
+            {
+              "offset": "0x91cf",
+              "text": "liro start"
+            },
+            {
+              "offset": "0x920b",
+              "text": "LIRO (%s) rev:%s"
+            },
+            {
+              "offset": "0x921d",
+              "text": "liro"
+            },
+            {
+              "offset": "0x925e",
+              "text": "liro_init_start"
+            },
+            {
+              "offset": "0x926e",
+              "text": "Address not set, firmware will no be loaded!"
+            },
+            {
+              "offset": "0x92ae",
+              "text": "liro-%s"
+            },
+            {
+              "offset": "0x92d4",
+              "text": "liro_init_end"
+            },
+            {
+              "offset": "0x92e2",
+              "text": "Error creating /proc/susres!"
+            },
+            {
+              "offset": "0x9311",
+              "text": "start"
+            },
+            {
+              "offset": "0x9317",
+              "text": "Error creating /proc/liro/start!"
+            },
+            {
+              "offset": "0x9339",
+              "text": "LIRO Waiting for writing /proc/liro/start"
+            },
+            {
+              "offset": "0x9364",
+              "text": "LIRO start"
+            },
+            {
+              "offset": "0x9370",
+              "text": "start entry_main(%p)"
+            },
+            {
+              "offset": "0x9386",
+              "text": "entry_main start"
+            },
+            {
+              "offset": "0x93bd",
+              "text": "liro_entry"
+            },
+            {
+              "offset": "0x93dc",
+              "text": "Load firmware %s to %x"
+            },
+            {
+              "offset": "0x9560",
+              "text": "start entry_pre(%p)"
+            },
+            {
+              "offset": "0x95ac",
+              "text": "/home/jp10239/git-work/build/151H/151H.DSLR.IC2.reco.LATEST.diadem.set/Etools-LIRO_131H/driver/os/os.c"
+            },
+            {
+              "offset": "0x9619",
+              "text": "liro"
+            },
+            {
+              "offset": "0x9635",
+              "text": "liro"
+            },
+            {
+              "offset": "0x9640",
+              "text": "liro"
+            },
+            {
+              "offset": "0x9675",
+              "text": "kliro_%d"
+            },
+            {
+              "offset": "0x9696",
+              "text": "udif_liro"
+            },
+            {
+              "offset": "0x96b2",
+              "text": "liro_remove_entry"
+            },
+            {
+              "offset": "0x96c4",
+              "text": "liro_create_entry"
+            },
+            {
+              "offset": "0x96d6",
+              "text": "liro_free"
+            },
+            {
+              "offset": "0x96e0",
+              "text": "liro_malloc"
+            },
+            {
+              "offset": "0x9b54",
+              "text": "liro"
+            },
+            {
+              "offset": "0x9fb8",
+              "text": "liro"
+            },
+            {
+              "offset": "0xa607",
+              "text": ".rel.gnu.linkonce.this_module"
+            },
+            {
+              "offset": "0xc025",
+              "text": "get_cp_start"
+            },
+            {
+              "offset": "0xc055",
+              "text": "liro_resume"
+            },
+            {
+              "offset": "0xc061",
+              "text": "liro_suspend"
+            },
+            {
+              "offset": "0xc09a",
+              "text": "liro_exit"
+            },
+            {
+              "offset": "0xc0a4",
+              "text": "liro_init"
+            },
+            {
+              "offset": "0xc0da",
+              "text": "liro_osal_rcv_msg_tmo"
+            },
+            {
+              "offset": "0xc1ca",
+              "text": "udif_liro"
+            },
+            {
+              "offset": "0xc225",
+              "text": "liro_enable_hook"
+            },
+            {
+              "offset": "0xc252",
+              "text": "liro_proc_dir"
+            },
+            {
+              "offset": "0xc2ff",
+              "text": "__this_module"
+            },
+            {
+              "offset": "0xc3be",
+              "text": "liro_proc_init"
+            },
+            {
+              "offset": "0xc3f6",
+              "text": "cleanup_module"
+            },
+            {
+              "offset": "0xc434",
+              "text": "memcpy"
+            },
+            {
+              "offset": "0xc591",
+              "text": "init_module"
+            },
+            {
+              "offset": "0xc755",
+              "text": "liro_proc_exit"
+            },
+            {
+              "offset": "0xc83e",
+              "text": "liro_free"
+            },
+            {
+              "offset": "0xc986",
+              "text": "liro_remove_entry"
+            },
+            {
+              "offset": "0xc9f4",
+              "text": "liro_debug"
+            },
+            {
+              "offset": "0xce23",
+              "text": "liro_create_entry"
+            },
+            {
+              "offset": "0xce3f",
+              "text": "liro_malloc"
+            },
+            {
+              "offset": "0xcf3a",
+              "text": "liro_disable_hook"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "ELF relocation entries are inventoried, not applied.",
+    "Presence of LIRO/loader strings does not prove a specific runtime load address.",
+    "Loader behaviour must be established from control flow and data flow in these exact firmware versions."
+  ],
+  "outputs": {
+    "json": "reports\\A7II_LIRO_loader_inventory_v1.json",
+    "markdown": "reports\\A7II_LIRO_loader_inventory_v1.md"
+  }
+}
