@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "analysis": "A7/A7 II PhaseAF tag and selector follow-up",
+  "tool": {
+    "name": "avcam_phaseaf_trace_v1.py",
+    "version": "1.0.0",
+    "sha256": "b549ff85d9e84a140f49984379b810b23ce5c43f8b0f23b9993a7584eb7df32f",
+    "capstone_version": "5.0.7",
+    "architecture": "ARM Thumb"
+  },
+  "command_line": "python tools\\avcam_phaseaf_trace_v1.py --a7 <A7 av-cam.bin> --a7ii <A7 II av-cam.bin> --catalog reports\\A7_AF_avcam_state_ctor_xrefs.json --output-prefix reports\\A7II_PhaseAF_tag_consumer_v1",
+  "inputs": [
+    {
+      "label": "A7",
+      "relative_name": "extracted/A7/decrypted/firmware.tar_unpacked/0700_part_image/dev/nflasha3_unpacked_unpacked/av-cam.bin",
+      "size": 10884172,
+      "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+      "verified": true
+    },
+    {
+      "label": "A7 II",
+      "relative_name": "extracted/A7M2/decrypted/fwtool_unpack_20261228_225805/firmware.tar_unpacked/0700_part_image/dev/nflasha3_unpacked_unpacked/av-cam.bin",
+      "size": 12127544,
+      "sha256": "412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4",
+      "verified": true
+    }
+  ],
+  "catalogue": {
+    "path": "A7_AF_avcam_state_ctor_xrefs.json",
+    "codeflow_report": "A7_AF_avcam_state_codeflow_xrefs_v1.json",
+    "a7_seeded_state_methods": 28,
+    "a7ii_seeded_state_methods": 41,
+    "a7_state_classes": 9,
+    "a7ii_state_classes": 10,
+    "image_hashes_match_both_reports": true
+  },
+  "a7ii": {
+    "state_tag_field_offset": "0x14",
+    "selector_field_offset": "0x20",
+    "selector_writer": {
+      "entry": "0x618fc8",
+      "vtable_slot": 8,
+      "vtable_owners": [
+        "N6Camera2LC7PhaseAF5State14CPafStateSmileE",
+        "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+        "N6Camera2LC7PhaseAF5State13CPafStateNoneE",
+        "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+        "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+        "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE",
+        "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+        "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+        "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE",
+        "N6Camera2LC7PhaseAF5State9CPafStateE"
+      ],
+      "selector_read_at": "0x618eae",
+      "selector_read_base": "r0 (this)",
+      "register_provenance": {
+        "r4": "incoming r0 / this",
+        "r5": "incoming r1 / argument object"
+      },
+      "write_at": "0x618ff0",
+      "write_source": "r3",
+      "formula": "0 if arg[0x18]==0; otherwise 1 if arg[0x1c]!=1; otherwise preserve arg[0x18] only when (arg_u16[0x20]-0x24c) modulo 65536 is 0 or 1; else 0",
+      "evaluated_cases": [
+        {
+          "flag_byte": 0,
+          "mode_word": 1,
+          "event_halfword": 588,
+          "result": 0
+        },
+        {
+          "flag_byte": 7,
+          "mode_word": 0,
+          "event_halfword": 0,
+          "result": 1
+        },
+        {
+          "flag_byte": 7,
+          "mode_word": 1,
+          "event_halfword": 588,
+          "result": 7
+        },
+        {
+          "flag_byte": 7,
+          "mode_word": 1,
+          "event_halfword": 589,
+          "result": 7
+        },
+        {
+          "flag_byte": 7,
+          "mode_word": 1,
+          "event_halfword": 590,
+          "result": 0
+        }
+      ]
+    },
+    "tag_writers": [
+      {
+        "entry": "0x618e86",
+        "store": "0x618e96",
+        "field_offset": "0x14",
+        "owners": [
+          "N6Camera2LC7PhaseAF5State13CPafStateNoneE"
+        ]
+      },
+      {
+        "entry": "0x618ea6",
+        "store": "0x618ee0",
+        "field_offset": "0x14",
+        "owners": [
+          "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+          "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+          "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+          "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+          "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+          "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE"
+        ]
+      },
+      {
+        "entry": "0x618f44",
+        "store": "0x618f58",
+        "field_offset": "0x14",
+        "owners": [
+          "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE"
+        ]
+      },
+      {
+        "entry": "0x618f5c",
+        "store": "0x618f70",
+        "field_offset": "0x14",
+        "owners": [
+          "N6Camera2LC7PhaseAF5State14CPafStateSmileE"
+        ]
+      }
+    ],
+    "tbb": {
+      "instruction": "0x618eba",
+      "table_base": "0x618ebe",
+      "bytes": "10 04 0a 08 0e 06 0c",
+      "entries": [
+        {
+          "index": 0,
+          "table_byte": "0x10",
+          "target": "0x618ede",
+          "value": 9
+        },
+        {
+          "index": 1,
+          "table_byte": "0x04",
+          "target": "0x618ec6",
+          "value": 2
+        },
+        {
+          "index": 2,
+          "table_byte": "0x0a",
+          "target": "0x618ed2",
+          "value": 3
+        },
+        {
+          "index": 3,
+          "table_byte": "0x08",
+          "target": "0x618ece",
+          "value": 4
+        },
+        {
+          "index": 4,
+          "table_byte": "0x0e",
+          "target": "0x618eda",
+          "value": 1
+        },
+        {
+          "index": 5,
+          "table_byte": "0x06",
+          "target": "0x618eca",
+          "value": 5
+        },
+        {
+          "index": 6,
+          "table_byte": "0x0c",
+          "target": "0x618ed6",
+          "value": 10
+        }
+      ],
+      "bounds": "SUBS r3,#1; CMP r3,#6; BHI fallback at 0x618eda"
+    },
+    "tag_write_cases": {
+      "0x618e86": "[this+4]==0 -> 1; otherwise [this+0x20]==0 -> 0, nonzero -> 9",
+      "0x618ea6": "[this+4]==0 -> 1; otherwise selector nonzero -> 9; else TBB remap",
+      "0x618f44": "[this+4]==0 -> 1; otherwise selector zero -> 7, nonzero -> 9",
+      "0x618f5c": "[this+4]==0 -> 1; otherwise selector zero -> 8, nonzero -> 9"
+    },
+    "tag_field_accesses_from_catalog": {
+      "argument_reads": [
+        {
+          "instruction": "0x618ff8",
+          "mnemonic": "ldr",
+          "op_str": "r1, [r5, #0x14]",
+          "base_register": "r5",
+          "source": "incoming r1 / argument object",
+          "slot_owners": [
+            "N6Camera2LC7PhaseAF5State14CPafStateSmileE",
+            "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+            "N6Camera2LC7PhaseAF5State13CPafStateNoneE",
+            "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+            "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+            "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE",
+            "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+            "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+            "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE",
+            "N6Camera2LC7PhaseAF5State9CPafStateE"
+          ],
+          "use": "passed as r1 to the receiver's vtable slot 13",
+          "reachable": true
+        },
+        {
+          "instruction": "0x618fb8",
+          "mnemonic": "ldr",
+          "op_str": "r0, [r5, #0x14]",
+          "base_register": "r5",
+          "source": "incoming r1 / argument object",
+          "slot_owners": [
+            "N6Camera2LC7PhaseAF5State11CPafStateS1E slot 12"
+          ],
+          "use": "candidate load after a direct helper that returns zero",
+          "reachable": false
+        }
+      ],
+      "writes": [
+        {
+          "instruction": "0x618e96",
+          "field_offset": "0x14",
+          "entry": "0x618e86",
+          "owners": [
+            "N6Camera2LC7PhaseAF5State13CPafStateNoneE"
+          ]
+        },
+        {
+          "instruction": "0x618ee0",
+          "field_offset": "0x14",
+          "entry": "0x618ea6",
+          "owners": [
+            "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+            "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+            "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+            "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+            "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+            "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE"
+          ]
+        },
+        {
+          "instruction": "0x618f58",
+          "field_offset": "0x14",
+          "entry": "0x618f44",
+          "owners": [
+            "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE"
+          ]
+        },
+        {
+          "instruction": "0x618f70",
+          "field_offset": "0x14",
+          "entry": "0x618f5c",
+          "owners": [
+            "N6Camera2LC7PhaseAF5State14CPafStateSmileE"
+          ]
+        }
+      ],
+      "candidate_self_reads": [],
+      "interpretation": "The two visible +0x14 loads use r5, preserved from incoming r1; they are argument-object reads, not established reads of the tag written through r0/this."
+    },
+    "indirect_calls": {
+      "receiver": "r4 (the PhaseAF state object)",
+      "mapping": [
+        {
+          "class": "N6Camera2LC7PhaseAF5State14CPafStateSmileE",
+          "slot_13": "0x35ce68",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618e66"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State20CPafStateTrackSelectE",
+          "slot_13": "0x618f3c",
+          "slot_5": "0x618e20",
+          "slot_1": "0x35cea8"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State13CPafStateNoneE",
+          "slot_13": "0x35cdcc",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618e66"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State11CPafStateS1E",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x35ced4",
+          "slot_1": "0x618e66"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State15CPafStateNormalE",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618e66"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State17CPafStateEyeStartE",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618e66"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State14CPafStateEnterE",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618f86"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State18CPafStateSelfTimerE",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618ee4"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State17CPafStateEyeFocusE",
+          "slot_13": "0x35ce10",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618f74"
+        },
+        {
+          "class": "N6Camera2LC7PhaseAF5State9CPafStateE",
+          "slot_13": "0x4a4fd8",
+          "slot_5": "0x618e20",
+          "slot_1": "0x618e66"
+        }
+      ],
+      "eye_focus_targets": {
+        "slot_1": "0x618f74",
+        "slot_5": "0x618e20",
+        "slot_13": "0x35ce10"
+      }
+    },
+    "copy_helper": {
+      "entry": "0x5ff824",
+      "called_with": "r0=this+4; r1=argument object",
+      "copied_fields": [
+        {
+          "source_offset": 0,
+          "destination_offset": 0,
+          "width": 4
+        },
+        {
+          "source_offset": 4,
+          "destination_offset": 4,
+          "width": 4
+        },
+        {
+          "source_offset": 8,
+          "destination_offset": 8,
+          "width": 2
+        },
+        {
+          "source_offset": 10,
+          "destination_offset": 10,
+          "width": 2
+        },
+        {
+          "source_offset": 12,
+          "destination_offset": 12,
+          "width": 2
+        },
+        {
+          "source_offset": 14,
+          "destination_offset": 14,
+          "width": 2
+        }
+      ]
+    },
+    "other_plus_14_load": {
+      "function": "0x618f96 (CPafStateS1 slot 12)",
+      "load_at": "0x618fb8",
+      "load": "ldr r0, [r5, #0x14]",
+      "preceding_direct_callee": "0x62a910",
+      "control_flow": "0x62a910 returns r0=0; 0x618fa0 branches to its return before reaching the load at 0x618fb8",
+      "candidate_reachable": false
+    },
+    "state_tag_consumer": {
+      "found": false,
+      "scope": "published state-vtable method catalog and inspected call path",
+      "reason": "No verified load using the same r0/this base reads +0x14 in the examined state methods. The +0x14 loads in 0x618fc8 and 0x618f96 use r5, the incoming argument register."
+    },
+    "construction_and_activation": {
+      "eye_focus_class_in_rtti_vtable_catalog": true,
+      "constructor_or_factory_path_verified": false,
+      "runtime_activation_verified": false,
+      "reason": "The available vtable-seeded reports and decoded call paths do not establish allocation, vptr initialization, a tag consumer, or a reachable dispatch into EyeFocus."
+    }
+  },
+  "a7": {
+    "eye_focus_class_in_catalog": false,
+    "analogous_shared_method": {
+      "entry": "0x570340",
+      "vtable_slot": 6,
+      "owners": [
+        "N6Camera2LC14CPafStateEnterE",
+        "N6Camera2LC11CPafStateS1E",
+        "N6Camera2LC9CPafStateE",
+        "N6Camera2LC15CPafStateNormalE",
+        "N6Camera2LC14CPafStateSmileE",
+        "N6Camera2LC18CPafStateSelfTimerE",
+        "N6Camera2LC13CPafStateNoneE",
+        "N6Camera2LC17CPafStateEyeStartE",
+        "N6Camera2LC20CPafStateTrackSelectE"
+      ],
+      "selector_field_offset": "0x40",
+      "argument_flag_offset": "0x1a",
+      "other_condition_offsets": [
+        "0x1c",
+        "0x20"
+      ],
+      "selector_store": "0x570372",
+      "calls_to_copy_helper": [
+        "0x570348",
+        "0x570352"
+      ]
+    },
+    "copy_helper": {
+      "entry": "0x56ee78",
+      "copied_fields": [
+        {
+          "source_offset": 0,
+          "destination_offset": 0,
+          "width": 4
+        },
+        {
+          "source_offset": 4,
+          "destination_offset": 4,
+          "width": 4
+        },
+        {
+          "source_offset": 8,
+          "destination_offset": 8,
+          "width": 2
+        },
+        {
+          "source_offset": 12,
+          "destination_offset": 12,
+          "width": 4
+        },
+        {
+          "source_offset": 16,
+          "destination_offset": 16,
+          "width": 2
+        },
+        {
+          "source_offset": 18,
+          "destination_offset": 18,
+          "width": 2
+        },
+        {
+          "source_offset": 20,
+          "destination_offset": 20,
+          "width": 2
+        }
+      ]
+    },
+    "tag_field_offset": "0x34",
+    "known_tag_writers": [
+      {
+        "entry": "0x5701e4",
+        "store": "0x5701f4",
+        "owner": "CPafStateNone slot 5",
+        "behavior": "[this+4]==0 -> 1; otherwise [this+0x40]==0 -> 0, nonzero -> 9"
+      },
+      {
+        "entry": "0x5702e4",
+        "store": "0x5702f8",
+        "owner": "CPafStateEyeStart slot 5",
+        "behavior": "[this+4]==0 -> 1; otherwise selector zero -> 7, nonzero -> 9"
+      },
+      {
+        "entry": "0x5702fc",
+        "store": "0x570310",
+        "owner": "CPafStateSmile slot 5",
+        "behavior": "[this+4]==0 -> 1; otherwise selector zero -> 8, nonzero -> 9"
+      }
+    ],
+    "state_vtable_method_field_accesses": {
+      "reads_of_plus_14": [],
+      "reads_of_plus_34": [],
+      "writes_of_plus_34": [
+        {
+          "instruction": "0x5701f4",
+          "entry": "0x5701e4",
+          "owner": "CPafStateNone slot 5"
+        },
+        {
+          "instruction": "0x5702f8",
+          "entry": "0x5702e4",
+          "owner": "CPafStateEyeStart slot 5"
+        },
+        {
+          "instruction": "0x570310",
+          "entry": "0x5702fc",
+          "owner": "CPafStateSmile slot 5"
+        }
+      ]
+    },
+    "interpretation": "The A7 has a related selector/tag pattern at different offsets and call slots. The tag is written at +0x34 and its selector at +0x40; this is not an identical object layout or a proven equivalent state factory."
+  },
+  "limits": [
+    "Inputs were opened read-only; no firmware bytes were changed or copied into the repository.",
+    "The broad whole-image xref reports are candidate inventories, not a verified executable map.",
+    "No full-image consumer search is claimed; conclusions are limited to verified instructions and the cited vtable-seeded method catalogue.",
+    "Static mappings do not prove a method is called at runtime.",
+    "The meanings of selector inputs 0x24c/0x24d, state tag 10, and the +0x22 state byte remain unknown.",
+    "The analysis does not identify an image-processing algorithm or establish an autofocus performance gain."
+  ]
+}

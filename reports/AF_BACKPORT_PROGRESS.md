@@ -33,8 +33,8 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | Lens communicator comparison | Initial comparison complete | 18 selected normalized methods matched; no clear low-level lens-communicator improvement established. |
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
-| State constructor/factory reachability | Not established | Existing scanners have not proven runtime construction/activation paths. |
-| Seeded control-flow xref analysis | First pass completed; TBB dispatch resolved | 28 A7 and 41 A7 II method entries decoded. The A7 II `0x618EBA` TBB maps selector inputs to PhaseAF state-like numeric tags, including EyeFocus tag 9; the flag's meaning and downstream state construction/activation remain unresolved. |
+| State constructor/factory reachability | Not established | The `+0x14` tag consumer, vptr initialization, and runtime construction/activation path remain unproven. |
+| Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
 | Performance/hardware validation | Not started | No measured improvement. |
@@ -177,7 +177,38 @@ Supporting reports:
 - `reports/A7II_AF_TBB_618EBA_v1_review.md`
 - Resolver: `reports/avcam_tbb_resolve_v1.py`
 
-**Next:** trace reads of `[object + 0x14]` and writers of `[object + 0x20]`; inspect the `0x5FF824` call and three indirect calls from shared method `0x618FC8`; then search for the validated factory/activation path.
+**Next:** see section 10 for the tag-consumer and selector follow-up.
+
+### 10. A7 / A7 II tag-consumer and selector follow-up
+
+The user's local source directory, `C:\Users\Muzsi\Desktop\Projects\_A7_Improvements`, was available read-only. Both AV-CAM images were present and matched the established identities:
+
+- A7: 10,884,172 bytes; SHA-256 `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`.
+- A7 II: 12,127,544 bytes; SHA-256 `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`.
+
+No firmware images were copied into this repository or modified. The read-only analysis tool and result artifacts are:
+
+- `tools/avcam_phaseaf_trace_v1.py`
+- `tests/test_avcam_phaseaf_trace_v1.py`
+- `reports/A7II_PhaseAF_tag_consumer_v1.json`
+- `reports/A7II_PhaseAF_tag_consumer_v1.md`
+- `reports/A7II_PhaseAF_tag_consumer_v1_review.md`
+
+Findings:
+
+- `0x618FC8` is slot 8 in all ten A7 II PhaseAF state vtables. It copies 16 bytes from its argument into `this+4` through `this+0x13` via `0x5FF824`, computes a selector byte from argument offsets `+0x18`, `+0x1c`, and `+0x20`, and stores it at `[this+0x20]`. When the halfword at argument `+0x20` is gated by `[arg+0x1c] == 1`, only `0x24c` and `0x24d` preserve a nonzero input byte; other values clear it.
+- The selector read at `0x618EAE` uses the same state-object base and field offset. This supports a same-layout producer/read relationship, but does not name the selector's semantics or prove the two methods execute in sequence.
+- The state tag writers at `0x618E86`, `0x618EA6`, `0x618F44`, and `0x618F5C` write `[this+0x14]`. The TBB at `0x618EBA` maps `[9,2,3,4,1,5,10]`; tag 9 is also selected by the None, EyeStart, Smile, and shared selector paths, so it is not unique evidence of EyeFocus activation.
+- No verified read of `[this+0x14]` by the same `this` object was found in the examined state-vtable methods. The `+0x14` load in `0x618FC8` is from preserved argument register `r5` and is passed to slot 13; a second load in `0x618F96` is bypassed because its direct callee `0x62A910` returns zero. Neither establishes consumption of the written tag.
+- The three indirect calls in `0x618FC8` dispatch through vtable byte offsets `+0x30`, `+0x10`, and `+0x00` (slots 13, 5, and 1). For EyeFocus the catalogued targets are `0x35CE10`, `0x618E20`, and `0x618F74`. This is shared state housekeeping, not evidence of an eye-detection algorithm.
+- The original A7 has a related but non-identical selector at `0x570340`: argument byte `+0x1a` and selector field `this+0x40`, with the same `+0x1c == 1` and `0x24c/0x24d` halfword test. Its inspected None, EyeStart, and Smile tag methods write at `this+0x34`; no EyeFocus class is present in the examined A7 state-vtable inventory. The differences in layouts, slots, copy-helper behavior, and downstream dispatch prevent treating this as a proven equivalent factory.
+- EyeFocus RTTI/vtable metadata remains established, but no state-tag consumer, constructor/factory, normal-operation reachability, or image-processing path was verified. Tag 10 also remains unmatched.
+
+The tool uses Capstone 5.0.7 in explicit ARM Thumb mode and verifies both image sizes and SHA-256 values before analysis. Its unit suite covers selector branch semantics, unsigned halfword wrap, TBB PC/base arithmetic, and vtable slot numbering. Tool SHA-256: `b549ff85d9e84a140f49984379b810b23ce5c43f8b0f23b9993a7584eb7df32f`. The JSON records the same tool hash and reproduction command; only text analysis artifacts are intended for commit.
+
+The app-managed branch is `muzsielod-research/phaseaf-tag-consumer`; the requested unprefixed branch name was not available through this worktree, and the user authorized continuing on this prefixed non-main branch.
+
+**Next:** establish a verified full AV-CAM code/data map or independent function boundaries, then trace any consumer of the tag field and EyeFocus vtable through the state manager, constructor/factory, and caller-side parameter producers. Keep performance and backport claims deferred.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
@@ -208,7 +239,7 @@ As of this update:
 - **Backported and tested improvements:** none.
 - **Measured performance gain on an α7:** none.
 - **AF architecture/control-path research:** substantial, ongoing.
-- **Current focus:** trace the A7 II PhaseAF state-tag consumer and the `+0x20` selection flag, then resolve the shared `0x618FC8` call path and EyeFocus construction/activation.
+- **Current focus:** widen the search beyond the examined vtable-seeded paths to establish the `+0x14` tag consumer and EyeFocus construction/activation. The `+0x20` writer and three virtual calls are decoded, but the selector's semantic meaning is unknown.
 
 Do not express backport progress as a percentage until there is a defined, evidence-based set of implementation milestones. Research completion and performance improvement are different measures.
 
