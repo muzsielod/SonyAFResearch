@@ -129,7 +129,7 @@ def validate_instruction_sequence(rows: list[Any], start: int) -> dict[str, Any]
         if row.mnemonic.lower() != mnemonic:
             return None
         operand = _normalise_operand(row.op_str)
-        if destination and not operand.startswith(destination):
+        if destination and mnemonic not in {"push", "pop"} and not operand.startswith(destination):
             return None
 
     if parse_pc_ldr_operand(actual_rows[0].op_str, "r3") < 0:
