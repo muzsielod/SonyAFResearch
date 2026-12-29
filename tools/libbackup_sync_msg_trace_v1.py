@@ -274,6 +274,21 @@ def resolve_target_symbol(symbols, target, mode):
     return None
 
 
+def serialize_function_symbol(symbol_info):
+    """Serialize the normalized symbol dictionary without depending on ELF objects."""
+    return {
+        "name": symbol_info["name"],
+        "value": "0x%x" % symbol_info["value"],
+        "code_address": "0x%x" % symbol_info["start"],
+        "size": symbol_info["size"],
+        "mode": symbol_info["mode"],
+        "section": symbol_info["section"],
+        "binding": symbol_info["binding"],
+        "visibility": symbol_info["visibility"],
+        "table": symbol_info["table"],
+    }
+
+
 def disassemble_function(elf: ELFFile, sym, symbols):
     section = elf.get_section(sym["section_index"])
     if section.name != ".text":
@@ -346,22 +361,12 @@ def disassemble_function(elf: ELFFile, sym, symbols):
     imported = []
     dynsym = elf.get_section_by_name(".dynsym")
     if dynsym:
-        for sym in dynsym.iter_symbols():
-            if sym.name and str(sym["st_shndx"]) == "SHN_UNDEF":
-                imported.append(sym.name)
+        for dyn_symbol in dynsym.iter_symbols():
+            if dyn_symbol.name and str(dyn_symbol["st_shndx"]) == "SHN_UNDEF":
+                imported.append(dyn_symbol.name)
 
     return {
-        "symbol": {
-            "name": sym["name"],
-            "value": "0x%x" % sym["value"],
-            "code_address": "0x%x" % sym["start"],
-            "size": sym["size"],
-            "mode": sym["mode"],
-            "section": sym["section"],
-            "binding": sym["binding"],
-            "visibility": sym["visibility"],
-            "table": sym["table"],
-        },
+        "symbol": serialize_function_symbol(sym),
         "instructions": [
             "0x%08X: %-9s %s [%s]" % (
                 row["address"], row["mnemonic"], row["operands"], row["bytes"]
