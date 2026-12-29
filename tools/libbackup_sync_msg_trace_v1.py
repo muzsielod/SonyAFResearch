@@ -244,6 +244,18 @@ def read_word_or_string(elf: ELFFile, address: int):
     }
 
 
+def call_targets_symbol(call, name: str) -> bool:
+    if call.get("symbol") == name:
+        return True
+    plt = call.get("plt")
+    if not plt or plt.get("status") != "resolved":
+        return False
+    return any(
+        relocation.get("symbol_name") == name
+        for relocation in plt.get("relocations", [])
+    )
+
+
 def resolve_target_symbol(symbols, target, mode):
     target = code_address(target)
     exact = [s for s in symbols if s["start"] == target and s["mode"] == mode]
@@ -401,7 +413,7 @@ def analyze(root: Path, key: str):
             },
             "calls": [
                 call for call in wrapper_trace["calls"]
-                if call["symbol"] == TARGET_NAME
+                if call_targets_symbol(call, TARGET_NAME)
             ],
         }
 
