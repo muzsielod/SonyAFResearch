@@ -1,0 +1,49 @@
+import unittest
+
+from tools.libbackup_dispatch_trace_v1 import (
+    literal_address,
+    target_mode_for_call,
+    is_return_instruction,
+)
+
+
+class FakeInstruction:
+    def __init__(self, mnemonic, op_str="", is_ret=False):
+        self.mnemonic = mnemonic
+        self.op_str = op_str
+        self._is_ret = is_ret
+
+    def group(self, _group):
+        return self._is_ret
+
+
+class LibbackupDispatchTraceTests(unittest.TestCase):
+    def test_thumb_literal_uses_aligned_pc(self):
+        self.assertEqual(literal_address(0x150E, 0x10, "Thumb"), 0x1520)
+
+    def test_thumb_literal_negative_displacement(self):
+        self.assertEqual(literal_address(0x1002, -0x20, "Thumb"), 0x0FE4)
+
+    def test_arm_literal_uses_pc_plus_eight(self):
+        self.assertEqual(literal_address(0x1000, -0x20, "ARM"), 0x0FE8)
+
+    def test_blx_switches_instruction_set(self):
+        self.assertEqual(target_mode_for_call("blx", "Thumb"), "ARM")
+        self.assertEqual(target_mode_for_call("blx", "ARM"), "Thumb")
+
+    def test_bl_preserves_instruction_set(self):
+        self.assertEqual(target_mode_for_call("bl", "Thumb"), "Thumb")
+        self.assertEqual(target_mode_for_call("bl", "ARM"), "ARM")
+
+    def test_return_group_is_recognized(self):
+        self.assertTrue(is_return_instruction(FakeInstruction("bx", "lr", True)))
+
+    def test_pop_pc_is_recognized(self):
+        self.assertTrue(is_return_instruction(FakeInstruction("pop", "{r4, pc}")))
+
+    def test_non_return_is_not_misclassified(self):
+        self.assertFalse(is_return_instruction(FakeInstruction("mov", "r0, r1")))
+
+
+if __name__ == "__main__":
+    unittest.main()
