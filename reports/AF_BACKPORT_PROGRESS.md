@@ -34,7 +34,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | State constructor/factory reachability | Not established | Existing scanners have not proven runtime construction/activation paths. |
-| Seeded control-flow xref analysis | Prepared; awaiting user run | New scanner starts from vtable methods rather than treating the entire binary as code. |
+| Seeded control-flow xref analysis | First pass completed; review published | 28 A7 and 41 A7 II method entries decoded; EyeFocus state handling inspected; construction and runtime reachability remain unresolved. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
 | Performance/hardware validation | Not started | No measured improvement. |
@@ -137,24 +137,30 @@ Supporting reports:
 - `reports/A7_AF_avcam_state_instruction_xrefs.md`
 - `reports/A7_AF_avcam_state_instruction_xrefs.json`
 
-### 8. Seeded code-flow scanner prepared
+### 8. Seeded code-flow scan: first execution and review
 
-A new local tool, `tools/avcam_af_state_codeflow_xrefs_v1.py`, has been prepared for the next analysis pass.
+The seeded scanner was run against both local AV-CAM images and the two generated reports were published:
 
-Design:
-- Seeds disassembly from known AF vtable method entries in the existing RTTI and state-vtable reports.
-- Uses Capstone ARM/Thumb and follows basic-block branches from those known method entry points.
-- Records direct calls, indirect calls/tail branches, table-dispatch exits, and relevant PC-relative address materialization candidates.
-- Avoids treating every byte in the AV-CAM image as executable code.
-- Direct calls are recorded but not recursively followed; constructors/factories not reachable from seeded virtual methods may remain undiscovered.
-- The script passed local syntax and synthetic control-flow/catalog tests. It has **not yet been run against the user's firmware images**.
+- `reports/A7_AF_avcam_state_codeflow_xrefs_v1.md`
+- `reports/A7_AF_avcam_state_codeflow_xrefs_v1.json`
 
-Expected next action:
-1. Run the provided PowerShell command using the project's venv Python interpreter.
-2. Generate `A7_AF_avcam_state_codeflow_xrefs_v1.md/json`.
-3. Publish both reports to the repository.
-4. Inspect the results, especially references to the A7 II EyeFocus vtable address point, RTTI object, and unique method `0x618F74`, and compare them with A7 EyeStart and A7 II EyeStart paths.
+Input hashes matched the previously inventoried images. The scanner decoded 28 unique vtable method entries / 283 instructions summed across seeds for A7, and 41 entries / 484 instructions for A7 II.
 
+Important report correction: the raw report's `direct_call_edge_count` values (38 A7 / 63 A7 II) aggregate all recorded exits, not just direct calls. The records classify 6 A7 / 22 A7 II as actual direct BL or immediate BLX calls; 2 / 4 as BLX-register indirect calls; 1 table dispatch per side; and 29 / 36 BX-LR returns. The field name and Markdown section title are over-broad; `call_kind` is authoritative. The raw report has been preserved, and the correction is documented in the review report.
+
+EyeFocus findings:
+
+- The A7 II EyeFocus-only slot-1 method at `0x618F74` manipulates object state fields (`+4` and `+8`) and has no calls or image-processing loop in its decoded body. It is consistent with state/countdown handling, not an AF image-analysis algorithm.
+- EyeFocus slot 3 at `0x618E62` returns 9; EyeStart's corresponding method at `0x618E5A` returns 7; Normal's at `0x618E3A` returns 2. The values' semantics remain unknown.
+- EyeFocus slot 7 uses `0x618EA6`, which is shared with Normal, TrackSelect, S1, Enter and SelfTimer. It contains a TBB dispatch at `0x618EBA`, which this scan did not resolve.
+- EyeFocus slot 8 uses `0x618FC8`, shared across all ten PhaseAF states. It calls `0x5FF824` and makes three indirect virtual calls. This is a shared path, not evidence of EyeFocus-specific detection.
+- The seeded decoded paths contained zero matches to the catalogued vtable/method/RTTI addresses. No direct call to EyeFocus-only method `0x618F74` was found.
+
+Interpretation: the A7 II EyeFocus class and some distinct state-management semantics are statically established. Its constructor/factory, runtime selection, and activation are not. This scan does not identify the subject-detection, tracking, or motion-estimation algorithm and does not establish a performance improvement.
+
+The review and limitations are recorded in `reports/A7_AF_avcam_state_codeflow_xrefs_v1_review.md`.
+
+**Next targeted work:** resolve the `0x618EA6` TBB table; disassemble `0x5FF824` and the indirect virtual-call targets reached from shared method `0x618FC8`; then pursue EyeFocus construction/activation using validated references. Keep backport design and silent-shutter work deferred.
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
