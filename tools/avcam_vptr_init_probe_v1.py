@@ -306,6 +306,7 @@ def analyze(
     output_prefix.parent.mkdir(parents=True, exist_ok=True)
     json_path = output_prefix.with_suffix(".json")
     md_path = output_prefix.with_suffix(".md")
+    result["outputs"] = {"json": str(json_path), "markdown": str(md_path)}
     json_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -376,7 +377,6 @@ def analyze(
         "",
     ]
     md_path.write_text("\n".join(lines), encoding="utf-8")
-    result["outputs"] = {"json": str(json_path), "markdown": str(md_path)}
     return result
 
 
