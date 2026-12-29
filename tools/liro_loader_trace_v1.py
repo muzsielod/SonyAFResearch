@@ -298,7 +298,7 @@ def make_markdown(report: dict) -> str:
         lines += [f"- {x['name']} value 0x{x['value']:x} section {x['section']}"
                   for x in liro["parameter_symbols"]] or ["- No matching symbols."]
         lines += ["", "#### Loader string relocations", ""]
-        lines += [f"- {x['target_section']}+0x{x['offset']:x} -> {x['string_section']}+0x{x['string_offset']:x}: {x['string']} (owner: {x['owner'] or 'unresolved'})"
+        lines += [f"- {x['target_section']}+0x{x['offset']:x} -> {x['string_section']}+0x{x['string_offset']:x}: {x['string'].rstrip()} (owner: {x['owner'] or 'unresolved'})"
                   for x in liro["string_relocations"]] or ["- No .rodata ABS32 relocations resolved."]
         for x in liro["string_relocations"]:
             if x.get("owner_disassembly"):
