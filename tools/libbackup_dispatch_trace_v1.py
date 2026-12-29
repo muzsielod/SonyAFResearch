@@ -77,6 +77,13 @@ def section_for_address(elf: ELFFile, address: int, size: int = 1):
     return None
 
 
+def get_section_index(elf: ELFFile, wanted):
+    for index, section in enumerate(elf.iter_sections()):
+        if section is wanted:
+            return index
+    raise ValueError("Could not resolve ELF section index")
+
+
 def collect_function_symbols(elf: ELFFile):
     symbols = []
     for table in elf.iter_sections():
@@ -143,7 +150,7 @@ def disassemble_region(elf: ELFFile, address: int, mode: str, symbols):
 
     section_start = int(section["sh_addr"])
     section_end = section_start + int(section["sh_size"])
-    section_index = int(section.section_index)
+    section_index = get_section_index(elf, section)
     matches, match_kind = find_symbol_for_target(symbols, address, section_index)
     symbol = matches[0] if matches else None
 
