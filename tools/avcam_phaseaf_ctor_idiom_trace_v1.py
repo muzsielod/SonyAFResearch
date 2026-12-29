@@ -97,8 +97,7 @@ def parse_pc_ldr_operand(op_str: str, destination: str) -> int:
 def prefilter_offsets(image: bytes) -> list[int]:
     """Find only candidate instruction starts; do not sweep-disassemble the blob."""
     hits: list[int] = []
-    end = len(image) - 8
-    for offset in range(0, max(0, end), 2):
+    for offset in range(0, max(0, len(image) - 7), 2):
         words = struct.unpack_from("<HHHH", image, offset)
         valid = True
         for word, (_, mask, expected) in zip(words, PREFILTER):
@@ -253,8 +252,7 @@ def _decode_candidate(md: Any, image: bytes, offset: int, link_base: int,
     if signature is None:
         return None
 
-    first = rows[0]
-    second = rows[1]
+    # The first two decoded instructions are checked below through their operands.
     literal1_address = thumb_ldr_literal_address(
         offset, signature["ldr_r3_displacement"]
     )
