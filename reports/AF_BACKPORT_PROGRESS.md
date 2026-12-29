@@ -407,7 +407,7 @@ Added and pushed a bounded read-only helper trace:
 - `tools/avcam_phaseaf_helper_trace_v1.py`
 - `tests/test_avcam_phaseaf_helper_trace_v1.py`
 - `tools/run_phaseaf_helper_trace_with_log_v1.ps1`
-- Tool SHA-256: `d3613990afef6d6c9cef2ec40846f21edc34c14488f2f32fbdb4173821454575`
+- Tool SHA-256: `3af72d2fd4205ff2b16001c904bb4955c9a8259cb97e298ab2daa00cb01d962b`
 - Commit: `0ccc222dcc701fdf8d85ba9f842b6b99e47266ca`
 
 The analysis roots are tied to the existing, hash-verified RTTI and seeded direct-call evidence:
@@ -422,3 +422,16 @@ A slot-8 virtual-dispatch candidate scan checks a narrow register-linked sequenc
 The six synthetic regression tests cover Thumb literal-PC alignment, conditional-branch classification, a positive slot-8 dispatch pattern, a receiver held in a non-`r0` register, and negative cases for the wrong vtable slot and mismatched call register. They are included in the repository runner; the local firmware-backed analysis has not yet been run.
 
 **Next:** run `tools/run_phaseaf_helper_trace_with_log_v1.ps1` from the dedicated worktree after fetching this commit. Review the published JSON/Markdown/run log directly, compare the A7/A7 II helper behavior, and determine whether any slot-8 caller candidates warrant deeper caller-side tracing. No runtime reachability, algorithm semantics, AF performance gain, or backport compatibility is claimed at this preparation stage.
+
+**Execution result (2026-12-29):** the local run completed successfully and was published at commit `f0e0b44c61dca3b2cf36dd27132ce667032c2c10`. Six regression tests passed. Both AV-CAM identities, all six selected RTTI method entries, and all eight pre-existing direct-call edge anchors validated. The run log is `reports/run_logs/phaseaf_helper_trace_20261229_232528.log`.
+
+Initial interpretation from the disassembly:
+
+- A7 S1 slot 5 (`0x570204`) is a short TBB-based selector path. It writes one of tags 1 or 9 to the S1 object's `+0x34` field based on its state fields and selector byte `+0x40`.
+- A7 II S1 slot 5 (`0x35CED4`) is structurally different: it checks values in the input structure at `+0x24`, `+0x28), `+0x2c`, updates object bytes `+0x24)–`+0x26), and calls `0x230CF4` on three paths. This is a state/diagnostic-looking path, not demonstrated subject-detection or focus-control logic.
+- `0x2F09D0` is a four-instruction getter: a PC-relative literal plus `ADD PC` resolves to an internal data location candidate at AV-CAM offset `0xA204BC), then the routine loads and returns the 32-bit value stored there. The value's semantic meaning is not known.
+- `0x230CF4` manipulates an internal data structure whose PC-relative base candidates resolve to AV-CAM offset `0x8FE160`; it increments bounded counters (one comparison is against `0x258`, 600 decimal), indexes 12-byte records, calls `0x5DD8EC`, and stores three 32-bit values in each record. This strongly resembles a bounded recorder/telemetry buffer, but the record semantics and caller-facing label strings are not yet decoded.
+- The A7 II TrackSelect and Enter slot-1 methods call `0x5FEF66`; that four-instruction wrapper calls `0x2F3460) then tail-branches to `0x631114`. The two latter routines remain the next state-initialization path to inspect.
+- The seeded AF state-method graph yielded zero candidate inbound virtual calls through slot 8 on both cameras. This is limited to the currently seeded method disassemblies and helper roots; it is not a complete caller census.
+
+The helper trace tool currently has a literal-reference report but does not calculate the effective address of every `ADD Rd, PC` sequence. A follow-up should explicitly resolve these PC-relative global/data targets, inspect strings passed into `0x230CF4`, and trace `0x2F3460`, `0x631114`, and the recorder's helper calls before assigning semantic names.
