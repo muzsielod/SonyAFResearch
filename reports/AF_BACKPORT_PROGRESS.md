@@ -347,6 +347,8 @@ Scanner design and scope correction:
 - At each justified seed, it decodes a bounded 32-byte window with Capstone in explicit Thumb mode and requires the complete constructor-like sequence: two PC-relative LDRs, ADD r3,PC, saved receiver, indexed table load, +8, STR to [r0], direct BL, receiver restore, and POP return.
 - The literal LDRs use word-aligned Thumb PC addressing; the 16-bit ADD register form reads PC as instruction address +4. The table-derived word plus 8 is compared with RTTI-derived address points.
 - The direct BL target is compared with the parent class slot-1 method when the RTTI catalogue identifies it. Known MarioAfc-derived entries are the intended cross-generation calibration.
+- The currently published catalogues yield an expected unique seed set of 85 A7 entries and 110 A7 II entries: 82/96 unique RTTI method offsets plus 5/21 direct Thumb BL targets, with overlap. These are seed-index counts from existing reports, not a scan result.
+- The runner now preserves and publishes the sanitized transcript even when a test or analysis step fails; it includes JSON/Markdown only when those files were successfully generated.
 - Candidate sites are still not backed by a complete executable-section/function-boundary map. Vtable method pointers and direct BL destinations are justified seeds, but a bounded decode does not prove execution, allocation, or caller reachability.
 - A constructor outside these seeds, or one using a different code-generation idiom, will not be found. This is a deliberately bounded investigation, not a complete constructor census.
 
