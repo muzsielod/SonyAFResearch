@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from elftools.common.exceptions import ELFError
 from elftools.elf.dynamic import DynamicSection
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import SymbolTableSection
@@ -87,7 +88,7 @@ def scan_file(path: Path, root: Path):
                 "needed_libraries": sorted(set(needed)),
                 "matches": matches,
             }
-    except (OSError, ValueError, KeyError, TypeError, IndexError):
+    except (OSError, ValueError, KeyError, TypeError, IndexError, ELFError):
         return {"is_elf": False, "path": str(path.relative_to(root))}
 
 
