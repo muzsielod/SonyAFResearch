@@ -15,7 +15,7 @@ class Prel31Tests(unittest.TestCase):
         self.assertEqual(prel31(0x7FFFFFE0, 0x1000), 0xFE0)
 
     def test_sign_bit_boundary(self):
-        self.assertEqual(prel31(0x40000010, 0x1000), 0x80001010)
+        self.assertEqual(prel31(0x40000010, 0x1000), 0xC0001010)
 
 
 if __name__ == "__main__":
