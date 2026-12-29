@@ -33,7 +33,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | Lens communicator comparison | Initial comparison complete | 18 selected normalized methods matched; no clear low-level lens-communicator improvement established. |
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
-| State constructor/factory reachability | Not established | The `+0x14` tag consumer, vptr initialization, and runtime construction/activation path remain unproven. |
+| State constructor/factory reachability | Not established | The `+0x14` tag consumer and runtime activation remain unproven. The full-image vtable probe found no direct address or MOVW/MOVT initialization references; other addressing and loader/fixup paths remain open. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
 | Specific performance-enhancing algorithm | Not identified | Current evidence does not establish which code implements Sony's claimed AF improvement. |
 | Backport design/implementation | Not started | Must wait for algorithm and dependency evidence. |
@@ -208,7 +208,31 @@ The tool uses Capstone 5.0.7 in explicit ARM Thumb mode and verifies both image 
 
 The app-managed branch is `muzsielod-research/phaseaf-tag-consumer`; the requested unprefixed branch name was not available through this worktree, and the user authorized continuing on this prefixed non-main branch.
 
-**Next:** establish a verified full AV-CAM code/data map or independent function boundaries, then trace any consumer of the tag field and EyeFocus vtable through the state manager, constructor/factory, and caller-side parameter producers. Keep performance and backport claims deferred.
+**Next:** establish the exact A7/A7 II LIRO loading and relocation behaviour from their own `im.elf` and `liro.ko`, then use that evidence to guide a wider AV-CAM vtable/factory search. Keep performance and backport claims deferred.
+
+### 11. PhaseAF vtable address-point initialization probe
+
+The read-only probe was run against the same verified A7 and A7 II AV-CAM inputs:
+
+- A7: 10,884,172 bytes; SHA-256 `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54`.
+- A7 II: 12,127,544 bytes; SHA-256 `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`.
+- Nine A7 and ten A7 II PhaseAF vtable address points were checked, including A7 II EyeFocus at file offset `0xb2fe90` / linked-address candidate `0x44070e90`.
+- No exact absolute-address or file-offset occurrences were found for any address point in either full AV-CAM blob.
+- No same-register Thumb MOVW/MOVT pair within the tool's 0x40-byte window was found for any address point.
+- This is a bounded negative result. It does not exclude ADR/ADD construction, literal-pool arithmetic, runtime relocation/fixup, table-index lookup, or initialization from code outside AV-CAM.
+
+Supporting outputs:
+- `reports/A7II_PhaseAF_vptr_init_probe_v1.md`
+- `reports/A7II_PhaseAF_vptr_init_probe_v1.json`
+- `tools/avcam_vptr_init_probe_v1.py`
+- `tests/test_avcam_vptr_init_probe_v1.py`
+
+The new LIRO inventory tool is now staged on the research branch but has not yet been run against the local files:
+- `tools/avcam_liro_loader_inventory_v1.py`
+- `tests/test_avcam_liro_loader_inventory_v1.py`
+
+**Next:** inspect the A7/A7 II `im.elf` and `liro.ko` section tables, symbols, strings, and relocation records. Establish whether and how the loader relocates AV-CAM and what address it passes to LIRO before attempting another vtable-initialization search.
+
 ## Open questions
 
 1. What exact code implements the A7 II subject-position detection and motion-prediction improvements described by Sony?
