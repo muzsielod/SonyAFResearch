@@ -1,0 +1,183 @@
+{
+  "analysis": "Thumb TBB table extraction and bounded destination disassembly",
+  "input_file": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7M2\\decrypted\\fwtool_unpack_20261228_225805\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha3_unpacked_unpacked\\av-cam.bin",
+  "image_size": 12127544,
+  "sha256": "412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4",
+  "expected_sha256": "412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4",
+  "hash_verified": true,
+  "tbb_offset": "0x618eba",
+  "tbb_instruction": "tbb [pc, r3]",
+  "table_base": "0x618ebe",
+  "table_bytes_hex": "10 04 0a 08 0e 06 0c",
+  "entry_count": 7,
+  "bounds_instructions": [
+    {
+      "address": "0x618eb4",
+      "mnemonic": "subs",
+      "op_str": "r3, #1"
+    },
+    {
+      "address": "0x618eb6",
+      "mnemonic": "cmp",
+      "op_str": "r3, #6"
+    },
+    {
+      "address": "0x618eb8",
+      "mnemonic": "bhi",
+      "op_str": "#0x618eda"
+    }
+  ],
+  "entries": [
+    {
+      "index": 0,
+      "table_byte": 16,
+      "displacement": 32,
+      "target_offset": "0x618ede",
+      "disassembly": [
+        {
+          "address": "0x618ede",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #9"
+        },
+        {
+          "address": "0x618ee0",
+          "size": 2,
+          "mnemonic": "str",
+          "op_str": "r3, [r0, #0x14]"
+        },
+        {
+          "address": "0x618ee2",
+          "size": 2,
+          "mnemonic": "bx",
+          "op_str": "lr"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "table_byte": 4,
+      "displacement": 8,
+      "target_offset": "0x618ec6",
+      "disassembly": [
+        {
+          "address": "0x618ec6",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #2"
+        },
+        {
+          "address": "0x618ec8",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "table_byte": 10,
+      "displacement": 20,
+      "target_offset": "0x618ed2",
+      "disassembly": [
+        {
+          "address": "0x618ed2",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #3"
+        },
+        {
+          "address": "0x618ed4",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "table_byte": 8,
+      "displacement": 16,
+      "target_offset": "0x618ece",
+      "disassembly": [
+        {
+          "address": "0x618ece",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #4"
+        },
+        {
+          "address": "0x618ed0",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "table_byte": 14,
+      "displacement": 28,
+      "target_offset": "0x618eda",
+      "disassembly": [
+        {
+          "address": "0x618eda",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #1"
+        },
+        {
+          "address": "0x618edc",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "table_byte": 6,
+      "displacement": 12,
+      "target_offset": "0x618eca",
+      "disassembly": [
+        {
+          "address": "0x618eca",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #5"
+        },
+        {
+          "address": "0x618ecc",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "table_byte": 12,
+      "displacement": 24,
+      "target_offset": "0x618ed6",
+      "disassembly": [
+        {
+          "address": "0x618ed6",
+          "size": 2,
+          "mnemonic": "movs",
+          "op_str": "r3, #0xa"
+        },
+        {
+          "address": "0x618ed8",
+          "size": 2,
+          "mnemonic": "b",
+          "op_str": "#0x618ee0"
+        }
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "Static linked-offset calculation only; runtime case execution is not established.",
+    "Destination previews are bounded linear disassemblies, not full CFG recovery.",
+    "State-object construction and runtime reachability remain unresolved."
+  ]
+}
