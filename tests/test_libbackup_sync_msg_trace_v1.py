@@ -14,6 +14,7 @@ from tools.libbackup_sync_msg_trace_v1 import (
     arm_modified_immediate,
     is_return,
     call_targets_symbol,
+    serialize_function_symbol,
 )
 
 
@@ -69,6 +70,25 @@ class BackupSyncMessageTraceTests(unittest.TestCase):
     def test_unrelated_or_unresolved_call_does_not_match(self):
         self.assertFalse(call_targets_symbol({"symbol": "memcpy"}, "backup_sync_msg"))
         self.assertFalse(call_targets_symbol({"symbol": None, "plt": {"status": "unresolved", "relocations": []}}, "backup_sync_msg"))
+
+    def test_function_symbol_serialization_preserves_normalized_metadata(self):
+        symbol = {
+            "name": "backup_sync_msg",
+            "value": 0x10DD,
+            "start": 0x10DC,
+            "size": 196,
+            "mode": "Thumb",
+            "section": ".text",
+            "binding": "STB_GLOBAL",
+            "visibility": "STV_DEFAULT",
+            "table": ".dynsym",
+        }
+        result = serialize_function_symbol(symbol)
+        self.assertEqual(result["name"], "backup_sync_msg")
+        self.assertEqual(result["value"], "0x10dd")
+        self.assertEqual(result["code_address"], "0x10dc")
+        self.assertEqual(result["size"], 196)
+        self.assertEqual(result["table"], ".dynsym")
 
     def test_return_recognition(self):
         self.assertTrue(is_return(FakeInstruction("bx", "lr", True)))
