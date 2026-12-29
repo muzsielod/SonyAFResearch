@@ -1,0 +1,56 @@
+import unittest
+
+from tools.libbackup_sync_msg_trace_v1 import (
+    code_address,
+    mode_for_symbol,
+    mode_for_call,
+    literal_address,
+    arm_modified_immediate,
+    is_return,
+)
+
+
+class FakeInstruction:
+    def __init__(self, mnemonic, operands="", ret=False):
+        self.mnemonic = mnemonic
+        self.op_str = operands
+        self.ret = ret
+
+    def group(self, _group):
+        return self.ret
+
+
+class BackupSyncMessageTraceTests(unittest.TestCase):
+    def test_thumb_symbol_value_clears_mode_bit_for_code(self):
+        self.assertEqual(code_address(0x10DD), 0x10DC)
+        self.assertEqual(mode_for_symbol(0x10DD), "Thumb")
+
+    def test_arm_symbol_mode(self):
+        self.assertEqual(mode_for_symbol(0x10DC), "ARM")
+
+    def test_blx_mode_switch_from_thumb(self):
+        self.assertEqual(mode_for_call("blx", "Thumb"), "ARM")
+
+    def test_blx_mode_switch_from_arm(self):
+        self.assertEqual(mode_for_call("blx", "ARM"), "Thumb")
+
+    def test_bl_preserves_caller_mode(self):
+        self.assertEqual(mode_for_call("bl", "Thumb"), "Thumb")
+
+    def test_thumb_literal_alignment(self):
+        self.assertEqual(literal_address(0x150E, 0x10, "Thumb"), 0x1520)
+
+    def test_arm_literal_pc_plus_eight(self):
+        self.assertEqual(literal_address(0x1000, -0x20, "ARM"), 0xFE8)
+
+    def test_arm_modified_immediate_rotation(self):
+        self.assertEqual(arm_modified_immediate(bytes.fromhex("00c68fe2")), 0)
+
+    def test_return_recognition(self):
+        self.assertTrue(is_return(FakeInstruction("bx", "lr", True)))
+        self.assertTrue(is_return(FakeInstruction("pop", "{r4, pc}")))
+        self.assertFalse(is_return(FakeInstruction("mov", "r0, r1")))
+
+
+if __name__ == "__main__":
+    unittest.main()
