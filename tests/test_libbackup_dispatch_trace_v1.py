@@ -72,13 +72,13 @@ class LibbackupDispatchTraceTests(unittest.TestCase):
         self.assertEqual(target_mode_for_call("bl", "ARM"), "ARM")
 
     def test_arm_modified_immediate_rotation_is_not_added_as_imm(self):
-        # E28FC600 encodes imm8=0, rotate_field=12 (ROR 24), yielding zero.
+        # E28FC600 encodes imm8=0, rotate_field=6 (ROR 12), yielding zero.
         immediate, rotate_field, rotate_bits = arm_modified_immediate(
             bytes.fromhex("00c68fe2")
         )
         self.assertEqual(immediate, 0)
-        self.assertEqual(rotate_field, 12)
-        self.assertEqual(rotate_bits, 24)
+        self.assertEqual(rotate_field, 6)
+        self.assertEqual(rotate_bits, 12)
 
     def test_arm_plt_got_slot_from_a7_entry(self):
         self.assertEqual(arm_plt_got_slot(0x0DDC, 0, 0x9000, 0x85C), 0xA640)
