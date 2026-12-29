@@ -627,10 +627,11 @@ def main() -> int:
     parser.add_argument("--a7", type=Path, required=True)
     parser.add_argument("--a7ii", type=Path, required=True)
     parser.add_argument("--catalogue", type=Path, required=True)
+    parser.add_argument("--codeflow", type=Path, required=True)
     parser.add_argument("--output-prefix", type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = analyze(args.a7, args.a7ii, args.catalogue, args.output_prefix)
+        result = analyze(args.a7, args.a7ii, args.catalogue, args.codeflow, args.output_prefix)
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, struct.error) as exc:
         print("ERROR: " + str(exc))
         return 2
@@ -639,11 +640,11 @@ def main() -> int:
     for model in ("a7", "a7ii"):
         item = result[model]
         print(
-            "%s: prefilter=%d validated=%d PhaseAF matches=%d MarioAfc calibrations=%d"
+            "%s: seeds=%d (RTTI=%d, direct BL=%d) validated=%d PhaseAF matches=%d MarioAfc calibrations=%d"
             % (
-                item["label"], item["candidate_prefilter_count"],
-                item["validated_sequence_count"], item["phaseaf_vptr_match_count"],
-                item["marioafc_vptr_match_count"]
+                item["label"], item["seed_entry_count"], item["rtti_method_seed_count"],
+                item["direct_bl_target_seed_count"], item["validated_sequence_count"],
+                item["phaseaf_vptr_match_count"], item["marioafc_vptr_match_count"]
             )
         )
     print("JSON: " + str(args.output_prefix.with_suffix(".json")))
