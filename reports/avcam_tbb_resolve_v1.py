@@ -70,7 +70,7 @@ def render_markdown(report: dict) -> str:
         "For TBB, each unsigned table byte is doubled and added to the table base.",
         "The preceding `SUBS r3,#1; CMP r3,#6; BHI fallback` bounds the index to 0..6.",
         "",
-        "| Index | Byte | Displacement (byte × 2) |"Target offset |",
+        "| Index | Byte | Displacement (byte × 2) | Target offset |",
         "|---:|---:|---:|---:|",
     ]
     for entry in report["entries"]:
