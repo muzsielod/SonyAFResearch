@@ -34,7 +34,7 @@ The objective is **not** to transplant the α7 II firmware wholesale. It is to d
 | AV-CAM inventory and string comparison | Initial pass complete | AF-related metadata and source-path differences identified. |
 | PhaseAF state/vtable analysis | Initial pass complete | A7 II has an expanded state family, including a distinct EyeFocus class. |
 | MarioAfc state-family comparison | New constructor-pattern lead | Both generations have the same nine MarioAfc state class names. Their derived slot-1 methods contain a PC-relative table-based vptr setup pattern; A7 II Scan has an additional vtable slot. This provides a calibration pattern for PhaseAF constructor discovery, not evidence of an AF gain. |
-| PhaseAF constructor-idiom trace | Tool, tests, and logged runner prepared; local execution pending | Searches only a constrained Thumb PC-relative vptr-construction sequence, validates it with Capstone, resolves the literal/table lookup, and checks parent slot-1 calls against RTTI-derived vtable entries. It does not claim a complete executable map or runtime activation. |
+| PhaseAF constructor-idiom trace | Seeded-only tool, tests, and logged runner prepared; local execution pending | Inspects only RTTI-derived Thumb vtable method entries and direct Thumb BL targets from the existing seeded control-flow trace. It Capstone-validates the PC-relative vptr sequence and computed table target; it does not scan arbitrary image bytes or claim runtime activation. |
 | State constructor/factory reachability | Not established; PC-relative constructor scanner prepared | A MarioAfcState-derived slot-1 idiom supplies a concrete Thumb table-based vptr-construction pattern. A constrained local scanner now validates that exact sequence and matches computed vptrs against RTTI vtables; execution and caller reachability remain pending. |
 | LIRO loader and module analysis | Address source narrowed to backup/config reads; exact PLT imports and runtime value unresolved | `im.elf` reads a stack field through two keyed PLT calls (`0xFA007C`, fallback `0xFA0076`) and uses `0xC2F00000` if both fail. The format call is snprintf-compatible, but PLT layout alternatives remain. LIRO consumes `adr` as its destination. This remains loader plumbing, not an AF improvement. |
 | Seeded control-flow xref analysis | Follow-up completed; consumer unresolved | The shared A7 II selector writer, its argument predicate, `0x5FF824`, TBB outputs, and all three indirect slot mappings were decoded. No receiver-based `+0x14` consumer was found in the examined state-vtable methods. |
@@ -330,8 +330,8 @@ An additional structural comparison was made from `reports/A7_AF_avcam_rtti_trac
 
 New local-only research files have been added to the research branch:
 
-- `tools/avcam_phaseaf_ctor_idiom_trace_v1.py` — constrained Thumb constructor-pattern scanner.
-- `tests/test_avcam_phaseaf_ctor_idiom_trace_v1.py` — synthetic tests for Thumb PC arithmetic, literal-pool addressing, little-endian reads, candidate-prefix filtering, instruction-sequence validation, and RTTI parent/slot mapping.
+- `tools/avcam_phaseaf_ctor_idiom_trace_v1.py` — seeded-only Thumb constructor-pattern tracer.
+- `tests/test_avcam_phaseaf_ctor_idiom_trace_v1.py` — synthetic tests for Thumb PC arithmetic, literal-pool/table resolution, little-endian reads, instruction-sequence validation, RTTI parent/slot mapping, and seed-mode filtering.
 - `tools/run_phaseaf_ctor_idiom_trace_with_log_v1.ps1` — regression, scan, report-validation, sanitized transcript, commit, and push runner.
 
 Planned outputs from the local run:
@@ -340,16 +340,17 @@ Planned outputs from the local run:
 - `reports/A7II_PhaseAF_ctor_idiom_trace_v1.md`
 - `reports/run_logs/phaseaf_ctor_idiom_trace_<timestamp>.log`
 
-Scanner design:
+Scanner design and scope correction:
 
-- The existing RTTI v2 catalogue is checked against the exact A7/A7 II image sizes and hashes before its PhaseAF and MarioAfc vtable address points are used.
-- It prefilters halfword-aligned bytes for the observed LDR r3,[PC]; LDR r2,[PC]; ADD r3,PC; PUSH {r4,lr} prefix, then Capstone-decodes only those bounded windows in explicit Thumb mode.
-- A candidate is retained only when the complete 11-instruction sequence matches the observed register flow: table lookup, +8, STR to [r0], direct BL, return of the original receiver, and pop return.
+- The RTTI v2 catalogue and seeded code-flow JSON are both checked against the exact A7/A7 II image sizes and hashes before they supply candidate entries.
+- The scanner does **not** sweep the AV-CAM blob for raw opcode patterns. It seeds only from Thumb method entries identified in the PhaseAF/MarioAfc RTTI-derived vtables and direct Thumb `BL` targets reached by the existing vtable-seeded code-flow trace.
+- At each justified seed, it decodes a bounded 32-byte window with Capstone in explicit Thumb mode and requires the complete constructor-like sequence: two PC-relative LDRs, ADD r3,PC, saved receiver, indexed table load, +8, STR to [r0], direct BL, receiver restore, and POP return.
 - The literal LDRs use word-aligned Thumb PC addressing; the 16-bit ADD register form reads PC as instruction address +4. The table-derived word plus 8 is compared with RTTI-derived address points.
-- The direct BL target is compared with the parent class slot-1 method when the RTTI catalogue identifies it. The known MarioAfc-derived entries are intended to calibrate the resolution against both firmware generations.
-- Every candidate is explicitly marked as not having a verified executable-region classification. A table/vptr match and parent-slot match are static constructor-pattern evidence only; caller reachability, allocation, and runtime execution remain separate questions.
+- The direct BL target is compared with the parent class slot-1 method when the RTTI catalogue identifies it. Known MarioAfc-derived entries are the intended cross-generation calibration.
+- Candidate sites are still not backed by a complete executable-section/function-boundary map. Vtable method pointers and direct BL destinations are justified seeds, but a bounded decode does not prove execution, allocation, or caller reachability.
+- A constructor outside these seeds, or one using a different code-generation idiom, will not be found. This is a deliberately bounded investigation, not a complete constructor census.
 
-The tool and tests have **not** been run against the user's local AV-CAM binaries in this assistant environment. Do not treat the tool, tests, or any anticipated candidate count as analysis results. The local run is the next required step.
+The tool and tests have **not** been run against the user's local AV-CAM binaries in this assistant environment. Do not treat the tool, tests, or any anticipated candidate count as analysis results.
 
 **Next:** run `tools/run_phaseaf_ctor_idiom_trace_with_log_v1.ps1` using the dedicated worktree and existing firmware venv. Review the committed JSON/Markdown/log, first confirm that the A7/A7 II MarioAfc Tracking entries resolve as calibration matches, then examine any PhaseAF vptr matches—especially EyeFocus—and trace candidate callers before making reachability claims.
 ## Open questions
