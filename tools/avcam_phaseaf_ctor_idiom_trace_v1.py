@@ -390,16 +390,21 @@ def _decode_candidate(md: Any, image: bytes, offset: int, link_base: int,
     }
 
 
-def analyse_model(md: Any, blob: bytes, image: dict[str, Any],
-                  classes: list[dict[str, Any]]) -> dict[str, Any]:
-    offsets = prefilter_offsets(blob)
+def analyse_model(
+    md: Any,
+    blob: bytes,
+    image: dict[str, Any],
+    classes: list[dict[str, Any]],
+    codeflow: dict[str, Any],
+    model: str,
+) -> dict[str, Any]:
+    seeds = collect_seed_entries(classes, codeflow, len(blob))
     decoded: list[dict[str, Any]] = []
-    rejected = 0
-    for offset in offsets:
-        item = _decode_candidate(md, blob, offset, EXPECTED_BASE, classes)
-        if item is None:
-            rejected += 1
-        else:
+    for seed in seeds:
+        item = _decode_candidate(md, blob, seed["offset"], EXPECTED_BASE, classes)
+        if item is not None:
+            item["seed_sources"] = seed["sources"]
+            item["seed_source_kinds"] = seed["source_kinds"]
             decoded.append(item)
 
     phase_matches = [
@@ -410,14 +415,21 @@ def analyse_model(md: Any, blob: bytes, image: dict[str, Any],
         item for item in decoded
         if any(match["family"] == "MarioAfc" for match in item["target_matches"])
     ]
+    direct_target_seeds = sum(
+        1 for seed in seeds if "seeded_direct_bl_target" in seed["source_kinds"]
+    )
+    rtti_method_seeds = sum(
+        1 for seed in seeds if "rtti_vtable_method" in seed["source_kinds"]
+    )
     return {
         "label": image["label"],
         "input": image,
         "linked_base": "0x%08x" % EXPECTED_BASE,
         "catalogue_class_count": len(classes),
-        "candidate_prefilter_count": len(offsets),
+        "seed_entry_count": len(seeds),
+        "rtti_method_seed_count": rtti_method_seeds,
+        "direct_bl_target_seed_count": direct_target_seeds,
         "validated_sequence_count": len(decoded),
-        "rejected_prefilter_count": rejected,
         "phaseaf_vptr_match_count": len(phase_matches),
         "marioafc_vptr_match_count": len(mario_matches),
         "candidates": decoded,
