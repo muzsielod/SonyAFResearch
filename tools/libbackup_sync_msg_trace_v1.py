@@ -23,7 +23,6 @@ EXPECTED = {
 }
 RELATIVE_PATH = "nflasha15_unpacked_unpacked/lib/libbackup.so"
 TARGET_NAME = "backup_sync_msg"
-MAX_FUNCTION_INSTRUCTIONS = 512
 MAX_STRING_LENGTH = 160
 RELOCATION_NAMES = {
     2: "R_ARM_ABS32",
@@ -277,7 +276,7 @@ def disassemble_function(elf: ELFFile, sym, symbols):
     md = Cs(CS_ARCH_ARM, mode_flag | CS_MODE_LITTLE_ENDIAN)
     md.detail = True
     rows = []
-    for ins in md.disasm(data[offset:offset + size], start, count=MAX_FUNCTION_INSTRUCTIONS):
+    for ins in md.disasm(data[offset:offset + size], start):
         direct_calls = []
         indirect_call = None
         literals = []
@@ -304,9 +303,6 @@ def disassemble_function(elf: ELFFile, sym, symbols):
             "supervisor_call": ins.mnemonic.lower() in ("svc", "swi"),
             "literals": ["0x%x" % address for address in literals],
         })
-        if is_return(ins):
-            break
-
     calls = []
     for row in rows:
         for call in row["direct_calls"]:
@@ -371,7 +367,7 @@ def disassemble_function(elf: ELFFile, sym, symbols):
         "literal_references": literal_rows,
         "undefined_dynamic_symbols": sorted(set(imported)),
         "decoded_instruction_count": len(rows),
-        "boundary": "symbol_size_or_early_return",
+        "boundary": "complete_symbol_size",
     }
 
 
