@@ -261,8 +261,8 @@ A second read-only tool and unit-test file have been added to the research branc
 
 - `tools/liro_loader_trace_v1.py`
 - `tests/test_liro_loader_trace_v1.py`
-- Tool commit: `60cb584e63cf0c9a21863ef5aa467f5e2c2293f7`
-- Test commit: `c37aa510762b800435805256d3df9cb2b99b86de`
+- Final tool revision: `c468bd4d697f2d2fa8c64e77b1ca06596a9f3b22` (includes a guard to ignore Capstone skipdata pseudo-instructions).
+- Test revision: `cb75b60f7a0ba3d3af3a5d5e7454e04a532bcdb1` (includes a direct-script import-path bootstrap).
 
 The tracer verifies the exact A7/A7 II `im.elf` and `liro.ko` sizes and hashes before analysis. It uses Capstone to scan executable `im.elf` sections in ARM and Thumb modes for PC-relative references to the AV-CAM configuration strings, and uses pyelftools to inspect LIRO function symbols, initialization code, module parameters, and relevant `ET_REL` relocations. It resolves section-symbol `R_ARM_ABS32` addends to candidate strings without applying relocations. It also emits disassembly for selected initialization functions and any function owning a resolved string relocation.
 
