@@ -94,6 +94,51 @@ def parse_pc_ldr_operand(op_str: str, destination: str) -> int:
     return parse_immediate(match.group(1))
 
 
+def resolve_table_vptr(
+    image: bytes,
+    instruction_offset: int,
+    ldr_r3_displacement: int,
+    ldr_r2_displacement: int,
+    link_base: int,
+) -> dict[str, Any]:
+    """Resolve the observed LDR/LDR/ADD-PC/LDR/ADD-8 lookup without mutating input."""
+    literal1_address = thumb_ldr_literal_address(
+        instruction_offset, ldr_r3_displacement
+    )
+    literal2_address = thumb_ldr_literal_address(
+        instruction_offset + 2, ldr_r2_displacement
+    )
+    literal1 = u32le(image, literal1_address)
+    literal2 = u32le(image, literal2_address)
+    result: dict[str, Any] = {
+        "literal1_address": "0x%x" % literal1_address,
+        "literal2_address": "0x%x" % literal2_address,
+        "literal1_word": ("0x%08x" % literal1) if literal1 is not None else None,
+        "literal2_word": ("0x%08x" % literal2) if literal2 is not None else None,
+        "add_pc_value": "0x%08x" % (
+            link_base + thumb_register_pc_value(instruction_offset + 4)
+        ),
+        "table_address": None,
+        "table_file_offset": None,
+        "table_word": None,
+        "vptr_value_after_add_8": None,
+    }
+    if literal1 is None or literal2 is None:
+        return result
+
+    table_address = (
+        literal1 + link_base + thumb_register_pc_value(instruction_offset + 4) + literal2
+    ) & 0xFFFFFFFF
+    table_file_offset = (table_address - link_base) & 0xFFFFFFFF
+    result["table_address"] = "0x%08x" % table_address
+    result["table_file_offset"] = "0x%x" % table_file_offset
+    table_word = u32le(image, table_file_offset)
+    if table_word is not None:
+        result["table_word"] = "0x%08x" % table_word
+        result["vptr_value_after_add_8"] = "0x%08x" % ((table_word + 8) & 0xFFFFFFFF)
+    return result
+
+
 def prefilter_offsets(image: bytes) -> list[int]:
     """Find only candidate instruction starts; do not sweep-disassemble the blob."""
     hits: list[int] = []
@@ -252,44 +297,21 @@ def _decode_candidate(md: Any, image: bytes, offset: int, link_base: int,
     if signature is None:
         return None
 
-    # The first two decoded instructions are checked below through their operands.
-    literal1_address = thumb_ldr_literal_address(
-        offset, signature["ldr_r3_displacement"]
+    lookup = resolve_table_vptr(
+        image,
+        offset,
+        signature["ldr_r3_displacement"],
+        signature["ldr_r2_displacement"],
+        link_base,
     )
-    literal2_address = thumb_ldr_literal_address(
-        offset + 2, signature["ldr_r2_displacement"]
-    )
-    literal1 = u32le(image, literal1_address)
-    literal2 = u32le(image, literal2_address)
-    lookup = {
-        "literal1_address": "0x%x" % literal1_address,
-        "literal2_address": "0x%x" % literal2_address,
-        "literal1_word": ("0x%08x" % literal1) if literal1 is not None else None,
-        "literal2_word": ("0x%08x" % literal2) if literal2 is not None else None,
-        "add_pc_value": "0x%08x" % (link_base + thumb_register_pc_value(offset + 4)),
-        "table_address": None,
-        "table_file_offset": None,
-        "table_word": None,
-        "vptr_value_after_add_8": None,
-    }
     matched_classes: list[dict[str, Any]] = []
-    if literal1 is not None and literal2 is not None:
-        table_address = (
-            literal1 + link_base + thumb_register_pc_value(offset + 4) + literal2
-        ) & 0xFFFFFFFF
-        table_file_offset = table_address - link_base
-        lookup["table_address"] = "0x%08x" % table_address
-        lookup["table_file_offset"] = "0x%x" % table_file_offset
-        table_word = u32le(image, table_file_offset)
-        if table_word is not None:
-            vptr = (table_word + 8) & 0xFFFFFFFF
-            lookup["table_word"] = "0x%08x" % table_word
-            lookup["vptr_value_after_add_8"] = "0x%08x" % vptr
-            for cls in classes:
-                ap_abs = int(cls["address_point_absolute"], 0)
-                ap_off = int(cls["address_point_offset"], 0)
-                if vptr in (ap_abs, ap_off):
-                    matched_classes.append(cls)
+    if lookup["vptr_value_after_add_8"] is not None:
+        vptr = int(lookup["vptr_value_after_add_8"], 0)
+        for cls in classes:
+            ap_abs = int(cls["address_point_absolute"], 0)
+            ap_off = int(cls["address_point_offset"], 0)
+            if vptr in (ap_abs, ap_off):
+                matched_classes.append(cls)
 
     base_target = signature["call_target_offset"]
     for cls in matched_classes:
