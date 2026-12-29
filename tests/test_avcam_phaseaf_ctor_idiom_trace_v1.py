@@ -57,6 +57,37 @@ class ThumbPcArithmeticTests(unittest.TestCase):
             parse_pc_ldr_operand("r2, [r3, #0x18]", "r2")
 
 
+class TableLookupResolutionTests(unittest.TestCase):
+    def test_resolves_literal_table_word_and_vptr_add_eight(self):
+        image = bytearray(0x240)
+        instruction_offset = 0x100
+        link_base = 0x43541000
+        expected_vptr = link_base + 0x70E90
+
+        # LDR r3,[PC,#0x14] reads at 0x118; LDR r2,[PC,#0x18] reads at 0x11C.
+        struct.pack_into("<I", image, 0x118, 0xF4)
+        struct.pack_into("<I", image, 0x11C, 4)
+
+        # ADD r3,PC at 0x104 reads PC=0x108. 0xF4 + 0x108 + 4 = 0x200.
+        # LDR r3,[r3,r2] reads the table word at file offset 0x200.
+        struct.pack_into("<I", image, 0x200, expected_vptr - 8)
+
+        result = resolve_table_vptr(
+            bytes(image), instruction_offset, 0x14, 0x18, link_base
+        )
+
+        self.assertEqual(result["table_file_offset"], "0x200")
+        self.assertEqual(int(result["table_address"], 0), link_base + 0x200)
+        self.assertEqual(int(result["table_word"], 0), expected_vptr - 8)
+        self.assertEqual(int(result["vptr_value_after_add_8"], 0), expected_vptr)
+
+    def test_keeps_lookup_unresolved_when_literal_pool_is_outside_image(self):
+        result = resolve_table_vptr(b"\x00" * 8, 0, 0x14, 0x18, 0x43541000)
+        self.assertIsNone(result["literal1_word"])
+        self.assertIsNone(result["literal2_word"])
+        self.assertIsNone(result["vptr_value_after_add_8"])
+
+
 class SeedCollectionTests(unittest.TestCase):
     def test_uses_only_thumb_vtable_methods_and_seeded_direct_bl_targets(self):
         model = {
