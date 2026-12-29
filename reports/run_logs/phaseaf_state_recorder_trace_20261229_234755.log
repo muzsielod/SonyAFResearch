@@ -1,0 +1,52 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261229234755
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 26000
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PhaseAF state/recorder trace; base HEAD 7cbd1df798d4b3f8128f8bb05162ab826f720c59
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+Tool SHA-256: 6381a5871c1354960b91fafbde4adcd65d0c1d45a8815734a5768c2badd93a3e
+A7 TBB entries: 10040a080e060c
+A7 II roots: 12 PC-relative ADD targets: 5 raw string-offset candidates: 4
+0x2f3460 state_init_target_2F3460 insns 11 blocks 2 calls 1 ADD-PC 1
+0x631114 state_init_tail_target_631114 insns 6 blocks 2 calls 0 ADD-PC 0
+0x5dd8ec called_helper_5DD8EC insns 1 blocks 1 calls 0 ADD-PC 0
+0x23848 recorder_helper_23848 insns 9 blocks 1 calls 1 ADD-PC 1
+0x230c54 recorder_helper_230C54 insns 24 blocks 4 calls 2 ADD-PC 0
+0x230c98 recorder_helper_230C98 insns 3 blocks 1 calls 0 ADD-PC 0
+0x23784 recorder_helper_23784 insns 9 blocks 1 calls 1 ADD-PC 1
+0x237a0 recorder_helper_237A0 insns 9 blocks 1 calls 1 ADD-PC 1
+0x23864 recorder_helper_23864 insns 9 blocks 1 calls 1 ADD-PC 1
+0x5ff824 phaseaf_shared_helper_5FF824 insns 13 blocks 1 calls 0 ADD-PC 0
+0x2f09d0 global_value_getter_2F09D0 insns 4 blocks 1 calls 0 ADD-PC 1
+0x230cf4 S1_helper_230CF4 insns 103 blocks 6 calls 11 ADD-PC 4
+JSON: <WORKTREE>\reports\A7II_PhaseAF_state_recorder_trace_v1.json
+Markdown: <WORKTREE>\reports\A7II_PhaseAF_state_recorder_trace_v1.md
+Firmware inputs read-only.
+Traceback (most recent call last):
+  File "C:\Users\<WINDOWS_USER>\AppData\Local\Temp\validate_phaseaf_state_recorder_trace_v1.py", line 15, in <module>
+    assert {"0x8fe160","0xb87880"}.issubset(resolved),resolved
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: {'0xb87280', '0x8fe160'}
+RUN FAILED: Generated report validation failed.
+**********************
+Windows PowerShell transcript end
+End time: 20261229234756
+**********************
