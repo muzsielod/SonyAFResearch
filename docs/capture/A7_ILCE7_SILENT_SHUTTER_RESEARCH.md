@@ -185,3 +185,50 @@ Only after Phases A–D:
 - Public research repository: https://github.com/nicolvus/a6000-fw-decomp
 
 These external references describe the A7S/A6000 work, not the original A7. A7-specific conclusions in this document must come from the ILCE-7 3.20 image and must be revalidated as the analysis proceeds.
+
+
+## Probe 4 — state-field displacement scan (2026-12-30)
+
+Capstone 5.0.9 was installed successfully in the existing project virtual environment. Probe 4 then decoded Thumb-2 instructions around every candidate load/store whose immediate displacement equals the setter's field offset.
+
+Results:
+
+| Image | Offset searched | Raw immediate load/store candidates |
+|---|---:|---:|
+| A7S | `+0x250` | 131 |
+| A7 | `+0x220` | 111 |
+
+**Interpretation constraint:** these counts are not counts of confirmed accesses to the Silent Shutter setting. The same displacement occurs in unrelated objects and stack frames. The scan is a broad candidate generator only. Each hit needs object-pointer provenance, surrounding control flow, and function identity before being classified as a consumer.
+
+### A7S comparison anchors now available
+
+The public A7S reconstruction identifies:
+
+- Converter `0x4379EC04`: maps the UI setting through a `{0,2}` table; type 2 is the Silent case.
+- A7S callers at `0x437B65A0` and `0x43813D90`.
+- One caller reads `S[0]+0x250`; the A7S state singleton is reported at `0x43EA70A0`.
+- Capture selector `0x43826D58`: type 2 selects sensor drive modes `0x4E/0x4F`.
+- Capture policy `0x438649BC`: type 2 selects shutter class 0.
+- IMX235 SetMode `0x436F3B44`; IMX235 SetExposure `0x436F4168`.
+
+Probe 4 independently surfaced the A7S accesses at `0x437B6F70` and `0x43813E90` with calls to `0x4379EC04`. The latter aligns with the published `0x43813D90` caller's code region. This is a useful anchor for comparative function tracing.
+
+### Original A7 status after Probe 4
+
+Probe 4 did **not** yet identify a verified A7 equivalent of the A7S converter, capture selector, or shutter-policy branch. The `+0x220` candidates include many unrelated object/stack accesses. The presence of an A7 `0x40E3` handler remains established, but whether an A7 consumer converts the stored byte into a Silent capture type remains open.
+
+The A7 imager-controller marker is `IMX157`; the A7S marker is `IMX235`. Numeric drive-mode IDs and register-table values must be resolved separately for each controller.
+
+## Refined next research step — Probe 5
+
+The next probe should stop treating the field displacement as a global identity. It should:
+
+1. Disassemble the A7/A7S `0x40E3` handlers and resolve their PC-relative state-block address calculations.
+2. Extract code windows around the A7S converter callers and known capture/policy functions from the public reconstruction.
+3. Search the A7 for equivalent function structure, with immediate field displacement normalized from `+0x250` to `+0x220`, and report candidate functions plus complete disassembly windows.
+4. Search for A7-specific selector tables, calls and branch conditions; do not assume the A7S `{0,2}` table or capture functions exist unchanged.
+5. Produce a ranked candidate list with instruction bytes, VA, file offset, call targets and explicit confidence; do not label a candidate as a confirmed consumer without pointer/data-flow evidence.
+
+If no A7 equivalent converter exists, investigate whether the A7 handler is dormant or only accepts a command with no active capture consumer. In parallel, continue the A7-specific IMX157 SetMode/SetExposure trace and determine whether any suitable electronic readout mode and curtain policy exist.
+
+**Probe 4 limitation:** it searched for instruction immediates, not register provenance or object identity. Its 131/111 counts must never be presented as confirmed consumer counts.
