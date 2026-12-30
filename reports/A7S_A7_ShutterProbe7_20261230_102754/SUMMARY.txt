@@ -1,0 +1,45 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 7
+Generated (UTC): 2026-12-30T08:28:02+00:00
+Python executable: C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\fwtool-repackaged-pr57\.venv\Scripts\python.exe
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only static analysis. Firmware images are hash-verified and not modified.
+
+=== A7 FIVE-RECORD LOOKUP @ 0x43834728 ===
+Direct BL callers: 5; raw pointer refs: 0
+  Caller BL 0x437BBB98 from function 0x437BB984
+    Candidate 7th-argument writes to caller SP+8: 2
+      0x437BBB52 str r5, [sp, #8]
+      0x437BBB92 str r5, [sp, #8]
+  Caller BL 0x437BBE3C from function 0x437BBC78
+    Candidate 7th-argument writes to caller SP+8: 2
+      0x437BBDEA str r5, [sp, #8]
+      0x437BBE32 str r5, [sp, #8]
+  Caller BL 0x437BC1A4 from function 0x437BC0C8
+    Candidate 7th-argument writes to caller SP+8: 2
+      0x437BC14A str r6, [sp, #8]
+      0x437BC196 str r6, [sp, #8]
+  Caller BL 0x4384642A from function 0x43846310
+    Candidate 7th-argument writes to caller SP+8: 2
+      0x438463D0 str r6, [sp, #8]
+      0x4384641C str r6, [sp, #8]
+  Caller BL 0x43846DB0 from function 0x43846B80
+    Candidate 7th-argument writes to caller SP+8: 7
+      0x43846C4E str r5, [sp, #8]
+      0x43846C68 str r7, [sp, #8]
+      0x43846C8E str r2, [sp, #8]
+      0x43846D0C str r5, [sp, #8]
+      0x43846D26 str r7, [sp, #8]
+      0x43846D4C str r0, [sp, #8]
+      0x43846DA6 str r5, [sp, #8]
+
+=== A7 STRUCTURE-COPY SITE @ 0x437AB48A ===
+Containing-function candidates: 0
+
+=== LIMITATIONS ===
+- A direct BL xref is not the only possible call mechanism; vtable/indirect calls may not appear in the BL list.
+- The five-record lookup's stack slot is mapped to caller SP+8 from the callee's 24-byte PUSH and [sp,#0x20] load; the caller must still prove the actual value stored there.
+- PUSH-based function-entry recovery and linear register slicing are heuristic; candidate entries are reported rather than silently treated as ground truth.
+- Raw pointer occurrences may be data, relocation-like words, or coincidental values and require context.
+- Even if an A7 object pointer is tied to the LIRO state block, this probe does not establish that the copied byte controls sensor readout, shutter class, or curtain actuation.
+- No firmware image is modified, repacked, or uploaded by this probe.
