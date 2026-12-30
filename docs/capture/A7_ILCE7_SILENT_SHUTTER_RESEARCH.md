@@ -339,3 +339,8 @@ It uses the same hash-verified local A7/A7S images and existing Python virtual e
 **Probe 6 limitations:** function-entry recovery and backward register slicing are heuristic. The report retains alternative prologue candidates and explicitly labels the source chain as unresolved when no reliable local definition exists. No firmware is modified or published.
 
 **Environment note:** Probe 5's uploaded report identifies Capstone `5.0.7`, while the earlier setup step had been recorded as `5.0.9`. Probe 6 records the exact Python executable, Python version, and Capstone version so this environment discrepancy can be reconciled; both Probe 5 handler stores decoded successfully.
+
+
+## Probe 6 diagnostic runner update (2026-12-30)
+
+The initial Probe 6 attempt terminated during the Python analysis before creating its report. The console excerpt available from that run ended at `Traceback (most recent call last):`, so the underlying Python exception is not yet identified. A diagnostic revision of the runner now disables PowerShell 7 native-stderr promotion while collecting child-process output and writes the complete Python exception to `PROBE6_ERROR.txt` in the timestamped report directory. It prints that file on failure. The firmware remains read-only. This is a diagnostics improvement, not evidence that the underlying analysis error has been fixed; the next run is needed to capture the specific exception before changing the analysis logic.
