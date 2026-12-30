@@ -258,3 +258,23 @@ Sources:
 The Probe 5 PowerShell runner is designed for the local extracted A7/A7S images and the existing Capstone-enabled virtual environment. It derives the state-block base from each handler's PC-relative literal sequence; searches field loads followed by calls or branch tests; records pointer and literal references to the derived block/field; extracts the known A7S comparison windows; and looks for candidate `{0,2}` tables in both images.
 
 The output remains a candidate report. An offset match or similar instruction sequence is not sufficient to establish object identity, call reachability, or runtime use. The next interpretation step is to compare each candidate's function context and pointer provenance against the A7S anchors.
+
+
+## Probe 5 execution and automatic Git upload
+
+The self-contained Windows runner is maintained as `tools/A7S_A7_ShutterProbe5_AutoUpload.ps1`.
+
+Run it from the local A7 improvement project:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe5_AutoUpload.ps1"
+```
+
+The runner writes its embedded Python helper to the local `tools` directory, uses the existing Capstone-enabled virtual environment, and validates both complete firmware files by exact size, SHA-256, handler bytes, and decoded setter displacement before producing results. It creates a timestamped local directory under `reports` containing the JSON trace, Markdown summary, and `SUMMARY.txt`.
+
+Unless `-NoUpload` is supplied, the runner clones only the dedicated research branch into a temporary worktree, copies only that report directory, commits it, pushes it, and verifies that the remote branch head equals the pushed commit. It never stages or uploads either firmware image, decrypted partition, local helper environment, or unrelated worktree changes. On a failed push, the local report is retained and the temporary clone is left in place for recovery.
+
+Upload requires Git for Windows and a credential with write access to this repository. An authenticated GitHub CLI session (`gh auth status`) is preferred and is wired into Git; otherwise the configured Git Credential Manager credentials are used. The optional `-NoUpload` switch runs the probe locally without publishing its report.
+
+The uploaded report is the input for the next analysis pass. Candidate field accesses remain unconfirmed until object-pointer provenance, control flow, and caller identity are established.
