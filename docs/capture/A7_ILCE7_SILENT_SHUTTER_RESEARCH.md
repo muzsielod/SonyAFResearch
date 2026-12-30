@@ -780,3 +780,28 @@ This supersedes any broad reading of Probe 19's bounded A7 no-hit. Probe 19 only
 **Current interpretation:** A7S has a non-null static handler slot for command `0x40E3`, and a checked handler branch writes the command's `E3 40` bytes into a message record. A7 contains multiple instructions constructing the same command ID, but their surrounding functions and dispatch destinations have not yet been identified. No direct bridge to the A7 firmware setter state `0x43E2CA2C/0x43E2CC4C` or the downstream capture-policy consumer is established. Static analysis still cannot prove runtime pointer initialization or sensor/curtain behavior.
 
 Probe 20 report: [JSON](../../reports/A7S_A7_ShutterProbe20_20261230_160524/A7S_A7_shutter_probe20.json) · [Markdown](../../reports/A7S_A7_ShutterProbe20_20261230_160524/A7S_A7_shutter_probe20.md).
+## Probe 21 findings — A7 sequence caller reaches command 0x40E3 and A7/A7S use corresponding helpers (2026-12-30)
+
+Probe 21 resolves the key A7 hit at `0x00CBC784` to a Thumb code path beginning at candidate entry `0x00CBC740`. Its caller instructions prepare the same four arguments seen in A7S:
+- `r0 = 0x40E3` via `MOVW` at `0x00CBC784`.
+- `r1 = [r4,#0x18]` at `0x00CBC77E`.
+- `r2 = address `r7+4` at `0x00CBC780`.
+- `r3 = [r4,#0x10]` at `0x00CBC782`.
+- Direct call at `0x00CBC788` to A7 helper candidate `0x00CB51A8`.
+
+The A7S routine candidate at `0x0093A078` prepares the matching object/argument registers, loads the same command ID at `0x0093A0BC`, and calls `0x009334FC` at `0x0093A0C0`. This makes `0x00CB51A8` the primary A7 counterpart candidate to the previously analyzed A7S generic message dispatcher `0x009334FC`. Their actual behavior has not yet been compared.
+
+Probe 21 also shows corresponding bulk command-table code:
+- A7 site `0x00D5EDB8` constructs `0x40E3` and calls `0x00CB51A8` at `0x00D5EDBC` amid neighboring command IDs `0x40DF..0x40E9`.
+- A7S site `0x009D4100` constructs `0x40E3` and calls `0x009334FC` at `0x009D4104` amid the same neighboring command-ID family.
+
+A separate metadata-registration-looking pattern is present in both:
+- A7 `0x00D28B90` places `0x40E3` in `r2`, `0x768E` in `r3`, and calls `0x00D2742C` at `0x00D28B9A`.
+- A7S `0x009A2FAE` places `0x40E3` in `r2`, `0x768E` in `r3`, and calls `0x009A1880` at `0x009A2FB8`.
+These helpers are kept distinct from the direct command dispatch helpers.
+
+**Probe 21 CFG qualification:** the report's nearby-prologue CFG from A7 `0x00CBC740` does reach `0x00CBC784` along the sequential path, which is supported by the instructions in the report. However, the CFG builder's Capstone group handling also listed some BL/BLX call targets as branch edges and included callee instructions in its CFG inventory. Therefore its total instruction/block counts and call-target traversal must not be interpreted as a pure intraprocedural CFG. Probe 22 corrects this by treating BL/BLX only as calls and retaining only actual jump instructions as CFG successors. The basic claim that the A7 sequence candidate executes the MOVW and has a direct call immediately afterward remains supported by the local code bytes.
+
+**Current interpretation:** A7 and A7S both contain sequence-adjacent callsites that pass command `0x40E3` using matching argument positions to different helper addresses, plus corresponding bulk command-family and metadata-registration sites. The next decisive step is to compare A7 helper `0x00CB51A8` against A7S helper `0x009334FC`, resolve any branch/table/indirect-handler structure in the A7 helper, and compare the distinct metadata helpers. Neither sequence helper's successful message acceptance nor any link to A7 setter state/capture policy is established yet.
+
+Probe 21 report: [JSON](../../reports/A7S_A7_ShutterProbe21_20261230_162346/A7S_A7_shutter_probe21.json) · [Markdown](../../reports/A7S_A7_ShutterProbe21_20261230_162346/A7S_A7_shutter_probe21.md).
