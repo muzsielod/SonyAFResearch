@@ -321,3 +321,21 @@ The corrected automatic Probe 5 completed against both exact-hash firmware image
 5. If that path remains absent, prioritize the A7 application sequence/message registration path and A7-specific imager-controller implementation rather than expanding raw displacement matching.
 
 **Do not patch or transplant values based on Probe 5.** The A7 downstream consumer and IMX157 readout/shutter policies remain unproven.
+
+
+## Probe 6 — targeted object-provenance trace (prepared 2026-12-30)
+
+Probe 6 targets the unresolved byte-read candidates from Probe 5 rather than repeating the broad displacement scan. It extracts wider instruction context, searches backward for plausible Thumb PUSH-based function entries, and records a heuristic last-writer chain for each candidate base register. The A7S converter caller at `0x43813E90` is included as the donor comparison; A7 candidates `0x43834744` and `0x437AB48A` are the primary targets. Additional adjacent-field-copy and vtable-dispatch sites are included to help distinguish real data fields from virtual method slots.
+
+The runner is `A7S_A7_ShutterProbe6_AutoUpload.ps1`. Save it in the local project's `tools` directory and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe6_AutoUpload.ps1"
+```
+
+It uses the same hash-verified local A7/A7S images and existing Python virtual environment, writes JSON/Markdown/SUMMARY reports locally, then clones the dedicated branch and pushes only the generated report folder. The upload check compares the remote branch head to the local report commit even when the `git push` process returns a late non-zero status; it will report success only when the remote head exactly matches. `-NoUpload` is available for a local-only run.
+
+**Probe 6 limitations:** function-entry recovery and backward register slicing are heuristic. The report retains alternative prologue candidates and explicitly labels the source chain as unresolved when no reliable local definition exists. No firmware is modified or published.
+
+**Environment note:** Probe 5's uploaded report identifies Capstone `5.0.7`, while the earlier setup step had been recorded as `5.0.9`. Probe 6 records the exact Python executable, Python version, and Capstone version so this environment discrepancy can be reconciled; both Probe 5 handler stores decoded successfully.
