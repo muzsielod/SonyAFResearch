@@ -68,3 +68,7 @@ The five wrapper functions identified by Probe 7 have no direct Thumb BL/BLX cal
 ## Probe 9 finding and Probe 10 action (2026-12-30)
 
 Probe 9 found pointer clusters around four Thumb-tagged wrapper references but its limited literal/ADR xref decoder produced no code references or recoverable indirect BLX contexts. The wrappers themselves contain PC-relative literal loads, PC-base additions, and register-offset loads. Probe 10 therefore symbolically tracks these operations and SP-relative spills/reloads, then inspects adjacent Thumb-tagged target windows. This is a more targeted step than repeating raw displacement or literal-only scans. All table/object interpretations remain provisional until an invocation path and state-object identity are established.
+
+## Probe 10 correction required before further interpretation (2026-12-30)
+
+The initial Probe 10 report is published, but its dataflow results are invalid because PC-source ADD, signed SP offsets, and three-operand SUB were mishandled. Do not advance to a new pointer interpretation based on its zero-read output. Run the corrected Probe 10 Fixed runner first; only then resume tracing the computed global/object bases and register-indexed reads. The corrected helper includes a synthetic end-to-end tracer regression test. The original report's raw pointer/data-window observations remain valid.
