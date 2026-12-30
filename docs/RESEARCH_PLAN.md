@@ -158,3 +158,18 @@ Probe 14 is uploaded. It confirms the conditional normal-entry path to the `0x43
 The self-contained Windows runner `A7S_A7_ShutterProbe15_AutoUpload.ps1` is prepared (SHA-256 `6f0972b85f4316d1caeb6f37be253416d139cc7ed8ac7eed83ccdccde28be9e8`). It verifies both complete firmware images, inspects the `0x43EDE784` counter window and `0x43F9AABE` static byte, reconstructs candidate MOVW/MOVT addresses, decodes the neighboring routine at `0x439F16A0`, checks the literal-pool words near `0x439F1694`, and records main-function callers plus the five helper windows. It uploads only its timestamped report directory to the dedicated research branch and verifies the remote commit.
 
 Python syntax and synthetic checks pass for address mapping, operand parsing, hexdump extraction, and MOVW/MOVT counter-address reconstruction. The PowerShell runtime and actual A7/A7S firmware scan remain to be validated on the user's Windows environment.
+
+
+## Probe 15 result and Probe 16 action (2026-12-30)
+
+Probe 15 is uploaded. The main routine `0x439F13B0` atomically increments the counter at `0x43EDE784`; when its prior value is zero it initializes several global structures and writes 1 to `0x43F9AABE`, then increments the counter again on its statically selected exit branch. The adjacent routine `0x439F16A0` forces a constant-zero branch to a simple decrement path; its separate atomic decrement/cleanup block is bypassed on normal entry. The counter/flag ownership remains unknown, and no raw references to the A7 setter block/field were found. This cluster is being treated as generic lifecycle infrastructure rather than a Silent Shutter consumer unless further evidence contradicts that. See E-018 and the dedicated research record.
+
+**Probe 16 returns to the application layer.** It locates the previously hash-identified A7 and A7S `libObj.so` files under the extracted firmware trees, verifies exact sizes/SHA-256 identities, parses ELF32/ARM section and symbol metadata, inventories relocation sections, and searches the exact Silent Shutter identifiers:
+- `SequenceSetSilentShutterMode`
+- `MSGID_SET_SILENT_SHUTTER_MODE_CMD`
+- `VALUEID_SILENT_SHUTTER_ON` / `VALUEID_SILENT_SHUTTER_OFF`
+- `PARAMID_SILENT_SHUTTER_MODE`
+
+It records surrounding string-table entries, raw allocated-section pointer references, relocation references, and direct PC-relative literal/ADR/MOVW-MOVT code-reference candidates in executable sections for both models. It is designed to determine whether the A7 has a message/sequence metadata and code-reference path comparable to the A7S, without treating string presence as execution proof.
+
+**Probe 16 exit criterion:** establish the strongest available chain from A7 Silent Shutter sequence/message strings through their ELF/metaobject/relocation/code references, and compare the resulting structure to A7S. If strings have no recoverable active references, report that limitation and move to Qt metadata/sequence-factory registration rather than returning to generic counter tracing.
