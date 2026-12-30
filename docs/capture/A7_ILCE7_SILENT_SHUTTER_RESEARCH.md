@@ -290,3 +290,34 @@ The corrected runner now stops instruction inspection at `BX LR`, identifies the
 - A7S: literal `0x006F80CA` plus PC value `0x437A9CBA` derives state block `0x43EA1D84`; setter store displacement `0x250`.
 
 The embedded Python source compiles successfully. Full firmware analysis still requires running the corrected script on the local, hash-verified firmware files. The failed run's timestamped output folder may be empty; retain it as a diagnostic record or remove it manually after successful rerun.
+
+
+## Probe 5 results — validated donor chain, A7 consumers still unresolved (2026-12-30)
+
+The corrected automatic Probe 5 completed against both exact-hash firmware images. The reports were published in commit `0a2052fdfc201eca1b41fdeac897754cfac93499` under `reports/A7S_A7_ShutterProbe5_20261230_095852/`.
+
+### Verified by Probe 5
+
+- The handler-derived state blocks independently resolve to A7S `0x43EA1D84` (field `0x43EA1FD4`, offset `+0x250`) and A7 `0x43E2CA2C` (field `0x43E2CC4C`, offset `+0x220`).
+- Capstone confirms each setter store before `BX LR`; the literal pool after the return is excluded from decoding.
+- No raw 32-bit pointer occurrences or PC-relative LDR-literal references to either derived state-block/field address were found.
+- The A7S field scan yielded 134 instruction candidates (76 reads, 58 writes); the A7 scan yielded 111 (65 reads, 46 writes). These remain displacement-only candidate sets.
+- The A7S candidate at `0x43813E90` is a strong, independently reproduced donor chain: load `[r3,#0x250]`, call converter `0x4379EC04`, compare the result with 2, store the converted capture type to capture-state `+0x78C`, and set capture-state `+0x748=1` when the result is 2. This agrees with the public A7S reconstruction.
+- The A7S selector table at `0x43BC1658` independently decodes to `[0,2]`.
+
+### Original A7 interpretation
+
+- None of the 111 A7 displacement candidates has the donor chain's local pattern of a field load followed by a call and a `cmp #2`; none of their stored instruction windows writes capture-state offsets `+0x78C` or `+0x748`.
+- Several high-ranked A7 hits are false positives for this question: they load an entry from an object vtable at offset `+0x220` and immediately invoke it with `BLX`. Those are virtual dispatch slots, not reads of the silent-shutter state field.
+- A7 byte-read candidates at `0x43834744` and `0x437AB48A` remain unresolved. Their base-register provenance has not been tied to the handler's state block. The former compares the loaded byte with another value; the latter copies the byte into a separate structure. Neither is classified as a silent-shutter consumer.
+- There is therefore still no confirmed A7 counterpart of the A7S converter/capture-type path. This is a meaningful negative result for the simple direct-field pattern, not proof that no indirect or differently structured consumer exists.
+
+### Next probe — establish object provenance and function identity
+
+1. Recover wider containing-function context for the A7 byte-read candidates and the best A7S donor caller.
+2. Trace the base register backward through moves, loads, PC-relative literals, and incoming method arguments; distinguish vtable offsets from data fields.
+3. Identify callers and singleton/object construction for any candidate whose base pointer can be tied to the A7 setter's state.
+4. Search the A7 code for normalized converter/capture-policy logic even if its register allocation, offsets, or control flow differ from A7S.
+5. If that path remains absent, prioritize the A7 application sequence/message registration path and A7-specific imager-controller implementation rather than expanding raw displacement matching.
+
+**Do not patch or transplant values based on Probe 5.** The A7 downstream consumer and IMX157 readout/shutter policies remain unproven.
