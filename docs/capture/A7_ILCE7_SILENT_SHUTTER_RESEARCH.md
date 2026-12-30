@@ -232,3 +232,29 @@ The next probe should stop treating the field displacement as a global identity.
 If no A7 equivalent converter exists, investigate whether the A7 handler is dormant or only accepts a command with no active capture consumer. In parallel, continue the A7-specific IMX157 SetMode/SetExposure trace and determine whether any suitable electronic readout mode and curtain policy exist.
 
 **Probe 4 limitation:** it searched for instruction immediates, not register provenance or object identity. Its 131/111 counts must never be presented as confirmed consumer counts.
+
+
+## A7S donor path to reconstruct model-specifically
+
+The public A7S 3.20 static reconstruction supplies a concrete comparison chain. These are **A7S findings**, not proof that the original A7 implements the same downstream logic:
+
+1. LIRO command `0x40E3` stores the payload byte at state block `0x43EA1D84 + 0x250`.
+2. Converter `0x4379EC04` maps the UI setting through the table at `0x43BC1658` (`{0,2})); type 2 is the Silent case. It also checks additional capture conditions and has a debug override.
+3. Its callers include `0x437B65A0` and `0x43813D90`. The latter path writes the converted type into capture state `+0x78C); type 2 also sets capture field `+0x748`.
+4. Capture selector `0x43826D58` selects drive modes `0x4E/0x4F) for the Silent type, and another mapping stage may select `0x50/0x51`.
+5. Shutter-class policy `0x438649BC` selects class 0 for type 2 under its stated conditions.
+6. IMX235 SetMode `0x436F3B44` has dedicated entries for the Silent drive modes. The corresponding configuration matrix differs substantially from the normal still-photo mode.
+7. IMX235 SetExposure `0x436F4168` accepts several ShutMode values and rejects 2. The mapping from policy class 0 to SetExposure parameter 9 is still identified as an inference in the external reconstruction.
+
+The donor research explicitly leaves electrical meaning of the sensor register values and full image transfer/save behavior unverified. It also does not by itself prove the physical curtain is suppressed. The A7-specific investigation must close these same links in the A7 image and trace its own mechanism-control path.
+
+Sources:
+- [A7S execution trace](https://github.com/nicolvus/a6000-fw-decomp/blob/main/work/claude/a7s_silent_execution_trace.md)
+- [A7S selector closure](https://github.com/nicolvus/a6000-fw-decomp/blob/main/analysis/s402_static_closure/a7s_silent_selector.json)
+- [A7S reconstruction and sensor comparison](https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/a7s-silent-reconstruction.md)
+
+## Probe 5 runner
+
+The Probe 5 PowerShell runner is designed for the local extracted A7/A7S images and the existing Capstone-enabled virtual environment. It derives the state-block base from each handler's PC-relative literal sequence; searches field loads followed by calls or branch tests; records pointer and literal references to the derived block/field; extracts the known A7S comparison windows; and looks for candidate `{0,2}` tables in both images.
+
+The output remains a candidate report. An offset match or similar instruction sequence is not sufficient to establish object identity, call reachability, or runtime use. The next interpretation step is to compare each candidate's function context and pointer provenance against the A7S anchors.
