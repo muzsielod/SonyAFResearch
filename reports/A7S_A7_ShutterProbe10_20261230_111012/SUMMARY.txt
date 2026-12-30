@@ -1,0 +1,372 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 10
+Generated (UTC): 2026-12-30T09:10:14+00:00
+Python executable: C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\fwtool-repackaged-pr57\.venv\Scripts\python.exe
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only static analysis. Firmware images are hash-verified and not modified.
+
+=== WRAPPER FUNCTION-POINTER REFERENCES ===
+  0x437BB984 (lookup_caller_1): 1 raw refs [0x43F73378]
+  0x437BBC78 (lookup_caller_2): 1 raw refs [0x43F733A8]
+  0x437BC0C8 (lookup_caller_3): 1 raw refs [0x43F73440]
+  0x43846310 (lookup_caller_4): 0 raw refs [none]
+  0x43846B80 (lookup_caller_5): 1 raw refs [0x43F88C6C]
+
+=== WRAPPER-LOCAL PC / GOT / OBJECT MEMORY FLOW ===
+  0x437BB984: literal_reads=2; PC-adds=0; resolved memory reads=45; tracked BLX=0
+    0x437BB98E ldr r3, [sp, #0x7c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BB992 ldr r2, [sp, #0x78] -> [stack[+0x100000008]]=None wrapper=None
+    0x437BB998 ldr r3, [sp, #0x90] -> [stack[+0x100000020]]=None wrapper=None
+    0x437BB9A0 ldr r0, [sp, #0x84] -> [stack[+0x100000014]]=None wrapper=None
+    0x437BB9A2 ldr r2, [sp, #0x8c] -> [stack[+0x10000001c]]=None wrapper=None
+    0x437BB9A6 ldr r3, [sp, #0x9c] -> [stack[+0x10000002c]]=None wrapper=None
+    0x437BB9AC ldr r0, [sp, #0x94] -> [stack[+0x100000024]]=None wrapper=None
+    0x437BB9AE ldr r2, [sp, #0x98] -> [stack[+0x100000028]]=None wrapper=None
+    0x437BB9B6 ldr.w sl, [sp, #0x70] -> [stack[+0x100000000]]=None wrapper=None
+    0x437BB9BA ldr.w r8, [sp, #0x74] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BB9BE ldr.w fp, [sp, #0x80] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BB9C2 ldr r6, [sp, #0x88] -> [stack[+0x100000018]]=None wrapper=None
+    0x437BB9FE ldr.w ip, [sp, #0x20] -> [stack[+0xffffffb0]]=None wrapper=None
+    0x437BBA1A ldr.w ip, [sp, #0x20] -> [stack[+0xffffffb0]]=None wrapper=None
+    0x437BBA2E ldr r2, [sp, #0x38] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x437BBA3E ldr r0, [sp, #0x24] -> [stack[+0xffffffb4]]=None wrapper=None
+    0x437BBA54 ldr r2, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x437BBA56 ldr r3, [sp, #0x2c] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x437BBA78 ldr r0, [sp, #0x24] -> [stack[+0xffffffb4]]=None wrapper=None
+    0x437BBA82 ldr r2, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x437BBA86 ldr r3, [sp, #0x2c] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x437BBAA8 ldr r1, [sp, #0x38] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x437BBAAA ldr r2, [sp, #0x34] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BBAAC ldr r3, [sp, #0x40] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x437BBAC4 ldr r1, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x437BBAEA ldr r0, [sp, #0x2c] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x437BBB0C ldr r2, [sp, #0x24] -> [stack[+0xffffffb4]]=None wrapper=None
+    0x437BBB36 ldr r3, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x437BBB38 ldr r0, [sp, #0x2c] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x437BBB3C ldr r2, [sp, #0x30] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x437BBB44 ldr r3, [sp, #0x34] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BBB6C ldr r0, [sp, #0x24] -> [stack[+0xffffffb4]]=None wrapper=None
+    0x437BBB76 ldr r2, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x437BBB7A ldr r3, [sp, #0x2c] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x437BBB7C ldr r0, [sp, #0x30] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x437BBB88 ldr r3, [sp, #0x34] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BBBC4 ldr r2, [sp, #0x3c] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x437BBBE8 ldr r2, [sp, #0x24] -> [stack[+0xffffffb4]]=None wrapper=None
+    0x437BBBF6 ldr r2, [sp, #0x3c] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x437BBC1C ldr r3, [sp, #0x30] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x437BBC22 ldr r1, [sp, #0x44] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x437BBC3C ldr r0, [sp, #0x38] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x437BBC3E ldr r2, [sp, #0x34] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BBC42 ldr r3, [sp, #0x30] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x437BBC50 ldr r2, [sp, #0x28] -> [stack[+0xffffffb8]]=None wrapper=None
+  0x437BBC78: literal_reads=5; PC-adds=0; resolved memory reads=27; tracked BLX=0
+    0x437BBC8C ldr.w sb, [sp, #0x50] -> [stack[+0x100000000]]=None wrapper=None
+    0x437BBC94 ldr.w sl, [sp, #0x64] -> [stack[+0x100000014]]=None wrapper=None
+    0x437BBC98 ldr r6, [sp, #0x68] -> [stack[+0x100000018]]=None wrapper=None
+    0x437BBCA6 ldr r0, [sp, #0x24] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x437BBCDA ldr r3, [sp, #0x20] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x437BBDA4 ldr r2, [sp, #0x78] -> [stack[+0x100000028]]=None wrapper=None
+    0x437BBDAC ldr r3, [sp, #0x5c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BBDBE ldr r0, [sp, #0x60] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BBDD2 ldr r2, [sp, #0x60] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BBDD4 ldr r3, [sp, #0x54] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BBDD8 ldr r0, [sp, #0x5c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BBDDC ldr r2, [sp, #0x6c] -> [stack[+0x10000001c]]=None wrapper=None
+    0x437BBDE8 ldr r3, [sp, #0x70] -> [stack[+0x100000020]]=None wrapper=None
+    0x437BBE00 ldr r3, [sp, #0x5c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BBE1A ldr r0, [sp, #0x60] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BBE1C ldr r2, [sp, #0x54] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BBE20 ldr r3, [sp, #0x5c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BBE24 ldr r0, [sp, #0x6c] -> [stack[+0x10000001c]]=None wrapper=None
+    0x437BBE30 ldr r3, [sp, #0x70] -> [stack[+0x100000020]]=None wrapper=None
+    0x437BBE40 ldr r2, [sp, #0x54] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BBE44 ldr r3, [sp, #0x60] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BBE4E ldr r2, [sp, #0x58] -> [stack[+0x100000008]]=None wrapper=None
+    0x437BBE5C ldr r3, [sp, #0x54] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BBE62 ldr r2, [sp, #0x58] -> [stack[+0x100000008]]=None wrapper=None
+    0x437BBE6A ldr r3, [sp, #0x60] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BBE70 ldr r0, [sp, #0x24] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x437BBE8E ldr r2, [sp, #0x24] -> [stack[+0xffffffd4]]=None wrapper=None
+  0x437BC0C8: literal_reads=3; PC-adds=0; resolved memory reads=22; tracked BLX=0
+    0x437BC0D2 ldr r3, [sp, #0x68] -> [stack[+0x100000008]]=None wrapper=None
+    0x437BC0D6 ldr r2, [sp, #0x64] -> [stack[+0x100000004]]=None wrapper=None
+    0x437BC0DC ldr r3, [sp, #0x80] -> [stack[+0x100000020]]=None wrapper=None
+    0x437BC0E2 ldr r2, [sp, #0x7c] -> [stack[+0x10000001c]]=None wrapper=None
+    0x437BC0EE ldr.w sl, [sp, #0x60] -> [stack[+0x100000000]]=None wrapper=None
+    0x437BC0F2 ldr.w fp, [sp, #0x6c] -> [stack[+0x10000000c]]=None wrapper=None
+    0x437BC0F8 ldr.w sb, [sp, #0x70] -> [stack[+0x100000010]]=None wrapper=None
+    0x437BC0FC ldr.w r8, [sp, #0x74] -> [stack[+0x100000014]]=None wrapper=None
+    0x437BC100 ldr r5, [sp, #0x78] -> [stack[+0x100000018]]=None wrapper=None
+    0x437BC102 ldr r2, [sp, #0x88] -> [stack[+0x100000028]]=None wrapper=None
+    0x437BC136 ldr r2, [sp, #0x24] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BC13A ldr r3, [sp, #0x2c] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x437BC148 ldr r3, [sp, #0x30] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x437BC15C ldr r2, [sp, #0x34] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x437BC182 ldr r3, [sp, #0x24] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BC184 ldr r2, [sp, #0x2c] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x437BC194 ldr r3, [sp, #0x30] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x437BC1A8 ldr r3, [sp, #0x24] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BC1AC ldr r2, [sp, #0x28] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x437BC1BC ldr r2, [sp, #0x34] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x437BC1C6 ldr r3, [sp, #0x24] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x437BC1CC ldr r2, [sp, #0x28] -> [stack[+0xffffffc8]]=None wrapper=None
+  0x43846310: literal_reads=2; PC-adds=0; resolved memory reads=27; tracked BLX=0
+    0x4384631A ldr r3, [sp, #0x6c] -> [stack[+0x100000004]]=None wrapper=None
+    0x4384631E ldr r2, [sp, #0x68] -> [stack[+0x100000000]]=None wrapper=None
+    0x43846328 ldr r3, [sp, #0x84] -> [stack[+0x10000001c]]=None wrapper=None
+    0x4384632E ldr r2, [sp, #0x70] -> [stack[+0x100000008]]=None wrapper=None
+    0x43846336 ldr r2, [sp, #0x88] -> [stack[+0x100000020]]=None wrapper=None
+    0x4384633A ldr.w fp, [sp, #0x74] -> [stack[+0x10000000c]]=None wrapper=None
+    0x4384633E ldr.w sl, [sp, #0x78] -> [stack[+0x100000010]]=None wrapper=None
+    0x43846342 ldr.w r8, [sp, #0x7c] -> [stack[+0x100000014]]=None wrapper=None
+    0x43846346 ldr r5, [sp, #0x80] -> [stack[+0x100000018]]=None wrapper=None
+    0x4384634A ldr.w lr, [sp, #0x90] -> [stack[+0x100000028]]=None wrapper=None
+    0x43846378 ldr.w ip, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x438463BC ldr r3, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x438463C0 ldr r2, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x438463CA ldr r3, [sp, #0x34] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x438463D4 ldr r3, [sp, #0x38] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x438463E2 ldr r2, [sp, #0x3c] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x43846408 ldr r3, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x4384640A ldr r2, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846416 ldr r3, [sp, #0x34] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x43846420 ldr r3, [sp, #0x38] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x43846440 ldr r2, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846444 ldr r3, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x43846450 ldr r2, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846456 ldr r2, [sp, #0x3c] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x43846460 ldr r3, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846464 ldr r2, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x43846470 ldr r2, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+  0x43846B80: literal_reads=4; PC-adds=0; resolved memory reads=46; tracked BLX=0
+    0x43846B8C ldr r2, [sp, #0x70] -> [stack[+0x100000008]]=None wrapper=None
+    0x43846B90 ldr r3, [sp, #0x7c] -> [stack[+0x100000014]]=None wrapper=None
+    0x43846B96 ldr r0, [sp, #0x84] -> [stack[+0x10000001c]]=None wrapper=None
+    0x43846B9E ldr r2, [sp, #0x88] -> [stack[+0x100000020]]=None wrapper=None
+    0x43846BA0 ldr r3, [sp, #0x8c] -> [stack[+0x100000024]]=None wrapper=None
+    0x43846BA2 ldr r0, [sp, #0x90] -> [stack[+0x100000028]]=None wrapper=None
+    0x43846BAA ldr r2, [sp, #0x94] -> [stack[+0x10000002c]]=None wrapper=None
+    0x43846BAE ldr r0, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x43846BB2 ldr.w sl, [sp, #0x68] -> [stack[+0x100000000]]=None wrapper=None
+    0x43846BB8 ldr r7, [sp, #0x6c] -> [stack[+0x100000004]]=None wrapper=None
+    0x43846BBA ldr.w fp, [sp, #0x74] -> [stack[+0x10000000c]]=None wrapper=None
+    0x43846BC2 ldr.w sb, [sp, #0x78] -> [stack[+0x100000010]]=None wrapper=None
+    0x43846BC6 ldr r6, [sp, #0x80] -> [stack[+0x100000018]]=None wrapper=None
+    0x43846BF8 ldr r2, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846C06 ldr r2, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846C1C ldr r1, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846C1E ldr r2, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846C20 ldr r3, [sp, #0x3c] -> [stack[+0xffffffd4]]=None wrapper=None
+    0x43846C26 ldr r3, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846C38 ldr r0, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846C3A ldr r2, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846C3E ldr r3, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846C62 ldr r2, [sp, #0x34] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x43846C74 ldr r3, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846C7A ldr r1, [sp, #0x38] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x43846C84 ldr r0, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846C86 ldr r2, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846C88 ldr r3, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846CB2 ldr r2, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846CBA ldr r0, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846CCE ldr r2, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846CF6 ldr r3, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846CFA ldr r0, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846D08 ldr r3, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846D20 ldr r2, [sp, #0x34] -> [stack[+0xffffffcc]]=None wrapper=None
+    0x43846D32 ldr r2, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846D38 ldr r1, [sp, #0x38] -> [stack[+0xffffffd0]]=None wrapper=None
+    0x43846D42 ldr r3, [sp, #0x30] -> [stack[+0xffffffc8]]=None wrapper=None
+    0x43846D44 ldr r0, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846D46 ldr r2, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846D62 ldr r0, [sp, #0x2c] -> [stack[+0xffffffc4]]=None wrapper=None
+    0x43846D74 ldr r2, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846D90 ldr r3, [sp, #0x20] -> [stack[+0xffffffb8]]=None wrapper=None
+    0x43846D92 ldr r0, [sp, #0x24] -> [stack[+0xffffffbc]]=None wrapper=None
+    0x43846DA2 ldr r3, [sp, #0x28] -> [stack[+0xffffffc0]]=None wrapper=None
+    0x43846DB8 ldr r2, [sp, #0x34] -> [stack[+0xffffffcc]]=None wrapper=None
+
+=== ADJACENT THUMB CODE-POINTER TARGETS ===
+  Unique Thumb-tagged targets inspected: 49
+  0x437BB984
+  0x437BBC78
+  0x437BBEFC
+  0x437BBF78
+  0x437BBF88
+  0x437BC0C8
+  0x4384648C
+  0x43846B80
+  0x43ABA960
+  0x43ABAA02
+  0x43ABAA04
+  0x43ABAA7C
+  0x43ABAABE
+  0x43ABAAC4
+  0x43ABAAFC
+  0x43ABAB3C
+  0x43ABAB40
+  0x43ABAB7E
+  0x43ABAB86
+  0x43ABABF2
+  0x43ABAC0E
+  0x43ABAC44
+  0x43AD8A20
+  0x43AD8A52
+  0x43AD8BCA
+  0x43AD8BF4
+  0x43AD8BFC
+  0x43AD8BFE
+  0x43AD8C84
+  0x43AD8CB6
+  0x43AD8CBA
+  0x43AD8D0E
+  0x43AD8D9E
+  0x43AD8EDC
+  0x43AD8F4A
+  0x43AD8F8A
+  0x43E89948
+  0x43E8994A
+  0x43E8994C
+  0x43E8994E
+  0x43E89950
+  0x43E89952
+  0x43E89954
+  0x43E89956
+  0x43E89958
+  0x43E8995A
+  0x43E8995C
+  0x43E8995E
+  0x43E89960
+
+=== DATA WINDOWS ===
+  0x43F732C0 .. 0x43F73520: 152 aligned words
+    0x43F73300 0x43BCC7F2 -> 0x43BCC7F2 thumb=False wrapper=None
+    0x43F73304 0x43BC3F56 -> 0x43BC3F56 thumb=False wrapper=None
+    0x43F73308 0x43BD305A -> 0x43BD305A thumb=False wrapper=None
+    0x43F7330C 0x43BD98F6 -> 0x43BD98F6 thumb=False wrapper=None
+    0x43F73310 0x43BDC92A -> 0x43BDC92A thumb=False wrapper=None
+    0x43F73314 0x43BCD7F2 -> 0x43BCD7F2 thumb=False wrapper=None
+    0x43F73318 0x43BC273C -> 0x43BC273C thumb=False wrapper=None
+    0x43F7331C 0x43F73384 -> 0x43F73384 thumb=False wrapper=None
+    0x43F73320 0x43F73384 -> 0x43F73384 thumb=False wrapper=None
+    0x43F73324 0x43F88C48 -> 0x43F88C48 thumb=False wrapper=None
+    0x43F73328 0x43F88BC0 -> 0x43F88BC0 thumb=False wrapper=None
+    0x43F7332C 0x43F7336C -> 0x43F7336C thumb=False wrapper=None
+    0x43F73330 0x43F733E8 -> 0x43F733E8 thumb=False wrapper=None
+    0x43F73334 0x43F88C60 -> 0x43F88C60 thumb=False wrapper=None
+    0x43F73338 0x43F88BA8 -> 0x43F88BA8 thumb=False wrapper=None
+    0x43F7333C 0x43F88C00 -> 0x43F88C00 thumb=False wrapper=None
+    0x43F73340 0x43F88BE8 -> 0x43F88BE8 thumb=False wrapper=None
+    0x43F73344 0x43F88C90 -> 0x43F88C90 thumb=False wrapper=None
+    0x43F73348 0x43F88C30 -> 0x43F88C30 thumb=False wrapper=None
+    0x43F7334C 0x43F88C78 -> 0x43F88C78 thumb=False wrapper=None
+    0x43F73350 0x43F733B4 -> 0x43F733B4 thumb=False wrapper=None
+    0x43F73354 0x43F73418 -> 0x43F73418 thumb=False wrapper=None
+    0x43F73358 0x43F73400 -> 0x43F73400 thumb=False wrapper=None
+    0x43F7335C 0x43F73434 -> 0x43F73434 thumb=False wrapper=None
+    0x43F73360 0x43F7339C -> 0x43F7339C thumb=False wrapper=None
+    0x43F73364 0x43F88C18 -> 0x43F88C18 thumb=False wrapper=None
+    0x43F73368 0x43F733D0 -> 0x43F733D0 thumb=False wrapper=None
+    0x43F73378 0x437BB985 -> 0x437BB984 thumb=True wrapper=lookup_caller_1
+    0x43F73380 0x43ABA961 -> 0x43ABA960 thumb=True wrapper=None
+    0x43F73390 0x43ABAA03 -> 0x43ABAA02 thumb=True wrapper=None
+    0x43F73398 0x43ABAA05 -> 0x43ABAA04 thumb=True wrapper=None
+    0x43F733A8 0x437BBC79 -> 0x437BBC78 thumb=True wrapper=lookup_caller_2
+    0x43F733B0 0x43ABAA7D -> 0x43ABAA7C thumb=True wrapper=None
+    0x43F733B8 0x43ABAABF -> 0x43ABAABE thumb=True wrapper=None
+    0x43F733BC 0x43ABAB3D -> 0x43ABAB3C thumb=True wrapper=None
+    0x43F733C0 0x43ABAAFD -> 0x43ABAAFC thumb=True wrapper=None
+    0x43F733C4 0x437BBEFD -> 0x437BBEFC thumb=True wrapper=None
+    0x43F733C8 0x43ABAAC5 -> 0x43ABAAC4 thumb=True wrapper=None
+    0x43F733DC 0x43ABAB7F -> 0x43ABAB7E thumb=True wrapper=None
+    0x43F733E4 0x43ABAB41 -> 0x43ABAB40 thumb=True wrapper=None
+    0x43F733F4 0x43ABABF3 -> 0x43ABABF2 thumb=True wrapper=None
+    0x43F733FC 0x43ABAB87 -> 0x43ABAB86 thumb=True wrapper=None
+    0x43F73414 0x43ABAC0F -> 0x43ABAC0E thumb=True wrapper=None
+    0x43F7342C 0x43ABAC45 -> 0x43ABAC44 thumb=True wrapper=None
+    0x43F73438 0x437BBF79 -> 0x437BBF78 thumb=True wrapper=None
+    0x43F73440 0x437BC0C9 -> 0x437BC0C8 thumb=True wrapper=lookup_caller_3
+    0x43F73448 0x437BBF89 -> 0x437BBF88 thumb=True wrapper=None
+    0x43F73450 0x43E3E0CC -> 0x43E3E0CC thumb=False wrapper=None
+    0x43F73458 0x43E3E0CE -> 0x43E3E0CE thumb=False wrapper=None
+    0x43F73460 0x43E3E0D0 -> 0x43E3E0D0 thumb=False wrapper=None
+    0x43F73468 0x43E3E0D2 -> 0x43E3E0D2 thumb=False wrapper=None
+    0x43F73470 0x43E3E0D4 -> 0x43E3E0D4 thumb=False wrapper=None
+    0x43F73478 0x43E3E0D8 -> 0x43E3E0D8 thumb=False wrapper=None
+    0x43F73480 0x43E3E0DA -> 0x43E3E0DA thumb=False wrapper=None
+    0x43F73488 0x43E3E0DC -> 0x43E3E0DC thumb=False wrapper=None
+    0x43F73490 0x43E3E0CC -> 0x43E3E0CC thumb=False wrapper=None
+    0x43F73498 0x43E3E0DE -> 0x43E3E0DE thumb=False wrapper=None
+    0x43F734A0 0x43E3E0E0 -> 0x43E3E0E0 thumb=False wrapper=None
+    0x43F734A8 0x43E3E0E2 -> 0x43E3E0E2 thumb=False wrapper=None
+    0x43F734B0 0x43E3E0E4 -> 0x43E3E0E4 thumb=False wrapper=None
+    0x43F734B8 0x43EFA524 -> 0x43EFA524 thumb=False wrapper=None
+    0x43F734C0 0x43EFA526 -> 0x43EFA526 thumb=False wrapper=None
+    0x43F734C8 0x43EFA528 -> 0x43EFA528 thumb=False wrapper=None
+    0x43F734D0 0x43EFA52A -> 0x43EFA52A thumb=False wrapper=None
+    0x43F734D8 0x43E86FD4 -> 0x43E86FD4 thumb=False wrapper=None
+    0x43F734E0 0x43E86FD0 -> 0x43E86FD0 thumb=False wrapper=None
+    0x43F734E8 0x43E86FD2 -> 0x43E86FD2 thumb=False wrapper=None
+    0x43F734F0 0x43E86FD8 -> 0x43E86FD8 thumb=False wrapper=None
+    0x43F734F8 0x43E86FDC -> 0x43E86FDC thumb=False wrapper=None
+    0x43F73500 0x43E86FE0 -> 0x43E86FE0 thumb=False wrapper=None
+    0x43F73510 0x43E4562B -> 0x43E4562A thumb=True wrapper=None
+    0x43F73518 0x43E4562C -> 0x43E4562C thumb=False wrapper=None
+  0x43F88BC0 .. 0x43F88D20: 88 aligned words
+    0x43F88BC4 0x438462F9 -> 0x438462F8 thumb=True wrapper=None
+    0x43F88BCC 0x43AD8A53 -> 0x43AD8A52 thumb=True wrapper=None
+    0x43F88BD4 0x43AD8A21 -> 0x43AD8A20 thumb=True wrapper=None
+    0x43F88BE4 0x4384648D -> 0x4384648C thumb=True wrapper=None
+    0x43F88BF4 0x43AD8BF5 -> 0x43AD8BF4 thumb=True wrapper=None
+    0x43F88BFC 0x43AD8BCB -> 0x43AD8BCA thumb=True wrapper=None
+    0x43F88C0C 0x43AD8BFD -> 0x43AD8BFC thumb=True wrapper=None
+    0x43F88C14 0x43AD8BFF -> 0x43AD8BFE thumb=True wrapper=None
+    0x43F88C24 0x43AD8CB7 -> 0x43AD8CB6 thumb=True wrapper=None
+    0x43F88C2C 0x43AD8C85 -> 0x43AD8C84 thumb=True wrapper=None
+    0x43F88C44 0x43AD8CBB -> 0x43AD8CBA thumb=True wrapper=None
+    0x43F88C54 0x43AD8D9F -> 0x43AD8D9E thumb=True wrapper=None
+    0x43F88C5C 0x43AD8D0F -> 0x43AD8D0E thumb=True wrapper=None
+    0x43F88C6C 0x43846B81 -> 0x43846B80 thumb=True wrapper=lookup_caller_5
+    0x43F88C74 0x43AD8EDD -> 0x43AD8EDC thumb=True wrapper=None
+    0x43F88C8C 0x43AD8F4B -> 0x43AD8F4A thumb=True wrapper=None
+    0x43F88CA4 0x43AD8F8B -> 0x43AD8F8A thumb=True wrapper=None
+    0x43F88CA8 0x43E89948 -> 0x43E89948 thumb=False wrapper=None
+    0x43F88CAC 0x43E89949 -> 0x43E89948 thumb=True wrapper=None
+    0x43F88CB0 0x43E8994A -> 0x43E8994A thumb=False wrapper=None
+    0x43F88CB4 0x43E8994B -> 0x43E8994A thumb=True wrapper=None
+    0x43F88CB8 0x43E8994C -> 0x43E8994C thumb=False wrapper=None
+    0x43F88CBC 0x43E8994D -> 0x43E8994C thumb=True wrapper=None
+    0x43F88CC0 0x43E8994E -> 0x43E8994E thumb=False wrapper=None
+    0x43F88CC4 0x43E8994F -> 0x43E8994E thumb=True wrapper=None
+    0x43F88CC8 0x43E89950 -> 0x43E89950 thumb=False wrapper=None
+    0x43F88CCC 0x43E89951 -> 0x43E89950 thumb=True wrapper=None
+    0x43F88CD0 0x43E89952 -> 0x43E89952 thumb=False wrapper=None
+    0x43F88CD4 0x43E89953 -> 0x43E89952 thumb=True wrapper=None
+    0x43F88CD8 0x43E89954 -> 0x43E89954 thumb=False wrapper=None
+    0x43F88CDC 0x43E89955 -> 0x43E89954 thumb=True wrapper=None
+    0x43F88CE0 0x43E89956 -> 0x43E89956 thumb=False wrapper=None
+    0x43F88CE4 0x43E89957 -> 0x43E89956 thumb=True wrapper=None
+    0x43F88CE8 0x43E89958 -> 0x43E89958 thumb=False wrapper=None
+    0x43F88CEC 0x43E89959 -> 0x43E89958 thumb=True wrapper=None
+    0x43F88CF0 0x43E8995A -> 0x43E8995A thumb=False wrapper=None
+    0x43F88CF4 0x43E8995B -> 0x43E8995A thumb=True wrapper=None
+    0x43F88CF8 0x43E8995C -> 0x43E8995C thumb=False wrapper=None
+    0x43F88CFC 0x43E8995D -> 0x43E8995C thumb=True wrapper=None
+    0x43F88D00 0x43E8995E -> 0x43E8995E thumb=False wrapper=None
+    0x43F88D04 0x43E8995F -> 0x43E8995E thumb=True wrapper=None
+    0x43F88D08 0x43E89960 -> 0x43E89960 thumb=False wrapper=None
+    0x43F88D0C 0x43E89961 -> 0x43E89960 thumb=True wrapper=None
+    0x43F88D10 0x43E89962 -> 0x43E89962 thumb=False wrapper=None
+    0x43F88D14 0x43E89963 -> 0x43E89962 thumb=True wrapper=None
+    0x43F88D18 0x43E89964 -> 0x43E89964 thumb=False wrapper=None
+    0x43F88D1C 0x43E89965 -> 0x43E89964 thumb=True wrapper=None
+
+=== LIMITATIONS ===
+- Thumb-tagged words are classified as code-pointer candidates only; they may be inactive metadata or other structures.
+- Wrapper-local dataflow is a single linear constant-propagation pass. It does not model branches, stack values, aliases through arbitrary memory, or interprocedural state.
+- PC-relative/GOT-style loads are resolved only when all base/index values are statically constant in the same decoded window.
+- Data-area boundaries are investigative windows chosen around Probe 9 hits, not proven section or object boundaries.
+- A decoded pointer target is not automatically a function entry. Target disassembly is bounded and may decode data or an interior address.
+- No discovered address or object has yet been tied to the A7 Silent Shutter setter state block 0x43E2CA2C / field 0x43E2CC4C.
+- Even a proven setting-byte consumer would not establish sensor electronic readout, shutter policy, image transfer, or mechanical-curtain suppression.
+- No firmware image is modified, repacked, uploaded, or flashed.
