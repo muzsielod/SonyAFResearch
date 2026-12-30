@@ -396,3 +396,6 @@ Set-ExecutionPolicy -Scope Process Bypass
 It validates both firmware hashes, writes JSON/Markdown/SUMMARY locally, then commits and pushes only the report directory. After a push it retries `git ls-remote` and, when authenticated GitHub CLI is available, falls back to the GitHub REST ref endpoint to independently verify the branch head. The optional `-NoUpload` switch skips publication. The runner is read-only with respect to the firmware.
 
 **Interpretation constraint:** a direct call or pointer reference does not prove that the argument is the LIRO state block. The strongest result would be a caller-side argument value resolving to `0x43E2CA2C` (or a traceable pointer to it). Otherwise the `+0x220` field remains an offset collision or an unrelated structure field. The `0x437AB48A` copy remains unclassified until its source object is resolved.
+
+
+**Probe 7 runner integrity:** the supplied `A7S_A7_ShutterProbe7_AutoUpload.ps1` has SHA-256 `5e2e3bda70469590e0bbf7bc37748d7b27114f084d31f35e8805258895bd1a58`. Its embedded Python passes syntax compilation in the preparation environment. A full local run against the user's firmware is still required to produce the evidence report.
