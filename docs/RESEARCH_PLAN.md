@@ -95,3 +95,17 @@ The important A7 result is that four wrappers converge on computed base `0x43F9A
 The self-contained runner is `A7S_A7_ShutterProbe11_AutoUpload.ps1` (SHA-256 `c993588372aa4f8db10279c36acecdf2fcec8fdbfe09b30f4dd6e1dda68c8e48`). Run it from the project's `tools` directory after saving the script there. It embeds its Python helper, validates both firmware hashes, scans the A7 image for raw, PC-relative and MOVW/MOVT references to the computed bases/objects and setter-state anchors, and automatically uploads only its timestamped report folder. The revised Git wrapper captures native stdout/stderr separately and verifies the remote branch ref instead of trusting printed push text.
 
 Synthetic Python tests passed for the instruction-pattern decoders and report generation. The PowerShell runtime and actual A7/A7S firmware scan have not been tested in this environment; the first real run remains the validation step.
+
+
+## Probe 11 findings and Probe 12 action (2026-12-30)
+
+Probe 11 produced a strong initializer candidate: `MOVW lr,#0xAABE` at `0x439F1400`, `MOVT lr,#0x43F9` at `0x439F1408`, then `MOV r8,#1` and `STRB r8,[lr]` at `0x439F1418`. A `CBZ` at `0x439F13F0` branches into the block at `0x439F13FE`. The same image area contains a pointer-rich structure at `0x43F9AAC0`, with a single raw pointer slot to that address at `0x43F9F060`. These are leads, not confirmed semantic labels.
+
+**Probe 12 should:**
+1. Decode a wider range around `0x439F13C0..0x439F1500`, recover nearby PUSH/prologue candidates and direct BL callers to the containing function, and validate the branch into the initializer-like sequence.
+2. Search code for PC-relative, ADR, MOVW/MOVT and raw references to pointer slot `0x43F9F060`, object base `0x43F9AAC0`, flag address `0x43F9AABE`, and the A7 setter state block/field.
+3. Dump the full pointer-rich structure from `0x43F9AAC0` and classify each word conservatively; disassemble Thumb-tagged entries as candidate target windows, then inspect whether their first instructions resemble function entries.
+4. Search the code image for references to selected table entries and identify any caller or dispatch mechanism that uses the structure.
+5. Preserve the alignment distinction between `0x43F9AEBE` (unaligned value `0xC21443F1`) and `0x43F9AEC0` (aligned in-image word `0x43EEC214`).
+
+**Exit criterion:** identify and verify the owner/consumer of the pointer-rich structure or document the exact unresolved references. Do not infer a Silent Shutter link without object provenance to `0x43E2CA2C`/`0x43E2CC4C`.
