@@ -43,3 +43,20 @@ Investigate only after the α7 / α7 II comparison has produced reliable results
 ## Stop conditions
 
 Stop device-side work if firmware provenance is uncertain, recovery is not demonstrated, required interfaces are undocumented, or the experiment could leave the camera unbootable. A theoretical algorithmic similarity is not sufficient justification for flashing.
+
+
+## Parallel workstream — ILCE-7 electronic/silent shutter feasibility
+
+This workstream is documented separately from autofocus and does not change the AF research objectives or imply an AF improvement. It uses ILCE-7 3.20 as the target and ILCE-7S 3.20 as a static comparison donor.
+
+- [x] Validate both `av-cam.bin` image bases from header pointers.
+- [x] Confirm a structured ILCE-7 LIRO dispatch row for command `0x40E3`.
+- [x] Confirm the A7 handler stores the payload byte at state offset `+0x220`; A7S uses `+0x250`.
+- [x] Run Capstone-based displacement scans to produce follow-up candidates.
+- [ ] Trace the A7-specific downstream state consumer/converter, if one exists.
+- [ ] Resolve the A7 application message/sequence to the LIRO command path.
+- [ ] Identify the A7 IMX157 SetMode/SetRead/SetExposure functions and semantic mode table.
+- [ ] Trace capture policy, sensor readout, packet flags, and mechanical-curtain sequencing.
+- [ ] Make a feasibility decision and a reversible test specification only after the static path is closed.
+
+**Current status:** promising low-level setter evidence, but no confirmed A7 end-to-end electronic-capture path. No firmware modifications, repacking for installation, or flashing have been performed. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for hashes, addresses, caveats, and the next probe plan.
