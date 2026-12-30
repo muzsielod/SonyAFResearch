@@ -173,3 +173,10 @@ Probe 15 is uploaded. The main routine `0x439F13B0` atomically increments the co
 It records surrounding string-table entries, raw allocated-section pointer references, relocation references, and direct PC-relative literal/ADR/MOVW-MOVT code-reference candidates in executable sections for both models. It is designed to determine whether the A7 has a message/sequence metadata and code-reference path comparable to the A7S, without treating string presence as execution proof.
 
 **Probe 16 exit criterion:** establish the strongest available chain from A7 Silent Shutter sequence/message strings through their ELF/metaobject/relocation/code references, and compare the resulting structure to A7S. If strings have no recoverable active references, report that limitation and move to Qt metadata/sequence-factory registration rather than returning to generic counter tracing.
+
+
+## Probe 16 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe16_AutoUpload.ps1` is prepared (SHA-256 `90ff2990b54c488cd0d6a515e7ac091a2dd4d6f7e40a0ab47a535a2cb4e024a9`). It searches the A7/A7S extracted trees for `libObj.so`, selects only files matching the previously recorded exact sizes and SHA-256 hashes, parses ELF32/ARM sections, symbols, and relocations, and records the known Silent Shutter string anchors with allocated-section pointer refs and exact executable LDR-literal/ADR/MOVW-MOVT candidates. Only timestamped report files are uploaded to the dedicated research branch.
+
+Python syntax compilation passed. Synthetic tests passed for ELF header/section parsing, VA/file-offset translation, allocated-section pointer-reference filtering, Thumb LDR-literal xref recovery, and complete Markdown report generation. The actual extracted libraries, Capstone scan on those libraries, and Windows PowerShell execution remain to be validated on the user's machine.
