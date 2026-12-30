@@ -561,3 +561,28 @@ The corrected helper prints a self-test PASS line before reading the firmware. I
 **Runner integrity:** PowerShell runner SHA-256 `6aa8dfd27bb13ff666570a43af31ddb8057f79b4b707b80c6bc2f8a96b8c9c85`; embedded Python helper SHA-256 `a631ba86ae011abca5905beb6f6a01a48d9eba1e85760bed1b76a179edd1172c`. Python syntax compilation and the arithmetic plus synthetic end-to-end tracer self-tests pass in the preparation environment. A PowerShell parser is not available here, and the Capstone scan against the user's local firmware still requires the user's Windows run.
 
 **Interpretation constraint:** this remains a single linear local trace, not path-sensitive symbolic execution or complete object alias analysis. Even corrected pointer and memory reads are leads until their code paths, object identities, and relation to the A7 Silent Shutter setter field are established.
+
+
+## Probe 10 Fixed — wrapper-local PC-relative and object-flow trace (2026-12-30)
+
+The corrected Probe 10 helper was run against both hash-verified images. The A7 image identity matches the established SHA-256 and size. The report is published under [Probe 10 Fixed](../reports/A7S_A7_ShutterProbe10_Fixed_20261230_111901/A7S_A7_shutter_probe10_fixed.md) and its [JSON data](../reports/A7S_A7_ShutterProbe10_Fixed_20261230_111901/A7S_A7_shutter_probe10_fixed.json).
+
+### A7 wrapper-local findings
+
+- Four of the five investigated wrappers (`0x437BB984`, `0x437BC0C8`, `0x43846310`, and `0x43846B80`) independently materialize the same PC-relative base, `0x43F9AABE`, using different literal values and PC locations. Each subsequently performs a register-indexed read at base `+0x400`, effective address `0x43F9AEBE`. The stored word is `0xC21443F1`; this value is outside the static firmware image and cannot be treated as a resolved ROM object or as a confirmed pointer.
+- Wrapper `0x437BBC78` instead materializes `0x43F9AAC0`. Its indexed reads resolve static image words at `0x43FA0654` (`0x43EEEFB8`), `0x43FA11AC` (`0x43DB6BA8`), and `0x43F9AEC0` (`0x43EEC214`). It then reads fields at offsets including `+0xDC`, `+0xDE`, `+0x40`, `+0x41`, and `+0xCA`. The static snapshot values reported for those fields are zero. The semantic identity of these objects is not established.
+- The fifth wrapper, `0x43846B80`, also indexes the `0x43F9AABE` base at additional offsets `0xA3C` and `0x15F0`; the resulting words `0x36F843B1` and `0x355843F4` are outside the firmware image and remain unresolved.
+- The corrected single-pass tracer reports no register-indirect `BLX` calls inside any of the five wrapper windows.
+- No direct memory access or loaded value in these wrapper windows resolves to the A7 setter-derived state block `0x43E2CA2C` or field `0x43E2CC4C`.
+
+### A7S control trace
+
+The A7S comparison function `0x43813D90` materializes `0x44024540`; an indexed read at `0x4402B1D4` returns `0x43EA2C94`, followed by reads from that object at offsets `+0x20`, `+0x21`, `+0x22`, and `+0x24`. This demonstrates that the corrected tracer can follow a PC-relative base through a register-indexed load and subsequent object-relative reads in the comparison image. It does **not** show the A7S Silent Shutter setter field at `+0x250`, and should not be mistaken for the published A7S capture-state consumer.
+
+### Interpretation and next step
+
+Probe 10 Fixed improves the address provenance for these wrappers, but still does not identify their incoming `r3` object, their owning class/table, or a downstream Silent Shutter consumer. The common A7 base `0x43F9AABE` and adjacent `0x43F9AAC0` base are now concrete analysis anchors. Probe 11 should map references and data structures around these computed bases, inspect MOVW/MOVT and other address-construction sequences across the A7 image, and search the broader caller context for indirect dispatch. Avoid interpreting `0xC21443F1`, `0x36F843B1`, or `0x355843F4` as pointers until their address-space semantics are established.
+
+The runner still prints a `FAILED: To ...` line after `git push`, but GitHub confirms the exact report commit is present on the research branch. The analysis and upload therefore succeeded; the remaining issue is the runner's push-status reporting, whose root cause has not yet been established. No analysis rerun is needed to address that message.
+
+No firmware was modified, repacked, or flashed.
