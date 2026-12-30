@@ -1,0 +1,3394 @@
+{
+  "generated_utc": "2026-12-30T13:00:09.607232+00:00",
+  "read_only": true,
+  "libraries_modified": false,
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "libraries": {},
+  "A7": {
+    "model": "A7",
+    "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+    "verified_matching_paths": [
+      "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so"
+    ],
+    "size": 21420748,
+    "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+    "elf": {
+      "type": 3,
+      "machine": 40,
+      "entry": "0x00199490",
+      "flags": "0x05000002",
+      "section_count": 26,
+      "program_header_count": 5
+    },
+    "sections": [
+      {
+        "name": ".dynsym",
+        "type": 11,
+        "flags": "0x2",
+        "addr": "0x00004DE4",
+        "offset": "0x00004DE4",
+        "size": 69488,
+        "link": 3,
+        "entsize": 16
+      },
+      {
+        "name": ".dynstr",
+        "type": 3,
+        "flags": "0x2",
+        "addr": "0x00015D54",
+        "offset": "0x00015D54",
+        "size": 186618,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".rel.dyn",
+        "type": 9,
+        "flags": "0x2",
+        "addr": "0x0004587C",
+        "offset": "0x0004587C",
+        "size": 1324952,
+        "link": 2,
+        "entsize": 8
+      },
+      {
+        "name": ".rel.plt",
+        "type": 9,
+        "flags": "0x2",
+        "addr": "0x00189014",
+        "offset": "0x00189014",
+        "size": 25432,
+        "link": 2,
+        "entsize": 8
+      },
+      {
+        "name": ".init",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x0018F36C",
+        "offset": "0x0018F36C",
+        "size": 10,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".plt",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x0018F378",
+        "offset": "0x0018F378",
+        "size": 41236,
+        "link": 0,
+        "entsize": 4
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x00199490",
+        "offset": "0x00199490",
+        "size": 13651056,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".fini",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x00E9E100",
+        "offset": "0x00E9E100",
+        "size": 6,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": "0x2",
+        "addr": "0x00E9E108",
+        "offset": "0x00E9E108",
+        "size": 3181861,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".data.rel.ro",
+        "type": 1,
+        "flags": "0x3",
+        "addr": "0x013342F8",
+        "offset": "0x0132C2F8",
+        "size": 688632,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": "0x3",
+        "addr": "0x013E9428",
+        "offset": "0x013E1428",
+        "size": 573760,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".shstrtab",
+        "type": 3,
+        "flags": "0x0",
+        "addr": "0x00000000",
+        "offset": "0x0146D5DA",
+        "size": 223,
+        "link": 0,
+        "entsize": 0
+      }
+    ],
+    "relocation_sections": [
+      {
+        "name": ".rel.dyn",
+        "count": 165619,
+        "addr": "0x0004587C",
+        "offset": "0x0004587C"
+      },
+      {
+        "name": ".rel.plt",
+        "count": 3179,
+        "addr": "0x00189014",
+        "offset": "0x00189014"
+      }
+    ],
+    "symbols_matching_silent_shutter": [],
+    "string_hits": [
+      {
+        "string": "SequenceSetSilentShutterMode",
+        "file_offset": "0x01129820",
+        "va": "0x01129820",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01129780",
+            "text": "_struct[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x01129795",
+            "text": "[CAMUSER]: GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x011297E9",
+            "text": "[CAMUSER]:  %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x01129815",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x0112983E",
+            "text": "[CAMUSER]: SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "MSGID_SET_SILENT_SHUTTER_MODE_CMD",
+        "file_offset": "0x0115EFC6",
+        "va": "0x0115EFC6",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0115EF28",
+            "text": "MSGID_SET_GAIN_UP_LONGFLASH_CMP"
+          },
+          {
+            "file_offset": "0x0115EF48",
+            "text": "MSGID_SET_IRIS_DIAL_CMD"
+          },
+          {
+            "file_offset": "0x0115EF60",
+            "text": "MSGID_SET_IRIS_DIAL_CMP"
+          },
+          {
+            "file_offset": "0x0115EF78",
+            "text": "MSGID_SET_STILL_EE_FRAME_RATE_MODE_CMD"
+          },
+          {
+            "file_offset": "0x0115EF9F",
+            "text": "MSGID_SET_STILL_EE_FRAME_RATE_MODE_CMP"
+          },
+          {
+            "file_offset": "0x0115EFC6",
+            "text": "MSGID_SET_SILENT_SHUTTER_MODE_CMD"
+          },
+          {
+            "file_offset": "0x0115EFE8",
+            "text": "MSGID_SET_SILENT_SHUTTER_MODE_CMP"
+          },
+          {
+            "file_offset": "0x0115F00A",
+            "text": "MSGID_SET_HYPER_GAIN_MODE_CMD"
+          },
+          {
+            "file_offset": "0x0115F028",
+            "text": "MSGID_SET_HYPER_GAIN_MODE_CMP"
+          },
+          {
+            "file_offset": "0x0115F046",
+            "text": "MSGID_SET_AF_AREA_POINT_CMD"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x0133E520",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x0133E520",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20210976,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x0115EFC6"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "VALUEID_SILENT_SHUTTER_ON",
+        "file_offset": "0x01153F0F",
+        "va": "0x01153F0F",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01153E6F",
+            "text": "UP_DISABLE"
+          },
+          {
+            "file_offset": "0x01153E7A",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_ENABLE"
+          },
+          {
+            "file_offset": "0x01153E9A",
+            "text": "VALUEID_STILL_EE_FRATE_AUTO"
+          },
+          {
+            "file_offset": "0x01153EB6",
+            "text": "VALUEID_STILL_EE_FRATE_MAX"
+          },
+          {
+            "file_offset": "0x01153ED1",
+            "text": "VALUEID_FOCUS_MACRO_MAGNIFIER_PLUS"
+          },
+          {
+            "file_offset": "0x01153EF4",
+            "text": "VALUEID_SILENT_SHUTTER_OFF"
+          },
+          {
+            "file_offset": "0x01153F0F",
+            "text": "VALUEID_SILENT_SHUTTER_ON"
+          },
+          {
+            "file_offset": "0x01153F29",
+            "text": "VALUEID_HYPER_GAIN_OFF"
+          },
+          {
+            "file_offset": "0x01153F40",
+            "text": "VALUEID_HYPER_GAIN_ON"
+          },
+          {
+            "file_offset": "0x01153F56",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_NORMAL"
+          },
+          {
+            "file_offset": "0x01153F79",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_HIGH"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x01341030",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [
+            {
+              "file_offset": "0x01341030",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x01341030",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20222000,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x01153F0F"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 1,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "VALUEID_SILENT_SHUTTER_OFF",
+        "file_offset": "0x01153EF4",
+        "va": "0x01153EF4",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01153E54",
+            "text": "ABLE"
+          },
+          {
+            "file_offset": "0x01153E59",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_DISABLE"
+          },
+          {
+            "file_offset": "0x01153E7A",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_ENABLE"
+          },
+          {
+            "file_offset": "0x01153E9A",
+            "text": "VALUEID_STILL_EE_FRATE_AUTO"
+          },
+          {
+            "file_offset": "0x01153EB6",
+            "text": "VALUEID_STILL_EE_FRATE_MAX"
+          },
+          {
+            "file_offset": "0x01153ED1",
+            "text": "VALUEID_FOCUS_MACRO_MAGNIFIER_PLUS"
+          },
+          {
+            "file_offset": "0x01153EF4",
+            "text": "VALUEID_SILENT_SHUTTER_OFF"
+          },
+          {
+            "file_offset": "0x01153F0F",
+            "text": "VALUEID_SILENT_SHUTTER_ON"
+          },
+          {
+            "file_offset": "0x01153F29",
+            "text": "VALUEID_HYPER_GAIN_OFF"
+          },
+          {
+            "file_offset": "0x01153F40",
+            "text": "VALUEID_HYPER_GAIN_ON"
+          },
+          {
+            "file_offset": "0x01153F56",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_NORMAL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x0134102C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x0134102C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20221996,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x01153EF4"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x01027575",
+        "va": "0x01027575",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x010274D5",
+            "text": "odeCmpEvt"
+          },
+          {
+            "file_offset": "0x010274DF",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x0102750C",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x01027515",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x01027542",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x0133FC1C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [
+            {
+              "file_offset": "0x0133FC1C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x0133FC1C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20216860,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x01027575"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 1,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x0102759D",
+        "va": "0x0102759D",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x010274FD",
+            "text": "_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x0102750C",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x01027515",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x01027542",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x010275EB",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x01027619",
+            "text": "Set Act ft"
+          },
+          {
+            "file_offset": "0x01027624",
+            "text": "pvt_ActionGpCmp"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x010275CB",
+        "va": "0x010275CB",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0102752B",
+            "text": "EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x01027542",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x010275EB",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x01027619",
+            "text": "Set Act ft"
+          },
+          {
+            "file_offset": "0x01027624",
+            "text": "pvt_ActionGpCmp"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x0133FC20",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [
+            {
+              "file_offset": "0x0133FC20",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x0133FC20",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20216864,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x010275CB"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 1,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x010275F3",
+        "va": "0x010275F3",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01027553",
+            "text": "ctSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x010275EB",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x01027619",
+            "text": "Set Act ft"
+          },
+          {
+            "file_offset": "0x01027624",
+            "text": "pvt_ActionGpCmp"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x0111093F",
+        "va": "0x0111093F",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0111089F",
+            "text": "s NULL #########"
+          },
+          {
+            "file_offset": "0x011108B0",
+            "text": "[CAMUSER]: CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x01110914",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x01110975",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE is NULL #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x011109A0",
+        "va": "0x011109A0",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01110900",
+            "text": " MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x01110914",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x01110975",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE is NULL #########"
+          },
+          {
+            "file_offset": "0x011109CE",
+            "text": "[CAMUSER]: CamMsgConv) ##### ERROR!!!  SetHyperGainModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x0115B2B6",
+        "va": "0x0115B2B6",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0115B216",
+            "text": "IAL_ENABLE_SET"
+          },
+          {
+            "file_offset": "0x0115B225",
+            "text": "PARAMID_IRIS_DIAL_BACKUP_SET"
+          },
+          {
+            "file_offset": "0x0115B242",
+            "text": "PARAMID_IRIS_DIAL_NO_ACT"
+          },
+          {
+            "file_offset": "0x0115B25B",
+            "text": "PARAMID_IRIS_DIAL_ENABLE_ACT"
+          },
+          {
+            "file_offset": "0x0115B278",
+            "text": "PARAMID_IRIS_DIAL_BACKUP_ACT"
+          },
+          {
+            "file_offset": "0x0115B295",
+            "text": "PARAMID_STILL_EE_FRAME_RATE_MODE"
+          },
+          {
+            "file_offset": "0x0115B2B6",
+            "text": "PARAMID_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x0115B2D2",
+            "text": "PARAMID_HYPER_GAIN_MODE"
+          },
+          {
+            "file_offset": "0x0115B2EA",
+            "text": "PARAMID_HYPER_GAIN_MODE_SET"
+          },
+          {
+            "file_offset": "0x0115B306",
+            "text": "PARAMID_HYPER_GAIN_MODE_ACT"
+          },
+          {
+            "file_offset": "0x0115B322",
+            "text": "PARAMID_MULTI_SHOT_NR_LEVEL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x0133FC18",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x0133FC18",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 20216856,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x0115B2B6"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x01021D39",
+        "va": "0x01021D39",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01021C99",
+            "text": " ParamList PARAMID_DATA_FE_LOCK"
+          },
+          {
+            "file_offset": "0x01021CB9",
+            "text": "FELNoPrm"
+          },
+          {
+            "file_offset": "0x01021CC2",
+            "text": "TShut"
+          },
+          {
+            "file_offset": "0x01021CC8",
+            "text": "pvt_SetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x01021CDF",
+            "text": "Invalid target"
+          },
+          {
+            "file_offset": "0x01021CEE",
+            "text": "LongFObj"
+          },
+          {
+            "file_offset": "0x01021CF7",
+            "text": "LongF"
+          },
+          {
+            "file_offset": "0x01021CFD",
+            "text": "Issued DefObjCamera::MSGID_SET_GAIN_UP_LONGFLASH_CMD"
+          },
+          {
+            "file_offset": "0x01021D32",
+            "text": "pvt_SetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x01021D4B",
+            "text": "ErrSilnt"
+          },
+          {
+            "file_offset": "0x01021D54",
+            "text": "pvt_ActionSetStillDateCodeAdd"
+          },
+          {
+            "file_offset": "0x01021D72",
+            "text": "Invalid ParamList PARAMID_DATA_STILL_DATE_ADD"
+          },
+          {
+            "file_offset": "0x01021DA0",
+            "text": "pvt_ActionSetStrobeChargeEnable"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x0102331D",
+        "va": "0x0102331D",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0102327D",
+            "text": "_TIMER_WITH_DRIVE_MODE"
+          },
+          {
+            "file_offset": "0x01023294",
+            "text": "SelfTimerSet"
+          },
+          {
+            "file_offset": "0x010232A1",
+            "text": "SelfMode"
+          },
+          {
+            "file_offset": "0x010232AA",
+            "text": "pvt_ActionSetTouchShutterMode"
+          },
+          {
+            "file_offset": "0x010232C8",
+            "text": "pvt_ActionSetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x010232E5",
+            "text": "SEeFrame"
+          },
+          {
+            "file_offset": "0x010232EE",
+            "text": "pvt_ActionSetStillEeFrameRateMode"
+          },
+          {
+            "file_offset": "0x01023310",
+            "text": "pvt_ActionSetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x0102332F",
+            "text": "pvt_ActionGpSet"
+          },
+          {
+            "file_offset": "0x0102333F",
+            "text": "SetInitE "
+          },
+          {
+            "file_offset": "0x0102334B",
+            "text": "pvt_ExeLongCapCancel"
+          },
+          {
+            "file_offset": "0x01023360",
+            "text": "Failed ObjCamera::MSGID_SYNC_LONG_CAP_BYPASS_CMD (err)"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x01027555",
+        "va": "0x01027555",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x010274B5",
+            "text": "subActionObjectStillEeFrameRateModeCmpEvt"
+          },
+          {
+            "file_offset": "0x010274DF",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x0102750C",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x01027515",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x01027542",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x0102A9E9",
+        "va": "0x0102A9E9",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0102A949",
+            "text": "OCALTIME_SECOND"
+          },
+          {
+            "file_offset": "0x0102A959",
+            "text": "pvt_subActionObjectMultiNrProcEvt"
+          },
+          {
+            "file_offset": "0x0102A97B",
+            "text": "Invalid PARAMID_MULTI_NR_PROGRESS_POS"
+          },
+          {
+            "file_offset": "0x0102A9A1",
+            "text": "Invalid PARAMID_MUTL_NR_PROGRESS_MAX"
+          },
+          {
+            "file_offset": "0x0102A9C6",
+            "text": "MProcEvt"
+          },
+          {
+            "file_offset": "0x0102A9FB",
+            "text": "Invalid ParamList PARAMID_DATA_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x0102AA2E",
+            "text": "Invalid Silent Shutter modelval"
+          },
+          {
+            "file_offset": "0x0102AA4E",
+            "text": "Silent"
+          },
+          {
+            "file_offset": "0x0102AA55",
+            "text": "pvt_SetInit_GainUpLongflash"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x011108DA",
+        "va": "0x011108DA",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0111083A",
+            "text": "TRL UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x01110858",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_AF_AREA_POINT_CTRL is NULL #########"
+          },
+          {
+            "file_offset": "0x011108B0",
+            "text": "[CAMUSER]: CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x01110914",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x0112982B",
+        "va": "0x0112982B",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0112978B",
+            "text": "04x] L%d."
+          },
+          {
+            "file_offset": "0x01129795",
+            "text": "[CAMUSER]: GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x011297E9",
+            "text": "[CAMUSER]:  %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x01129815",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x0112983E",
+            "text": "[CAMUSER]: SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x01129882",
+            "text": "[CAMUSER]: FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x0112984F",
+        "va": "0x0112984F",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x011297AF",
+            "text": "tInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x011297E9",
+            "text": "[CAMUSER]:  %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x01129815",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x0112983E",
+            "text": "[CAMUSER]: SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x01129882",
+            "text": "[CAMUSER]: FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x01021D39",
+        "va": "0x01021D39",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x01021C99",
+            "text": " ParamList PARAMID_DATA_FE_LOCK"
+          },
+          {
+            "file_offset": "0x01021CB9",
+            "text": "FELNoPrm"
+          },
+          {
+            "file_offset": "0x01021CC2",
+            "text": "TShut"
+          },
+          {
+            "file_offset": "0x01021CC8",
+            "text": "pvt_SetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x01021CDF",
+            "text": "Invalid target"
+          },
+          {
+            "file_offset": "0x01021CEE",
+            "text": "LongFObj"
+          },
+          {
+            "file_offset": "0x01021CF7",
+            "text": "LongF"
+          },
+          {
+            "file_offset": "0x01021CFD",
+            "text": "Issued DefObjCamera::MSGID_SET_GAIN_UP_LONGFLASH_CMD"
+          },
+          {
+            "file_offset": "0x01021D32",
+            "text": "pvt_SetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x01021D4B",
+            "text": "ErrSilnt"
+          },
+          {
+            "file_offset": "0x01021D54",
+            "text": "pvt_ActionSetStillDateCodeAdd"
+          },
+          {
+            "file_offset": "0x01021D72",
+            "text": "Invalid ParamList PARAMID_DATA_STILL_DATE_ADD"
+          },
+          {
+            "file_offset": "0x01021DA0",
+            "text": "pvt_ActionSetStrobeChargeEnable"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x0102331D",
+        "va": "0x0102331D",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0102327D",
+            "text": "_TIMER_WITH_DRIVE_MODE"
+          },
+          {
+            "file_offset": "0x01023294",
+            "text": "SelfTimerSet"
+          },
+          {
+            "file_offset": "0x010232A1",
+            "text": "SelfMode"
+          },
+          {
+            "file_offset": "0x010232AA",
+            "text": "pvt_ActionSetTouchShutterMode"
+          },
+          {
+            "file_offset": "0x010232C8",
+            "text": "pvt_ActionSetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x010232E5",
+            "text": "SEeFrame"
+          },
+          {
+            "file_offset": "0x010232EE",
+            "text": "pvt_ActionSetStillEeFrameRateMode"
+          },
+          {
+            "file_offset": "0x01023310",
+            "text": "pvt_ActionSetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x0102332F",
+            "text": "pvt_ActionGpSet"
+          },
+          {
+            "file_offset": "0x0102333F",
+            "text": "SetInitE "
+          },
+          {
+            "file_offset": "0x0102334B",
+            "text": "pvt_ExeLongCapCancel"
+          },
+          {
+            "file_offset": "0x01023360",
+            "text": "Failed ObjCamera::MSGID_SYNC_LONG_CAP_BYPASS_CMD (err)"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x01027555",
+        "va": "0x01027555",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x010274B5",
+            "text": "subActionObjectStillEeFrameRateModeCmpEvt"
+          },
+          {
+            "file_offset": "0x010274DF",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x0102750C",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x01027515",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x01027542",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x0102756D",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x01027595",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x010275C3",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x0102A9E9",
+        "va": "0x0102A9E9",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0102A949",
+            "text": "OCALTIME_SECOND"
+          },
+          {
+            "file_offset": "0x0102A959",
+            "text": "pvt_subActionObjectMultiNrProcEvt"
+          },
+          {
+            "file_offset": "0x0102A97B",
+            "text": "Invalid PARAMID_MULTI_NR_PROGRESS_POS"
+          },
+          {
+            "file_offset": "0x0102A9A1",
+            "text": "Invalid PARAMID_MUTL_NR_PROGRESS_MAX"
+          },
+          {
+            "file_offset": "0x0102A9C6",
+            "text": "MProcEvt"
+          },
+          {
+            "file_offset": "0x0102A9FB",
+            "text": "Invalid ParamList PARAMID_DATA_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x0102AA2E",
+            "text": "Invalid Silent Shutter modelval"
+          },
+          {
+            "file_offset": "0x0102AA4E",
+            "text": "Silent"
+          },
+          {
+            "file_offset": "0x0102AA55",
+            "text": "pvt_SetInit_GainUpLongflash"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x011108DA",
+        "va": "0x011108DA",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0111083A",
+            "text": "TRL UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x01110858",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_AF_AREA_POINT_CTRL is NULL #########"
+          },
+          {
+            "file_offset": "0x011108B0",
+            "text": "[CAMUSER]: CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x01110914",
+            "text": "[CAMUSER]: CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x0112982B",
+        "va": "0x0112982B",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x0112978B",
+            "text": "04x] L%d."
+          },
+          {
+            "file_offset": "0x01129795",
+            "text": "[CAMUSER]: GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x011297E9",
+            "text": "[CAMUSER]:  %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x01129815",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x0112983E",
+            "text": "[CAMUSER]: SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x01129882",
+            "text": "[CAMUSER]: FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x0112984F",
+        "va": "0x0112984F",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x011297AF",
+            "text": "tInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x011297E9",
+            "text": "[CAMUSER]:  %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x01129815",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x0112983E",
+            "text": "[CAMUSER]: SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x01129882",
+            "text": "[CAMUSER]: FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      }
+    ],
+    "code_xrefs": {
+      "executable_sections": [
+        {
+          "name": ".init",
+          "addr": "0x0018F36C",
+          "offset": "0x0018F36C",
+          "size": 10
+        },
+        {
+          "name": ".plt",
+          "addr": "0x0018F378",
+          "offset": "0x0018F378",
+          "size": 41236
+        },
+        {
+          "name": ".text",
+          "addr": "0x00199490",
+          "offset": "0x00199490",
+          "size": 13651056
+        },
+        {
+          "name": ".fini",
+          "addr": "0x00E9E100",
+          "offset": "0x00E9E100",
+          "size": 6
+        }
+      ],
+      "instruction_counts": {
+        ".init:thumb": 4,
+        ".init:arm": 0,
+        ".plt:thumb": 1077,
+        ".plt:arm": 10309,
+        ".text:thumb": 212,
+        ".text:arm": 2,
+        ".fini:thumb": 3,
+        ".fini:arm": 1
+      },
+      "hits": [],
+      "truncated": false
+    },
+    "summary": {
+      "anchor_string_occurrences": 11,
+      "generic_string_occurrences": 14,
+      "hits_with_raw_pointer_refs": 6,
+      "total_code_xrefs": 0,
+      "symbol_matches": 0
+    }
+  },
+  "A7S": {
+    "model": "A7S",
+    "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+    "verified_matching_paths": [
+      "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so"
+    ],
+    "size": 16184848,
+    "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+    "elf": {
+      "type": 3,
+      "machine": 40,
+      "entry": "0x000E5FF0",
+      "flags": "0x05000002",
+      "section_count": 26,
+      "program_header_count": 5
+    },
+    "sections": [
+      {
+        "name": ".dynsym",
+        "type": 11,
+        "flags": "0x2",
+        "addr": "0x000035A0",
+        "offset": "0x000035A0",
+        "size": 58400,
+        "link": 3,
+        "entsize": 16
+      },
+      {
+        "name": ".dynstr",
+        "type": 3,
+        "flags": "0x2",
+        "addr": "0x000119C0",
+        "offset": "0x000119C0",
+        "size": 146030,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".rel.dyn",
+        "type": 9,
+        "flags": "0x2",
+        "addr": "0x000370F4",
+        "offset": "0x000370F4",
+        "size": 666184,
+        "link": 2,
+        "entsize": 8
+      },
+      {
+        "name": ".rel.plt",
+        "type": 9,
+        "flags": "0x2",
+        "addr": "0x000D9B3C",
+        "offset": "0x000D9B3C",
+        "size": 19496,
+        "link": 2,
+        "entsize": 8
+      },
+      {
+        "name": ".init",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x000DE764",
+        "offset": "0x000DE764",
+        "size": 10,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".plt",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x000DE770",
+        "offset": "0x000DE770",
+        "size": 30844,
+        "link": 0,
+        "entsize": 4
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x000E5FF0",
+        "offset": "0x000E5FF0",
+        "size": 10415184,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".fini",
+        "type": 1,
+        "flags": "0x6",
+        "addr": "0x00AD4C40",
+        "offset": "0x00AD4C40",
+        "size": 6,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": "0x2",
+        "addr": "0x00AD4C48",
+        "offset": "0x00AD4C48",
+        "size": 2674542,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".data.rel.ro",
+        "type": 1,
+        "flags": "0x3",
+        "addr": "0x00E9F738",
+        "offset": "0x00E97738",
+        "size": 374888,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": "0x3",
+        "addr": "0x00F039E0",
+        "offset": "0x00EFB9E0",
+        "size": 472736,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".shstrtab",
+        "type": 3,
+        "flags": "0x0",
+        "addr": "0x00000000",
+        "offset": "0x00F6F120",
+        "size": 223,
+        "link": 0,
+        "entsize": 0
+      }
+    ],
+    "relocation_sections": [
+      {
+        "name": ".rel.dyn",
+        "count": 83273,
+        "addr": "0x000370F4",
+        "offset": "0x000370F4"
+      },
+      {
+        "name": ".rel.plt",
+        "count": 2437,
+        "addr": "0x000D9B3C",
+        "offset": "0x000D9B3C"
+      }
+    ],
+    "symbols_matching_silent_shutter": [],
+    "string_hits": [
+      {
+        "string": "SequenceSetSilentShutterMode",
+        "file_offset": "0x00CE4490",
+        "va": "0x00CE4490",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CE43F0",
+            "text": "struct[0x%04x] p_valid_struct[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE441B",
+            "text": "GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE4464",
+            "text": " %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x00CE4485",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x00CE44AE",
+            "text": "SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x00CE44E7",
+            "text": "FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "MSGID_SET_SILENT_SHUTTER_MODE_CMD",
+        "file_offset": "0x00D1FF87",
+        "va": "0x00D1FF87",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00D1FEE9",
+            "text": "MSGID_SET_GAIN_UP_LONGFLASH_CMP"
+          },
+          {
+            "file_offset": "0x00D1FF09",
+            "text": "MSGID_SET_IRIS_DIAL_CMD"
+          },
+          {
+            "file_offset": "0x00D1FF21",
+            "text": "MSGID_SET_IRIS_DIAL_CMP"
+          },
+          {
+            "file_offset": "0x00D1FF39",
+            "text": "MSGID_SET_STILL_EE_FRAME_RATE_MODE_CMD"
+          },
+          {
+            "file_offset": "0x00D1FF60",
+            "text": "MSGID_SET_STILL_EE_FRAME_RATE_MODE_CMP"
+          },
+          {
+            "file_offset": "0x00D1FF87",
+            "text": "MSGID_SET_SILENT_SHUTTER_MODE_CMD"
+          },
+          {
+            "file_offset": "0x00D1FFA9",
+            "text": "MSGID_SET_SILENT_SHUTTER_MODE_CMP"
+          },
+          {
+            "file_offset": "0x00D1FFCB",
+            "text": "MSGID_SET_HYPER_GAIN_MODE_CMD"
+          },
+          {
+            "file_offset": "0x00D1FFE9",
+            "text": "MSGID_SET_HYPER_GAIN_MODE_CMP"
+          },
+          {
+            "file_offset": "0x00D20007",
+            "text": "MSGID_SET_AF_AREA_POINT_CMD"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EA7EBC",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [
+            {
+              "file_offset": "0x00EA7EBC",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EA7EBC",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15400636,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00D1FF87"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 1,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "VALUEID_SILENT_SHUTTER_ON",
+        "file_offset": "0x00D14187",
+        "va": "0x00D14187",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00D140E7",
+            "text": "UP_DISABLE"
+          },
+          {
+            "file_offset": "0x00D140F2",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_ENABLE"
+          },
+          {
+            "file_offset": "0x00D14112",
+            "text": "VALUEID_STILL_EE_FRATE_AUTO"
+          },
+          {
+            "file_offset": "0x00D1412E",
+            "text": "VALUEID_STILL_EE_FRATE_MAX"
+          },
+          {
+            "file_offset": "0x00D14149",
+            "text": "VALUEID_FOCUS_MACRO_MAGNIFIER_PLUS"
+          },
+          {
+            "file_offset": "0x00D1416C",
+            "text": "VALUEID_SILENT_SHUTTER_OFF"
+          },
+          {
+            "file_offset": "0x00D14187",
+            "text": "VALUEID_SILENT_SHUTTER_ON"
+          },
+          {
+            "file_offset": "0x00D141A1",
+            "text": "VALUEID_HYPER_GAIN_OFF"
+          },
+          {
+            "file_offset": "0x00D141B8",
+            "text": "VALUEID_HYPER_GAIN_ON"
+          },
+          {
+            "file_offset": "0x00D141CE",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_NORMAL"
+          },
+          {
+            "file_offset": "0x00D141F1",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_HIGH"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EAAB4C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [
+            {
+              "file_offset": "0x00EAAB4C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EAAB4C",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15412044,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00D14187"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 1,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "VALUEID_SILENT_SHUTTER_OFF",
+        "file_offset": "0x00D1416C",
+        "va": "0x00D1416C",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00D140CC",
+            "text": "ABLE"
+          },
+          {
+            "file_offset": "0x00D140D1",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_DISABLE"
+          },
+          {
+            "file_offset": "0x00D140F2",
+            "text": "VALUEID_IRIS_DIAL_BACKUP_ENABLE"
+          },
+          {
+            "file_offset": "0x00D14112",
+            "text": "VALUEID_STILL_EE_FRATE_AUTO"
+          },
+          {
+            "file_offset": "0x00D1412E",
+            "text": "VALUEID_STILL_EE_FRATE_MAX"
+          },
+          {
+            "file_offset": "0x00D14149",
+            "text": "VALUEID_FOCUS_MACRO_MAGNIFIER_PLUS"
+          },
+          {
+            "file_offset": "0x00D1416C",
+            "text": "VALUEID_SILENT_SHUTTER_OFF"
+          },
+          {
+            "file_offset": "0x00D14187",
+            "text": "VALUEID_SILENT_SHUTTER_ON"
+          },
+          {
+            "file_offset": "0x00D141A1",
+            "text": "VALUEID_HYPER_GAIN_OFF"
+          },
+          {
+            "file_offset": "0x00D141B8",
+            "text": "VALUEID_HYPER_GAIN_ON"
+          },
+          {
+            "file_offset": "0x00D141CE",
+            "text": "VALUEID_MULTI_SHOT_NR_LEVEL_NORMAL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EAAB48",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EAAB48",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15412040,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00D1416C"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00C342CE",
+        "va": "0x00C342CE",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C3422E",
+            "text": "odeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C34238",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C34265",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x00C3426E",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C3429B",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EA9624",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EA9624",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15406628,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00C342CE"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00C342F6",
+        "va": "0x00C342F6",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C34256",
+            "text": "_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C34265",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x00C3426E",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C3429B",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C34344",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x00C34372",
+            "text": "Set Act ft"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00C34324",
+        "va": "0x00C34324",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C34284",
+            "text": "EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C3429B",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C34344",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x00C34372",
+            "text": "Set Act ft"
+          },
+          {
+            "file_offset": "0x00C3437D",
+            "text": "pvt_subActionObjectMotionShotModeCmpEvt"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EA9628",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EA9628",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15406632,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00C34324"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00C3434C",
+        "va": "0x00C3434C",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C342AC",
+            "text": "ctSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C34344",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT Value"
+          },
+          {
+            "file_offset": "0x00C34372",
+            "text": "Set Act ft"
+          },
+          {
+            "file_offset": "0x00C3437D",
+            "text": "pvt_subActionObjectMotionShotModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C343A5",
+            "text": "Invalid PARAMID_MOTION_SHOT_MODE_SET"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00CCE164",
+        "va": "0x00CCE164",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CCE0C4",
+            "text": "D_AF_AREA_POINT_CTRL is NULL #########"
+          },
+          {
+            "file_offset": "0x00CCE0EB",
+            "text": "CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x00CCE144",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x00CCE19A",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE is NULL #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00CCE1BA",
+        "va": "0x00CCE1BA",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CCE11A",
+            "text": "eForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x00CCE144",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x00CCE19A",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE is NULL #########"
+          },
+          {
+            "file_offset": "0x00CCE1E8",
+            "text": "CamMsgConv) ##### ERROR!!!  SetHyperGainModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "PARAMID_SILENT_SHUTTER_MODE",
+        "file_offset": "0x00D1BA6C",
+        "va": "0x00D1BA6C",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00D1B9CC",
+            "text": "IAL_ENABLE_SET"
+          },
+          {
+            "file_offset": "0x00D1B9DB",
+            "text": "PARAMID_IRIS_DIAL_BACKUP_SET"
+          },
+          {
+            "file_offset": "0x00D1B9F8",
+            "text": "PARAMID_IRIS_DIAL_NO_ACT"
+          },
+          {
+            "file_offset": "0x00D1BA11",
+            "text": "PARAMID_IRIS_DIAL_ENABLE_ACT"
+          },
+          {
+            "file_offset": "0x00D1BA2E",
+            "text": "PARAMID_IRIS_DIAL_BACKUP_ACT"
+          },
+          {
+            "file_offset": "0x00D1BA4B",
+            "text": "PARAMID_STILL_EE_FRAME_RATE_MODE"
+          },
+          {
+            "file_offset": "0x00D1BA6C",
+            "text": "PARAMID_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x00D1BA88",
+            "text": "PARAMID_HYPER_GAIN_MODE"
+          },
+          {
+            "file_offset": "0x00D1BAA0",
+            "text": "PARAMID_HYPER_GAIN_MODE_SET"
+          },
+          {
+            "file_offset": "0x00D1BABC",
+            "text": "PARAMID_HYPER_GAIN_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00D1BAD8",
+            "text": "PARAMID_MULTI_SHOT_NR_LEVEL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [
+            {
+              "file_offset": "0x00EA9620",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [
+            {
+              "file_offset": "0x00EA9620",
+              "section": ".data.rel.ro"
+            }
+          ],
+          "relocation_refs": [
+            {
+              "section": ".rel.dyn",
+              "offset": 15406624,
+              "type": 23,
+              "symbol_index": 0,
+              "symbol": null,
+              "addend": null,
+              "raw_word": "0x00D1BA6C"
+            }
+          ],
+          "counts": {
+            "raw_va": 1,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 1,
+            "relocations": 1
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00C2E053",
+        "va": "0x00C2E053",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C2DFB3",
+            "text": "iew"
+          },
+          {
+            "file_offset": "0x00C2DFB7",
+            "text": "AutoReview"
+          },
+          {
+            "file_offset": "0x00C2DFC2",
+            "text": "Swing"
+          },
+          {
+            "file_offset": "0x00C2DFC8",
+            "text": "NRProcess"
+          },
+          {
+            "file_offset": "0x00C2DFD2",
+            "text": "NRCap"
+          },
+          {
+            "file_offset": "0x00C2DFD8",
+            "text": "pvt_SetInit_MotionShotMode"
+          },
+          {
+            "file_offset": "0x00C2DFF3",
+            "text": "Invalid ParamList PARAMID_DATA_MOTION_SHOT_MODE"
+          },
+          {
+            "file_offset": "0x00C2E023",
+            "text": "Invalid Motion Shot modelval"
+          },
+          {
+            "file_offset": "0x00C2E040",
+            "text": "Motion"
+          },
+          {
+            "file_offset": "0x00C2E047",
+            "text": "pvt_SetInit_SilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C2E065",
+            "text": "Invalid ParamList PARAMID_DATA_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x00C2E098",
+            "text": "Invalid Silent Shutter modelval"
+          },
+          {
+            "file_offset": "0x00C2E0B8",
+            "text": "Silent"
+          },
+          {
+            "file_offset": "0x00C2E0BF",
+            "text": "pvt_SetInit_GainUpLongflash"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00C303DC",
+        "va": "0x00C303DC",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C3033C",
+            "text": " ParamList PARAMID_DATA_FE_LOCK"
+          },
+          {
+            "file_offset": "0x00C3035C",
+            "text": "FELNoPrm"
+          },
+          {
+            "file_offset": "0x00C30365",
+            "text": "TShut"
+          },
+          {
+            "file_offset": "0x00C3036B",
+            "text": "pvt_SetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x00C30382",
+            "text": "Invalid target"
+          },
+          {
+            "file_offset": "0x00C30391",
+            "text": "LongFObj"
+          },
+          {
+            "file_offset": "0x00C3039A",
+            "text": "LongF"
+          },
+          {
+            "file_offset": "0x00C303A0",
+            "text": "Issued DefObjCamera::MSGID_SET_GAIN_UP_LONGFLASH_CMD"
+          },
+          {
+            "file_offset": "0x00C303D5",
+            "text": "pvt_SetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C303EE",
+            "text": "Invalid Parameter"
+          },
+          {
+            "file_offset": "0x00C30400",
+            "text": "ErrSilnt"
+          },
+          {
+            "file_offset": "0x00C30409",
+            "text": "pvt_SetMotionShotMode"
+          },
+          {
+            "file_offset": "0x00C3041F",
+            "text": "ErrMShot"
+          },
+          {
+            "file_offset": "0x00C30428",
+            "text": "pvt_SetMotionShotResult"
+          },
+          {
+            "file_offset": "0x00C30440",
+            "text": "m_MotionShotResult.m_Result"
+          },
+          {
+            "file_offset": "0x00C3045C",
+            "text": "pvt_ActionSetStillDateCodeAdd"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00C31673",
+        "va": "0x00C31673",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C315D3",
+            "text": "_TIMER_WITH_DRIVE_MODE"
+          },
+          {
+            "file_offset": "0x00C315EA",
+            "text": "SelfTimerSet"
+          },
+          {
+            "file_offset": "0x00C315F7",
+            "text": "SelfMode"
+          },
+          {
+            "file_offset": "0x00C31600",
+            "text": "pvt_ActionSetTouchShutterMode"
+          },
+          {
+            "file_offset": "0x00C3161E",
+            "text": "pvt_ActionSetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x00C3163B",
+            "text": "SEeFrame"
+          },
+          {
+            "file_offset": "0x00C31644",
+            "text": "pvt_ActionSetStillEeFrameRateMode"
+          },
+          {
+            "file_offset": "0x00C31666",
+            "text": "pvt_ActionSetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C31685",
+            "text": "pvt_ActionSetMotionShotMode"
+          },
+          {
+            "file_offset": "0x00C316A1",
+            "text": "pvt_ActionGpSet"
+          },
+          {
+            "file_offset": "0x00C316B1",
+            "text": "SetInitE "
+          },
+          {
+            "file_offset": "0x00C316BD",
+            "text": "pvt_ActionObjectHotshoeLancStrobeCmp"
+          },
+          {
+            "file_offset": "0x00C316E2",
+            "text": "Invalid Param(PARAMID_COMP_RESULT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00C342AE",
+        "va": "0x00C342AE",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C3420E",
+            "text": "subActionObjectStillEeFrameRateModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C34238",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C34265",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x00C3426E",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C3429B",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00CCE10A",
+        "va": "0x00CCE10A",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CCE06A",
+            "text": "ARAMID_AF_AREA_POINT_CTRL UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x00CCE09E",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_AF_AREA_POINT_CTRL is NULL #########"
+          },
+          {
+            "file_offset": "0x00CCE0EB",
+            "text": "CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x00CCE144",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00CE449B",
+        "va": "0x00CE449B",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CE43FB",
+            "text": "4x] p_valid_struct[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE441B",
+            "text": "GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE4464",
+            "text": " %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x00CE4485",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x00CE44AE",
+            "text": "SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x00CE44E7",
+            "text": "FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutter",
+        "file_offset": "0x00CE44B4",
+        "va": "0x00CE44B4",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CE4414",
+            "text": "] L%d."
+          },
+          {
+            "file_offset": "0x00CE441B",
+            "text": "GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE4464",
+            "text": " %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x00CE4485",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x00CE44AE",
+            "text": "SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x00CE44E7",
+            "text": "FinalStateSetCommon) CmpTransition() is not implementation."
+          },
+          {
+            "file_offset": "0x00CE4523",
+            "text": "FinalStateSetCommon) %s:mp_CurrentCmd is NULL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00C2E053",
+        "va": "0x00C2E053",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C2DFB3",
+            "text": "iew"
+          },
+          {
+            "file_offset": "0x00C2DFB7",
+            "text": "AutoReview"
+          },
+          {
+            "file_offset": "0x00C2DFC2",
+            "text": "Swing"
+          },
+          {
+            "file_offset": "0x00C2DFC8",
+            "text": "NRProcess"
+          },
+          {
+            "file_offset": "0x00C2DFD2",
+            "text": "NRCap"
+          },
+          {
+            "file_offset": "0x00C2DFD8",
+            "text": "pvt_SetInit_MotionShotMode"
+          },
+          {
+            "file_offset": "0x00C2DFF3",
+            "text": "Invalid ParamList PARAMID_DATA_MOTION_SHOT_MODE"
+          },
+          {
+            "file_offset": "0x00C2E023",
+            "text": "Invalid Motion Shot modelval"
+          },
+          {
+            "file_offset": "0x00C2E040",
+            "text": "Motion"
+          },
+          {
+            "file_offset": "0x00C2E047",
+            "text": "pvt_SetInit_SilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C2E065",
+            "text": "Invalid ParamList PARAMID_DATA_SILENT_SHUTTER_MODE"
+          },
+          {
+            "file_offset": "0x00C2E098",
+            "text": "Invalid Silent Shutter modelval"
+          },
+          {
+            "file_offset": "0x00C2E0B8",
+            "text": "Silent"
+          },
+          {
+            "file_offset": "0x00C2E0BF",
+            "text": "pvt_SetInit_GainUpLongflash"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00C303DC",
+        "va": "0x00C303DC",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C3033C",
+            "text": " ParamList PARAMID_DATA_FE_LOCK"
+          },
+          {
+            "file_offset": "0x00C3035C",
+            "text": "FELNoPrm"
+          },
+          {
+            "file_offset": "0x00C30365",
+            "text": "TShut"
+          },
+          {
+            "file_offset": "0x00C3036B",
+            "text": "pvt_SetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x00C30382",
+            "text": "Invalid target"
+          },
+          {
+            "file_offset": "0x00C30391",
+            "text": "LongFObj"
+          },
+          {
+            "file_offset": "0x00C3039A",
+            "text": "LongF"
+          },
+          {
+            "file_offset": "0x00C303A0",
+            "text": "Issued DefObjCamera::MSGID_SET_GAIN_UP_LONGFLASH_CMD"
+          },
+          {
+            "file_offset": "0x00C303D5",
+            "text": "pvt_SetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C303EE",
+            "text": "Invalid Parameter"
+          },
+          {
+            "file_offset": "0x00C30400",
+            "text": "ErrSilnt"
+          },
+          {
+            "file_offset": "0x00C30409",
+            "text": "pvt_SetMotionShotMode"
+          },
+          {
+            "file_offset": "0x00C3041F",
+            "text": "ErrMShot"
+          },
+          {
+            "file_offset": "0x00C30428",
+            "text": "pvt_SetMotionShotResult"
+          },
+          {
+            "file_offset": "0x00C30440",
+            "text": "m_MotionShotResult.m_Result"
+          },
+          {
+            "file_offset": "0x00C3045C",
+            "text": "pvt_ActionSetStillDateCodeAdd"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00C31673",
+        "va": "0x00C31673",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C315D3",
+            "text": "_TIMER_WITH_DRIVE_MODE"
+          },
+          {
+            "file_offset": "0x00C315EA",
+            "text": "SelfTimerSet"
+          },
+          {
+            "file_offset": "0x00C315F7",
+            "text": "SelfMode"
+          },
+          {
+            "file_offset": "0x00C31600",
+            "text": "pvt_ActionSetTouchShutterMode"
+          },
+          {
+            "file_offset": "0x00C3161E",
+            "text": "pvt_ActionSetGainUpLongflash"
+          },
+          {
+            "file_offset": "0x00C3163B",
+            "text": "SEeFrame"
+          },
+          {
+            "file_offset": "0x00C31644",
+            "text": "pvt_ActionSetStillEeFrameRateMode"
+          },
+          {
+            "file_offset": "0x00C31666",
+            "text": "pvt_ActionSetSilentShutterMode"
+          },
+          {
+            "file_offset": "0x00C31685",
+            "text": "pvt_ActionSetMotionShotMode"
+          },
+          {
+            "file_offset": "0x00C316A1",
+            "text": "pvt_ActionGpSet"
+          },
+          {
+            "file_offset": "0x00C316B1",
+            "text": "SetInitE "
+          },
+          {
+            "file_offset": "0x00C316BD",
+            "text": "pvt_ActionObjectHotshoeLancStrobeCmp"
+          },
+          {
+            "file_offset": "0x00C316E2",
+            "text": "Invalid Param(PARAMID_COMP_RESULT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00C342AE",
+        "va": "0x00C342AE",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00C3420E",
+            "text": "subActionObjectStillEeFrameRateModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C34238",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C34265",
+            "text": "SEeNoSet"
+          },
+          {
+            "file_offset": "0x00C3426E",
+            "text": "Invalid PARAMID_STILL_EE_FRAME_RATE_MODE_ACT"
+          },
+          {
+            "file_offset": "0x00C3429B",
+            "text": "pvt_subActionObjectSilentShutterModeCmpEvt"
+          },
+          {
+            "file_offset": "0x00C342C6",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET"
+          },
+          {
+            "file_offset": "0x00C342EE",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_SET Value"
+          },
+          {
+            "file_offset": "0x00C3431C",
+            "text": "Invalid PARAMID_SILENT_SHUTTER_MODE_ACT"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00CCE10A",
+        "va": "0x00CCE10A",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CCE06A",
+            "text": "ARAMID_AF_AREA_POINT_CTRL UNKNOWN[0x%04x] #########"
+          },
+          {
+            "file_offset": "0x00CCE09E",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_AF_AREA_POINT_CTRL is NULL #########"
+          },
+          {
+            "file_offset": "0x00CCE0EB",
+            "text": "CamMsgConv) ##### ERROR!!!  SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####"
+          },
+          {
+            "file_offset": "0x00CCE144",
+            "text": "CamMsgConv) ######## ERROR !!!! PARAMID_SILENT_SHUTTER_MODE UNKNOWN[0x%04x] #########"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00CE449B",
+        "va": "0x00CE449B",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CE43FB",
+            "text": "4x] p_valid_struct[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE441B",
+            "text": "GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE4464",
+            "text": " %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x00CE4485",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x00CE44AE",
+            "text": "SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x00CE44E7",
+            "text": "FinalStateSetCommon) CmpTransition() is not implementation."
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      },
+      {
+        "string": "SilentShutterMode",
+        "file_offset": "0x00CE44B4",
+        "va": "0x00CE44B4",
+        "section": ".rodata",
+        "nearby_ascii_strings": [
+          {
+            "file_offset": "0x00CE4414",
+            "text": "] L%d."
+          },
+          {
+            "file_offset": "0x00CE441B",
+            "text": "GetObjMsgFromSetInitStract) p_in_value_struct[0x%04x] p_msg[0x%04x] L%d."
+          },
+          {
+            "file_offset": "0x00CE4464",
+            "text": " %s[0x%04x] have no MsgProp. L%d"
+          },
+          {
+            "file_offset": "0x00CE4485",
+            "text": "N7CamUser28SequenceSetSilentShutterModeE"
+          },
+          {
+            "file_offset": "0x00CE44AE",
+            "text": "SeqSetSilentShutterMode) ##### [%d] SEND MSG ERROR #####"
+          },
+          {
+            "file_offset": "0x00CE44E7",
+            "text": "FinalStateSetCommon) CmpTransition() is not implementation."
+          },
+          {
+            "file_offset": "0x00CE4523",
+            "text": "FinalStateSetCommon) %s:mp_CurrentCmd is NULL"
+          }
+        ],
+        "references": {
+          "raw_va_pointer_refs": [],
+          "raw_thumb_va_pointer_refs": [],
+          "raw_file_offset_refs": [],
+          "relocation_refs": [],
+          "counts": {
+            "raw_va": 0,
+            "raw_thumb_va": 0,
+            "raw_file_offset": 0,
+            "relocations": 0
+          }
+        }
+      }
+    ],
+    "code_xrefs": {
+      "executable_sections": [
+        {
+          "name": ".init",
+          "addr": "0x000DE764",
+          "offset": "0x000DE764",
+          "size": 10
+        },
+        {
+          "name": ".plt",
+          "addr": "0x000DE770",
+          "offset": "0x000DE770",
+          "size": 30844
+        },
+        {
+          "name": ".text",
+          "addr": "0x000E5FF0",
+          "offset": "0x000E5FF0",
+          "size": 10415184
+        },
+        {
+          "name": ".fini",
+          "addr": "0x00AD4C40",
+          "offset": "0x00AD4C40",
+          "size": 6
+        }
+      ],
+      "instruction_counts": {
+        ".init:thumb": 4,
+        ".init:arm": 0,
+        ".plt:thumb": 25,
+        ".plt:arm": 7711,
+        ".text:thumb": 208,
+        ".text:arm": 2,
+        ".fini:thumb": 3,
+        ".fini:arm": 1
+      },
+      "hits": [],
+      "truncated": false
+    },
+    "summary": {
+      "anchor_string_occurrences": 11,
+      "generic_string_occurrences": 14,
+      "hits_with_raw_pointer_refs": 6,
+      "total_code_xrefs": 0,
+      "symbol_matches": 0
+    }
+  }
+}
