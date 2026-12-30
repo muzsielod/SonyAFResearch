@@ -1027,7 +1027,7 @@ Probe28 completed and uploaded at commit `c810daf58d169b0e94f6e720c5cd01e3f7be8a
 ### A7S helper logic exposed by the expanded trace
 
 - `0x0067BB54` retains the object arithmetic previously observed: it reads a 32-bit value at `[object+0x348]`, uses a `0x5C` stride and computes member addresses at `object + 0x348 + 0x5C*index + 0x34C`. It calls `0x00697E8C`, `0x00697DAE`, and the word-dereference/negation helper `0x0067104C`.
-- `0x00697C26` checks `[object+0x10]`; when zero, it calls `0x00697BA4`, `0x00697C0E`, and `0x00692140`, then stores a returned pointer/value at `[object+0x10]`. The semantic object type is unknown.
+- `0x00697C26` checks `[object+0x10]`; when zero, it calls `0x00697BA4`, `0x00697C0E`, and `0x00692140`, then stores the value retained from `0x00697BA4` at `[object+0x10]` after the `0x00692140` call. The semantic object type is unknown.
 - `0x00697C58` calls `0x00691DB4`, XORs the return with one, and zero-extends the result to a byte. This is an observed Boolean-like transformation, not a named API.
 - `0x0067B9CC` dereferences a 32-bit input, converts the signed integer to float, multiplies by a PC-relative float constant, and returns the float bits in `r0`.
 - `0x00697D34` is a small pointer adjustment (`r0 += 8`). `0x00697D86` calls `0x00697D66` and `0x0069776C`.
