@@ -137,3 +137,17 @@ Probe 13 also reported a halfword branch-pattern candidate at `0x439F1694 -> 0x4
 5. Keep the two claims separate: proving this routine's one-time initialization path does not prove that the initialized object or its helpers consume Silent Shutter state. Continue to require a data-flow link to `0x43E2CA2C` / `0x43E2CC4C` or an independently traced sequence/capture path.
 
 **Exit criterion:** validate the counter/guard and the external branch source, and determine whether any initialized object/helper has a defensible link to the A7 Silent Shutter setter state. Do not infer shutter functionality from the one-time initialization store or table proximity.
+
+
+## Probe 14 result and Probe 15 action (2026-12-30)
+
+Probe 14 is uploaded. It confirms the conditional normal-entry path to the `0x439F1418` store, but also reveals that the global at `0x43EDE784` is zero-filled in the raw image (file offset `0x0099D784`) and has MOVW/MOVT constructions in the main routine and neighboring code. Its exact synchronization/lifetime role is not known. The candidate external branch at `0x439F1694` is rejected: three aligned in-image words at `0x439F1694/1698/169C` are `0x43EDE6D4`, `0x43EDE620`, and `0x43EDE4DC`, consistent with a data/literal pool before the next routine. The byte at `0x43F9AABE` is already `1` in the static A7 image. These observations do not connect the generic initializer to Silent Shutter. See E-017 and the updated research record.
+
+**Probe 15 should:**
+1. Recheck the raw counter and flag addresses with exact file offsets and baseline bytes; preserve the distinction between static image contents and runtime RAM initialization.
+2. Reconstruct the function at `0x439F16A0` beyond its constant-zero branch, including the target at `0x439F170C`, its callers, and any counter/reference transitions. Do not treat skipped fall-through instructions as executed.
+3. Enumerate all code-context-validated MOVW/MOVT constructions of `0x43EDE784` and trace the surrounding reads/writes; distinguish code hits from instruction-shaped data and determine whether any access is atomic, non-atomic, or merely an address constant.
+4. Extend the caller/helper analysis for `0x439F13B0` and its five helper targets only as far as needed to identify the initialized objects' ownership and lifecycle. Keep generic object setup separate from capture/sensor-policy paths.
+5. Search for the A7 setter-derived object `0x43E2CA2C` / field `0x43E2CC4C` and any path from these initialization helpers to capture selectors or shutter operations. A negative raw-reference scan is not proof of no indirect/copy-based consumer.
+
+**Exit criterion:** determine whether the `0x43EDE784` state and `0x43F9AABE` byte belong to an identifiable generic initialization/lifetime mechanism, or document the remaining ambiguity; do not claim Silent Shutter relevance without a data-flow chain from the setter.
