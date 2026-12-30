@@ -1,0 +1,187 @@
+# ILCE-7 Silent-Shutter Capability Research
+
+**Status (2026-12-30):** static reconnaissance in progress. The original ILCE-7 firmware contains a registered LIRO command handler corresponding to the A7S Silent Shutter setting. Its state-field setter is now identified at opcode level. The downstream capture-policy, imager-mode, and shutter-actuation paths remain unproven.
+
+This is a parallel firmware-capability workstream for the same original ILCE-7 body. It is intentionally kept separate from the autofocus research questions: the presence of this work in SonyAFResearch does not imply that silent-shutter work improves autofocus.
+
+## Objective
+
+Determine whether the original Sony α7 (ILCE-7), firmware 3.20, can be made to perform fully electronic/silent capture through a carefully scoped firmware adaptation, using the α7S (ILCE-7S), firmware 3.20, as a comparison donor.
+
+The objective is **not** to transplant A7S firmware wholesale. The A7 and A7S have different imager-controller identifiers and different state-structure offsets. Every sensor mode, timing value, capture policy, and actuator command must be traced in the A7 itself.
+
+## Safety and evidence rules
+
+- This work remains offline and read-only during reconnaissance.
+- No firmware image has been modified, repacked for installation, or flashed.
+- Do not commit proprietary Sony firmware payloads, keys, decrypted partitions, or camera dumps. Keep them local.
+- Commit only project-authored notes, scripts, hashes, and legally redistributable metadata.
+- Preserve the original firmware package and a verified recovery route before considering any device-side experiment.
+- Treat strings, candidate tables, and matching byte patterns as leads, not proof of an executed path.
+- Do not infer sensor-mode equivalence across A7 and A7S from matching numeric values.
+- Separate a menu/setting path, a state setter, an imager readout mode, and actual mechanical-curtain suppression. They are distinct claims requiring separate evidence.
+
+## Local firmware artifacts examined
+
+These are identifiers and hashes for the local extracted files. The binary payloads are not included in this repository.
+
+| Model | Component | Size | SHA-256 |
+|---|---|---:|---|
+| ILCE-7S 3.20 | `av-cam.bin` | 11,455,416 bytes | `b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e` |
+| ILCE-7 3.20 | `av-cam.bin` | 10,884,172 bytes | `2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54` |
+| ILCE-7S 3.20 | `libObj.so` | 16,184,848 bytes | `084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65` |
+| ILCE-7 3.20 | `libObj.so` | 21,420,748 bytes | `292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b` |
+
+The A7S `av-cam.bin` hash matches the hash prefix used by the public A7S reverse-engineering reference. This anchors the A7S comparison to the same firmware image rather than to an assumed version.
+
+## Confirmed progress
+
+### 1. Both LIRO image bases are validated
+
+The header pointer fields at offsets `0x0C`, `0x10`, `0x14`, `0x18`, `0x1C`, `0x20`, `0x24`, `0x28`, and `0x2C` independently resolve to image base `0x43541000` in both firmware images. This validates the file-offset-to-image-VA mapping used for the handler analysis.
+
+### 2. Original A7 has a registered `0x40E3` LIRO command
+
+The structurally valid A7 dispatch row is:
+
+- File offset: `0xA2FA0C`
+- Image VA: `0x43F70A0C`
+- Command: `0x40E3`
+- Flags: `0`
+- Handler pointer: `0x43784C61`
+- Padding: `0`
+- Handler code file offset: `0x243C60`
+
+The neighboring entries are `0x40E1`, `0x40EB`, `0x40EC`, `0x40E2`, `0x40E3`, `0x40E4`, `0x40E5`, `0x40E6`, and `0x40E7`. Their handler pointers all map into the validated A7 image. This is a real structured dispatch table entry, not an isolated occurrence of the two bytes `E3 40`.
+
+The A7S has the corresponding command in its own dispatch table:
+
+- File offset: `0xAB69E4`
+- Image VA: `0x43FF79E4`
+- Handler pointer: `0x437A9CB1`
+- Handler code file offset: `0x268CB0`
+
+### 3. The A7 and A7S handlers implement the same setter pattern
+
+The 20-byte handler slots begin with matching Thumb instruction sequences.
+
+A7 handler bytes:
+
+```text
+03 4B 02 7A 01 20 7B 44 C3 F8 20 22 70 47 00 BF C2 7D 6A 00
+```
+
+A7S handler bytes:
+
+```text
+03 4B 02 7A 01 20 7B 44 C3 F8 50 22 70 47 00 BF CA 80 6F 00
+```
+
+The instruction sequence decodes as a PC-relative state-base setup, a byte read from the incoming command payload at `r0 + 8`, success return value `1`, and a wide store of that byte:
+
+- A7: `STR.W r2, [r3, #0x220]`
+- A7S: `STR.W r2, [r3, #0x250]`
+
+The differing immediate is significant: the setter uses a different state-structure field offset in the A7. The code establishes that the A7 accepts the command payload and stores its setting byte. It does **not** establish that the capture pipeline subsequently consumes the byte, selects an electronic readout mode, or suppresses mechanical curtain movement.
+
+Probe 3 ran before Capstone was installed in the project virtual environment, so it preserved raw bytes rather than a Capstone disassembly listing. The instruction interpretation above is based on the Thumb encodings; the Capstone-assisted state-field scan is the next independent cross-check.
+
+### 4. A7S Silent Shutter identifiers also exist in the A7 application layer
+
+The earlier string scan found the following identifiers in the A7 `libObj.so`:
+
+- `SequenceSetSilentShutterMode`
+- `MSGID_SET_SILENT_SHUTTER_MODE_CMD`
+- `VALUEID_SILENT_SHUTTER_ON`
+- `VALUEID_SILENT_SHUTTER_OFF`
+- `PARAMID_SILENT_SHUTTER_MODE`
+- Additional `SilentShutter` / `SilentShutterMode` strings
+
+The A7 `CautionConfig.so` also contains `SilentShutter` strings. These are useful application/configuration-layer leads, but string presence alone does not prove that the UI exposes the setting, that the message is emitted, or that its message factory and downstream sequence are active.
+
+### 5. A7 and A7S use different imager-controller identifiers
+
+The A7 firmware contains the string `IMX157`; the A7S firmware contains `IMX235`. Both images also contain the diagnostic string `ShutMode:%d is not supported.` The diagnostic cannot by itself be interpreted as a global prohibition of electronic shutter: it may be conditional on the requested mode or controller state.
+
+A heuristic candidate mode-data region was identified in each image:
+
+- A7: file offset `0x64D584`, image VA `0x43B8E584`
+- A7S: file offset `0x67FCD8`, image VA `0x43BC0CD8`
+
+The A7S table contains values including `0x4E` through `0x51`; the A7 candidate contains values including `0x4E` and `0x4F`. **Neither candidate array has been semantically identified.** Probe 3 found no direct pointer reference to either array start. They must not be called sensor readout modes until references from the actual SetMode/SetRead code establish their meaning.
+
+## Current conclusion
+
+The original A7 has more than dormant application strings: it has a structurally registered `0x40E3` command and a handler that stores the command byte into an A7-specific state field. The handler's core logic closely matches the A7S implementation.
+
+This makes the original A7 a credible candidate for further investigation. It does not yet prove that the A7 hardware/firmware can execute fully electronic capture. The critical missing evidence is the path from the state byte at `+0x220` to A7 imager mode selection, capture policy, and the final shutter/curtain-control operations.
+
+## Work plan
+
+### Phase A — Trace state-field consumers (next)
+
+1. Run the Capstone-enabled Probe 4 against both local `av-cam.bin` images.
+2. Review all candidate Thumb-2 loads/stores using the A7 `+0x220` and A7S `+0x250` displacements.
+3. Validate each hit by its surrounding decoded instructions and control-flow context. Exclude the known setter itself from the downstream-consumer list.
+4. Identify the function(s) that test or branch on the setting byte. If the code uses an indirect pointer or a copied state structure, expand the search beyond direct immediate-offset accesses.
+5. Record a side-by-side A7/A7S consumer map with confidence labels.
+
+**Exit criterion:** at least one defensible downstream consumer is identified, or the direct-access search is documented as inconclusive and the search strategy is expanded.
+
+### Phase B — Resolve the application message and sequence path
+
+1. Resolve the A7 `SequenceSetSilentShutterMode` identifier to its string section, references, related message IDs, sequence factory registration, and vtable/RTTI where available.
+2. Determine whether the A7 setting command can be issued by the normal application layer or whether only the low-level handler remains.
+3. Compare the A7 application/message path against the known A7S path.
+4. Distinguish an active registered sequence from dead strings, unused resources, or an uninstantiated factory.
+
+**Exit criterion:** evidence shows whether the application-level ON/OFF command reaches the `0x40E3` LIRO setter in the A7.
+
+### Phase C — Trace the A7 imager and sensor-mode implementation
+
+1. Identify the exact A7 imager-controller class and its SetMode, SetRead, SetExposure, and GetParam implementations.
+2. Trace the `IMX157`-specific mode parameter data and establish the semantics of candidate mode tables through code references.
+3. Find all checks involving shutter mode, including the `ShutMode` unsupported path, and determine their conditions.
+4. Compare with A7S only after identifying equivalent A7 functions and data structures.
+5. Do not copy A7S values `0x4E`–`0x51` into A7 without proof of equivalent mode semantics and timing.
+
+**Exit criterion:** the A7 sensor's available readout modes, shutter classes, and relevant exposure/readout timing constraints are understood well enough to judge electronic-capture feasibility.
+
+### Phase D — Trace capture policy and physical curtain operations
+
+1. Follow the selected A7 mode through capture-policy selection and packet/command construction.
+2. Identify exactly where the A7 requests mechanical first- and second-curtain operations.
+3. Determine whether the A7 has an existing policy bit/flag that can suppress those operations while preserving required initialization, restoration, and safety behavior.
+4. Trace the complete image-readout path to confirm that sensor data is delivered correctly when mechanical curtain operations are skipped.
+5. Compare the A7S reference chain as a guide, not as a binary transplant recipe.
+
+**Exit criterion:** a complete A7-specific static path demonstrates that electronic readout can be requested and both exposure curtain operations can be safely bypassed, or establishes a concrete hardware/firmware blocker.
+
+### Phase E — Feasibility decision and validation plan
+
+Only after Phases A–D:
+
+- Write a model-specific patch specification with exact functions, fields, invariants, and dependencies.
+- Define static assertions and binary-diff checks before any modified image is produced.
+- Define a conservative test matrix for exposure, rolling-shutter artifacts, banding/flicker, flash restrictions, continuous shooting, image corruption, and mechanical restoration.
+- Verify stock backup, boot/recovery route, and a way to restore stock firmware before any device-side experiment.
+- Treat a first boot or a menu toggle as insufficient validation; image output and physical shutter behavior must both be verified.
+
+**No-go conditions:** unresolved sensor timing, uncertain command semantics, missing restoration path, unverified firmware provenance, unexplained differences in actuator control, or any possibility of leaving the camera unbootable.
+
+## Current open questions
+
+- Which A7 function reads the state byte at `+0x220` after the LIRO handler writes it?
+- Does the A7 application-layer sequence actually register and issue the Silent Shutter command?
+- What are the real semantics of the candidate A7 mode-data table?
+- Can the IMX157 controller select the required electronic readout mode at the needed resolutions, frame rates, and exposure times?
+- Does the A7 capture policy contain a curtain-suppression mechanism analogous to the A7S path?
+- Which mechanical curtain operations must remain for initialization or restoration, even if the exposure sequence itself is electronic?
+
+## Reference material
+
+- A7S silent-shutter reconstruction: https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/a7s-silent-reconstruction.md
+- A7S/A6000 control path: https://github.com/nicolvus/a6000-fw-decomp/blob/main/docs/capture/s401-a7s-silent-control-path.md
+- Public research repository: https://github.com/nicolvus/a6000-fw-decomp
+
+These external references describe the A7S/A6000 work, not the original A7. A7-specific conclusions in this document must come from the ILCE-7 3.20 image and must be revalidated as the analysis proceeds.
