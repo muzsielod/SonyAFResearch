@@ -60,3 +60,7 @@ This workstream is documented separately from autofocus and does not change the 
 - [ ] Make a feasibility decision and a reversible test specification only after the static path is closed.
 
 **Current status:** promising low-level setter evidence, but no confirmed A7 end-to-end electronic-capture path. No firmware modifications, repacking for installation, or flashing have been performed. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for hashes, addresses, caveats, and the next probe plan.
+
+## Probe 8 finding and next action (2026-12-30)
+
+The five wrapper functions identified by Probe 7 have no direct Thumb BL/BLX callers in Probe 8. Four of them do have raw Thumb-tagged function-pointer words in A7 data space. The next probe therefore targets possible virtual/callback dispatch: inspect the surrounding pointer tables, references to their bases or slots, and indirect `BLX Rm` callsites; trace the actual incoming `r3` argument. These words are leads, not proof of active vtables or Silent Shutter use. The state-block consumer remains unconfirmed. See the dedicated research record and E-010 for addresses, raw report links, and limits.
