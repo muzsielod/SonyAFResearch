@@ -727,3 +727,20 @@ The data-table neighborhoods strengthen the application-metadata finding:
 **Current interpretation:** A7 and A7S have corresponding command/complete IDs, parameter SET/ACT entries, ON/OFF value entries, and a C++ RTTI descriptor for `SequenceSetSilentShutterMode`. This is strong structural evidence that the Silent Shutter sequence class and its setting metadata are compiled into A7 `libObj.so`. The actual sequence vtable methods, how the class is instantiated, whether the LIRO converter rejects the command, and whether it reaches a capture-policy consumer remain unresolved. Probe 18 follows the typeinfo/base chain, searches for vtable references, and disassembles bounded prefixes of plausible virtual methods.
 
 Probe 17 report: [JSON](../../reports/A7S_A7_ShutterProbe17_20261230_151251/A7S_A7_shutter_probe17.json) · [Markdown](../../reports/A7S_A7_ShutterProbe17_20261230_151251/A7S_A7_shutter_probe17.md).
+
+## Probe 18 findings — sequence RTTI, vtable, and a nearby 0x40E3 dispatch candidate (2026-12-30)
+
+Probe 18 successfully resolves the `SequenceSetSilentShutterMode` RTTI record and a structurally plausible vtable in both exact-hash-matched `libObj.so` files:
+
+- A7 typeinfo `0x013D0700` names `N7CamUser28SequenceSetSilentShutterModeE` and points to base RTTI `0x013D2488`, identified as `N3SFW12SequenceBaseE`. Its typeinfo reference is at `0x013D06EC`; the plausible vtable address point is `0x013D06F0`.
+- A7S typeinfo `0x00EEE770` has the same class name and base `N3SFW12SequenceBaseE`. Its typeinfo reference is at `0x00EEE75C`; the plausible vtable address point is `0x00EEE760`.
+- Both vtables have four relocation-backed Thumb entries. A7 entries resolve to `0x00CBC64C`, `0x00CBC670`, `0x00CBC644`, and `0x00CBC63C`. A7S entries resolve to `0x0093A040`, `0x0093A064`, `0x0093A038`, and `0x0093A030`.
+- The first two entries in each library contain object-construction/destruction-like instruction patterns; the last two are short zero-return stubs. These are behavioral descriptions of the bounded code, not recovered source-level method names.
+
+The most important new lead is immediately after the A7S vtable-method region. A routine candidate begins at `0x0093A078`. Within its bounded linear disassembly, `MOVW r0,#0x40E3` occurs at `0x0093A0BC`, followed by `BL 0x009334FC` at `0x0093A0C0`. The constant `0x40E3` matches the LIRO command ID for `MSGID_SET_SILENT_SHUTTER_MODE_CMD` previously located in the original A7 firmware. This creates a strong candidate link from nearby sequence/application code to the known command ID and a helper call.
+
+The corresponding A7 adjacent code candidate begins at `0x00CBC684`. Probe 18 captured only a bounded prefix through `0x00CBC6BA`; that prefix did not reach a comparable command-ID construction, so the A7/A7S behavioral comparison is not yet complete. Neither candidate routine has a recovered ELF symbol or debug boundary, and adjacency to the sequence vtable is not by itself proof of ownership by that class. The helper at `0x009334FC` is not yet semantically identified. Probe 19 therefore follows reachable Thumb basic blocks from both candidate starts and traces the A7S helper.
+
+**Current interpretation:** the C++ sequence class, its `SequenceBase` inheritance, and a four-entry vtable are structurally established in both libraries. The A7S code region immediately after the vtable includes a direct `0x40E3` command-ID candidate passed in `r0` to `0x009334FC`. This is the strongest application-to-command lead so far, but argument propagation, helper semantics, LIRO acceptance/rejection, A7 equivalence, and downstream capture-policy linkage remain unproven. The `SetSilentShutterModeForLiro NON SUPPORTED MsgID` diagnostic remains an unclassified diagnostic string, not evidence that the branch is taken.
+
+Probe 18 report: [JSON](../../reports/A7S_A7_ShutterProbe18_20261230_152929/A7S_A7_shutter_probe18.json) · [Markdown](../../reports/A7S_A7_ShutterProbe18_20261230_152929/A7S_A7_shutter_probe18.md).
