@@ -104,3 +104,12 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 - **Qualification:** No corrected scan against the actual firmware has yet been run. The PC-relative base calculations derived from v1's literal values are arithmetic checks only; semantic object identity and runtime reachability remain open.
 - **Confidence:** High for the identified helper defects and regression tests; no new A7 Silent Shutter consumer is confirmed.
 - **Reference:** [Probe 10 v1 JSON](../reports/A7S_A7_ShutterProbe10_20261230_111012/A7S_A7_shutter_probe10.json), [Probe 10 Fixed preparation record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md). Arm PC-relative semantics: [Armv7-M Architecture Reference Manual, A4.2.2 / A7.7.4](https://documentation-service.arm.com/static/606dc36485368c4c2b1bf62f?lang=en#page=192).
+
+
+## E-013 — Probe 10 Fixed resolves wrapper-local PC-relative bases and selected static object reads, but no Silent Shutter state access
+
+- **Claim:** Four A7 wrappers (`0x437BB984`, `0x437BC0C8`, `0x43846310`, `0x43846B80`) independently compute the same base `0x43F9AABE` and perform a register-indexed read at `0x43F9AEBE`, whose stored word is `0xC21443F1`. A fifth wrapper (`0x437BBC78`) computes base `0x43F9AAC0` and resolves indexed reads to static words `0x43EEEFB8`, `0x43DB6BA8`, and `0x43EEC214`, then reads several fields in those objects.
+- **Evidence type:** Corrected single-pass Thumb instruction/dataflow trace over the hash-verified A7 3.20 image. The report also includes an A7S comparison trace at `0x43813D90`.
+- **Qualification:** These are address/data-flow observations, not semantic object identities. `0xC21443F1`, `0x36F843B1`, and `0x355843F4` are outside the static firmware image and remain unresolved. No register-indirect `BLX` was found in the five A7 wrapper windows, and no direct access to the A7 setter-derived block `0x43E2CA2C` or field `0x43E2CC4C` was resolved. The A7S control trace does not establish a Silent Shutter consumer either.
+- **Confidence:** High for the decoded instructions and arithmetic under the corrected tracer; unresolved for ownership, live invocation, object meaning, and Silent Shutter relevance.
+- **Reference:** [Probe 10 Fixed JSON](../reports/A7S_A7_ShutterProbe10_Fixed_20261230_111901/A7S_A7_shutter_probe10_fixed.json), [Probe 10 Fixed report](../reports/A7S_A7_ShutterProbe10_Fixed_20261230_111901/A7S_A7_shutter_probe10_fixed.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
