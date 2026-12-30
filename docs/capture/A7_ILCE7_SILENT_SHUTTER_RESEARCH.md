@@ -464,3 +464,11 @@ Probe 9 should:
 **Probe 9 exit criterion:** either identify a plausible indirect invocation path and trace its incoming `r3` value to a concrete object, or document why the observed function-pointer words cannot be connected to an invocation site. Do not classify a wrapper as an active Silent Shutter consumer unless the incoming object is tied to the setter-derived A7 state field and its value is shown to affect capture selection.
 
 The Probe 8 JSON and Markdown remain the controlling raw evidence; this interpretation is deliberately narrower than a claim that the setting is unused.
+
+## Probe 9 runner — indirect-dispatch and pointer-table mapping (prepared 2026-12-30)
+
+The self-contained Windows runner is `A7S_A7_ShutterProbe9_AutoUpload.ps1`. It validates the same exact A7 and A7S firmware identities, writes the embedded helper `A7S_A7_ShutterProbe9.py` into the local `tools` directory, and stores its JSON/Markdown/SUMMARY output in a timestamped report directory. Unless `-NoUpload` is used, it commits and pushes only that report folder to the dedicated research branch, then checks the remote branch head against the local commit.
+
+The probe examines aligned data words around the four wrapper pointer locations from Probe 8, groups adjacent image-pointer candidates, searches for 16-bit LDR-literal/ADR and selected 32-bit LDR-literal references to candidate slots/bases, and reports indirect `BLX Rm` instructions within recovered code-reference windows. It also includes short code windows for the five wrapper entries. Candidate function-pointer tables and invocation paths remain hypotheses until object identity, table layout, and callsite data flow are established.
+
+**Runner integrity:** SHA-256 `c7857dbd248bff6528873b54e537d1dc0780523c5f70450d0e9c2eedd2724a75`. Embedded Python syntax compilation, report-summary/Markdown builders, and synthetic pointer-window/contiguous-cluster tests pass. PowerShell parser execution and Capstone-dependent analysis against the user's local firmware have not yet been run in the preparation environment. The runner does not modify, repack, upload, or flash either firmware image.
