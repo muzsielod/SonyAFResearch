@@ -202,3 +202,25 @@ Probe 16 found a matching A7/A7S Silent Shutter application-metadata footprint i
 The self-contained Windows runner `A7S_A7_ShutterProbe17_AutoUpload.ps1` is prepared (SHA-256 `9c855e7bb479440b995459da21805814cc42e1424cc0ba6115abff89a8682c36`). It locates the previously hash-identified A7/A7S `libObj.so` files, re-verifies exact size/SHA-256 identities, scans expanded method/diagnostic strings, collects relocation-backed `.data.rel.ro` neighborhoods, and repeats PC-relative/direct-address candidate scanning with Capstone skip-data enabled. It uploads only timestamped metadata and short candidate references to the dedicated research branch.
 
 Python syntax compilation and synthetic tests passed for skip-data continuation, exact Thumb LDR-literal target resolution, and relocation-backed pointer-window extraction. The assistant container does not have Capstone or Windows PowerShell, so the real-library Capstone scan and PowerShell auto-upload still require validation on the user Windows environment; the established project venv previously had Capstone 5.0.7.
+
+
+## Probe 17 result and Probe 18 action (2026-12-30)
+
+Probe 17 repaired the Probe 16 scan limitation: Capstone skip-data allowed both ARM and Thumb sweeps to traverse the complete executable sections. No direct LDR-literal, ADR, or MOVW/MOVT candidates to the selected Silent Shutter string and `.data.rel.ro` slot targets were recovered in either model. Treat this as a negative result only for those exact static reference forms; indirect/computed dispatch remains open.
+
+The relocation neighborhoods show corresponding A7/A7S data structures: a contiguous command-ID/CMP-ID list containing the Silent Shutter pair, a three-entry parameter-name/SET/ACT group, and an adjacent OFF/ON value pair. The class-name string `N7CamUser28SequenceSetSilentShutterModeE` is reached by a relocation-backed pointer in `.data.rel.ro`; the preceding typeinfo vptr relocation names `_ZTVN10__cxxabiv120__si_class_type_infoE`. This is consistent with a C++ single-inheritance typeinfo object. A7 typeinfo starts at `0x013D0700`; A7S at `0x00EEE770`. See E-020 and the main capture research record.
+
+**Probe 18 follows class identity into virtual dispatch metadata:**
+1. Resolve the class RTTI record's name pointer, ABI kind, and base-typeinfo pointer; follow the base chain with cycle/zero-pointer guards and compare A7 to A7S.
+2. Search allocated relocation-backed data for references to the exact class typeinfo address. For each `.data.rel.ro` reference, examine preceding offset-to-top and following relocation-backed pointers; only classify a candidate as a vtable when the surrounding shape and executable targets support that interpretation.
+3. Enumerate virtual-method pointer slots for plausible vtables, preserve each raw pointer's Thumb/ARM bit, map it to an executable section, and disassemble a bounded instruction prefix. Record direct calls and local method structure without inventing method names.
+4. Compare A7/A7S inheritance chains, vtable sizes, and corresponding method slot patterns. Investigate any method with recognizable sequence `GetObjMsgFromSetInitStract`, message-send diagnostics, parameter setup, or LIRO converter references.
+5. Keep the distinction between the C++ setting sequence, application method, LIRO message conversion, A7 LIRO handler `0x43784C61`, and capture-policy consumer. A discovered vtable is not proof of invocation or shutter hardware behavior.
+
+**Probe 18 exit criterion:** recover the Silent Shutter sequence class's likely base class and one or more structurally validated vtable method candidates in A7, then compare their bounded code to A7S. Use those method addresses to define the next narrow control-flow/caller trace.
+
+## Probe 18 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe18_AutoUpload.ps1` is prepared (SHA-256 `b7bb67654aaa588181ac96f01bbba1e9097448a53187f6349428c18d2c597e40`). It locates the previously hash-identified A7/A7S `libObj.so` files, re-verifies exact identities, resolves the mangled `SequenceSetSilentShutterMode` class-name relocation into an Itanium ABI RTTI candidate, follows single-inheritance base RTTI, searches `.data.rel.ro` for typeinfo references, tests vtable-shaped relocation groups, and disassembles up to 48 instructions per plausible method. The external helper `A7S_A7_ShutterProbe18.py` is embedded in the PowerShell runner and written to the project `tools` directory on execution (helper SHA-256 `fa2282f927783c1a111cb9b2f0df7cebb16479a4c6b900ff6b7229b837d0c93a`). Only timestamped JSON/Markdown/summary output is uploaded.
+
+Python syntax compilation and a synthetic ELF32/ARM test passed for class-name relocation discovery, `__si_class_type_info` parsing, base-chain following, RTTI reference enumeration, and the conservative vtable-shape/function-pointer checks. The assistant container has no Windows PowerShell or Capstone, so PowerShell execution and real-library method disassembly still require validation in the user's Windows environment; the established project venv previously had Capstone 5.0.7.
