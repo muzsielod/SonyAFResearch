@@ -344,3 +344,8 @@ It uses the same hash-verified local A7/A7S images and existing Python virtual e
 ## Probe 6 diagnostic runner update (2026-12-30)
 
 The initial Probe 6 attempt terminated during the Python analysis before creating its report. The console excerpt available from that run ended at `Traceback (most recent call last):`, so the underlying Python exception is not yet identified. A diagnostic revision of the runner now disables PowerShell 7 native-stderr promotion while collecting child-process output and writes the complete Python exception to `PROBE6_ERROR.txt` in the timestamped report directory. It prints that file on failure. The firmware remains read-only. This is a diagnostics improvement, not evidence that the underlying analysis error has been fixed; the next run is needed to capture the specific exception before changing the analysis logic.
+
+
+## Probe 6 summary-format correction (2026-12-30)
+
+The full traceback from the diagnostic run identified a report-formatting defect, not a firmware-analysis failure. Probe 6 stores `field_offset` as a preformatted hexadecimal string (for example, `0x00000220`), but `build_summary()` attempted to apply Python's integer-only `:x` format code to that string. The correction prints the existing hex string directly. The embedded Python source compiles, and a synthetic regression test exercises `build_summary()` for both A7 (`0x00000220`) and A7S (`0x00000250`) successfully. This validation does not replace a full local run against the firmware images; rerun the corrected runner to generate and automatically publish the actual Probe 6 report.
