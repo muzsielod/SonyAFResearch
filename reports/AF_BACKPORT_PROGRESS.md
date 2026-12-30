@@ -435,3 +435,45 @@ Initial interpretation from the disassembly:
 - The seeded AF state-method graph yielded zero candidate inbound virtual calls through slot 8 on both cameras. This is limited to the currently seeded method disassemblies and helper roots; it is not a complete caller census.
 
 The helper trace tool currently has a literal-reference report but does not calculate the effective address of every `ADD Rd, PC` sequence. A follow-up should explicitly resolve these PC-relative global/data targets, inspect strings passed into `0x230CF4`, and trace `0x2F3460`, `0x631114`, and the recorder's helper calls before assigning semantic names.
+
+
+### 16. PhaseAF state-conversion and callback-path follow-up — executed and reviewed (2026-12-30)
+
+The bounded follow-up tracer was added, run against the local A7 II AV-CAM image, and its report plus sanitized run log were published.
+
+- Tool: `tools/avcam_phaseaf_dispatch_followup_v1.py`
+- Tests: `tests/test_avcam_phaseaf_dispatch_followup_v1.py` — all 8 synthetic regression tests passed.
+- Runner: `tools/run_phaseaf_dispatch_followup_with_log_v1.ps1`
+- Tool SHA-256: `c3b3f3e6804ddd0923fa808ee45e3426534271d3f93a2e6f9f617d89d3ca9141`
+- Run/report commit: `d8697429b8d5308355a9b26270507cb6e6d5b6e5`
+- Outputs: `reports/A7II_PhaseAF_dispatch_followup_v1.json`, `reports/A7II_PhaseAF_dispatch_followup_v1.md`
+- Run log: `reports/run_logs/phaseaf_dispatch_followup_20261230_092615.log`
+- Verified A7 II AV-CAM: 12,127,544 bytes; SHA-256 `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`.
+
+#### Supported findings
+
+1. **The S1 helper's previously missed indexed lookup is resolved.** At `0x230D22`, the corrected register-flow resolver preserves the live register values on the conditional fall-through path and calculates `0xB87280 + 0x8E38 = 0xB900B8`. The word at that cell is `0x4403575B`, which maps as a linked-address candidate to AV-CAM offset `0xAF475B`. In the preceding code the loaded value is subsequently used as the base of a byte store (`STRB r1,[r3]` at `0x230D26`). The low bit is set; its exact storage semantics and runtime use remain unknown. Do not name this a callback or state variable without further evidence.
+
+2. **The state/mode conversion chain is now bounded to its immediate dependency.** `0x2F3444` calls `0x1C9EDC`, checks the returned value against 3, and for in-range results indexes a word table at `0x6DACAC`. Its caller `0x2F3460` then subtracts 2 from that result and, for the accepted range, indexes a second word table at `0x6DACBC`; otherwise it returns zero. This demonstrates a two-stage bounded mapping path, but the semantic enum names and the behaviour of `0x1C9EDC` have not yet been decoded.
+
+3. **The recorder's helper at `0x5DD8EC` is a tail branch, not yet a named clock API.** It branches to `0x1BAC60`, which loads a pointer from a literal value `0xF3C30000`, reads field `+0xE0`, and returns it. The literal is outside the AV-CAM image, so this is an external/global address candidate; no timestamp semantics are established.
+
+4. **An additional indirect member access was discovered in `0x237BC`.** That helper uses the shared `0xB87280` lookup base and index `0x5D9C`, obtains `0x43541000`, loads the word at `[base+0x14]` (reported as `0x435410B4`), then loads an indirect target at member offset `+0x1DC`. With the current static linked-base interpretation, the corresponding image cell is `0x290`. The previous follow-up's callback summary did not inspect `+0x1DC`; this remains an explicit missing check.
+
+#### Corrections and interpretation limits
+
+- The earlier runner's failed assertion was incorrect: the helper lookup base is `0xB87280`, not `0xB87880`. The corrected report and validation confirmed `0xB87280`.
+- The output at `0xB900B8` should not yet be treated as a callback function pointer. The consuming instruction is a byte store through the loaded value, not an indirect branch.
+- The callback-pointer-chain summary in the follow-up report is exploratory only. In particular it inspected `+0x1D4`, `+0x1D8`, `+0x1F0`, and `+0x1F4`, but omitted the separately evidenced `+0x1DC` member from `0x237BC`. Its zero-valued sampled members do not prove that the entire object is uninitialized or unused.
+- The labels `timestamp_or_clock_helper` and `memory_or_copy_helper` are provisional tool keys, not confirmed semantic names.
+- None of these findings establishes subject detection, motion prediction, AF actuator control, PhaseAF EyeFocus activation, a measurable performance improvement, or backport compatibility.
+
+#### Next research plan
+
+1. **Resolve the actual state conversion data.** Dump and validate the words at `0x6DACAC` and `0x6DACBC`; trace `0x1C9EDC` to determine the source of the mapped input and compare its return mapping with the caller's second table.
+2. **Close the indirect member chain.** Read the verified image cell at `0x290` (the `+0x1DC` member), inspect neighbouring dispatch fields, determine whether the loaded value is a code pointer or data pointer, and follow it only if the stored value and Thumb state support that classification.
+3. **Inspect the S1 helper's byte-store target.** Dump a bounded byte/word window around `0xAF475B`, retain the low-bit detail, and trace only justified xrefs/callers. Establish whether the pointer refers to a byte flag, packed field, or something else.
+4. **Refine recorder semantics without guessing.** Keep `0x1BAC60` as an external/global field getter until its owning object or data source is identified. Avoid assigning “timestamp” semantics solely from the record layout.
+5. **Return to the backport objective.** Once these state/diagnostic paths are characterized, resume the PhaseAF constructor/factory and `+0x14` state-tag-consumer investigation; then compare the A7 implementation and identify any actual algorithmic changes. Do not broaden to silent-shutter work or start a backport before the AF evidence criteria below are met.
+
+**Current conclusion:** the new trace has refined state-conversion and recorder/data-dispatch plumbing. It has not yet exposed an A7 II autofocus algorithm improvement. The next run should answer the specific data/indirect-call questions above, rather than repeat the same bounded helper scan.
