@@ -516,3 +516,48 @@ Set-ExecutionPolicy -Scope Process Bypass
 It validates the exact A7/A7S image sizes and SHA-256 values; writes JSON, Markdown, and SUMMARY reports locally; and uploads only the timestamped report folder to this branch. `-NoUpload` runs the analysis without publishing. Its remote verification checks Git and falls back to the public GitHub REST ref endpoint even when GitHub CLI is not installed.
 
 **Runner integrity:** SHA-256 `2a952b4255b176b7a547fe42b864eaa18eea2ea7678c0e09d4c90cae6ca5530f`. Embedded Python syntax compilation and synthetic summary/Markdown report-builder tests pass. PowerShell parser execution and Capstone-dependent analysis against the user's local firmware have not been run in the preparation environment. The runner is read-only with respect to both firmware files; neither image is modified, repacked, uploaded, or flashed.
+
+## Probe 10 v1 — runner completed, but local dataflow results are invalid (2026-12-30)
+
+Probe 10 v1 was uploaded under commit `9695562d6ba134a7fce2b03280608decd46a892b` in `reports/A7S_A7_ShutterProbe10_20261230_111012/`. The remote branch ref was independently verified against that exact commit.
+
+**Do not use the v1 wrapper-local flow counts or its zero-resolved-read conclusion.** Review of the uploaded JSON and embedded helper found three independent analysis defects:
+
+1. PC was returned as unresolved by the generic operand reader. The `ADD Rd, PC` path checked for a known source value before its special PC handling, so the valid PC source never reached that handling. This explains why all five wrappers reported `PC-adds=0` even though the disassembly contains these operations. Since the literal offset was never rebased against PC, subsequent register-offset loads could not be calculated.
+2. SP offsets were converted to unsigned 32-bit values after subtraction. For example, an entry-relative `SP=-0x70` became `0xFFFFFF90`, and adding a stack displacement `0x7C` produced the nonsensical `0x10000000C` reported by the script. The resulting stack-slot labels and values are unusable.
+3. Three-operand SUB was evaluated as addition. This independently corrupts any tracked register or SP value that passes through that instruction form.
+
+These are defects in the analysis helper, not evidence of a firmware failure. The original run's exact firmware hash checks, raw pointer references, and raw data-window dumps remain useful as independent observations. The invalid dataflow output must not be used to claim that the wrappers have no resolved object reads or indirect calls.
+
+### PC-relative constants re-derived from the uploaded instructions
+
+The wrapper disassembly and literal values in Probe 10 v1 allow an independent check of the first PC-relative ADD at each entry. Arm's Thumb PC-relative rules distinguish PC (`instruction address + 4`) from `Align(PC,4)`; the supported ADD source form uses the word-aligned value (Armv7-M Architecture Reference Manual, A4.2.2 and A7.7.4).
+
+| Wrapper | ADD instruction | Literal value loaded into destination | `Align(PC,4)` | Computed destination |
+|---|---:|---:|---:|---:|
+| `0x437BB984` | `0x437BB99A` | `0x007DF122` | `0x437BB99C` | `0x43F9AABE` |
+| `0x437BBC78` | `0x437BBC88` | `0x007DEE34` | `0x437BBC8C` | `0x43F9AAC0` |
+| `0x437BC0C8` | `0x437BC0DE` | `0x007DE9DE` | `0x437BC0E0` | `0x43F9AABE` |
+| `0x43846310` | `0x4384632A` | `0x00754792` | `0x4384632C` | `0x43F9AABE` |
+| `0x43846B80` | `0x43846B8E` | `0x00753F2E` | `0x43846B90` | `0x43F9AABE` |
+
+This establishes the arithmetic result encoded by the instructions, not the semantic identity of the resulting global/object region. Four wrappers converge on candidate base `0x43F9AABE`; the second resolves to `0x43F9AAC0`. The corrected run must inspect the subsequent indexed memory reads to determine what these bases address and whether those reads produce function pointers or object pointers.
+
+## Probe 10 Fixed — corrected dataflow runner (prepared 2026-12-30)
+
+The corrected runner is `A7S_A7_ShutterProbe10_Fixed_AutoUpload.ps1`. It retains the hash checks, wrapper targets, data-window inspection, and report-only Git upload, but fixes the PC operand evaluation, signed entry-relative SP tracking, and ADD/SUB arithmetic.
+
+The embedded helper now includes self-tests that execute the actual `resolve_wrapper_flow()` function against a synthetic Thumb sequence. The test verifies: (a) a PC-relative literal followed by `ADD Rd,PC`, (b) a register-indexed global memory read, (c) a signed local stack spill and reload, (d) classification of an incoming stack argument, and (e) tracking of the reloaded function pointer through `BLX Rm`. Additional arithmetic checks cover both two- and three-operand SUB forms.
+
+Run it from the project:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe10_Fixed_AutoUpload.ps1"
+```
+
+The corrected helper prints a self-test PASS line before reading the firmware. It writes JSON/Markdown/SUMMARY to a new `A7S_A7_ShutterProbe10_Fixed_<timestamp>` directory and uploads only that report directory to this branch. It does not modify or upload firmware.
+
+**Runner integrity:** PowerShell runner SHA-256 `6aa8dfd27bb13ff666570a43af31ddb8057f79b4b707b80c6bc2f8a96b8c9c85`; embedded Python helper SHA-256 `a631ba86ae011abca5905beb6f6a01a48d9eba1e85760bed1b76a179edd1172c`. Python syntax compilation and the arithmetic plus synthetic end-to-end tracer self-tests pass in the preparation environment. A PowerShell parser is not available here, and the Capstone scan against the user's local firmware still requires the user's Windows run.
+
+**Interpretation constraint:** this remains a single linear local trace, not path-sensitive symbolic execution or complete object alias analysis. Even corrected pointer and memory reads are leads until their code paths, object identities, and relation to the A7 Silent Shutter setter field are established.
