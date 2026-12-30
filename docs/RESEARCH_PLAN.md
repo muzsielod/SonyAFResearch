@@ -345,3 +345,11 @@ Both handlers have conditional writes for the same record structure: 0x05 at off
 6. Use only a validated API name, computed string target, or direct callee reference to pick the next narrow call-graph step toward LIRO delivery and the A7 setter. Keep the application sequence, generic dispatcher, selected command handler, receiver, setter 0x43784C61, state 0x43E2CA2C/0x43E2CC4C, and capture-policy consumer separate.
 
 **Probe 24 exit criterion:** identify at least one handler-side API/string target or in-library callee with a defensible role in forwarding/LIRO handling, or document the exact unresolved static edge. No inference of setter execution or electronic-curtain control from message serialization.
+
+## Probe 24 runner prepared (2026-12-30)
+
+The self-contained Windows runner A7S_A7_ShutterProbe24_AutoUpload.ps1 is prepared (SHA-256: 3474ef88ef4003ee2b305a2bce99ada9000b6fa61d3d3ff009359a7e25f04419; 62,749 bytes). Its embedded Python helper is A7S_A7_ShutterProbe24.py (SHA-256: 9a5083fe38cb513a997260d89e8382e23ce77e2707d4d8cce6b278ddae524604; 55,135 bytes).
+
+The runner rechecks the exact A7/A7S libObj.so sizes and SHA-256 identities, resolves PLT imports only where .plt/.rel.plt layout arithmetic maps a requested call target to an actual relocation entry, computes observed T16 LDR-literal + ADD Rd,PC targets while allowing intervening non-clobbering setup instructions, disassembles bounded direct in-library callees, counts whole-.text direct-call references, and locates the known Silent Shutter LIRO diagnostic strings. It uploads only timestamped JSON, Markdown, and SUMMARY.txt report files to the dedicated research branch. The helper is installed in the project tools directory by the runner; firmware/library inputs are only read and hash-checked.
+
+Validation completed here: Python syntax compilation; PROBE24_SELF_TEST; a synthetic ELF32 PLT/.rel.plt/.dynsym mapping test that verifies three symbol names against their relocation-ordered stubs; the Thumb PC+4 arithmetic vectors for the handler LDR/ADD pairs; and exact equality between the embedded and standalone helper sources. Windows PowerShell is unavailable in this environment, and the actual A7/A7S library scan has not been run here. The first execution on the user's Windows machine remains the validation step.
