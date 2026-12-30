@@ -1,0 +1,45 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 6
+Generated (UTC): 2026-12-30T08:20:49+00:00
+Python executable: C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\fwtool-repackaged-pr57\.venv\Scripts\python.exe
+Capstone: 5.0.7
+Read-only static analysis. Firmware images are hash-verified and not modified.
+
+=== A7 ===
+SHA256: 2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54
+Byte-read candidates at +0x00000220: 16
+Targeted sites:
+  0x43834744 highest_score_byte_compare: function_start=0x43834728, base=r2
+    r2 <- 0x43834736 mov r2, r4
+    r4 <- 0x4383472E ldr r4, [sp, #0x20]
+    sp <- 0x43834728 push.w {r4, r5, r6, r7, r8, lr}
+  0x437AB48A byte_value_copied_to_other_object: function_start=unresolved, base=r4
+  0x437078D2 byte_field_in_adjacent_field_copy: function_start=unresolved, base=r0
+  0x435F5DF8 byte_field_in_adjacent_field_compare: function_start=0x435F5D34, base=r4
+    r4 <- 0x435F5D44 ldr r4, [r0, #0x2c]
+    r0 <- 0x435F5D38 ldr r0, [r0, #4]
+  0x4368CD60 representative_vtable_dispatch_false_positive: function_start=0x4368CD5A, base=r3
+    r3: incoming argument register
+  0x4368D318 second_vtable_dispatch_false_positive: function_start=0x4368D268, base=r3
+    r3 <- 0x4368D314 ldr r3, [r6]
+    r6 <- 0x4368D270 mov r6, r2
+    r2: incoming argument register
+
+=== A7S ===
+SHA256: b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e
+Byte-read candidates at +0x00000250: 18
+Targeted sites:
+  0x43813E90 capture_path_converter_call: function_start=0x43813D90, base=r3
+    r3 <- 0x43813E8C ldr r3, [r5]
+    r5 <- 0x43813DE4 mov r5, r0
+    r0 <- 0x43813DD4 ldr r0, [r3, #0x78]
+    r3 <- 0x43813DD0 add.w r3, r4, #0x4b00
+    r4 <- 0x43813D94 mov r4, r0
+    r0: incoming argument register
+  0x437B6F70 converter_call_probe4_anchor: function_start=unresolved, base=r3
+  0x437CB526 other_high_score_field_candidate: function_start=unresolved, base=r4
+
+=== INTERPRETATION LIMITS ===
+- Byte-load matches at the target displacement remain candidates until their base object is tied to the LIRO setter's state block.
+- PUSH-based function-entry recovery and backward register slicing are heuristic; alternative prologues are retained for review.
+- The A7S capture-path caller is a structural donor comparison; r3 is loaded indirectly from [r5], so setter-block identity must not be assumed without provenance.
+- This probe does not establish that the A7 supports electronic capture or that mechanical curtains can be suppressed.
