@@ -278,3 +278,15 @@ Unless `-NoUpload` is supplied, the runner clones only the dedicated research br
 Upload requires Git for Windows and a credential with write access to this repository. An authenticated GitHub CLI session (`gh auth status`) is preferred and is wired into Git; otherwise the configured Git Credential Manager credentials are used. The optional `-NoUpload` switch runs the probe locally without publishing its report.
 
 The uploaded report is the input for the next analysis pass. Candidate field accesses remain unconfirmed until object-pointer provenance, control flow, and caller identity are established.
+
+
+## Probe 5 runner correction (2026-12-30)
+
+The first automatic-runner attempt stopped during the independent setter-displacement check, before analysis reports were generated or uploaded. The cause was in the probe, not the firmware: the handler slot includes a 32-bit literal-pool word after the `BX LR` return. Capstone was asked to decode the full 20-byte slot and interpreted the literal bytes as a spurious `STRH` with displacement `6`, overwriting the real `STR.W` displacement.
+
+The corrected runner now stops instruction inspection at `BX LR`, identifies the setter store by its `r3` base register, and requires exactly one match for the expected field offset. Static regression checks confirm:
+
+- A7: literal `0x006A7DC2` plus PC value `0x43784C6A` derives state block `0x43E2CA2C`; setter store displacement `0x220`.
+- A7S: literal `0x006F80CA` plus PC value `0x437A9CBA` derives state block `0x43EA1D84`; setter store displacement `0x250`.
+
+The embedded Python source compiles successfully. Full firmware analysis still requires running the corrected script on the local, hash-verified firmware files. The failed run's timestamped output folder may be empty; retain it as a diagnostic record or remove it manually after successful rerun.
