@@ -262,7 +262,7 @@ The output remains a candidate report. An offset match or similar instruction se
 
 ## Probe 5 execution and automatic Git upload
 
-The self-contained Windows runner is maintained as `tools/A7S_A7_ShutterProbe5_AutoUpload.ps1`.
+The self-contained Windows runner is supplied with this research update as `A7S_A7_ShutterProbe5_AutoUpload.ps1`; save it in the local project's `tools` directory before running it.
 
 Run it from the local A7 improvement project:
 
