@@ -1,0 +1,461 @@
+# A7 / A7S Silent-Shutter Probe 18 — C++ RTTI, vtable, and sequence-method trace
+
+Generated: `2026-12-30T13:29:29.969879+00:00` UTC
+
+Read-only analysis. Both exact-hash-matched `libObj.so` files were inspected.
+
+## Purpose
+
+Follow the Itanium C++ ABI typeinfo record for `N7CamUser28SequenceSetSilentShutterModeE`, resolve its single-inheritance base chain, find `.data.rel.ro` references to the typeinfo object, identify plausible vtable layouts, and disassemble bounded prefixes of the virtual-method pointers. The ABI layout is treated as a structural hypothesis to be checked against relocations and executable targets.
+
+## A7 libObj.so
+
+- SHA-256: `292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b`
+- Size: `21,420,748`
+- RTTI records: 1; typeinfo data references: 1; vtable candidates: 1; plausible vtables: 1; decoded methods: 4
+
+### RTTI `0x013D0700` — N7CamUser28SequenceSetSilentShutterModeE
+
+- ABI kind: `single_inheritance`; vptr relocation: `_ZTVN10__cxxabiv120__si_class_type_infoE`
+- Name slot: `0x013D0704`; base pointer: `0x013D2488`
+- References to typeinfo: `1`
+- Base RTTI `0x013D2488`: `N3SFW12SequenceBaseE` kind=`class_type_info` base=`None`
+
+#### Vtable candidate at address point `0x013D06F0`; plausible=True; preceding offset-to-top=0; methods=4
+- slot 0: `0x013D06F0` → `0x00CBC64D` (Thumb, `.text`+`0xB231BC`)
+- slot 1: `0x013D06F4` → `0x00CBC671` (Thumb, `.text`+`0xB231E0`)
+- slot 2: `0x013D06F8` → `0x00CBC645` (Thumb, `.text`+`0xB231B4`)
+- slot 3: `0x013D06FC` → `0x00CBC63D` (Thumb, `.text`+`0xB231AC`)
+
+### Bounded virtual-method disassembly
+
+#### `0x00CBC64C` (Thumb)
+- `0x00CBC64C` `push {r3, r4, r7, lr}`
+- `0x00CBC64E` `mov r4, r0`
+- `0x00CBC650` `ldr r3, [pc, #0x14]`
+- `0x00CBC652` `add r7, sp, #0`
+- `0x00CBC654` `ldr r2, [pc, #0x14]`
+- `0x00CBC656` `add r3, pc`
+- `0x00CBC658` `ldr r3, [r3, r2]`
+- `0x00CBC65A` `adds r3, #8`
+- `0x00CBC65C` `str r3, [r0]`
+- `0x00CBC65E` `bl #0xd92700`
+- `0x00CBC662` `mov r0, r4`
+- `0x00CBC664` `pop {r3, r4, r7, pc}`
+- `0x00CBC666` `nop `
+- `0x00CBC668` `movs r6, r1`
+- `0x00CBC66A` `lsls r2, r6, #1`
+- `0x00CBC66C` `ldrh r4, [r2, #0x1e]`
+- `0x00CBC66E` `movs r0, r0`
+- `0x00CBC670` `push {r3, r4, r7, lr}`
+- `0x00CBC672` `mov r4, r0`
+- `0x00CBC674` `add r7, sp, #0`
+- `0x00CBC676` `bl #0xcbc64c`
+- `0x00CBC67A` `mov r0, r4`
+- `0x00CBC67C` `blx #0x192040`
+- `0x00CBC680` `mov r0, r4`
+- `0x00CBC682` `pop {r3, r4, r7, pc}`
+- `0x00CBC684` `push {r3}`
+- `0x00CBC686` `movs r3, #0`
+- `0x00CBC688` `push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}`
+- `0x00CBC68C` `sub sp, #0x28`
+- `0x00CBC68E` `add r7, sp, #0`
+- `0x00CBC690` `add.w r5, r7, #0x4c`
+- `0x00CBC694` `mov r8, r0`
+- `0x00CBC696` `mov sb, r1`
+- `0x00CBC698` `mov sl, r2`
+- `0x00CBC69A` `ldr fp, [r5], #4`
+- `0x00CBC69E` `add.w r1, r7, #0x20`
+- `0x00CBC6A2` `ldr r0, [pc, #0x94]`
+- `0x00CBC6A4` `movs r2, #0x9a`
+- `0x00CBC6A6` `str r5, [r7, #0x24]`
+- `0x00CBC6A8` `blx #0x1973f8`
+- `0x00CBC6AC` `mov r6, r0`
+- `0x00CBC6AE` `cmp r0, #0`
+- `0x00CBC6B0` `bne #0xcbc728`
+- `0x00CBC6B2` `ldr r4, [r7, #0x20]`
+- `0x00CBC6B4` `movs r3, #0`
+- `0x00CBC6B6` `movs r2, #1`
+- `0x00CBC6B8` `mov r1, r6`
+- `0x00CBC6BA` `mov r0, r7`
+  - Direct calls: 0x00CBC65E→0x00D92700, 0x00CBC676→0x00CBC64C, 0x00CBC67C→0x00192040, 0x00CBC6A8→0x001973F8
+#### `0x00CBC670` (Thumb)
+- `0x00CBC670` `push {r3, r4, r7, lr}`
+- `0x00CBC672` `mov r4, r0`
+- `0x00CBC674` `add r7, sp, #0`
+- `0x00CBC676` `bl #0xcbc64c`
+- `0x00CBC67A` `mov r0, r4`
+- `0x00CBC67C` `blx #0x192040`
+- `0x00CBC680` `mov r0, r4`
+- `0x00CBC682` `pop {r3, r4, r7, pc}`
+- `0x00CBC684` `push {r3}`
+- `0x00CBC686` `movs r3, #0`
+- `0x00CBC688` `push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}`
+- `0x00CBC68C` `sub sp, #0x28`
+- `0x00CBC68E` `add r7, sp, #0`
+- `0x00CBC690` `add.w r5, r7, #0x4c`
+- `0x00CBC694` `mov r8, r0`
+- `0x00CBC696` `mov sb, r1`
+- `0x00CBC698` `mov sl, r2`
+- `0x00CBC69A` `ldr fp, [r5], #4`
+- `0x00CBC69E` `add.w r1, r7, #0x20`
+- `0x00CBC6A2` `ldr r0, [pc, #0x94]`
+- `0x00CBC6A4` `movs r2, #0x9a`
+- `0x00CBC6A6` `str r5, [r7, #0x24]`
+- `0x00CBC6A8` `blx #0x1973f8`
+- `0x00CBC6AC` `mov r6, r0`
+- `0x00CBC6AE` `cmp r0, #0`
+- `0x00CBC6B0` `bne #0xcbc728`
+- `0x00CBC6B2` `ldr r4, [r7, #0x20]`
+- `0x00CBC6B4` `movs r3, #0`
+- `0x00CBC6B6` `movs r2, #1`
+- `0x00CBC6B8` `mov r1, r6`
+- `0x00CBC6BA` `mov r0, r7`
+- `0x00CBC6BC` `strh.w r8, [r4, #2]`
+- `0x00CBC6C0` `mov.w r8, #0x20`
+- `0x00CBC6C4` `strh r2, [r4]`
+- `0x00CBC6C6` `movs r2, #0`
+- `0x00CBC6C8` `str.w sb, [r4, #4]`
+- `0x00CBC6CC` `strd r2, r3, [r4, #8]`
+- `0x00CBC6D0` `mov r2, r8`
+- `0x00CBC6D2` `strh.w sl, [r4, #0x10]`
+- `0x00CBC6D6` `blx #0x19320c`
+- `0x00CBC6DA` `mov r1, r7`
+- `0x00CBC6DC` `ldr r0, [pc, #0x5c]`
+- `0x00CBC6DE` `str.w r8, [r7]`
+- `0x00CBC6E2` `blx #0x194f94`
+- `0x00CBC6E6` `ldrd r2, r3, [r7, #0x18]`
+- `0x00CBC6EA` `movs r1, #0x81`
+- `0x00CBC6EC` `add.w r0, r4, #0x14`
+- `0x00CBC6F0` `strd r2, r3, [r4, #8]`
+  - Direct calls: 0x00CBC676→0x00CBC64C, 0x00CBC67C→0x00192040, 0x00CBC6A8→0x001973F8, 0x00CBC6D6→0x0019320C, 0x00CBC6E2→0x00194F94
+#### `0x00CBC644` (Thumb)
+- `0x00CBC644` `push {r7, lr}`
+- `0x00CBC646` `movs r0, #0`
+- `0x00CBC648` `add r7, sp, #0`
+- `0x00CBC64A` `pop {r7, pc}`
+- `0x00CBC64C` `push {r3, r4, r7, lr}`
+- `0x00CBC64E` `mov r4, r0`
+- `0x00CBC650` `ldr r3, [pc, #0x14]`
+- `0x00CBC652` `add r7, sp, #0`
+- `0x00CBC654` `ldr r2, [pc, #0x14]`
+- `0x00CBC656` `add r3, pc`
+- `0x00CBC658` `ldr r3, [r3, r2]`
+- `0x00CBC65A` `adds r3, #8`
+- `0x00CBC65C` `str r3, [r0]`
+- `0x00CBC65E` `bl #0xd92700`
+- `0x00CBC662` `mov r0, r4`
+- `0x00CBC664` `pop {r3, r4, r7, pc}`
+- `0x00CBC666` `nop `
+- `0x00CBC668` `movs r6, r1`
+- `0x00CBC66A` `lsls r2, r6, #1`
+- `0x00CBC66C` `ldrh r4, [r2, #0x1e]`
+- `0x00CBC66E` `movs r0, r0`
+- `0x00CBC670` `push {r3, r4, r7, lr}`
+- `0x00CBC672` `mov r4, r0`
+- `0x00CBC674` `add r7, sp, #0`
+- `0x00CBC676` `bl #0xcbc64c`
+- `0x00CBC67A` `mov r0, r4`
+- `0x00CBC67C` `blx #0x192040`
+- `0x00CBC680` `mov r0, r4`
+- `0x00CBC682` `pop {r3, r4, r7, pc}`
+- `0x00CBC684` `push {r3}`
+- `0x00CBC686` `movs r3, #0`
+- `0x00CBC688` `push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}`
+- `0x00CBC68C` `sub sp, #0x28`
+- `0x00CBC68E` `add r7, sp, #0`
+- `0x00CBC690` `add.w r5, r7, #0x4c`
+- `0x00CBC694` `mov r8, r0`
+- `0x00CBC696` `mov sb, r1`
+- `0x00CBC698` `mov sl, r2`
+- `0x00CBC69A` `ldr fp, [r5], #4`
+- `0x00CBC69E` `add.w r1, r7, #0x20`
+- `0x00CBC6A2` `ldr r0, [pc, #0x94]`
+- `0x00CBC6A4` `movs r2, #0x9a`
+- `0x00CBC6A6` `str r5, [r7, #0x24]`
+- `0x00CBC6A8` `blx #0x1973f8`
+- `0x00CBC6AC` `mov r6, r0`
+- `0x00CBC6AE` `cmp r0, #0`
+- `0x00CBC6B0` `bne #0xcbc728`
+- `0x00CBC6B2` `ldr r4, [r7, #0x20]`
+  - Direct calls: 0x00CBC65E→0x00D92700, 0x00CBC676→0x00CBC64C, 0x00CBC67C→0x00192040, 0x00CBC6A8→0x001973F8
+#### `0x00CBC63C` (Thumb)
+- `0x00CBC63C` `push {r7, lr}`
+- `0x00CBC63E` `movs r0, #0`
+- `0x00CBC640` `add r7, sp, #0`
+- `0x00CBC642` `pop {r7, pc}`
+- `0x00CBC644` `push {r7, lr}`
+- `0x00CBC646` `movs r0, #0`
+- `0x00CBC648` `add r7, sp, #0`
+- `0x00CBC64A` `pop {r7, pc}`
+- `0x00CBC64C` `push {r3, r4, r7, lr}`
+- `0x00CBC64E` `mov r4, r0`
+- `0x00CBC650` `ldr r3, [pc, #0x14]`
+- `0x00CBC652` `add r7, sp, #0`
+- `0x00CBC654` `ldr r2, [pc, #0x14]`
+- `0x00CBC656` `add r3, pc`
+- `0x00CBC658` `ldr r3, [r3, r2]`
+- `0x00CBC65A` `adds r3, #8`
+- `0x00CBC65C` `str r3, [r0]`
+- `0x00CBC65E` `bl #0xd92700`
+- `0x00CBC662` `mov r0, r4`
+- `0x00CBC664` `pop {r3, r4, r7, pc}`
+- `0x00CBC666` `nop `
+- `0x00CBC668` `movs r6, r1`
+- `0x00CBC66A` `lsls r2, r6, #1`
+- `0x00CBC66C` `ldrh r4, [r2, #0x1e]`
+- `0x00CBC66E` `movs r0, r0`
+- `0x00CBC670` `push {r3, r4, r7, lr}`
+- `0x00CBC672` `mov r4, r0`
+- `0x00CBC674` `add r7, sp, #0`
+- `0x00CBC676` `bl #0xcbc64c`
+- `0x00CBC67A` `mov r0, r4`
+- `0x00CBC67C` `blx #0x192040`
+- `0x00CBC680` `mov r0, r4`
+- `0x00CBC682` `pop {r3, r4, r7, pc}`
+- `0x00CBC684` `push {r3}`
+- `0x00CBC686` `movs r3, #0`
+- `0x00CBC688` `push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}`
+- `0x00CBC68C` `sub sp, #0x28`
+- `0x00CBC68E` `add r7, sp, #0`
+- `0x00CBC690` `add.w r5, r7, #0x4c`
+- `0x00CBC694` `mov r8, r0`
+- `0x00CBC696` `mov sb, r1`
+- `0x00CBC698` `mov sl, r2`
+- `0x00CBC69A` `ldr fp, [r5], #4`
+- `0x00CBC69E` `add.w r1, r7, #0x20`
+- `0x00CBC6A2` `ldr r0, [pc, #0x94]`
+- `0x00CBC6A4` `movs r2, #0x9a`
+- `0x00CBC6A6` `str r5, [r7, #0x24]`
+- `0x00CBC6A8` `blx #0x1973f8`
+  - Direct calls: 0x00CBC65E→0x00D92700, 0x00CBC676→0x00CBC64C, 0x00CBC67C→0x00192040, 0x00CBC6A8→0x001973F8
+
+## A7S libObj.so
+
+- SHA-256: `084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65`
+- Size: `16,184,848`
+- RTTI records: 1; typeinfo data references: 1; vtable candidates: 1; plausible vtables: 1; decoded methods: 4
+
+### RTTI `0x00EEE770` — N7CamUser28SequenceSetSilentShutterModeE
+
+- ABI kind: `single_inheritance`; vptr relocation: `_ZTVN10__cxxabiv120__si_class_type_infoE`
+- Name slot: `0x00EEE774`; base pointer: `0x00EF05E0`
+- References to typeinfo: `1`
+- Base RTTI `0x00EF05E0`: `N3SFW12SequenceBaseE` kind=`class_type_info` base=`None`
+
+#### Vtable candidate at address point `0x00EEE760`; plausible=True; preceding offset-to-top=0; methods=4
+- slot 0: `0x00EEE760` → `0x0093A041` (Thumb, `.text`+`0x854050`)
+- slot 1: `0x00EEE764` → `0x0093A065` (Thumb, `.text`+`0x854074`)
+- slot 2: `0x00EEE768` → `0x0093A039` (Thumb, `.text`+`0x854048`)
+- slot 3: `0x00EEE76C` → `0x0093A031` (Thumb, `.text`+`0x854040`)
+
+### Bounded virtual-method disassembly
+
+#### `0x0093A040` (Thumb)
+- `0x0093A040` `push {r3, r4, r7, lr}`
+- `0x0093A042` `mov r4, r0`
+- `0x0093A044` `ldr r3, [pc, #0x14]`
+- `0x0093A046` `add r7, sp, #0`
+- `0x0093A048` `ldr r2, [pc, #0x14]`
+- `0x0093A04A` `add r3, pc`
+- `0x0093A04C` `ldr r3, [r3, r2]`
+- `0x0093A04E` `adds r3, #8`
+- `0x0093A050` `str r3, [r0]`
+- `0x0093A052` `bl #0xa032e0`
+- `0x0093A056` `mov r0, r4`
+- `0x0093A058` `pop {r3, r4, r7, pc}`
+- `0x0093A05A` `nop `
+- `0x0093A05C` `asrs r2, r0, #3`
+- `0x0093A05E` `lsls r4, r3, #1`
+- `0x0093A060` `ldrsh r0, [r2, r3]`
+- `0x0093A062` `movs r0, r0`
+- `0x0093A064` `push {r3, r4, r7, lr}`
+- `0x0093A066` `mov r4, r0`
+- `0x0093A068` `add r7, sp, #0`
+- `0x0093A06A` `bl #0x93a040`
+- `0x0093A06E` `mov r0, r4`
+- `0x0093A070` `blx #0xe09f4`
+- `0x0093A074` `mov r0, r4`
+- `0x0093A076` `pop {r3, r4, r7, pc}`
+- `0x0093A078` `push.w {r4, r5, r6, r7, r8, sb, sl, lr}`
+- `0x0093A07C` `sub sp, #0x28`
+- `0x0093A07E` `add r7, sp, #8`
+- `0x0093A080` `mov r4, r0`
+- `0x0093A082` `bl #0x879786`
+- `0x0093A086` `mov sb, r0`
+- `0x0093A088` `bl #0x8796f8`
+- `0x0093A08C` `mov r5, r0`
+- `0x0093A08E` `ldr r0, [r4, #0x18]`
+- `0x0093A090` `blx #0xe3ec8`
+- `0x0093A094` `mov sl, r0`
+- `0x0093A096` `ldr r0, [r4, #0x18]`
+- `0x0093A098` `blx #0xe34f4`
+- `0x0093A09C` `mov r8, r0`
+- `0x0093A09E` `mov r0, sb`
+- `0x0093A0A0` `bl #0x879772`
+- `0x0093A0A4` `mov r6, r0`
+- `0x0093A0A6` `cmp r0, #0`
+- `0x0093A0A8` `bne.w #0x93a1c4`
+- `0x0093A0AC` `mov r1, r6`
+- `0x0093A0AE` `movs r2, #9`
+- `0x0093A0B0` `adds r0, r7, #4`
+- `0x0093A0B2` `blx #0xe178c`
+  - Direct calls: 0x0093A052→0x00A032E0, 0x0093A06A→0x0093A040, 0x0093A070→0x000E09F4, 0x0093A082→0x00879786, 0x0093A088→0x008796F8, 0x0093A090→0x000E3EC8, 0x0093A098→0x000E34F4, 0x0093A0A0→0x00879772, 0x0093A0B2→0x000E178C
+#### `0x0093A064` (Thumb)
+- `0x0093A064` `push {r3, r4, r7, lr}`
+- `0x0093A066` `mov r4, r0`
+- `0x0093A068` `add r7, sp, #0`
+- `0x0093A06A` `bl #0x93a040`
+- `0x0093A06E` `mov r0, r4`
+- `0x0093A070` `blx #0xe09f4`
+- `0x0093A074` `mov r0, r4`
+- `0x0093A076` `pop {r3, r4, r7, pc}`
+- `0x0093A078` `push.w {r4, r5, r6, r7, r8, sb, sl, lr}`
+- `0x0093A07C` `sub sp, #0x28`
+- `0x0093A07E` `add r7, sp, #8`
+- `0x0093A080` `mov r4, r0`
+- `0x0093A082` `bl #0x879786`
+- `0x0093A086` `mov sb, r0`
+- `0x0093A088` `bl #0x8796f8`
+- `0x0093A08C` `mov r5, r0`
+- `0x0093A08E` `ldr r0, [r4, #0x18]`
+- `0x0093A090` `blx #0xe3ec8`
+- `0x0093A094` `mov sl, r0`
+- `0x0093A096` `ldr r0, [r4, #0x18]`
+- `0x0093A098` `blx #0xe34f4`
+- `0x0093A09C` `mov r8, r0`
+- `0x0093A09E` `mov r0, sb`
+- `0x0093A0A0` `bl #0x879772`
+- `0x0093A0A4` `mov r6, r0`
+- `0x0093A0A6` `cmp r0, #0`
+- `0x0093A0A8` `bne.w #0x93a1c4`
+- `0x0093A0AC` `mov r1, r6`
+- `0x0093A0AE` `movs r2, #9`
+- `0x0093A0B0` `adds r0, r7, #4`
+- `0x0093A0B2` `blx #0xe178c`
+- `0x0093A0B6` `ldr r1, [r4, #0x18]`
+- `0x0093A0B8` `adds r2, r7, #4`
+- `0x0093A0BA` `ldr r3, [r4, #0x10]`
+- `0x0093A0BC` `movw r0, #0x40e3`
+- `0x0093A0C0` `bl #0x9334fc`
+- `0x0093A0C4` `mov r0, r4`
+- `0x0093A0C6` `bl #0xa02fa4`
+- `0x0093A0CA` `adds r1, r7, #4`
+- `0x0093A0CC` `movs r2, #9`
+- `0x0093A0CE` `mov r3, r6`
+- `0x0093A0D0` `str r6, [sp]`
+- `0x0093A0D2` `bl #0x881c34`
+- `0x0093A0D6` `cbz r0, #0x93a0f8`
+- `0x0093A0D8` `blx #0xe1e1c`
+- `0x0093A0DC` `mov r1, r0`
+- `0x0093A0DE` `ldr r0, [pc, #0x110]`
+- `0x0093A0E0` `add r0, pc`
+  - Direct calls: 0x0093A06A→0x0093A040, 0x0093A070→0x000E09F4, 0x0093A082→0x00879786, 0x0093A088→0x008796F8, 0x0093A090→0x000E3EC8, 0x0093A098→0x000E34F4, 0x0093A0A0→0x00879772, 0x0093A0B2→0x000E178C, 0x0093A0C0→0x009334FC, 0x0093A0C6→0x00A02FA4, 0x0093A0D2→0x00881C34, 0x0093A0D8→0x000E1E1C
+#### `0x0093A038` (Thumb)
+- `0x0093A038` `push {r7, lr}`
+- `0x0093A03A` `movs r0, #0`
+- `0x0093A03C` `add r7, sp, #0`
+- `0x0093A03E` `pop {r7, pc}`
+- `0x0093A040` `push {r3, r4, r7, lr}`
+- `0x0093A042` `mov r4, r0`
+- `0x0093A044` `ldr r3, [pc, #0x14]`
+- `0x0093A046` `add r7, sp, #0`
+- `0x0093A048` `ldr r2, [pc, #0x14]`
+- `0x0093A04A` `add r3, pc`
+- `0x0093A04C` `ldr r3, [r3, r2]`
+- `0x0093A04E` `adds r3, #8`
+- `0x0093A050` `str r3, [r0]`
+- `0x0093A052` `bl #0xa032e0`
+- `0x0093A056` `mov r0, r4`
+- `0x0093A058` `pop {r3, r4, r7, pc}`
+- `0x0093A05A` `nop `
+- `0x0093A05C` `asrs r2, r0, #3`
+- `0x0093A05E` `lsls r4, r3, #1`
+- `0x0093A060` `ldrsh r0, [r2, r3]`
+- `0x0093A062` `movs r0, r0`
+- `0x0093A064` `push {r3, r4, r7, lr}`
+- `0x0093A066` `mov r4, r0`
+- `0x0093A068` `add r7, sp, #0`
+- `0x0093A06A` `bl #0x93a040`
+- `0x0093A06E` `mov r0, r4`
+- `0x0093A070` `blx #0xe09f4`
+- `0x0093A074` `mov r0, r4`
+- `0x0093A076` `pop {r3, r4, r7, pc}`
+- `0x0093A078` `push.w {r4, r5, r6, r7, r8, sb, sl, lr}`
+- `0x0093A07C` `sub sp, #0x28`
+- `0x0093A07E` `add r7, sp, #8`
+- `0x0093A080` `mov r4, r0`
+- `0x0093A082` `bl #0x879786`
+- `0x0093A086` `mov sb, r0`
+- `0x0093A088` `bl #0x8796f8`
+- `0x0093A08C` `mov r5, r0`
+- `0x0093A08E` `ldr r0, [r4, #0x18]`
+- `0x0093A090` `blx #0xe3ec8`
+- `0x0093A094` `mov sl, r0`
+- `0x0093A096` `ldr r0, [r4, #0x18]`
+- `0x0093A098` `blx #0xe34f4`
+- `0x0093A09C` `mov r8, r0`
+- `0x0093A09E` `mov r0, sb`
+- `0x0093A0A0` `bl #0x879772`
+- `0x0093A0A4` `mov r6, r0`
+- `0x0093A0A6` `cmp r0, #0`
+- `0x0093A0A8` `bne.w #0x93a1c4`
+  - Direct calls: 0x0093A052→0x00A032E0, 0x0093A06A→0x0093A040, 0x0093A070→0x000E09F4, 0x0093A082→0x00879786, 0x0093A088→0x008796F8, 0x0093A090→0x000E3EC8, 0x0093A098→0x000E34F4, 0x0093A0A0→0x00879772
+#### `0x0093A030` (Thumb)
+- `0x0093A030` `push {r7, lr}`
+- `0x0093A032` `movs r0, #0`
+- `0x0093A034` `add r7, sp, #0`
+- `0x0093A036` `pop {r7, pc}`
+- `0x0093A038` `push {r7, lr}`
+- `0x0093A03A` `movs r0, #0`
+- `0x0093A03C` `add r7, sp, #0`
+- `0x0093A03E` `pop {r7, pc}`
+- `0x0093A040` `push {r3, r4, r7, lr}`
+- `0x0093A042` `mov r4, r0`
+- `0x0093A044` `ldr r3, [pc, #0x14]`
+- `0x0093A046` `add r7, sp, #0`
+- `0x0093A048` `ldr r2, [pc, #0x14]`
+- `0x0093A04A` `add r3, pc`
+- `0x0093A04C` `ldr r3, [r3, r2]`
+- `0x0093A04E` `adds r3, #8`
+- `0x0093A050` `str r3, [r0]`
+- `0x0093A052` `bl #0xa032e0`
+- `0x0093A056` `mov r0, r4`
+- `0x0093A058` `pop {r3, r4, r7, pc}`
+- `0x0093A05A` `nop `
+- `0x0093A05C` `asrs r2, r0, #3`
+- `0x0093A05E` `lsls r4, r3, #1`
+- `0x0093A060` `ldrsh r0, [r2, r3]`
+- `0x0093A062` `movs r0, r0`
+- `0x0093A064` `push {r3, r4, r7, lr}`
+- `0x0093A066` `mov r4, r0`
+- `0x0093A068` `add r7, sp, #0`
+- `0x0093A06A` `bl #0x93a040`
+- `0x0093A06E` `mov r0, r4`
+- `0x0093A070` `blx #0xe09f4`
+- `0x0093A074` `mov r0, r4`
+- `0x0093A076` `pop {r3, r4, r7, pc}`
+- `0x0093A078` `push.w {r4, r5, r6, r7, r8, sb, sl, lr}`
+- `0x0093A07C` `sub sp, #0x28`
+- `0x0093A07E` `add r7, sp, #8`
+- `0x0093A080` `mov r4, r0`
+- `0x0093A082` `bl #0x879786`
+- `0x0093A086` `mov sb, r0`
+- `0x0093A088` `bl #0x8796f8`
+- `0x0093A08C` `mov r5, r0`
+- `0x0093A08E` `ldr r0, [r4, #0x18]`
+- `0x0093A090` `blx #0xe3ec8`
+- `0x0093A094` `mov sl, r0`
+- `0x0093A096` `ldr r0, [r4, #0x18]`
+- `0x0093A098` `blx #0xe34f4`
+- `0x0093A09C` `mov r8, r0`
+- `0x0093A09E` `mov r0, sb`
+  - Direct calls: 0x0093A052→0x00A032E0, 0x0093A06A→0x0093A040, 0x0093A070→0x000E09F4, 0x0093A082→0x00879786, 0x0093A088→0x008796F8, 0x0093A090→0x000E3EC8, 0x0093A098→0x000E34F4
+
+## Limits
+
+- A class-name pointer plus a `__si_class_type_info` vptr is consistent with the Itanium ABI RTTI layout; the base pointer is followed as another RTTI object, not interpreted from its name alone.
+- A vtable candidate is accepted only when a `.data.rel.ro` relocation points to the class RTTI object, the preceding offset-to-top word is small, and at least two subsequent relocation-backed entries resolve into executable sections. This is strong structural evidence but still requires checking method prologues and behavior.
+- Virtual-method disassembly is bounded and does not prove which methods run during a setting change. Direct-call targets are not automatically attributed names.
+- Static ELF analysis does not execute constructors, resolve runtime relocation state, exercise Qt/LIRO, or prove hardware shutter behavior.
+- No firmware or library bytes are modified; only addresses, relocation metadata, and bounded instruction listings are reported.
