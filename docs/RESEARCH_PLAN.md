@@ -180,3 +180,25 @@ It records surrounding string-table entries, raw allocated-section pointer refer
 The self-contained Windows runner `A7S_A7_ShutterProbe16_AutoUpload.ps1` is prepared (SHA-256 `90ff2990b54c488cd0d6a515e7ac091a2dd4d6f7e40a0ab47a535a2cb4e024a9`). It searches the A7/A7S extracted trees for `libObj.so`, selects only files matching the previously recorded exact sizes and SHA-256 hashes, parses ELF32/ARM sections, symbols, and relocations, and records the known Silent Shutter string anchors with allocated-section pointer refs and exact executable LDR-literal/ADR/MOVW-MOVT candidates. Only timestamped report files are uploaded to the dedicated research branch.
 
 Python syntax compilation passed. Synthetic tests passed for ELF header/section parsing, VA/file-offset translation, allocated-section pointer-reference filtering, Thumb LDR-literal xref recovery, and complete Markdown report generation. The actual extracted libraries, Capstone scan on those libraries, and Windows PowerShell execution remain to be validated on the user's machine.
+
+
+## Probe 16 result and Probe 17 action (2026-12-30)
+
+Probe 16 found a matching A7/A7S Silent Shutter application-metadata footprint in `libObj.so`: relocation-backed command-ID, parameter-related, and ON/OFF value pointers are present in both libraries, alongside sequence-class/method strings. Both also contain the diagnostic `SetSilentShutterModeForLiro NON SUPPORTED MsgID`, which now deserves direct control-flow investigation. See E-019 and the capture research record.
+
+**Probe 16 code-scan limitation:** its Capstone `md.disasm` loops did not enable skip-data, so each pass terminated at the first undecodable unit. The extremely low `.text` instruction counts mean the reported zero code xrefs are not a valid whole-section negative result. Do not rely on that zero. Probe 17 corrects the scan.
+
+**Probe 17 objectives:**
+1. Repeat the A7/A7S executable-section scan with Capstone skip-data enabled in both ARM and Thumb modes. Count valid instructions and skipped data units per section so scan coverage is visible; treat both-mode hits as candidates until validated against actual instruction mode and surrounding code.
+2. Search code for exact references to the Silent Shutter sequence class-name string, `pvt_SetSilentShutterMode`, `pvt_ActionSetSilentShutterMode`, `pvt_SetInit_SilentShutterMode`, `SetSilentShutterModeForLiro NON SUPPORTED MsgID`, and the `PARAMID_SILENT_SHUTTER_MODE UNKNOWN` / `is NULL` diagnostics, as well as the existing command/value/parameter identifiers.
+3. Include the virtual addresses of relocation-backed `.data.rel.ro` pointer slots as additional code-scan targets. Dump aligned pointer/relocation neighborhoods around the command-ID, parameter-related, and ON/OFF value slots in both libraries; map words to printable `.rodata` strings where possible without assigning unverified C++/Qt structure types.
+4. Compare A7 and A7S diagnostic/method neighborhoods and any code-reference candidates. In particular, determine whether the `NON SUPPORTED MsgID` diagnostic is referenced by executable code, and if so, decode its enclosing function and local branch conditions. Do not infer that the diagnostic is taken merely because its format string exists.
+5. For useful code hits, trace local basic blocks and direct callers as far as the static evidence allows. Keep the distinction between the application sequence, LIRO message conversion, A7 handler `0x43784C61`, and the downstream capture-policy consumer.
+
+**Probe 17 exit criterion:** recover either a validated code path from the Silent Shutter sequence/metadata toward message construction or an explicit LIRO rejection branch, or document the remaining indirection/coverage limit and choose a more targeted metadata/dispatch-table analysis. No firmware modification, repacking, or flashing is in scope.
+
+## Probe 17 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe17_AutoUpload.ps1` is prepared (SHA-256 `a6b70b6ac9f5a01dc3c832bd08403b3c05c6aad01d0d4278b6473c3ff5cd6065`). It locates the previously hash-identified A7/A7S `libObj.so` files, re-verifies exact size/SHA-256 identities, scans expanded method/diagnostic strings, collects relocation-backed `.data.rel.ro` neighborhoods, and repeats PC-relative/direct-address candidate scanning with Capstone skip-data enabled. It uploads only timestamped metadata and short candidate references to the dedicated research branch.
+
+Python syntax compilation and synthetic tests passed for skip-data continuation, exact Thumb LDR-literal target resolution, and relocation-backed pointer-window extraction. The assistant container does not have Capstone or Windows PowerShell, so the real-library Capstone scan and PowerShell auto-upload still require validation on the user Windows environment; the established project venv previously had Capstone 5.0.7.
