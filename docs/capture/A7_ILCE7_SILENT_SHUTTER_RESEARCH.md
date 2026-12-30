@@ -586,3 +586,12 @@ Probe 10 Fixed improves the address provenance for these wrappers, but still doe
 The runner still prints a `FAILED: To ...` line after `git push`, but GitHub confirms the exact report commit is present on the research branch. The analysis and upload therefore succeeded; the remaining issue is the runner's push-status reporting, whose root cause has not yet been established. No analysis rerun is needed to address that message.
 
 No firmware was modified, repacked, or flashed.
+
+
+## Probe 11 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe11_AutoUpload.ps1` is prepared for the local extracted A7/A7S images. SHA-256: `c993588372aa4f8db10279c36acecdf2fcec8fdbfe09b30f4dd6e1dda68c8e48`. It embeds `A7S_A7_ShutterProbe11.py`, verifies both images by exact size and SHA-256, then performs an A7 full-image scan for raw 32-bit references, Thumb 16-bit LDR-literal and ADR xrefs, positive Thumb-2 LDR-literal xrefs, and MOVW/MOVT immediate-pair candidates. It also emits focused byte/word windows around `0x43F9AA80..0x43F9AF80` and the selected object addresses.
+
+The auto-upload path now launches native Git processes through `Start-Process` with separate stdout/stderr capture, checks the process exit code, and independently verifies `refs/heads/research/a7-ilce7-silent-shutter` with `git ls-remote`. If the branch advances concurrently, it checks whether the report commit is an ancestor of the new remote head. This avoids treating native stderr text such as Git's `To https://...` push line as a PowerShell terminating error. The exact cause of the earlier runner's false error was not proven; the new process-handling path is designed to avoid that failure mode.
+
+Validation completed here: Python syntax compilation; synthetic LDR-literal16, ADR16, and LDR.W-literal32 target calculations; synthetic MOVW/MOVT immediate reconstruction and pair matching; and a full-size synthetic-image report-generation smoke test. A PowerShell parser/runtime and the actual proprietary local firmware images are not available in this environment, so the Windows execution and real-image findings remain unverified until the user runs the script.
