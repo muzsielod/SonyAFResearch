@@ -329,3 +329,19 @@ The paired metadata helpers also have parallel shapes. A7 `0x00D2742C` and A7S `
 The self-contained Windows runner `A7S_A7_ShutterProbe23_AutoUpload.ps1` is prepared (SHA-256 `cb132fcc28a8be67ddd5c3dcfd95ca2a718ee876a9c794ebd495773a6cd7ae02`). It embeds and writes helper `A7S_A7_ShutterProbe23.py` (SHA-256 `b3a8c42be59e9cd7b6eebbfa7c716a623ed82cf663aa2f02d1b2d77a16bd6c7f`) under the project tools directory. It verifies both exact library identities, parses ELF PT_LOAD program headers in addition to section headers, supports file-backed address reads in ranges not covered by named sections, infers the dispatcher-base destination register (r5 for A7 and r4 for A7S), and resolves the case-stub indexed pointer slot and any relocation before tracing a handler. It uploads only timestamped JSON/Markdown/summary output with the configured Windows Git credentials.
 
 Validation completed here: Python compilation and helper self-test passed. Synthetic tests verified PT_LOAD file-backed reads in a sectionless address range, both PIC base variants (A7 r5 and A7S r4), the Thumb PC+4 arithmetic for the 16-bit ADD Rd,PC sequence, and the known A7S slot result `0x00F0042C`. The assistant environment has no Windows PowerShell or Capstone, so real-library analysis and the first Windows runner execution must still be validated on the user's Windows system.
+
+## Probe 23 result and Probe 24 action (2026-12-30)
+
+Probe 23 resolves the A7 indexed GOT slot at 0x013E3F4C: it is file-backed in PT_LOAD segment 2 / .got, contains static Thumb pointer 0x00C947C1, and has a .rel.dyn relocation type 23. Its target 0x00C947C0 is executable Thumb code. This closes the Probe 22 r5/r4 register-resolution gap. A7S remains resolved at 0x00F0042C -> 0x00918950.
+
+Both handlers have conditional writes for the same record structure: 0x05 at offset 0, command bytes E3 40 at +2/+3, and the four bytes of the saved handler r2 value at +4..+7, followed by additional status handling at +8. The type-check values 0x768E and 0x75E6 are still unnamed. This establishes matching static handler/record construction, not runtime acceptance or capture behavior. See E-026 and the dedicated research record.
+
+**Probe 24 objectives:**
+1. Verify both exact libObj.so identities again.
+2. Resolve handler PLT calls against .rel.plt / .dynsym, validating the PLT entry stride and resolver-prefix arithmetic before naming any imported API.
+3. Compute each handler's PC-relative data/string addresses from LDR-literal plus T16 ADD Rd,PC; allow intervening non-clobbering setup instructions and use the exact T16 PC+4 rule. Do not treat the literal addend itself as an absolute pointer.
+4. Decode bounded CFGs for A7 local callees 0x00C93108 and 0x00D1DC68, and A7S local callee 0x00998B90; identify their PLT calls, PC-relative strings/data, and direct-call references in the full .text.
+5. Locate the exact SetSilentShutterModeForLiro / NON SUPPORTED MsgID / parameter diagnostic strings and report their containing sections and VAs. A string hit alone is not an executed branch.
+6. Use only a validated API name, computed string target, or direct callee reference to pick the next narrow call-graph step toward LIRO delivery and the A7 setter. Keep the application sequence, generic dispatcher, selected command handler, receiver, setter 0x43784C61, state 0x43E2CA2C/0x43E2CC4C, and capture-policy consumer separate.
+
+**Probe 24 exit criterion:** identify at least one handler-side API/string target or in-library callee with a defensible role in forwarding/LIRO handling, or document the exact unresolved static edge. No inference of setter execution or electronic-curtain control from message serialization.
