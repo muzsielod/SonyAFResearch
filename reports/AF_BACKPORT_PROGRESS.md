@@ -477,3 +477,44 @@ The bounded follow-up tracer was added, run against the local A7 II AV-CAM image
 5. **Return to the backport objective.** Once these state/diagnostic paths are characterized, resume the PhaseAF constructor/factory and `+0x14` state-tag-consumer investigation; then compare the A7 implementation and identify any actual algorithmic changes. Do not broaden to silent-shutter work or start a backport before the AF evidence criteria below are met.
 
 **Current conclusion:** the new trace has refined state-conversion and recorder/data-dispatch plumbing. It has not yet exposed an A7 II autofocus algorithm improvement. The next run should answer the specific data/indirect-call questions above, rather than repeat the same bounded helper scan.
+
+### 17. PhaseAF state-table and indirect-member data follow-up — executed and published (2026-12-30)
+
+The next bounded A7 II trace ran successfully against the locally verified AV-CAM image. All 10 synthetic regression tests passed, the firmware SHA-256 matched the established inventory, and the runner's report checks passed. The JSON, Markdown report, and sanitized run log were published at commit `b1006e86fbbbdbdb27cd588a8dd8b906cd1f8d99`.
+
+- Tool: `tools/avcam_phaseaf_state_data_followup_v1.py`
+- Tests: `tests/test_avcam_phaseaf_state_data_followup_v1.py` — 10 passed.
+- Runner: `tools/run_phaseaf_state_data_followup_with_log_v1.ps1`
+- Tool SHA-256: `859676aacd8a5019115ac3c839a8e64647f4a4d8c264666e3412a2fc6bae4100`
+- Outputs: `reports/A7II_PhaseAF_state_data_followup_v1.json`, `reports/A7II_PhaseAF_state_data_followup_v1.md`
+- Run log: `reports/run_logs/phaseaf_state_data_followup_20261230_093857.log`
+- Verified A7 II AV-CAM: 12,127,544 bytes; SHA-256 `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`.
+
+#### Supported findings
+
+1. **Both state-conversion tables are now decoded.** The table at `0x6DACAC`, indexed by `0x2F3444`, contains `[0,1,2,3]`. The table at `0x6DACBC`, indexed by `0x2F3460`, contains `[1,2,3]`. The caller path first invokes `0x1C9EDC`, bounds its result, and applies the first mapping; the outer helper applies the second bounded mapping. These are scalar values, not code pointers. The source of the input and the meaning of the resulting enum/state values remain unresolved.
+
+2. **The state-input helper's immediate control flow is clearer.** `0x1C9EDC` calls `0x1C90C0`; return values 1 and 2 take separate branches, while other values map to zero. The value-2 branch calls `0x3E65FC` and uses a two-entry word table. The value-1 branch calls `0x5E3334`, follows an object pointer, reads byte offset `+0x106`, and returns 1 or 2 based on that byte. The exact meanings of these APIs and the object field are not established.
+
+3. **The previously omitted shared-object member at `+0x1DC` is checked.** The shared dispatch cell `0xB8D01C` contains `0x43541000`; dereferencing root offset `+0x14` yields `0x435410B4`. The sampled members at `+0x1D4`, `+0x1D8`, `+0x1DC`, `+0x1F0`, and `+0x1F4` are all null in the static image (cells `0x288`, `0x28C`, `0x290`, `0x2A4`, and `0x2A8`). Thus the `+0x1DC` member does not currently provide a static target to follow. Runtime initialization may populate these cells; this static zero state does not prove they remain null at runtime.
+
+4. **The S1 byte-store destination is mapped but not semantically identified.** The lookup at `0x230D22` resolves to cell `0xB900B8`, containing `0x4403575B`. The S1 helper uses this value as the base of `STRB r1,[r3]` at `0x230D26`. It maps to file offset `0xAF475B`; the inspected 96-byte static window is zero-filled. The low bit is set, but because the value is used as a byte-store address, it must not be labelled a callback merely because it resembles an odd Thumb address. Its storage/object meaning and runtime initialization are unknown.
+
+5. **The external/global getter remains unnamed.** `0x5DD8EC` tail-branches to `0x1BAC60`, which loads a literal external/global address candidate `0xF3C30000`, reads field `+0xE0`, and returns it. This is not enough to call it a clock or timestamp API.
+
+#### Corrections and limits
+
+- The prior dispatch follow-up's callback-chain sampling omitted member `+0x1DC`; this run checks it and finds a null static cell.
+- The tables contain scalar mapping values, not function addresses.
+- All pointer/member observations are from the static AV-CAM image. Runtime initialization, relocations, or later object setup may change the corresponding memory.
+- The run is a bounded trace of explicitly justified roots, not a whole-image call graph or proof of normal-operation reachability.
+- No subject detection, motion prediction, AF drive algorithm, EyeFocus activation, performance improvement, or backport compatibility has been established.
+
+#### Next research plan
+
+1. Trace `0x1C90C0`, `0x5E3334`, and `0x3E65FC` to identify the input source behind the state conversion and determine whether it is generic camera/UI state or AF-specific state.
+2. Trace the justified initialization/assignment paths for the shared object rooted at `0x43541000`, to determine whether the currently null member cells are populated and under what conditions. Keep the scope tied to existing references; do not perform an unbounded whole-image scan.
+3. Inspect the S1 byte-store destination at `0xAF475B` in its surrounding data layout and trace the code that initializes or owns it. Determine whether the odd address is simply a byte field in an object/region rather than a code pointer.
+4. After the state/diagnostic plumbing is classified, return to the unresolved PhaseAF state-tag consumer, EyeFocus constructor/factory, and algorithmic A7/A7 II comparison. Only then assess whether a specific algorithmic change is a plausible backport candidate.
+
+**Current conclusion:** this run closes the immediate state-table and static member-chain questions. It strengthens the interpretation that the traced path is state/configuration plumbing, but does not yet reveal the later camera's AF performance algorithm.
