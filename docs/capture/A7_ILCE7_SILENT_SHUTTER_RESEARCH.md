@@ -665,3 +665,18 @@ Probe 13 also found a separate halfword-aligned branch-pattern candidate at `0x4
 The store target `0x43F9AABE` is still only a candidate initialization flag. Its proximity to the pointer-rich structure at `0x43F9AAC0` does not identify that structure's purpose. No access to A7 Silent Shutter setter block `0x43E2CA2C` or field `0x43E2CC4C` was found, and no link from this initialization routine to the capture pipeline is established.
 
 Probe 13 report: [JSON](A7S_A7_ShutterProbe13_20261230_123004/A7S_A7_shutter_probe13.json) · [Markdown](A7S_A7_ShutterProbe13_20261230_123004/A7S_A7_shutter_probe13.md).
+
+
+## Probe 14 findings — counter storage and false branch-pattern hit (2026-12-30)
+
+Probe 14 confirms the corrected Probe 13 path and adds important context:
+
+- The global address used as the guard/counter, `0x43EDE784`, maps to file offset `0x0099D784`. Its surrounding `0xC0)-byte window in the raw A7 image is zero-filled. This is a static-image observation; the exact loader/section semantics and runtime value at the time of either call are not yet proven.
+- MOVW/MOVT pairs construct `0x43EDE784` at `0x439F13C8/0x439F13CE`, `0x439F1620/0x439F1624`, `0x439F16B0/0x439F16B8`, and `0x439F170C/0x439F1710`. The latter two occur around a neighboring routine beginning at `0x439F16A0`; its prologue sets `r3=0` and the `CBZ r3` at `0x439F16AE` skips the linear fall-through block beginning at `0x439F16B0`. These are address-construction observations, not proof of a particular lock, reference-count, or one-time-init implementation.
+- The full-image scan hit at `0x439F1694` is a false branch candidate. The four-byte-aligned words at `0x439F1694`, `0x439F1698`, and `0x439F169C` are respectively `0x43EDE6D4`, `0x43EDE620`, and `0x43EDE4DC`, all aligned in-image addresses. Together with the neighboring valid prologue at `0x439F16A0`, the bytes are much more consistent with a literal/data pool immediately before the next routine than with an executable branch at the halfword offset.
+- The static byte at `0x43F9AABE` is already `1` in the raw A7 image. The conditionally reachable `STRB 1` at `0x439F1418` therefore writes a value that is already present in the image snapshot. The byte's semantic identity remains unknown; do not describe it as a Silent Shutter flag.
+- The helper windows (`0x439F24F0`, `0x439FE298`, `0x439F2694`, `0x439FE38C`, and `0x43B304D8`) show generic object/structure initialization, zeroing, copy, and cleanup-like patterns. Their domain roles have not been established.
+
+The corrected conclusion is that the `0x439F1418` store is conditionally reachable from the normal entry through the counter path, but it is not shown to consume or control the Silent Shutter setting. Probe 14 found no raw references to the A7 setter state block `0x43E2CA2C` or field `0x43E2CC4C`. Continue to separate reachability of a generic initialization path from proof of capture-policy linkage.
+
+Probe 14 report: [JSON](../../reports/A7S_A7_ShutterProbe14_20261230_124650/A7S_A7_shutter_probe14.json) · [Markdown](../../reports/A7S_A7_ShutterProbe14_20261230_124650/A7S_A7_shutter_probe14.md).
