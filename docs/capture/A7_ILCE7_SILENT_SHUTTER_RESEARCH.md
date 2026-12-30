@@ -695,3 +695,20 @@ Probe 15 confirms the corrected Probe 13/14 control-flow interpretation and clar
 **Current interpretation:** this cluster is consistent with generic reference-counted or singleton/object-lifecycle infrastructure, but the exact lifecycle semantics are unproven. It is not a Silent Shutter finding. No data-flow link to A7 setter block `0x43E2CA2C` or field `0x43E2CC4C` was found. The next probe therefore returns to the application layer and tests whether the named Silent Shutter sequence/message identifiers in A7 `libObj.so` are linked to active code or dispatch metadata.
 
 Probe 15 report: [JSON](../../reports/A7S_A7_ShutterProbe15_20261230_144121/A7S_A7_shutter_probe15.json) · [Markdown](../../reports/A7S_A7_ShutterProbe15_20261230_144121/A7S_A7_shutter_probe15.md).
+
+
+## Probe 16 findings — matching A7/A7S application metadata (2026-12-30)
+
+Probe 16 located both previously hash-identified `libObj.so` files and verified their exact identities. Each library contains the same set of 11 named Silent Shutter anchor occurrences and 14 generic `SilentShutter` / `SilentShutterMode` matches. The important result is not merely string presence: the command, parameter, and value identifiers have relocation-backed pointers in each ELF's `.data.rel.ro` section.
+
+- In A7, `MSGID_SET_SILENT_SHUTTER_MODE_CMD` at `0x0115EFC6` is referenced by a relocation-backed slot at file offset `0x0133E520` (section VA `0x01346520`). In A7S, the corresponding identifier at `0x00D1FF87` is referenced at file offset `0x00EA7EBC` (section VA `0x00EAFEBC`).
+- A7's parameter-related relocation slots are consecutive at file offsets `0x0133FC18/1C/20` (section VAs `0x01347C18/1C/20`). A7S has the corresponding three-slot group at `0x00EA9620/24/28` (section VAs `0x00EB1620/24/28`). Their targets include the Silent Shutter parameter name and the matching SET/ACT diagnostic substrings. The precise C++/Qt structure type is not yet established.
+- The ON/OFF value identifiers are referenced by consecutive relocation slots: A7 file offsets `0x0134102C/30` (section VAs `0x0134902C/30`); A7S file offsets `0x00EAAB48/4C` (section VAs `0x00EB2B48/4C`).
+- Both libraries also contain the mangled C++ class-name string `N7CamUser28SequenceSetSilentShutterModeE`, sequence diagnostics, action/method names, and the diagnostic `SetSilentShutterModeForLiro NON SUPPORTED MsgID`. The latter makes the LIRO converter's Silent Shutter support an explicit point to investigate, but its presence alone does not establish that the diagnostic is reached for the setting sequence.
+- No matching Silent Shutter ELF symbol names were recovered. The sequence-name string itself had no raw pointer/relocation reference in this pass. These findings do not establish a complete sequence-to-message-to-capture-policy chain.
+
+**Probe 16 code-reference result is withdrawn as inconclusive.** Its Capstone sweep did not enable skip-data decoding, so disassembly stopped at the first undecodable unit in each mode. The reported counts were only 212 Thumb / 2 ARM instructions in A7's 13,651,056-byte `.text` section and 208 Thumb / 2 ARM instructions in A7S's 10,415,184-byte `.text` section. Consequently, the reported zero executable cross-references cannot be treated as a full-section negative result. Probe 17 repeats this scan with skip-data enabled and targets the diagnostic/method strings plus the relocation-backed pointer slots.
+
+**Current interpretation:** A7 has a substantially matching application-layer Silent Shutter metadata footprint to A7S, including command ID, parameter ID, ON/OFF values, and sequence-class strings. This strengthens the case that an application command path exists in A7. Whether its LIRO message conversion is rejected, whether that diagnostic is a dead/alternate error path, and whether a successful command reaches capture policy remain open. No firmware or library has been modified.
+
+Probe 16 report: [JSON](../../reports/A7S_A7_ShutterProbe16_20261230_150009/A7S_A7_shutter_probe16.json) · [Markdown](../../reports/A7S_A7_ShutterProbe16_20261230_150009/A7S_A7_shutter_probe16.md).
