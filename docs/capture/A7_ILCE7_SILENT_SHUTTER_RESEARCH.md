@@ -640,3 +640,28 @@ The Probe 11 observation that the bytes at `0x439F1418` encode a store remains c
 The self-contained Windows runner `A7S_A7_ShutterProbe13_AutoUpload.ps1` is prepared; SHA-256 `ae2fd665086b4b110405058806cc364dc699ab78fdf9f6a0562fffabcea49203`. It verifies both complete firmware images, sweeps direct Thumb branch/call targets into the candidate body range (including CBZ/CBNZ and common Thumb-2 branch forms), searches raw Thumb pointer values to the interior, inspects register-indirect BLX candidates in the function and table-target windows, and rechecks the structure and pointer-slot context. It auto-uploads only the timestamped report folder and verifies the remote branch head independently.
 
 Validation completed here: Python syntax compilation; synthetic MOVW/MOVT, B16, conditional B16, CBZ, conditional B.W, BL and BLX-pattern tests; and a synthetic full-image report-generation smoke test. A PowerShell parser/runtime and the actual local firmware images are not available in this environment, so first-run Windows validation remains required. No firmware is modified, repacked, or flashed.
+
+
+# Probe 13 reachability correction
+
+**Supersedes the reachability conclusion in Probe 12 / Probe 13.** The earlier analysis correctly noticed that the unconditional-at-runtime branch at `0x439F13C4` skips the linear fall-through at `0x439F13C8`, but it failed to follow the branch destination's return edge into the skipped region.
+
+## Correct path through the function
+
+The Probe 13 disassembly shows this path:
+
+1. At entry `0x439F13B0`, `MOVW r5,#0` and `MOVT r5,#0` set `r5=0`. The `BEQ.W` at `0x439F13C4` therefore reaches `0x439F1620`.
+2. At `0x439F1620..0x439F162C`, the code forms `r4=0x43EDE784`, loads the prior value into `r6`, increments it, and stores the incremented value.
+3. The unconditional branch at `0x439F162E` targets `0x439F13F0`.
+4. The `CBZ r6` at `0x439F13F0` branches to `0x439F13FE` when the prior counter value was zero. That path executes the `MOVW/MOVT lr` pair which constructs `0x43F9AABE`, followed by `MOV r8,#1` and `STRB r8,[lr]` at `0x439F1418`.
+5. After the initialization block, `CBZ r5` at `0x439F1602` is taken because `r5=0`; it reaches `0x439F1630`, increments the same counter again, and branches to the function epilogue at `0x439F13F2`.
+
+Therefore the store at `0x439F1418` is **conditionally reachable from the normal function entry** when the previous value at `0x43EDE784` is zero. The path is internal to the function; an external alternate entry is not required. The initial counter value and its runtime initialization are not yet established, so this is a demonstrated static conditional path, not proof that the camera executes it in a particular boot/session.
+
+## Remaining uncertainty
+
+Probe 13 also found a separate halfword-aligned branch-pattern candidate at `0x439F1694` targeting `0x439F1440`. Its source lies outside the bounded function window used by that report. It must be checked against surrounding bytes, valid code boundaries, and reachable predecessors before being treated as an actual external edge.
+
+The store target `0x43F9AABE` is still only a candidate initialization flag. Its proximity to the pointer-rich structure at `0x43F9AAC0` does not identify that structure's purpose. No access to A7 Silent Shutter setter block `0x43E2CA2C` or field `0x43E2CC4C` was found, and no link from this initialization routine to the capture pipeline is established.
+
+Probe 13 report: [JSON](A7S_A7_ShutterProbe13_20261230_123004/A7S_A7_shutter_probe13.json) · [Markdown](A7S_A7_ShutterProbe13_20261230_123004/A7S_A7_shutter_probe13.md).
