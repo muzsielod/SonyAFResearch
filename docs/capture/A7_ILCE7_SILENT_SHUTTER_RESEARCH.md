@@ -890,3 +890,30 @@ Probe 24 is designed to reduce the remaining gap between record serialization an
 5. Use the resulting API names, computed message/string targets, and callee references to choose the next narrow trace toward the LIRO receiver and firmware setter. Keep any unproven deeper call edge explicit.
 
 **Probe 24 exit criterion:** identify at least one handler-side API/string target or in-library callee with a defensible role in the message-forwarding/LIRO route, or document exactly which dispatch layer remains unresolved. Do not equate record construction with setter invocation or electronic-curtain control.
+## Probe 24 findings — handler gates, unsupported-message path, and unresolved PLT calls (2026-12-30)
+
+Probe 24 confirms that conditional record construction is more specific than the earlier static record-write pattern suggested. In both original A7 and A7S, the selected 0x40E3 handler calls the same helper three times along the relevant path and compares its result with two values:
+
+- A7: 0x00C947CE / 0x00C947DC compare the helper return against 0x768E and 0x75E6 respectively; either equality branches to the record builder at 0x00C94868.
+- A7S: 0x0091895C / 0x0091896A perform the corresponding comparisons and branch to 0x009189C4.
+- If neither value matches, both handlers take an explicit diagnostic route. A7 computes the string pointer for “CamMsgConv) ##### ERROR!!! SetSilentShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####” at 0x011108B0; A7S computes the corresponding string at 0x00CCE0EB. The helper result is passed as the %04x value. This strongly supports treating 0x768E and 0x75E6 as the two accepted MsgID gate values for this handler, although the semantic identities of the producing helper and message classes remain unknown.
+
+The success branch writes byte 0x05 at record offset 0, command bytes E3 40 at offsets +2/+3, and the 32-bit payload at +4..+7, consistent with command 0x40E3. It then invokes further PLT calls and checks status values 0x450 and 0x451; those branches write 0 or 1 at offset +8. Other results reach separate PARAMID_SILENT_SHUTTER_MODE UNKNOWN diagnostics. The A7 null diagnostic is also present in the handler’s computed PC-relative targets. The meaning of the status byte and whether these outcomes correspond to transport success remain unproven.
+
+### Handler-side callee and PLT inventory
+
+- A7 handler 0x00C947C0 calls PLT entries 0x001966C0, 0x0019696C, and 0x001931EC, and local helpers 0x00C93108 and 0x00D1DC68. The first local helper is a 67-instruction logging/record helper with six additional PLT calls; the second is a 23-instruction wrapper that also calls 0x00196090.
+- A7S handler 0x00918950 calls PLT entries 0x000E3EC8, 0x000E40C8, and 0x000E1770, plus local helper 0x00998B90. The local helper is a 23-instruction logging/record helper and has 2,809 direct Thumb call references across the scanned .text.
+- Probe 24 could not map the called PLT addresses to .rel.plt / .dynsym symbols. The recorded .plt section sh_entsize is 4, but the section sizes (A7 41,236 bytes; A7S 30,844 bytes) do not map one-to-one to the .rel.plt entry counts (3,179 and 2,437). No import names have therefore been assigned. Probe 25 will inspect the called entries as code and trace literal-based GOT slots to exact relocation offsets rather than assume a uniform stride.
+
+### Interpretation
+
+Probe 24 establishes a conditional gate before record construction: only the two observed values 0x768E and 0x75E6 take the success branch; other helper results are explicitly reported as unsupported MsgIDs. This is stronger evidence about the handler’s local control flow, but it does not identify the upstream object/helper semantics or prove that the serialized record is accepted by a receiver. The message-forwarding/LIRO path, A7 setter 0x43784C61, state 0x43E2CC4C, and capture-policy consumer remain separate unresolved stages.
+
+Probe 24 report: [JSON](../../reports/A7S_A7_ShutterProbe24_20261230_201634/A7S_A7_shutter_probe24.json) · [Markdown](../../reports/A7S_A7_ShutterProbe24_20261230_201634/A7S_A7_shutter_probe24.md).
+
+## Probe 25 action — resolve called PLT stubs without a guessed stride
+
+Probe 25 will inspect every PLT target observed in the A7/A7S handlers and their direct local callees in both ARM and Thumb states. It will trace ARM literal loads and simple register arithmetic, compute any GOT slot reached by an indirect load, then match that exact address against relocation r_offset values and the relocation section’s linked .dynsym table. It also records .dynamic tags, relevant section metadata, and dynamic-symbol name hints. The section sh_entsize is metadata only; no PLT stride or symbol mapping will be assumed unless a code/data-flow-to-relocation match validates it.
+
+Probe 25’s next exit criterion is to resolve at least one of the handler-side PLT calls by exact GOT-slot/relocation/symbol correspondence, or to document the actual stub form and the specific reason the symbol link remains unresolved. It must not infer runtime execution or setter/capture effects from an import label alone.
