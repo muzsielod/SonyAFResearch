@@ -472,3 +472,47 @@ The self-contained Windows runner is `A7S_A7_ShutterProbe9_AutoUpload.ps1`. It v
 The probe examines aligned data words around the four wrapper pointer locations from Probe 8, groups adjacent image-pointer candidates, searches for 16-bit LDR-literal/ADR and selected 32-bit LDR-literal references to candidate slots/bases, and reports indirect `BLX Rm` instructions within recovered code-reference windows. It also includes short code windows for the five wrapper entries. Candidate function-pointer tables and invocation paths remain hypotheses until object identity, table layout, and callsite data flow are established.
 
 **Runner integrity:** SHA-256 `c7857dbd248bff6528873b54e537d1dc0780523c5f70450d0e9c2eedd2724a75`. Embedded Python syntax compilation, report-summary/Markdown builders, and synthetic pointer-window/contiguous-cluster tests pass. PowerShell parser execution and Capstone-dependent analysis against the user's local firmware have not yet been run in the preparation environment. The runner does not modify, repack, upload, or flash either firmware image.
+
+## Probe 9 result — pointer neighbourhoods found, but current xref decoder did not resolve their callers (2026-12-30)
+
+Probe 9's report was uploaded in commit `875c8d729203f73c7c17deeb43f91fd5a57fb876` under `reports/A7S_A7_ShutterProbe9_20261230_110111/`. The GitHub branch ref was independently checked and equals the commit emitted by the runner, despite the runner's final `FAILED: To ...` line.
+
+The A7 image again contains the four Thumb-tagged wrapper pointers:
+- `0x43F73378` → `0x437BB984`
+- `0x43F733A8` → `0x437BBC78`
+- `0x43F73440` → `0x437BC0C8`
+- `0x43F88C6C` → `0x43846B80`
+
+The pointer windows show additional structured-looking data neighbourhoods: 17 consecutive image-pointer words at `0x43F73328..0x43F7336C`; a five-word Thumb-tagged cluster at `0x43F733B8..0x43F733CC`; and a seven-word mixed cluster at `0x43F88CA4..0x43F88CC0`. These are **candidate records/tables only**. Some values point to data addresses rather than code, so contiguous image pointers must not be automatically classified as a vtable.
+
+Probe 9 found zero raw references to the candidate slot/base addresses and zero LDR-literal/ADR xrefs using its supported instruction forms. As a result, it recovered zero code-xref contexts and zero indirect BLX-register candidates *within those recovered xref contexts*. This is not a full indirect-call search: the xref decoder recognizes only selected PC-relative forms and does not model MOVW/MOVT pairs, GOT-relative dataflow, object-relative loads, or arbitrary computed addresses.
+
+The wrapper instruction windows provide a more useful direction. All five show PC-relative literal/GOT-style patterns followed by object-relative loads, for example:
+- `0x437BB984`: `LDR literal`, `ADD r0, PC`, later `LDR r3, [r0, r3]`
+- `0x437BBC78`: `LDR literal` pair, `ADD r8, PC`, then `LDR r3, [r8, r3]`
+- `0x437BC0C8`: `LDR literal`, `ADD r0, PC`, then `LDR r3, [r0, r3]`
+- `0x43846310`: `LDR literal`, `ADD ip, PC`, then `LDR r3, [ip, r3]`
+- `0x43846B80`: two literal/PC-base sequences followed by object-relative loads.
+
+These sequences may resolve to global table pointers or object fields once the literal values, PC bases, and saved stack values are tracked together. The report's disassembly does not yet establish what the loaded objects represent.
+
+### Probe 10 — resolve wrapper-local PC/GOT and stack dataflow
+
+Probe 10 performs a bounded local constant-propagation pass inside each wrapper. It resolves PC-relative literal loads, `ADD Rd, PC` bases, register-offset memory loads when base/index values are known, and values spilled/reloaded through SP-relative stack slots. It also inspects Thumb-tagged targets found in the pointer windows and emits short disassembly windows for them.
+
+**Probe 10 exit criterion:** determine whether the wrapper-local computations resolve to one of the observed table slots, a containing global/object address, or a further pointer whose contents include a wrapper or adjacent method target. This remains a local linear trace: branch paths, arbitrary aliases, and interprocedural state are not proven. The Thumb-tagged addresses may still be inactive metadata or unrelated callbacks; do not label them as active dispatch without invocation evidence.
+
+Probe 9 raw evidence: [JSON](../../reports/A7S_A7_ShutterProbe9_20261230_110111/A7S_A7_shutter_probe9.json), [Markdown](../../reports/A7S_A7_ShutterProbe9_20261230_110111/A7S_A7_shutter_probe9.md).
+
+## Probe 10 runner — wrapper-local memory-flow (prepared 2026-12-30)
+
+The self-contained Windows runner is `A7S_A7_ShutterProbe10_AutoUpload.ps1`. Save it under the local project's `tools` directory and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe10_AutoUpload.ps1"
+```
+
+It validates the exact A7/A7S image sizes and SHA-256 values; writes JSON, Markdown, and SUMMARY reports locally; and uploads only the timestamped report folder to this branch. `-NoUpload` runs the analysis without publishing. Its remote verification checks Git and falls back to the public GitHub REST ref endpoint even when GitHub CLI is not installed.
+
+**Runner integrity:** SHA-256 `2a952b4255b176b7a547fe42b864eaa18eea2ea7678c0e09d4c90cae6ca5530f`. Embedded Python syntax compilation and synthetic summary/Markdown report-builder tests pass. PowerShell parser execution and Capstone-dependent analysis against the user's local firmware have not been run in the preparation environment. The runner is read-only with respect to both firmware files; neither image is modified, repacked, uploaded, or flashed.
