@@ -845,3 +845,48 @@ The metadata helpers also perform descriptor lookup / iteration and associated o
 **Current interpretation:** A7 and A7S both have a compiled Silent Shutter sequence callsite and a generic message helper with a command-family TBH dispatcher. A7's `0x40E3` branch-table entry is resolved to a case stub and an indexed handler-pointer load. The A7 pointer base and candidate slot are now arithmetically derived, but Probe 22 did not read the A7 slot because of its r5/r4 resolver limitation. This is not evidence that the A7 slot is empty. The next probe reads the candidate through PT_LOAD mappings and resolves any handler, while preserving the distinction between message-record serialization, the separate A7 LIRO setter at `0x43784C61`, setter state `0x43E2CA2C/0x43E2CC4C`, and downstream capture policy.
 
 Probe 22 report: [JSON](../../reports/A7S_A7_ShutterProbe22_20261230_185421/A7S_A7_shutter_probe22.json) · [Markdown](../../reports/A7S_A7_ShutterProbe22_20261230_185421/A7S_A7_shutter_probe22.md).
+
+## Probe 23 findings — original A7 0x40E3 handler resolved and compared (2026-12-30)
+
+Probe 23's PT_LOAD-aware, register-generalized resolver successfully reads the original A7 handler pointer. This resolves the most important uncertainty left by Probe 22.
+
+### A7 handler pointer resolution
+
+- The A7 r5 dispatcher base is 0x013DC668; the selected case offset is 0x78E4; therefore the indexed pointer slot is 0x013E3F4C.
+- The slot is file-backed in .got, PT_LOAD segment 2, at file offset 0x013DBF4C. Its static word is 0x00C947C1, a Thumb-tagged pointer to 0x00C947C0 in .text (PT_LOAD segment 1, file offset 0x00C947C0).
+- .rel.dyn contains relocation type 23 at the exact A7 pointer slot.
+- The A7S comparison remains 0x00F0042C -> 0x00918951, mapping to Thumb handler 0x00918950, also with .rel.dyn relocation type 23.
+- This is no longer an unresolved or presumed-null A7 slot. Both static ELF images contain a nonzero, relocation-backed handler pointer for the selected 0x40E3 case. The runtime-loaded pointer value is not observed by this static analysis.
+
+### Handler record behavior
+
+The resolved A7 handler at 0x00C947C0 decodes to 88 instructions / 11 bounded basic blocks. The A7S counterpart at 0x00918950 decodes to 64 instructions / 9 blocks. Their control flow is not byte-for-byte identical, but both exhibit the same key conditional record-write pattern:
+
+- They call a helper and compare its return against 0x768E, then repeat with 0x75E6. The semantic names of these values and helper operations are not recovered.
+- On the branch that writes the command record, A7 writes 0x05 at output offset 0, 0xE3 at offset +2, 0x40 at offset +3, then the four bytes of the handler's r2 input (saved in r8) at offsets +4 through +7. The A7S handler writes the same values and payload offsets using its own output-pointer register.
+- The E3 40 byte order is the little-endian representation of command ID 0x40E3. The indexed dispatcher stub moves its r3 argument into r2 before invoking the selected handler, so the handler's saved r2 is the forwarded payload value.
+- Both handlers then perform additional status/branch handling that can write a byte at output offset +8. The conditions and return paths differ in their surrounding layout; the meaning of this byte is not established.
+
+The A7 handler also makes direct calls to in-library routines 0x00C93108 and 0x00D1DC68, as well as PLT entries 0x001966C0, 0x0019696C, and 0x001931EC. The A7S handler calls in-library routine 0x00998B90 and PLT entries 0x000E3EC8, 0x000E40C8, and 0x000E1770. Their imported API identities, computed PC-relative data/string targets, and direct-callee roles remain the next useful static targets.
+
+### Interpretation
+
+The combined evidence now establishes that both original A7 and A7S application libraries have a statically populated, relocation-backed handler selected for command 0x40E3, and that each handler contains a conditional path constructing a matching command record with a four-byte payload.
+
+This still does **not** establish that the receiver accepts the record, that the LIRO route invokes A7 firmware setter 0x43784C61, that setter state 0x43E2CC4C changes, or that sensor readout / mechanical-curtain behavior is altered. The generic dispatch helper, selected handler, serialized message, LIRO setter, setter state, and downstream capture policy remain separate evidence layers.
+
+Probe 23 report: [JSON](../../reports/A7S_A7_ShutterProbe23_20261230_191754/A7S_A7_shutter_probe23.json) · [Markdown](../../reports/A7S_A7_ShutterProbe23_20261230_191754/A7S_A7_shutter_probe23.md).
+
+**Report housekeeping:** Probe 23's original SUMMARY.txt title incorrectly said "Probe 22". The summary file has been corrected in a follow-up commit; its original JSON/Markdown report data are unchanged.
+
+## Probe 24 action — identify handler imports and trace the next in-library calls
+
+Probe 24 is designed to reduce the remaining gap between record serialization and the LIRO/setter layer:
+
+1. Parse .rel.plt against .dynsym and map the handler's exact PLT call addresses to imported symbol names only when the .plt entry/relocation layout validates.
+2. Recover the actual targets of observed Thumb LDR-literal + ADD Rd,PC sequences. The literal words are addends, not absolute VAs; use the T16 ADD PC value of instruction address + 4. Probe 24 will extract printable strings when the computed targets are file-backed.
+3. Disassemble bounded in-library callees from A7 handler 0x00C947C0 (0x00C93108, 0x00D1DC68) and A7S handler 0x00918950 (0x00998B90), collect their direct PLT calls, and count whole-.text direct callers.
+4. Search the exact Silent Shutter LIRO diagnostic/method strings in each library and report their file/virtual locations without assuming that string presence proves an executed branch.
+5. Use the resulting API names, computed message/string targets, and callee references to choose the next narrow trace toward the LIRO receiver and firmware setter. Keep any unproven deeper call edge explicit.
+
+**Probe 24 exit criterion:** identify at least one handler-side API/string target or in-library callee with a defensible role in the message-forwarding/LIRO route, or document exactly which dispatch layer remains unresolved. Do not equate record construction with setter invocation or electronic-curtain control.
