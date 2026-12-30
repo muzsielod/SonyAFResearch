@@ -616,3 +616,10 @@ Probe 11 is published in [JSON](../reports/A7S_A7_ShutterProbe11_20261230_114151
 The strongest new lead is the apparent initializer store to `0x43F9AABE` plus the nearby pointer-rich structure and its sole raw base-pointer slot at `0x43F9F060`. Probe 12 should validate the `0x439F13FE` code path and its containing function, identify references to the `0x43F9F060` pointer slot, recover the full `0x43F9AAC0` table and classify/disassemble its Thumb-tagged entries, and inspect callers/consumers of any confirmed table base. It must keep the Silent Shutter setter state block/field as explicit search targets. No table name, class identity, or Silent Shutter relationship is assigned yet.
 
 No firmware was modified, repacked, or flashed.
+
+
+## Probe 12 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe12_AutoUpload.ps1` is prepared. SHA-256: `5e3ba9205d2b84301952f3636eb41f43cd4ba07edfbbfdbb9d4e2d8331f6f656`. It embeds `A7S_A7_ShutterProbe12.py`, verifies both complete firmware images by exact size and SHA-256, then inspects the `0x439F13C0..0x439F1540` initializer candidate, PUSH/prologue candidates and direct BL references, the pointer slot at `0x43F9F060`, and the structure beginning at `0x43F9AAC0`. Thumb-tagged table entries are decoded as candidate targets only. It also scans for PC-relative and MOVW/MOVT references to the computed structure, pointer slot, initializer globals, and A7 setter state field.
+
+The Git wrapper captures native stdout/stderr separately, checks exit codes, and independently verifies the remote branch head; when a concurrent commit advances the branch, it checks whether the report commit is an ancestor. Validation completed here: Python syntax compilation; tests confirming the exact Probe 11 MOVW/MOVT encodings reconstruct `0x43F9AABE` in `r14`; synthetic same-register pair, LDR-literal address, and PUSH-with-LR candidate tests. A PowerShell parser/runtime and the actual local firmware images are not available here, so only the first Windows run validates the runner end-to-end. No firmware is modified by the probe.
