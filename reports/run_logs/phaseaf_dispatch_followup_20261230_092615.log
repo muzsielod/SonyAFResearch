@@ -1,0 +1,54 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261230092615
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 16536
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PhaseAF dispatch follow-up; base HEAD ad044b7d62b5a6f412ca01fb0f07574c61245ca4
+test_conditional_branch_keeps_sequential_fallthrough_values (test_avcam_phaseaf_dispatch_followup_v1.IndexedLoadFlowTests.test_conditional_branch_keeps_sequential_fallthrough_values) ... ok
+test_discontinuity_clears_live_registers (test_avcam_phaseaf_dispatch_followup_v1.IndexedLoadFlowTests.test_discontinuity_clears_live_registers) ... ok
+test_unconditional_branch_invalidates_live_registers (test_avcam_phaseaf_dispatch_followup_v1.IndexedLoadFlowTests.test_unconditional_branch_invalidates_live_registers) ... ok
+test_rejects_overwritten_literal_register (test_avcam_phaseaf_dispatch_followup_v1.PcAddResolverTests.test_rejects_overwritten_literal_register) ... ok
+test_resolves_live_literal_and_add_pc_pair (test_avcam_phaseaf_dispatch_followup_v1.PcAddResolverTests.test_resolves_live_literal_and_add_pc_pair) ... ok
+test_add_pc_is_instruction_plus_four (test_avcam_phaseaf_dispatch_followup_v1.ThumbAddressTests.test_add_pc_is_instruction_plus_four) ... ok
+test_linked_and_raw_offsets_are_distinguished (test_avcam_phaseaf_dispatch_followup_v1.ThumbAddressTests.test_linked_and_raw_offsets_are_distinguished) ... ok
+test_literal_ldr_word_alignment (test_avcam_phaseaf_dispatch_followup_v1.ThumbAddressTests.test_literal_ldr_word_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+Tool SHA-256: c3b3f3e6804ddd0923fa808ee45e3426534271d3f93a2e6f9f617d89d3ca9141
+A7 II roots: 4
+Prior S1 indexed load: 0x230d22 0xb900b8 0x4403575b
+0x2f3444 state_conversion_helper_2F3444 insns 10 blocks 2 calls 1
+0x1bac60 timestamp_or_clock_helper_1BAC60 insns 3 blocks 1 calls 0
+0x4b6940 memory_or_copy_helper_4B6940 insns 11 blocks 3 calls 1
+0x237bc recorder_secondary_helper_237BC insns 9 blocks 1 calls 1
+Callback pointer chains: 2
+JSON: <WORKTREE>\reports\A7II_PhaseAF_dispatch_followup_v1.json
+Markdown: <WORKTREE>\reports\A7II_PhaseAF_dispatch_followup_v1.md
+Firmware inputs read-only.
+Validated A7 II image identity, four helper roots, and conditional-fallthrough indexed load at 0xB900B8.
+Indexed lookup word: 0x4403575b
+Callback pointer-chain candidates: 2
+0x2f3444 state_conversion_helper_2F3444 instructions 10 blocks 2 calls 1
+0x1bac60 timestamp_or_clock_helper_1BAC60 instructions 3 blocks 1 calls 0
+0x4b6940 memory_or_copy_helper_4B6940 instructions 11 blocks 3 calls 1
+0x237bc recorder_secondary_helper_237BC instructions 9 blocks 1 calls 1
+**********************
+Windows PowerShell transcript end
+End time: 20261230092618
+**********************
