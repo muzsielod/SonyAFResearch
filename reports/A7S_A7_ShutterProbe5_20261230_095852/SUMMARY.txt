@@ -1,0 +1,63 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 5
+Generated (UTC): 2026-12-30T07:58:58+00:00
+Read-only static analysis. No firmware files are modified.
+
+=== A7S ===
+SHA256: b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e
+Size: 11,455,416 bytes
+State block VA: 0x43EA1D84
+State field VA: 0x43EA1FD4
+Field displacement: 0x00000250
+Raw pointer references: 0
+PC-relative literal references: 0
+Field load/store candidates: 134
+Read candidates: 76
+Write candidates: 58
+Top ranked candidates:
+  0x437CB526 d4 f8 50 02 ldr.w r0, [r4, #0x250] score=9 calls=1 tests=1
+  0x437EE6E0 b4 f8 50 32 ldrh.w r3, [r4, #0x250] score=9 calls=1 tests=1
+  0x43813E90 d3 f8 50 02 ldr.w r0, [r3, #0x250] score=9 calls=1 tests=1
+  0x43666EDC d5 f8 50 12 ldr.w r1, [r5, #0x250] score=7 calls=2 tests=1
+  0x4384C5DA d0 f8 50 72 ldr.w r7, [r0, #0x250] score=7 calls=1 tests=1
+  0x439AE338 d7 f8 50 32 ldr.w r3, [r7, #0x250] score=7 calls=1 tests=1
+  0x43556F3E bd f8 50 12 ldrh.w r1, [sp, #0x250] score=6 calls=1 tests=0
+  0x4361537E 95 f8 50 32 ldrb.w r3, [r5, #0x250] score=6 calls=1 tests=0
+  0x436263A8 d0 f8 50 02 ldr.w r0, [r0, #0x250] score=6 calls=2 tests=0
+  0x436263E0 d5 f8 50 02 ldr.w r0, [r5, #0x250] score=6 calls=1 tests=0
+  0x436263F6 d5 f8 50 02 ldr.w r0, [r5, #0x250] score=6 calls=2 tests=0
+  0x43626436 d5 f8 50 02 ldr.w r0, [r5, #0x250] score=6 calls=1 tests=0
+
+=== A7 ===
+SHA256: 2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54
+Size: 10,884,172 bytes
+State block VA: 0x43E2CA2C
+State field VA: 0x43E2CC4C
+Field displacement: 0x00000220
+Raw pointer references: 0
+PC-relative literal references: 0
+Field load/store candidates: 111
+Read candidates: 65
+Write candidates: 46
+Top ranked candidates:
+  0x4368CD60 d3 f8 20 32 ldr.w r3, [r3, #0x220] score=9 calls=1 tests=1
+  0x4368D318 d3 f8 20 32 ldr.w r3, [r3, #0x220] score=9 calls=1 tests=1
+  0x43834744 92 f8 20 02 ldrb.w r0, [r2, #0x220] score=9 calls=1 tests=1
+  0x43A84A2E d3 f8 20 32 ldr.w r3, [r3, #0x220] score=9 calls=1 tests=1
+  0x43A8B1D4 d3 f8 20 32 ldr.w r3, [r3, #0x220] score=9 calls=1 tests=1
+  0x4385C2E2 b4 f8 20 22 ldrh.w r2, [r4, #0x220] score=7 calls=1 tests=1
+  0x43A4B596 d6 f8 20 02 ldr.w r0, [r6, #0x220] score=7 calls=1 tests=1
+  0x435F5DF8 94 f8 20 12 ldrb.w r1, [r4, #0x220] score=6 calls=2 tests=0
+  0x43603DAA df f8 20 b2 ldr.w fp, [pc, #0x220] score=6 calls=1 tests=0
+  0x43614558 d4 f8 20 32 ldr.w r3, [r4, #0x220] score=6 calls=1 tests=0
+  0x43654874 d8 f8 20 b2 ldr.w fp, [r8, #0x220] score=6 calls=1 tests=0
+  0x4367A022 df f8 20 82 ldr.w r8, [pc, #0x220] score=6 calls=1 tests=0
+
+=== A7S DONOR TABLE CHECK ===
+Table VA: 0x43BC1658
+Words: [0, 2]
+Matches expected {0,2}: True
+
+=== LIMITATIONS ===
+Field-displacement matches are candidates, not proven consumers. Register/object provenance, function boundaries, and reachable call paths still require manual validation.
+The A7S comparison anchors are donor references only; no A7 equivalence is inferred from numeric addresses or matching displacements.
+This report does not establish that the camera can perform electronic capture or that mechanical curtains can be suppressed.
