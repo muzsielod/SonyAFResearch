@@ -481,3 +481,29 @@ A7S helper 0x67BB54 reads `[object+0x348]`, uses 0x5C stride / +0x34C member add
 Windows runner: `A7S_A7_ShutterProbe28_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `f5f791f49a78fa7ed71e73c0a1e66090b68d8141745b5faaef226f72186dbe19`; 43,408 bytes). Embedded standalone helper: `A7S_A7_ShutterProbe28.py` (SHA-256 `826deceaf43e0f013aa7541b4e085165e779fe528ee2e7bcdfa4227420e74e9c`; 37,573 bytes). The runner fetches the latest dedicated research branch into a fresh isolated temporary worktree, analyzes the pinned firmware libraries from `_A7_Improvements`, and pushes only timestamped JSON/Markdown/SUMMARY output with a non-force refspec. It preserves the caller's existing detached worktree.
 
 Validation completed here: Python compilation passed; `PROBE28_SELF_TEST PASS`; embedded Python helper matches the standalone helper byte-for-byte; static assertions confirmed the isolated-worktree fetch/add/push flow and expected report names. This environment has no PowerShell executable, so Windows PowerShell parsing/runtime and real library analysis have not been tested for Probe28. The actual analysis still requires execution on the Windows machine. No firmware or library inputs are modified.
+## Probe 28 result — A7 exact gate callsites reproduced; A7S trace coverage gaps identified (2026-12-30)
+
+Probe28 uploaded at commit `c810daf58d169b0e94f6e720c5cd01e3f7be8ae1`, report folder `reports/A7S_A7_ShutterProbe28_20261231_000522/`. Exact library sizes and SHA-256 identities matched and the report confirmed read-only analysis with no library modifications.
+
+A7: the exact relative slot `0x01396A50` points via `.rel.dyn` type 23 / symbol index 0 to `0x0087F89D` / Thumb code `0x0087F89C`. Four handler calls to its veneer were recovered. Calls at `0x00C947CE`, `0x00C947DC` and `0x00C947EA` are the MsgID-gate stage; `0x00C94800` follows the first unsupported-MsgID diagnostic and is a second diagnostic-value call. The first three calls therefore still reach the static zero-return target before the comparisons against `0x768E` and `0x75E6`. The full pointer-context scan remains 107/107 relocation-backed. The separate ARM caller candidate at `0x00BC18C4` is not fully validated by the Probe28 disassembly window, which terminates before the claimed call instruction.
+
+A7S: 13 bounded function traces were emitted. The report confirms object arithmetic at `+0x348`, stride `0x5C`, and member offset `+0x34C`; it traces local state/predicate helpers, a signed-int-to-float converter, and branches/tail exits through `0x00693930` and `0x006939E4`. The intended tail target `0x00697E68` is absent from the actual root list/output. This is a runner coverage omission, not evidence that the branch does not exist.
+
+No receiver/setter/capture/sensor/curtain conclusion is added. E-031 records the result and the two coverage gaps.
+
+## Probe 29 objectives
+
+1. Re-verify both pinned library sizes and SHA-256 identities before decoding.
+2. On A7, decode exactly four bytes at `0x00BC18C4` in ARM state, record the decoded instruction and immediate target, and separately retain small before/after byte windows. Confirm whether the exact instruction is a BLX to `0x0087F89C`; do not rely on a long linear window beginning earlier.
+3. On A7S, decode omitted tail target `0x00697E68` and the unresolved direct callees exposed by Probe28: `0x00697BA4`, `0x00697C0E`, `0x00692140`, `0x00691DB4`, `0x00697D66`, `0x0069776C`, `0x0066EA78`, `0x00693528`, and `0x006937EC`.
+4. Retain bounded CFGs, direct calls, branches, PC-relative literals, instruction/edge limits, and ARM/Thumb linear-sweep xrefs for these added roots. Preserve the earlier helper entry points for graph context.
+5. Keep all A7S observations at register/memory-offset level until independently corroborated; do not infer object names, parameter meanings, or API semantics from offsets alone.
+6. Maintain the proof boundary between local conversion, command record construction, transport/receiver, A7 LIRO setter `0x0043784C61`, state `0x43E2CA2C / 0x43E2CC4C`, and the capture-policy/sensor/curtain path.
+
+**Probe29 exit criterion:** validate or reject the exact A7 ARM candidate call instruction and produce bounded traces for `0x00697E68` and the newly exposed A7S direct callees. No runtime execution, camera access, firmware modification, or flash operation is part of this probe.
+
+## Probe 29 runner prepared (2026-12-31)
+
+Windows runner: `A7S_A7_ShutterProbe29_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `096ca49e9f89da5ea7ab37ca7c36ef045f5ad1a8b1abf092c154de5fa1ae0e4b`; 45,398 bytes). Embedded standalone helper: `A7S_A7_ShutterProbe29.py` (SHA-256 `9c753a91e90b7ba1d3537d430460dbf17ca7930d509653703d6c23db43db29ed`; 39,557 bytes). The runner fetches the latest dedicated branch into its own detached temporary worktree, analyzes the pinned libraries from `_A7_Improvements`, uploads only timestamped JSON/Markdown/SUMMARY reports with a non-force refspec, then removes only its own temporary worktree.
+
+Validation in this environment: Python compilation passed; `PROBE29_SELF_TEST PASS`; the PowerShell-embedded helper matches the standalone helper byte-for-byte; static assertions confirm the isolated-worktree fetch/add/push flow, exact expected report names, and the inclusion of `0x00697E68` plus the newly exposed direct callees. PowerShell itself is unavailable here, so Windows PowerShell parsing/runtime and real-library analysis remain to be verified by the next Windows execution. No firmware or library inputs are modified.
