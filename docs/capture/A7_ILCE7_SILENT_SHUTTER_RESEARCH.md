@@ -680,3 +680,18 @@ Probe 14 confirms the corrected Probe 13 path and adds important context:
 The corrected conclusion is that the `0x439F1418` store is conditionally reachable from the normal entry through the counter path, but it is not shown to consume or control the Silent Shutter setting. Probe 14 found no raw references to the A7 setter state block `0x43E2CA2C` or field `0x43E2CC4C`. Continue to separate reachability of a generic initialization path from proof of capture-policy linkage.
 
 Probe 14 report: [JSON](../../reports/A7S_A7_ShutterProbe14_20261230_124650/A7S_A7_shutter_probe14.json) · [Markdown](../../reports/A7S_A7_ShutterProbe14_20261230_124650/A7S_A7_shutter_probe14.md).
+
+
+## Probe 15 findings — counter increment/decrement and generic object lifecycle (2026-12-30)
+
+Probe 15 confirms the corrected Probe 13/14 control-flow interpretation and clarifies the neighboring routine:
+
+- Main routine `0x439F13B0` constructs counter address `0x43EDE784`, executes an exclusive-load/store retry loop to increment it, and preserves the prior value in `r6`. If that prior value is zero, it enters the initialization block at `0x439F13FE`. This path stores byte value 1 at `0x43F9AABE` and initializes several other global structures through helper calls. Because `r5` is statically zero, the later `CBZ r5` reaches `0x439F1630`, which increments the same counter again.
+- Neighboring routine `0x439F16A0` sets `r3=0) with MOVW/MOVT and immediately branches via `CBZ r3` to `0x439F170C`. The normal-entry path there performs a simple load/decrement/store of `0x43EDE784` and branches to the return path. Its adjacent linear fall-through contains an atomic decrement and a cleanup branch when the value equals 2, but the constant-zero branch bypasses that code on normal entry. No runtime invocation of this neighboring routine is established by Probe 15.
+- The counter area at file offset `0x0099D784` is zero-filled in the static image. Probe 15 again finds no raw 32-bit references to the counter, flag, setter block, or setter field. These negative raw scans do not exclude computed/relocated references, but they add no evidence of a shutter-related use.
+- The byte at `0x43F9AABE` (file offset `0x00A59ABE`) is already 1 in the static image. Its semantic role remains unidentified.
+- The main routine's helpers continue to show generic structure initialization, list/state setup, copy, and cleanup-like operations. Their ownership and semantic names are not established.
+
+**Current interpretation:** this cluster is consistent with generic reference-counted or singleton/object-lifecycle infrastructure, but the exact lifecycle semantics are unproven. It is not a Silent Shutter finding. No data-flow link to A7 setter block `0x43E2CA2C` or field `0x43E2CC4C` was found. The next probe therefore returns to the application layer and tests whether the named Silent Shutter sequence/message identifiers in A7 `libObj.so` are linked to active code or dispatch metadata.
+
+Probe 15 report: [JSON](../../reports/A7S_A7_ShutterProbe15_20261230_144121/A7S_A7_shutter_probe15.json) · [Markdown](../../reports/A7S_A7_ShutterProbe15_20261230_144121/A7S_A7_shutter_probe15.md).
