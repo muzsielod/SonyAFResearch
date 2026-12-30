@@ -374,3 +374,25 @@ This lies in a repeated diagnostic/serialization-like sequence that reads altern
 ### Updated conclusion
 
 Probe 6 has identified one potentially high-value caller argument to resolve and one possible structure-copy propagation path. No A7 consumer is confirmed yet. Probe 7 should recover callers, inspect the stack argument feeding `0x43834728`, widen function-entry search around `0x437AB48A`, and trace both source and destination object pointers. The A7S donor chain remains a comparison only.
+
+
+## Probe 7 — caller and stack-argument provenance (prepared 2026-12-30)
+
+Probe 7 targets the next decisive link identified by Probe 6:
+
+1. Find direct Thumb `BL` references and raw pointer occurrences for the A7 function at `0x43834728`.
+2. For each direct caller, recover plausible caller prologues and track SP adjustments through the call.
+3. The callee pushes six registers (24 bytes) and reads its array pointer from `[sp,#0x20]`; under the normal call-frame layout this maps to caller call-SP+8. Probe 7 therefore searches for the caller's store to that exact stack slot and records the source register's local definition chain.
+4. Search 64 KiB backward from the A7 structure-copy candidate at `0x437AB48A` for possible function entries, then check direct callers and trace `r4` (source) and `fp` (destination) where possible.
+5. Retain the adjacent-field sequence at `0x435F5DF8` and the A7S donor caller window as controls.
+
+The automatic runner is `A7S_A7_ShutterProbe7_AutoUpload.ps1`. Save it in the local project's `tools` directory and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe7_AutoUpload.ps1"
+```
+
+It validates both firmware hashes, writes JSON/Markdown/SUMMARY locally, then commits and pushes only the report directory. After a push it retries `git ls-remote` and, when authenticated GitHub CLI is available, falls back to the GitHub REST ref endpoint to independently verify the branch head. The optional `-NoUpload` switch skips publication. The runner is read-only with respect to the firmware.
+
+**Interpretation constraint:** a direct call or pointer reference does not prove that the argument is the LIRO state block. The strongest result would be a caller-side argument value resolving to `0x43E2CA2C` (or a traceable pointer to it). Otherwise the `+0x220` field remains an offset collision or an unrelated structure field. The `0x437AB48A` copy remains unclassified until its source object is resolved.
