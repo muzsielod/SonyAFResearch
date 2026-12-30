@@ -72,3 +72,19 @@ Probe 9 found pointer clusters around four Thumb-tagged wrapper references but i
 ## Probe 10 correction required before further interpretation (2026-12-30)
 
 The initial Probe 10 report is published, but its dataflow results are invalid because PC-source ADD, signed SP offsets, and three-operand SUB were mishandled. Do not advance to a new pointer interpretation based on its zero-read output. Run the corrected Probe 10 Fixed runner first; only then resume tracing the computed global/object bases and register-indexed reads. The corrected helper includes a synthetic end-to-end tracer regression test. The original report's raw pointer/data-window observations remain valid.
+
+
+## Probe 10 Fixed result and Probe 11 action (2026-12-30)
+
+The corrected Probe 10 run is complete and its JSON/Markdown report is on the dedicated research branch. The remaining `FAILED: To ...` console line is a runner-status false negative: the exact commit and report files are present on GitHub, so the analysis does not need to be rerun.
+
+The important A7 result is that four wrappers converge on computed base `0x43F9AABE` and index `+0x400`, while another wrapper uses nearby base `0x43F9AAC0` to load several static object pointers. None of the five wrappers directly resolves the setter-derived A7 state field, and none contains a tracked register-indirect `BLX` in its decoded window.
+
+**Probe 11 should:**
+1. Treat `0x43F9AABE` and `0x43F9AAC0` as address anchors, not as presumed vtable/global-object identities.
+2. Scan A7 code for their construction and use through literal loads, `ADD Rd,PC`, MOVW/MOVT pairs, and register-offset reads.
+3. Recover nearby data words and references for the resolved targets `0x43EEEFB8`, `0x43DB6BA8`, and `0x43EEC214`, plus the unresolved words read at `0x43F9AEBE`, `0x43F9B4FA`, and `0x43F9C0AE`.
+4. Trace indirect dispatch only after the base/object provenance is stronger; include caller context outside the five wrapper windows.
+5. Keep the A7 setter field `0x43E2CC4C` as an explicit negative/positive search target. A matching displacement alone is not enough; require a trace from the setter-derived state object.
+
+**Exit criterion:** identify the owner and role of at least one computed base/object and its call context, or document why the current static image cannot resolve it. Do not infer Silent Shutter use from address proximity or pointer-looking words.
