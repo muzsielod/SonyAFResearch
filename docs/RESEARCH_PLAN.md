@@ -114,3 +114,10 @@ Probe 11 produced a strong initializer candidate: `MOVW lr,#0xAABE` at `0x439F14
 ## Probe 12 runner prepared (2026-12-30)
 
 The self-contained runner `A7S_A7_ShutterProbe12_AutoUpload.ps1` is ready (SHA-256 `5e3ba9205d2b84301952f3636eb41f43cd4ba07edfbbfdbb9d4e2d8331f6f656`). It will verify both firmware images, inspect the candidate initializer around `0x439F13FE`, search references to pointer slot `0x43F9F060`, map and disassemble Thumb-tagged entries under `0x43F9AAC0`, and look for references to the A7 Silent Shutter setter field. Synthetic tests passed for MOVW/MOVT reconstruction, PC-relative LDR addressing and PUSH pattern recognition; the actual firmware run and PowerShell execution remain pending.
+
+
+## Probe 12 reachability correction and Probe 13 action (2026-12-30)
+
+Do not treat the Probe 11 store at `0x439F1418` as an active initializer write. Probe 12 found that function entry `0x439F13B0` sets `r5=0`, compares it with zero, and branches to `0x439F1620`, bypassing the block containing that store. Two direct BL callers to the function entry are known, but they do not prove execution of the skipped fallthrough. The only route that would change this conclusion is an alternate direct or indirect entry into the interior.
+
+Probe 13 (`A7S_A7_ShutterProbe13_AutoUpload.ps1`, SHA-256 `ae2fd665086b4b110405058806cc364dc699ab78fdf9f6a0562fffabcea49203`) will search full-image direct branch/call targets into the skipped body, check raw Thumb pointer references to the interior addresses, inspect BLX-register candidates in the function and table targets, and qualify the single pointer-slot LDR-literal candidate. Synthetic instruction-decoder and report-generation tests passed; PowerShell and actual firmware execution remain unverified here.
