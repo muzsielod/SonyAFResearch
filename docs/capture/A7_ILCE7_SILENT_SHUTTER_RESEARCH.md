@@ -917,3 +917,37 @@ Probe 24 report: [JSON](../../reports/A7S_A7_ShutterProbe24_20261230_201634/A7S_
 Probe 25 will inspect every PLT target observed in the A7/A7S handlers and their direct local callees in both ARM and Thumb states. It will trace ARM literal loads and simple register arithmetic, compute any GOT slot reached by an indirect load, then match that exact address against relocation r_offset values and the relocation section’s linked .dynsym table. It also records .dynamic tags, relevant section metadata, and dynamic-symbol name hints. The section sh_entsize is metadata only; no PLT stride or symbol mapping will be assumed unless a code/data-flow-to-relocation match validates it.
 
 Probe 25’s next exit criterion is to resolve at least one of the handler-side PLT calls by exact GOT-slot/relocation/symbol correspondence, or to document the actual stub form and the specific reason the symbol link remains unresolved. It must not infer runtime execution or setter/capture effects from an import label alone.
+## Probe 25 findings — exact PLT/GOT relocation resolution (2026-12-30)
+
+Probe 25's isolated-worktree runner completed on Windows and uploaded an exact-hash, read-only report. The A7 libObj.so is 21,420,748 bytes / SHA-256 292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b; A7S is 16,184,848 bytes / SHA-256 084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65.
+
+### A7 called-stub mapping
+
+Probe 25 traced each called ARM stub's first PC-relative/register-computed GOT slot and matched the exact slot address to its relocation and linked .dynsym entry. The relevant handler/local-callee targets resolve as follows:
+
+- 0x001931EC -> .rel.plt type 22, symbol `_ZNK3MWF17ParamStd_TemplateIiLNS_5Param4TypeE7EE8GetValueEv` (ParamStd_Template<int, Type7>::GetValue).
+- 0x0019320C -> .rel.plt type 22, `memset`.
+- 0x00194F94 -> .rel.plt type 22, `osal_snd_sync_direct`.
+- 0x00196090 -> .rel.dyn type 2, `_ZN2ux6wgtlay15LayoutConverter8getUint8EtRh` (LayoutConverter::getUint8).
+- 0x0019696C -> .rel.dyn type 2, `_ZN2ux6wgtlay15LayoutConverter9getUint64EtRy` (LayoutConverter::getUint64).
+- 0x001973F8 -> .rel.plt type 22, `osal_valloc_msg_wait`.
+- 0x00198648 -> .rel.plt type 22, `osal_free_msg`.
+- 0x001992A8 -> .rel.plt type 22, `osal_snd_msg`.
+- 0x001966C0 -> .rel.dyn type 23 / symbol index 0, whose file-backed slot 0x01396A50 contains static Thumb pointer 0x0087F89D (code address 0x0087F89C). This is a relative relocation to in-library code, not an imported dynamic symbol; it is the next function to decode.
+
+### A7S called-stub mapping
+
+- 0x000E1770 -> .rel.plt type 22, `_ZNK3MWF17ParamStd_TemplateIiLNS_5Param4TypeE7EE8GetValueEv`, the same ParamStd getter imported by A7.
+- 0x000E3A48 -> .rel.plt type 22, `vsnprintf`.
+- 0x000E3EC8 -> .rel.dyn type 23 / symbol index 0, static Thumb pointer 0x0067BB55 in slot 0x00EE4CD4 (code address 0x0067BB54).
+- 0x000E40C8 -> .rel.dyn type 23 / symbol index 0, static Thumb pointer 0x0067B3F9 in slot 0x00EE4D70 (code address 0x0067B3F8).
+
+The three relative-relocation destinations 0x0087F89C (A7), 0x0067BB54 (A7S), and 0x0067B3F8 (A7S) are the highest-value next disassembly targets. A7/A7S both use the same imported ParamStd getter for the later 0x450/0x451 result check. The error/logging-side local callees also expose OSAL allocation/send/free and formatting imports; because these are reached from the handler's diagnostic helper branches, they must not be conflated with proof that the 0x40E3 record itself was delivered to the LIRO receiver.
+
+### Relocation interpretation and limitations
+
+The report observes ARM relocation type 22 (.rel.plt) for imported jump-slot entries and type 23 (.rel.dyn) with symbol index 0 for relative pointers to in-library Thumb code. It also finds .rel.dyn type 2 symbol-backed entries for the LayoutConverter methods. No global PLT stride was assumed; each named import is supported by an exact computed GOT-slot / relocation / .dynsym correspondence. Probe 25's routine decoder inspects a window of adjacent veneer code to expose those slot patterns, so the first computed slot at each exact call target is the relevant edge; later adjacent slots are neighboring PLT veneers, not additional direct calls from the handler.
+
+**Interpretation:** Probe25 resolves the API boundary for the handler and the local callees, but still does not identify the two local function implementations used to obtain/convert the handler's message values. The output record is still not proven accepted by a downstream receiver. Probe26 will disassemble those three relative-relocation targets, their direct callees, and code/data references to determine whether they form the MsgID extraction/parameter conversion layer.
+
+Probe 25 report: [JSON](../../reports/A7S_A7_ShutterProbe25_20261230_230351/A7S_A7_shutter_probe25.json) · [Markdown](../../reports/A7S_A7_ShutterProbe25_20261230_230351/A7S_A7_shutter_probe25.md).
