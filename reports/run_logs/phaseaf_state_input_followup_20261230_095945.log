@@ -1,0 +1,37 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261230095945
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 16536
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PhaseAF state-input follow-up; base HEAD 7f4aa995696087370da1a008d160c28ba37759a6
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+Tool SHA-256: 858c88efea506e1812336986eadfcb6b3ab5c4c710a3f85c68ebaf43dfce6784
+Verified A7 II AV-CAM: 12127544 412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4
+0x1c90c0 state_input_probe_1C90C0 instructions 4 blocks 1 calls 0
+0x5e3334 state_mode_branch_5E3334 instructions 24 blocks 6 calls 4
+0x3e65fc state_mode_branch_3E65FC instructions 6 blocks 1 calls 0
+S1 byte target: 0x4403575b mapped 0xaf475b low bit True
+JSON: <WORKTREE>\reports\A7II_PhaseAF_state_input_followup_v1.json
+Markdown: <WORKTREE>\reports\A7II_PhaseAF_state_input_followup_v1.md
+Firmware inputs read-only.
+**********************
+Windows PowerShell transcript end
+End time: 20261230095947
+**********************
