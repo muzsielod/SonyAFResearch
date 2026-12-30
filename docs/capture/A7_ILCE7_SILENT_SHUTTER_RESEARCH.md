@@ -1012,3 +1012,30 @@ Probe28 will independently recheck the A7 pointer slot and relocation, decode al
 On A7S, Probe28 will trace the next local callees from 0x00697DAE / 0x00697E8C (0x00697C26, 0x00697C58, 0x0067B9CC, 0x00697D34, 0x00697D86) and their tail targets 0x00693930, 0x006939E4 and 0x00697E68, alongside the 0x0067104C and 0x00678CEC getter behavior. The aim is to identify how the A7S path obtains message IDs and parameter values without assigning semantics from offsets alone.
 
 Probe28 exit criterion: establish the static A7 handler-to-zero-return veneer path directly from all four handler call instructions through the exact relative relocation and report the full pointer-table neighborhood statistics; decode the A7S next-level local graph and preserve its argument/data-flow observations. Runtime message acceptance, LIRO setter execution and shutter behavior remain separate proof stages.
+## Probe 28 findings — A7 handler path rechecked; A7S local helper graph expanded (2026-12-30)
+
+Probe28 completed and uploaded at commit `c810daf58d169b0e94f6e720c5cd01e3f7be8ae1`, report directory `reports/A7S_A7_ShutterProbe28_20261231_000522/`. Its report timestamp is 2026-12-30T22:05:25Z. Both pinned library identities matched exactly: A7 21,420,748 bytes / SHA-256 `292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b`; A7S 16,184,848 bytes / SHA-256 `084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65`. The report says `read_only: true` and `libraries_modified: false`.
+
+### A7 handler and relative pointer
+
+- The ARM veneer at `0x001966C0` computes an indirect PC-relative target; the first observed relative slot is `0x01396A50`. Its `.rel.dyn` entry is type 23 / symbol index 0 and the slot word is `0x0087F89D`, the Thumb pointer for code at `0x0087F89C`.
+- Probe28 independently enumerates four handler calls through that veneer: `0x00C947CE`, `0x00C947DC`, `0x00C947EA`, and `0x00C94800`. The first three are the MsgID-gate calls compared against `0x768E` and `0x75E6`; the fourth follows the first unsupported-MsgID diagnostic and supplies the value for a second unsupported-MsgID diagnostic. The later PARAMID UNKNOWN/NULL branches remain separate.
+- The target body still explicitly sets `r0=0` and returns. In the statically linked ELF path, the first three results therefore cannot equal either nonzero accepted MsgID. This is a strong static handler-path conclusion, not proof of runtime execution or a global statement that no other camera silent-shutter mechanism exists.
+- All 107 aligned pointer references in `.data.rel.ro` were reproduced, each with a matching relative relocation. The same six central neighboring pointer entries recur at offsets -4, -2, -1, 0, +1 and +2. This confirms repeated table-like pointer context, not a recovered C++ vtable boundary or class identity.
+- The linear-sweep ARM/Thumb scan again reports one candidate direct call to `0x0087F89C` at `0x00BC18C4`. However, Probe28's separate caller window starts at `0x00BC1894` and its decoder output stops at an earlier instruction; it does not actually show the instruction at `0x00BC18C4`. Probe29 will decode exactly at the claimed address before treating the caller edge as confirmed.
+
+### A7S helper logic exposed by the expanded trace
+
+- `0x0067BB54` retains the object arithmetic previously observed: it reads a 32-bit value at `[object+0x348]`, uses a `0x5C` stride and computes member addresses at `object + 0x348 + 0x5C*index + 0x34C`. It calls `0x00697E8C`, `0x00697DAE`, and the word-dereference/negation helper `0x0067104C`.
+- `0x00697C26` checks `[object+0x10]`; when zero, it calls `0x00697BA4`, `0x00697C0E`, and `0x00692140`, then stores a returned pointer/value at `[object+0x10]`. The semantic object type is unknown.
+- `0x00697C58` calls `0x00691DB4`, XORs the return with one, and zero-extends the result to a byte. This is an observed Boolean-like transformation, not a named API.
+- `0x0067B9CC` dereferences a 32-bit input, converts the signed integer to float, multiplies by a PC-relative float constant, and returns the float bits in `r0`.
+- `0x00697D34` is a small pointer adjustment (`r0 += 8`). `0x00697D86` calls `0x00697D66` and `0x0069776C`.
+- `0x00697DAE` and `0x00697E8C` share the `0x00697C26` / `0x00697C58` checks and the integer-to-float helper. Their exits include tail transfers to `0x00693930` and `0x006939E4`; `0x00697E8C` also tail-transfers to `0x00697E68`.
+- The A7S report contains 13 function traces. Despite Probe28's stated objective, it omits `0x00697E68`. Probe29 will include it and trace the newly exposed direct callees as bounded roots. All direct-call xrefs remain linear-sweep candidates, and no source-level type or API names are inferred.
+
+### Interpretation and next step
+
+Probe28 reinforces a model-specific static difference: A7's selected 0x40E3 handler path reaches a zero-return relative target, whereas A7S reaches an indexed-object helper graph with nontrivial local processing. The analysis still does not establish receiver acceptance, invocation of the A7 setter at `0x0043784C61`, mutation of `0x43E2CA2C / 0x43E2CC4C`, sensor-readout behavior, or mechanical-curtain suppression. Probe29 will close the missed A7 exact-callsite decode and follow the omitted A7S tail target.
+
+Probe 28 report: [JSON](../../reports/A7S_A7_ShutterProbe28_20261231_000522/A7S_A7_shutter_probe28.json) · [Markdown](../../reports/A7S_A7_ShutterProbe28_20261231_000522/A7S_A7_shutter_probe28.md) · [Summary](../../reports/A7S_A7_ShutterProbe28_20261231_000522/SUMMARY.txt).
