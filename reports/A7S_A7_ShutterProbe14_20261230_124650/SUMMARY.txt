@@ -1,0 +1,21 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 14
+Generated (UTC): 2026-12-30T10:47:00.349151+00:00
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only. Both firmware images passed exact identity checks.
+
+FUNCTION / CONSTANT BRANCH:
+  Entry: 0x439F13B0
+  r5 initialized to zero: MOVW @0x439F13B6; MOVT @0x439F13BC
+  CMP r5,#0 @0x439F13C2; BEQ 0x439F1620 @0x439F13C4
+  Corrected path: 0x13C4 -> 0x1620 -> 0x13F0; CBZ r6 enters 0x13FE when prior 0x43EDE784 counter is zero.
+  Candidate byte store at 0x439F1418 is conditionally reachable from normal entry.
+  Counter raw address refs: 0
+  External branch source 0x439F1694 decode: {'kind': 'B16', 'target_va': '0x439F1440', 'size': 2}
+  Branch encodings targeting candidate body range: 7
+  External-source branch encodings into body range: 1
+  Register-indirect BLX candidates in function: 0
+  Thumb table targets inspected: 15
+  Pointer-slot PC-relative candidates: 1
+  No active Silent Shutter consumer is established.
+No firmware image was modified, repacked, or flashed.
