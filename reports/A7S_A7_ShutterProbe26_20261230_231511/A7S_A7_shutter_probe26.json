@@ -1,0 +1,1126 @@
+{
+  "generated_utc": "2026-12-30T21:15:13+00:00",
+  "probe": 26,
+  "read_only": true,
+  "libraries_modified": false,
+  "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "purpose": "Disassemble local Thumb functions reached by exact symbol-less R_ARM_RELATIVE PLT GOT pointers in Probe25.",
+  "A7": {
+    "model": "A7",
+    "library": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+      "size": 21420748,
+      "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b"
+    },
+    "functions_from_relative_relocations": [
+      {
+        "stub": "0x1966c0",
+        "slot": "0x1396a50",
+        "expected_pointer": "0x87f89d",
+        "observed_word": "0x87f89d",
+        "slot_mapping": {
+          "file_offset": 20507216,
+          "segment": 2,
+          "flags": 6,
+          "file_backed": true
+        },
+        "relocations": [
+          {
+            "section": ".rel.dyn",
+            "section_index": 6,
+            "entry_offset": 784436,
+            "r_offset": 20539984,
+            "r_info": 23,
+            "symbol_index": 0,
+            "type": 23,
+            "symbol": "",
+            "symbol_value": 0
+          }
+        ],
+        "role_hint": "handler_helper_candidate",
+        "code_target": "0x87f89c",
+        "target_section": ".text",
+        "target_mapping": {
+          "file_offset": 8911004,
+          "segment": 1,
+          "flags": 5,
+          "file_backed": true
+        },
+        "cfg": {
+          "entry": "0x87f89d",
+          "code_address": "0x87f89c",
+          "mode": "THUMB",
+          "section": ".text",
+          "mapping": {
+            "file_offset": 8911004,
+            "segment": 1,
+            "flags": 5,
+            "file_backed": true
+          },
+          "instruction_count": 4,
+          "block_count": 1,
+          "blocks": [
+            {
+              "start": "0x87f89c",
+              "instructions": [
+                {
+                  "address": "0x87f89c",
+                  "size": 2,
+                  "bytes": "80 b5",
+                  "mnemonic": "push",
+                  "op_str": "{r7, lr}"
+                },
+                {
+                  "address": "0x87f89e",
+                  "size": 2,
+                  "bytes": "00 20",
+                  "mnemonic": "movs",
+                  "op_str": "r0, #0"
+                },
+                {
+                  "address": "0x87f8a0",
+                  "size": 2,
+                  "bytes": "00 af",
+                  "mnemonic": "add",
+                  "op_str": "r7, sp, #0"
+                },
+                {
+                  "address": "0x87f8a2",
+                  "size": 2,
+                  "bytes": "80 bd",
+                  "mnemonic": "pop",
+                  "op_str": "{r7, pc}"
+                }
+              ],
+              "stop": "return"
+            }
+          ],
+          "calls": [],
+          "branches": [],
+          "indirect_exits": [],
+          "pc_literals": [],
+          "limits": {
+            "max_blocks": 40,
+            "max_instructions": 360,
+            "max_span": "0x5000",
+            "limit_reached": false
+          }
+        },
+        "pointer_references": {
+          "values_searched": [
+            "0x87f89c",
+            "0x87f89d"
+          ],
+          "hit_count_capped": 80,
+          "hits": [
+            {
+              "file_offset": "0x1382cb8",
+              "va": "0x138acb8",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1383398",
+              "va": "0x138b398",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1383568",
+              "va": "0x138b568",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13836a8",
+              "va": "0x138b6a8",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1383808",
+              "va": "0x138b808",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1383e10",
+              "va": "0x138be10",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1384000",
+              "va": "0x138c000",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1384290",
+              "va": "0x138c290",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13844b0",
+              "va": "0x138c4b0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1384740",
+              "va": "0x138c740",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1384880",
+              "va": "0x138c880",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1384f70",
+              "va": "0x138cf70",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1385a08",
+              "va": "0x138da08",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1385b70",
+              "va": "0x138db70",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1386038",
+              "va": "0x138e038",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13868b0",
+              "va": "0x138e8b0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1386a10",
+              "va": "0x138ea10",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1386e00",
+              "va": "0x138ee00",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387008",
+              "va": "0x138f008",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387608",
+              "va": "0x138f608",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387998",
+              "va": "0x138f998",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387b90",
+              "va": "0x138fb90",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387c48",
+              "va": "0x138fc48",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387d00",
+              "va": "0x138fd00",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1387db0",
+              "va": "0x138fdb0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1388048",
+              "va": "0x1390048",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1388560",
+              "va": "0x1390560",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1388750",
+              "va": "0x1390750",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1388d10",
+              "va": "0x1390d10",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1388e50",
+              "va": "0x1390e50",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13891a0",
+              "va": "0x13911a0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389508",
+              "va": "0x1391508",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389648",
+              "va": "0x1391648",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389a80",
+              "va": "0x1391a80",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389b20",
+              "va": "0x1391b20",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389dc0",
+              "va": "0x1391dc0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1389e78",
+              "va": "0x1391e78",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138a318",
+              "va": "0x1392318",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138aac0",
+              "va": "0x1392ac0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138ae38",
+              "va": "0x1392e38",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138b188",
+              "va": "0x1393188",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138b448",
+              "va": "0x1393448",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138bb68",
+              "va": "0x1393b68",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138bc08",
+              "va": "0x1393c08",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138be88",
+              "va": "0x1393e88",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138c200",
+              "va": "0x1394200",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138c640",
+              "va": "0x1394640",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138c6e0",
+              "va": "0x13946e0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138cb40",
+              "va": "0x1394b40",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138cea0",
+              "va": "0x1394ea0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138cfe0",
+              "va": "0x1394fe0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138d080",
+              "va": "0x1395080",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138d620",
+              "va": "0x1395620",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138dac0",
+              "va": "0x1395ac0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138db60",
+              "va": "0x1395b60",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138dcc0",
+              "va": "0x1395cc0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138e000",
+              "va": "0x1396000",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138e420",
+              "va": "0x1396420",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138e590",
+              "va": "0x1396590",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138ea50",
+              "va": "0x1396a50",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138eba0",
+              "va": "0x1396ba0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138efb0",
+              "va": "0x1396fb0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138f2f0",
+              "va": "0x13972f0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138f588",
+              "va": "0x1397588",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138f628",
+              "va": "0x1397628",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138f9f0",
+              "va": "0x13979f0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138faa0",
+              "va": "0x1397aa0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x138fcc0",
+              "va": "0x1397cc0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13903b0",
+              "va": "0x13983b0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1390450",
+              "va": "0x1398450",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13904f0",
+              "va": "0x13984f0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1390780",
+              "va": "0x1398780",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13909f0",
+              "va": "0x13989f0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1390ff8",
+              "va": "0x1398ff8",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1391278",
+              "va": "0x1399278",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13915f8",
+              "va": "0x13995f8",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x13916f0",
+              "va": "0x13996f0",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1391830",
+              "va": "0x1399830",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1391a48",
+              "va": "0x1399a48",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0x1391c48",
+              "va": "0x1399c48",
+              "word": "0x87f89d",
+              "section": ".data.rel.ro"
+            }
+          ]
+        },
+        "direct_call_xrefs": {
+          "scanned_linear_instructions": 5285233,
+          "candidate_caller_count_capped": 0,
+          "hits": [],
+          "method": "Capstone Thumb linear sweep with skipdata; heuristic xrefs only"
+        }
+      }
+    ]
+  },
+  "A7S": {
+    "model": "A7S",
+    "library": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+      "size": 16184848,
+      "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65"
+    },
+    "functions_from_relative_relocations": [
+      {
+        "stub": "0xe3ec8",
+        "slot": "0xee4cd4",
+        "expected_pointer": "0x67bb55",
+        "observed_word": "0x67bb55",
+        "slot_mapping": {
+          "file_offset": 15584468,
+          "segment": 2,
+          "flags": 6,
+          "file_backed": true
+        },
+        "relocations": [
+          {
+            "section": ".rel.dyn",
+            "section_index": 6,
+            "entry_offset": 563940,
+            "r_offset": 15617236,
+            "r_info": 23,
+            "symbol_index": 0,
+            "type": 23,
+            "symbol": "",
+            "symbol_value": 0
+          }
+        ],
+        "role_hint": "handler_helper_candidate",
+        "code_target": "0x67bb54",
+        "target_section": ".text",
+        "target_mapping": {
+          "file_offset": 6798164,
+          "segment": 1,
+          "flags": 5,
+          "file_backed": true
+        },
+        "cfg": {
+          "entry": "0x67bb55",
+          "code_address": "0x67bb54",
+          "mode": "THUMB",
+          "section": ".text",
+          "mapping": {
+            "file_offset": 6798164,
+            "segment": 1,
+            "flags": 5,
+            "file_backed": true
+          },
+          "instruction_count": 35,
+          "block_count": 1,
+          "blocks": [
+            {
+              "start": "0x67bb54",
+              "instructions": [
+                {
+                  "address": "0x67bb54",
+                  "size": 4,
+                  "bytes": "2d e9 f0 43",
+                  "mnemonic": "push.w",
+                  "op_str": "{r4, r5, r6, r7, r8, sb, lr}"
+                },
+                {
+                  "address": "0x67bb58",
+                  "size": 2,
+                  "bytes": "83 b0",
+                  "mnemonic": "sub",
+                  "op_str": "sp, #0xc"
+                },
+                {
+                  "address": "0x67bb5a",
+                  "size": 2,
+                  "bytes": "04 46",
+                  "mnemonic": "mov",
+                  "op_str": "r4, r0"
+                },
+                {
+                  "address": "0x67bb5c",
+                  "size": 2,
+                  "bytes": "5c 26",
+                  "mnemonic": "movs",
+                  "op_str": "r6, #0x5c"
+                },
+                {
+                  "address": "0x67bb5e",
+                  "size": 4,
+                  "bytes": "02 f1 04 08",
+                  "mnemonic": "add.w",
+                  "op_str": "r8, r2, #4"
+                },
+                {
+                  "address": "0x67bb62",
+                  "size": 4,
+                  "bytes": "d0 f8 48 03",
+                  "mnemonic": "ldr.w",
+                  "op_str": "r0, [r0, #0x348]"
+                },
+                {
+                  "address": "0x67bb66",
+                  "size": 2,
+                  "bytes": "00 af",
+                  "mnemonic": "add",
+                  "op_str": "r7, sp, #0"
+                },
+                {
+                  "address": "0x67bb68",
+                  "size": 2,
+                  "bytes": "89 46",
+                  "mnemonic": "mov",
+                  "op_str": "sb, r1"
+                },
+                {
+                  "address": "0x67bb6a",
+                  "size": 2,
+                  "bytes": "15 46",
+                  "mnemonic": "mov",
+                  "op_str": "r5, r2"
+                },
+                {
+                  "address": "0x67bb6c",
+                  "size": 2,
+                  "bytes": "11 46",
+                  "mnemonic": "mov",
+                  "op_str": "r1, r2"
+                },
+                {
+                  "address": "0x67bb6e",
+                  "size": 2,
+                  "bytes": "42 46",
+                  "mnemonic": "mov",
+                  "op_str": "r2, r8"
+                },
+                {
+                  "address": "0x67bb70",
+                  "size": 4,
+                  "bytes": "06 fb 00 40",
+                  "mnemonic": "mla",
+                  "op_str": "r0, r6, r0, r4"
+                },
+                {
+                  "address": "0x67bb74",
+                  "size": 4,
+                  "bytes": "00 f5 53 70",
+                  "mnemonic": "add.w",
+                  "op_str": "r0, r0, #0x34c"
+                },
+                {
+                  "address": "0x67bb78",
+                  "size": 4,
+                  "bytes": "1c f0 88 f9",
+                  "mnemonic": "bl",
+                  "op_str": "#0x697e8c"
+                },
+                {
+                  "address": "0x67bb7c",
+                  "size": 4,
+                  "bytes": "d4 f8 48 03",
+                  "mnemonic": "ldr.w",
+                  "op_str": "r0, [r4, #0x348]"
+                },
+                {
+                  "address": "0x67bb80",
+                  "size": 2,
+                  "bytes": "49 46",
+                  "mnemonic": "mov",
+                  "op_str": "r1, sb"
+                },
+                {
+                  "address": "0x67bb82",
+                  "size": 4,
+                  "bytes": "06 fb 00 40",
+                  "mnemonic": "mla",
+                  "op_str": "r0, r6, r0, r4"
+                },
+                {
+                  "address": "0x67bb86",
+                  "size": 4,
+                  "bytes": "00 f5 53 70",
+                  "mnemonic": "add.w",
+                  "op_str": "r0, r0, #0x34c"
+                },
+                {
+                  "address": "0x67bb8a",
+                  "size": 4,
+                  "bytes": "1c f0 10 f9",
+                  "mnemonic": "bl",
+                  "op_str": "#0x697dae"
+                },
+                {
+                  "address": "0x67bb8e",
+                  "size": 4,
+                  "bytes": "d4 f8 48 33",
+                  "mnemonic": "ldr.w",
+                  "op_str": "r3, [r4, #0x348]"
+                },
+                {
+                  "address": "0x67bb92",
+                  "size": 2,
+                  "bytes": "28 46",
+                  "mnemonic": "mov",
+                  "op_str": "r0, r5"
+                },
+                {
+                  "address": "0x67bb94",
+                  "size": 4,
+                  "bytes": "06 fb 03 44",
+                  "mnemonic": "mla",
+                  "op_str": "r4, r6, r3, r4"
+                },
+                {
+                  "address": "0x67bb98",
+                  "size": 4,
+                  "bytes": "f5 f7 58 fa",
+                  "mnemonic": "bl",
+                  "op_str": "#0x67104c"
+                },
+                {
+                  "address": "0x67bb9c",
+                  "size": 4,
+                  "bytes": "04 f5 53 74",
+                  "mnemonic": "add.w",
+                  "op_str": "r4, r4, #0x34c"
+                },
+                {
+                  "address": "0x67bba0",
+                  "size": 2,
+                  "bytes": "78 60",
+                  "mnemonic": "str",
+                  "op_str": "r0, [r7, #4]"
+                },
+                {
+                  "address": "0x67bba2",
+                  "size": 2,
+                  "bytes": "40 46",
+                  "mnemonic": "mov",
+                  "op_str": "r0, r8"
+                },
+                {
+                  "address": "0x67bba4",
+                  "size": 4,
+                  "bytes": "f5 f7 52 fa",
+                  "mnemonic": "bl",
+                  "op_str": "#0x67104c"
+                },
+                {
+                  "address": "0x67bba8",
+                  "size": 2,
+                  "bytes": "39 1d",
+                  "mnemonic": "adds",
+                  "op_str": "r1, r7, #4"
+                },
+                {
+                  "address": "0x67bbaa",
+                  "size": 2,
+                  "bytes": "3a 46",
+                  "mnemonic": "mov",
+                  "op_str": "r2, r7"
+                },
+                {
+                  "address": "0x67bbac",
+                  "size": 2,
+                  "bytes": "38 60",
+                  "mnemonic": "str",
+                  "op_str": "r0, [r7]"
+                },
+                {
+                  "address": "0x67bbae",
+                  "size": 2,
+                  "bytes": "20 46",
+                  "mnemonic": "mov",
+                  "op_str": "r0, r4"
+                },
+                {
+                  "address": "0x67bbb0",
+                  "size": 4,
+                  "bytes": "1c f0 6c f9",
+                  "mnemonic": "bl",
+                  "op_str": "#0x697e8c"
+                },
+                {
+                  "address": "0x67bbb4",
+                  "size": 4,
+                  "bytes": "07 f1 0c 07",
+                  "mnemonic": "add.w",
+                  "op_str": "r7, r7, #0xc"
+                },
+                {
+                  "address": "0x67bbb8",
+                  "size": 2,
+                  "bytes": "bd 46",
+                  "mnemonic": "mov",
+                  "op_str": "sp, r7"
+                },
+                {
+                  "address": "0x67bbba",
+                  "size": 4,
+                  "bytes": "bd e8 f0 83",
+                  "mnemonic": "pop.w",
+                  "op_str": "{r4, r5, r6, r7, r8, sb, pc}"
+                }
+              ],
+              "stop": "return"
+            }
+          ],
+          "calls": [
+            {
+              "at": "0x67bb78",
+              "instruction": "bl",
+              "operand": "#0x697e8c",
+              "target": "0x697e8c",
+              "direct": true
+            },
+            {
+              "at": "0x67bb8a",
+              "instruction": "bl",
+              "operand": "#0x697dae",
+              "target": "0x697dae",
+              "direct": true
+            },
+            {
+              "at": "0x67bb98",
+              "instruction": "bl",
+              "operand": "#0x67104c",
+              "target": "0x67104c",
+              "direct": true
+            },
+            {
+              "at": "0x67bba4",
+              "instruction": "bl",
+              "operand": "#0x67104c",
+              "target": "0x67104c",
+              "direct": true
+            },
+            {
+              "at": "0x67bbb0",
+              "instruction": "bl",
+              "operand": "#0x697e8c",
+              "target": "0x697e8c",
+              "direct": true
+            }
+          ],
+          "branches": [],
+          "indirect_exits": [],
+          "pc_literals": [],
+          "limits": {
+            "max_blocks": 40,
+            "max_instructions": 360,
+            "max_span": "0x5000",
+            "limit_reached": false
+          }
+        },
+        "pointer_references": {
+          "values_searched": [
+            "0x67bb54",
+            "0x67bb55"
+          ],
+          "hit_count_capped": 2,
+          "hits": [
+            {
+              "file_offset": "0xedccd4",
+              "va": "0xee4cd4",
+              "word": "0x67bb55",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0xedce4c",
+              "va": "0xee4e4c",
+              "word": "0x67bb55",
+              "section": ".data.rel.ro"
+            }
+          ]
+        },
+        "direct_call_xrefs": {
+          "scanned_linear_instructions": 3972712,
+          "candidate_caller_count_capped": 0,
+          "hits": [],
+          "method": "Capstone Thumb linear sweep with skipdata; heuristic xrefs only"
+        }
+      },
+      {
+        "stub": "0xe40c8",
+        "slot": "0xee4d70",
+        "expected_pointer": "0x67b3f9",
+        "observed_word": "0x67b3f9",
+        "slot_mapping": {
+          "file_offset": 15584624,
+          "segment": 2,
+          "flags": 6,
+          "file_backed": true
+        },
+        "relocations": [
+          {
+            "section": ".rel.dyn",
+            "section_index": 6,
+            "entry_offset": 564252,
+            "r_offset": 15617392,
+            "r_info": 23,
+            "symbol_index": 0,
+            "type": 23,
+            "symbol": "",
+            "symbol_value": 0
+          }
+        ],
+        "role_hint": "handler_helper_candidate",
+        "code_target": "0x67b3f8",
+        "target_section": ".text",
+        "target_mapping": {
+          "file_offset": 6796280,
+          "segment": 1,
+          "flags": 5,
+          "file_backed": true
+        },
+        "cfg": {
+          "entry": "0x67b3f9",
+          "code_address": "0x67b3f8",
+          "mode": "THUMB",
+          "section": ".text",
+          "mapping": {
+            "file_offset": 6796280,
+            "segment": 1,
+            "flags": 5,
+            "file_backed": true
+          },
+          "instruction_count": 5,
+          "block_count": 1,
+          "blocks": [
+            {
+              "start": "0x67b3f8",
+              "instructions": [
+                {
+                  "address": "0x67b3f8",
+                  "size": 2,
+                  "bytes": "80 b5",
+                  "mnemonic": "push",
+                  "op_str": "{r7, lr}"
+                },
+                {
+                  "address": "0x67b3fa",
+                  "size": 2,
+                  "bytes": "14 30",
+                  "mnemonic": "adds",
+                  "op_str": "r0, #0x14"
+                },
+                {
+                  "address": "0x67b3fc",
+                  "size": 2,
+                  "bytes": "00 af",
+                  "mnemonic": "add",
+                  "op_str": "r7, sp, #0"
+                },
+                {
+                  "address": "0x67b3fe",
+                  "size": 4,
+                  "bytes": "bd e8 80 40",
+                  "mnemonic": "pop.w",
+                  "op_str": "{r7, lr}"
+                },
+                {
+                  "address": "0x67b402",
+                  "size": 4,
+                  "bytes": "fd f7 73 bc",
+                  "mnemonic": "b.w",
+                  "op_str": "#0x678cec"
+                }
+              ],
+              "stop": "unconditional_branch"
+            }
+          ],
+          "calls": [],
+          "branches": [
+            {
+              "at": "0x67b402",
+              "instruction": "b.w",
+              "target": "0x678cec",
+              "kind": "unconditional"
+            }
+          ],
+          "indirect_exits": [],
+          "pc_literals": [],
+          "limits": {
+            "max_blocks": 40,
+            "max_instructions": 360,
+            "max_span": "0x5000",
+            "limit_reached": false
+          }
+        },
+        "pointer_references": {
+          "values_searched": [
+            "0x67b3f8",
+            "0x67b3f9"
+          ],
+          "hit_count_capped": 2,
+          "hits": [
+            {
+              "file_offset": "0xedcd70",
+              "va": "0xee4d70",
+              "word": "0x67b3f9",
+              "section": ".data.rel.ro"
+            },
+            {
+              "file_offset": "0xedcee8",
+              "va": "0xee4ee8",
+              "word": "0x67b3f9",
+              "section": ".data.rel.ro"
+            }
+          ]
+        },
+        "direct_call_xrefs": {
+          "scanned_linear_instructions": 3972712,
+          "candidate_caller_count_capped": 0,
+          "hits": [],
+          "method": "Capstone Thumb linear sweep with skipdata; heuristic xrefs only"
+        }
+      }
+    ]
+  }
+}
