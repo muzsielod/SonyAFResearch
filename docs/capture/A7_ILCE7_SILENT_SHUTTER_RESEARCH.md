@@ -757,4 +757,26 @@ Probe 19 uploaded its exact-hash-matched A7/A7S libObj.so report. The chosen cod
 **Current interpretation:** A7S provides a concrete sequence-adjacent code path that passes `0x40E3` into a generic LIRO/message dispatcher. The dispatcher has a table-driven path for the `0x4000` family and makes an indirect handler call if the selected slot is non-null. This is stronger than string/RTTI presence, but command acceptance depends on the still-unresolved table entry/handler. The corresponding A7 adjacent CFG does not contain a `MOVW #0x40E3` construction, and the A7 whole-section search is the next check. No downstream link to A7 setter state `0x43E2CA2C/0x43E2CC4C` or the capture-policy consumer is established.
 
 Probe 19 report: [JSON](../../reports/A7S_A7_ShutterProbe19_20261230_154230/A7S_A7_shutter_probe19.json) · [Markdown](../../reports/A7S_A7_ShutterProbe19_20261230_154230/A7S_A7_shutter_probe19.md).
+## Probe 20 findings — resolved A7S 0x40E3 table slot and A7 command-ID occurrences (2026-12-30)
 
+Probe 20 verifies both exact-hash-matched A7/A7S libObj.so files and provides two important corrections to the prior working model.
+
+**A7S command dispatch is statically populated.** The Thumb TBH instruction at `0x00933702` uses table base `0x00933706`. Command `0x40E3` subtracts `0x4000` to produce index `0xE3` (decimal 227), selecting halfword `0x0565` at `0x009338CC` and branch target `0x009341D0`. The adjacent entries `0x40DF..0x40E7` resolve to a coherent six-byte-spaced case-stub sequence, supporting the table interpretation.
+
+The selected stub at `0x009341D0` loads offset `0x531C` from literal `0x009342DC` and then reads the function pointer at `[r4+r2]`. The dispatch base established by the helper prologue is `0x00EFB110` in `.got`, so the selected pointer slot is `0x00F0042C`. Its static word is `0x00918951`, a Thumb-tagged pointer to `0x00918950` in `.text`. A relocation of type 23 is present at the exact GOT slot. This means the static image contains a non-null relocated handler candidate; the runtime loader may rebase it.
+
+The bounded handler CFG at `0x00918950` contains a conditional record-writing path. After type/metadata checks using helper `0x000E3EC8`, one of the checked paths writes byte `0x05` at record offset 0, byte `0xE3` at offset +2, byte `0x40` at offset +3, and the four bytes of input register `r8` at offsets +4..+7. Since `r8` receives the third dispatched argument, this path serializes command identifier `0x40E3` in little-endian order (`E3 40`) followed by a four-byte payload. The checked type-return constants are `0x768E` and `0x75E6`; their semantic names are not recovered. This is strong evidence for an actual message-record/serialization handler registered for the ID, but it does not prove that the next layer accepts the message or that camera capture policy changes.
+
+**The original A7 also contains command 0x40E3 instruction candidates.** Whole-section Capstone scans with skip-data enabled found:
+- A7 Thumb: `0x00CBC784`, `0x00D28B90`, `0x00D5EDB8`.
+- A7 ARM-mode candidate: `0x00B81D4C` (decoded as `movwlo`; requires local validation because ARM-mode instruction-shaped data may create candidates).
+- A7S Thumb: `0x0093A0BC`, `0x009A2FAE`, `0x009D4100`.
+- A7S ARM-mode candidate: `0x005369A0` (also a `movwlo` pattern candidate requiring local validation).
+
+This supersedes any broad reading of Probe 19's bounded A7 no-hit. Probe 19 only tested 67 instructions at `0x00CBC684`; Probe 20's whole-section scan proves that the immediate appears elsewhere in A7. Probe 20 did not find an A7 Thumb TBH dispatcher matching the A7S `0x4000/0xFF` fingerprint. It does not prove that A7 lacks another dispatcher design.
+
+**Next step:** Probe 21 traces every whole-section `MOVW #0x40E3` hit in local instruction context and heuristic CFGs, with special focus on A7 `0x00CBC784` because it lies shortly after the code recovered around the Silent Shutter sequence vtable. It also examines A7S's other two Thumb hits and re-documents the conditional record writes of the resolved handler.
+
+**Current interpretation:** A7S has a non-null static handler slot for command `0x40E3`, and a checked handler branch writes the command's `E3 40` bytes into a message record. A7 contains multiple instructions constructing the same command ID, but their surrounding functions and dispatch destinations have not yet been identified. No direct bridge to the A7 firmware setter state `0x43E2CA2C/0x43E2CC4C` or the downstream capture-policy consumer is established. Static analysis still cannot prove runtime pointer initialization or sensor/curtain behavior.
+
+Probe 20 report: [JSON](../../reports/A7S_A7_ShutterProbe20_20261230_160524/A7S_A7_shutter_probe20.json) · [Markdown](../../reports/A7S_A7_ShutterProbe20_20261230_160524/A7S_A7_shutter_probe20.md).
