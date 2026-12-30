@@ -151,3 +151,10 @@ Probe 14 is uploaded. It confirms the conditional normal-entry path to the `0x43
 5. Search for the A7 setter-derived object `0x43E2CA2C` / field `0x43E2CC4C` and any path from these initialization helpers to capture selectors or shutter operations. A negative raw-reference scan is not proof of no indirect/copy-based consumer.
 
 **Exit criterion:** determine whether the `0x43EDE784` state and `0x43F9AABE` byte belong to an identifiable generic initialization/lifetime mechanism, or document the remaining ambiguity; do not claim Silent Shutter relevance without a data-flow chain from the setter.
+
+
+## Probe 15 runner prepared (2026-12-30)
+
+The self-contained Windows runner `A7S_A7_ShutterProbe15_AutoUpload.ps1` is prepared (SHA-256 `6f0972b85f4316d1caeb6f37be253416d139cc7ed8ac7eed83ccdccde28be9e8`). It verifies both complete firmware images, inspects the `0x43EDE784` counter window and `0x43F9AABE` static byte, reconstructs candidate MOVW/MOVT addresses, decodes the neighboring routine at `0x439F16A0`, checks the literal-pool words near `0x439F1694`, and records main-function callers plus the five helper windows. It uploads only its timestamped report directory to the dedicated research branch and verifies the remote commit.
+
+Python syntax and synthetic checks pass for address mapping, operand parsing, hexdump extraction, and MOVW/MOVT counter-address reconstruction. The PowerShell runtime and actual A7/A7S firmware scan remain to be validated on the user's Windows environment.
