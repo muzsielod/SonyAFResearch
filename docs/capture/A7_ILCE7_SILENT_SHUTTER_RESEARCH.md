@@ -595,3 +595,24 @@ The self-contained Windows runner `A7S_A7_ShutterProbe11_AutoUpload.ps1` is prep
 The auto-upload path now launches native Git processes through `Start-Process` with separate stdout/stderr capture, checks the process exit code, and independently verifies `refs/heads/research/a7-ilce7-silent-shutter` with `git ls-remote`. If the branch advances concurrently, it checks whether the report commit is an ancestor of the new remote head. This avoids treating native stderr text such as Git's `To https://...` push line as a PowerShell terminating error. The exact cause of the earlier runner's false error was not proven; the new process-handling path is designed to avoid that failure mode.
 
 Validation completed here: Python syntax compilation; synthetic LDR-literal16, ADR16, and LDR.W-literal32 target calculations; synthetic MOVW/MOVT immediate reconstruction and pair matching; and a full-size synthetic-image report-generation smoke test. A PowerShell parser/runtime and the actual proprietary local firmware images are not available in this environment, so the Windows execution and real-image findings remain unverified until the user runs the script.
+
+
+## Probe 11 — an initializer candidate writes the computed base; adjacent pointer-rich structure found (2026-12-30)
+
+Probe 11 is published in [JSON](../reports/A7S_A7_ShutterProbe11_20261230_114151/A7S_A7_shutter_probe11.json) and [Markdown](../reports/A7S_A7_ShutterProbe11_20261230_114151/A7S_A7_shutter_probe11.md). Both A7 and A7S firmware identities passed exact size and SHA-256 checks.
+
+### New A7 observations
+
+- The A7 raw scan finds the exact word `0x43F9AAC0` once, stored at VA `0x43F9F060`. This is a data-slot occurrence, not yet a code xref to the slot.
+- The halfword-wide MOVW/MOVT scan retains one same-register candidate pair constructing `0x43F9AABE` in `lr`: `MOVW lr,#0xAABE` at `0x439F1400`, followed by `MOVT lr,#0x43F9` at `0x439F1408`.
+- In the same decoded window, `0x439F1410` sets `r8=1`, and `0x439F1418` executes `STRB.W r8,[lr]`. If the window is executable code as its surrounding instructions and branch target suggest, this writes byte value 1 to `0x43F9AABE`. The block is reached by the decoded `CBZ r6` at `0x439F13F0` branching to `0x439F13FE`. A formal function boundary/caller proof is still outstanding.
+- Data beginning at `0x43F9AAC0` contains a leading 8-byte header-like region followed by in-image address words starting at `0x43F9AAC8`. Many entries have the Thumb bit set; the sequence is pointer-rich and a plausible dispatch/registration structure, but it is not proven to be a vtable or active function table.
+- The unaligned word read at `0x43F9AEBE` is `0xC21443F1`; the adjacent aligned word at `0x43F9AEC0` is `0x43EEC214`. This two-byte overlap matters: do not treat the first value as a valid firmware function/data pointer merely because it appears pointer-like.
+- The three statically resolved object-like values `0x43EEEFB8`, `0x43DB6BA8`, and `0x43EEC214` point into image regions that are zero-filled in the examined file snapshot. They may describe RAM-backed objects or reserved regions; their runtime state is unavailable from this static image alone.
+- Probe 11 found no raw occurrences of the setter-derived A7 state block `0x43E2CA2C` or field `0x43E2CC4C`.
+
+### Interpretation and Probe 12
+
+The strongest new lead is the apparent initializer store to `0x43F9AABE` plus the nearby pointer-rich structure and its sole raw base-pointer slot at `0x43F9F060`. Probe 12 should validate the `0x439F13FE` code path and its containing function, identify references to the `0x43F9F060` pointer slot, recover the full `0x43F9AAC0` table and classify/disassemble its Thumb-tagged entries, and inspect callers/consumers of any confirmed table base. It must keep the Silent Shutter setter state block/field as explicit search targets. No table name, class identity, or Silent Shutter relationship is assigned yet.
+
+No firmware was modified, repacked, or flashed.
