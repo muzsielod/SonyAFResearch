@@ -47,6 +47,16 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 - **Claim:** Capstone decoded 131 A7S immediate load/store candidates at displacement `+0x250` and 111 A7 candidates at `+0x220`.
 - **Evidence type:** Automated static scan of Thumb-2 instruction encodings in the validated images.
 - **Qualification:** These are broad candidates; the same displacements occur in unrelated objects and stack frames. The counts are not consumer counts and do not prove that the loaded/stored value is the Silent Shutter setting.
-- **Additional lead:** A7S hits at `0x437B6F70` and `0x43813E90` load `+0x250) and call converter `0x4379EC04`, aligning with the public A7S trace. No corresponding A7 converter or equivalent has yet been confirmed.
+- **Additional lead:** A7S hits at `0x437B6F70` and `0x43813E90` load `+0x250` and call converter `0x4379EC04`, aligning with the public A7S trace. No corresponding A7 converter or equivalent has yet been confirmed.
 - **Confidence:** High for decoded instructions and counts; A7 consumer mapping remains open.
 - **Reference:** Probe 4 output and [public A7S execution trace](https://github.com/nicolvus/a6000-fw-decomp/blob/main/work/claude/a7s_silent_execution_trace.md).
+
+
+## E-007 — Probe 5 independently reproduces the A7S converter-to-capture-state path, but not an A7 equivalent
+
+- **Claim:** In A7S, code at `0x43813E90` loads the setting field at `[r3,#0x250]`, calls converter `0x4379EC04`, compares the converted type with 2, writes it to capture-state `+0x78C`, and sets capture-state `+0x748=1` for type 2. This agrees with the published A7S reconstruction.
+- **Evidence type:** Direct Capstone disassembly from the hash-verified A7S 3.20 image, included in the automatically uploaded Probe 5 JSON.
+- **A7 result:** No one of the 111 A7 `+0x220` candidates in Probe 5's scan windows displayed this same load/call/`cmp #2`/capture-state-store pattern. Some high-ranked matches were identified as vtable dispatches. Byte-read candidates at `0x43834744` and `0x437AB48A` remain unresolved because the base-register object provenance is not established.
+- **Qualification:** This rules out only the directly visible pattern in the scanned windows. An A7 implementation with different offsets, object layout, conversion structure, or indirect access remains possible.
+- **Confidence:** High for the A7S instruction sequence and reported A7 candidate counts; no A7 silent-shutter consumer has been confirmed.
+- **Reference:** [Probe 5 JSON](../reports/A7S_A7_ShutterProbe5_20261230_095852/A7S_A7_shutter_probe5.json), [Probe 5 report](../reports/A7S_A7_ShutterProbe5_20261230_095852/A7S_A7_shutter_probe5.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
