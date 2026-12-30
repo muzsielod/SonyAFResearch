@@ -979,3 +979,36 @@ Probe 26 report: [JSON](../../reports/A7S_A7_ShutterProbe26_20261230_231511/A7S_
 Probe27 will inspect all aligned references to the three relative-pointer targets, with neighboring `.data.rel.ro` words and exact relocations, to test whether the A7 zero-return pointer is used as a repeated default method entry. It will scan `.text` for direct BL/BLX references to the veneers and code targets in both ARM and Thumb states. On A7S it will disassemble the 0x14-adjusting thunk destination `0x00678CEC` and the three direct callees from `0x0067BB54` (`0x00697E8C`, `0x00697DAE`, `0x0067104C`). It will retain uncertainty around stripped-function boundaries, class/vtable identities, and runtime relocation.
 
 Probe27 exit criterion: establish the static call/reference shape around the A7 zero-return target and obtain bounded CFG/call/literal inventories for the A7S local helper's direct callees and tail target. Do not equate any helper with a semantic API or infer live execution, LIRO setter mutation, or shutter behavior.
+## Probe 27 findings — 107 A7 pointer references and the A7S helper call graph (2026-12-30)
+
+Probe 27 completed and was uploaded at `reports/A7S_A7_ShutterProbe27_20261230_234921/` (report commit `db186554eccda5687661aacc94d6b983e268093e`). Both exact A7/A7S library identities matched.
+
+### A7 zero-return pointer context
+
+- A7 pointer target 0x0087F89C appears in **107** aligned words in `.data.rel.ro`; all 107 are backed by `.rel.dyn` type-23 / symbol-index-0 relocations. The search was not truncated.
+- Every one of the 107 neighborhoods has the same six central adjacent entries at word offsets -4, -2, -1, 0, +1 and +2: 0x87F8BD, 0x87F88D, 0x87F895, 0x87F89D, 0x87F8A5, and 0x87F8AD. Entries at -3 and +3 vary between contexts. This repeated layout is consistent with the target occupying a stable slot in many related function-pointer tables, but it does not by itself prove a C++ vtable boundary or class identity.
+- The ARM/Thumb direct-call scan found 3,928 candidate BLX references to the veneer at 0x001966C0, and one ARM-state direct BLX reference to the body 0x0087F89C at 0x00BC18C4. The veneer has a computed ARM-state GOT slot at 0x01396A50; its exact `.rel.dyn` relative relocation points to 0x0087F89D / Thumb code 0x0087F89C. The body remains the four-instruction `MOVS r0,#0` zero-return routine.
+
+### A7S helper call graph
+
+- The 0x0067BB54 helper remains referenced twice in `.data.rel.ro` via the relative-pointer tables. Its 35-instruction body uses the object count/field at +0x348, stride 0x5C and member offset +0x34C; it calls 0x00697E8C twice, 0x00697DAE once and 0x0067104C twice.
+- 0x0067104C is a five-instruction helper that loads a 32-bit value through r0 and returns its arithmetic negation (`LDR r0,[r0]`; `RSBS r0,r0,#0`).
+- 0x00678CEC is a four-instruction getter that returns the byte at `[r0,#0x1C]`. The thunk 0x0067B3F8 first adds 0x14 to r0 and tail-branches there, so the composite read is at object+0x30.
+- 0x00697DAE calls 0x00697C26, 0x00697C58, 0x00697D34, 0x0067B9CC and 0x00697D86; one branch tail-branches to 0x00693930. 0x00697E8C calls 0x00697C26, 0x00697C58, 0x0067B9CC (twice) and 0x00697D34; its branches tail-transfer to 0x006939E4 or 0x00697E68. These direct targets are the next local layer to decode.
+- Whole-.text linear sweeps found 3,717 candidate direct calls to the A7S veneer 0x000E3EC8 and 2,893 to 0x000E40C8; 6 candidate calls to 0x0067104C, 4 to 0x00697DAE and 6 to 0x00697E8C. There were no direct BL/BLX-immediate candidates for the two relative-pointer functions 0x0067BB54 and 0x0067B3F8; their entries are reached through the veneers/relative-pointer tables. These are linear-sweep candidate counts, not recovered source-level callers.
+
+### Updated A7 handler-gate assessment
+
+Probe 27 confirms that the A7 handler calls the same veneer at 0x001966C0 at all three message-ID checks (handler sites 0x00C947CE, 0x00C947DC and 0x00C947EA). That veneer resolves through the first GOT slot 0x01396A50 to the relative-relocation target 0x0087F89C, whose body returns zero. The handler then compares those results with 0x768E and 0x75E6. Therefore, **in the statically linked A7 implementation represented by this ELF**, the helper result cannot match either accepted nonzero MsgID and the handler follows its explicit NON SUPPORTED MsgID diagnostic route. The third zero result is also the value formatted by that diagnostic path. This is now a strong static control-flow conclusion rather than merely a suspicion that A7 may be unsupported.
+
+The remaining qualification is runtime: this is static relocation and code evidence, not a live memory/call trace. It demonstrates that the shipped static A7 handler/stub arrangement is internally inconsistent with the two success gate constants unless some later runtime mechanism changes the target or bypasses this code. No such mechanism has yet been found. This result is specific to this command handler and does not prove that the entire camera has no other silent-shutter mechanism.
+
+Probe 27 report: [JSON](../../reports/A7S_A7_ShutterProbe27_20261230_234921/A7S_A7_shutter_probe27.json) · [Markdown](../../reports/A7S_A7_ShutterProbe27_20261230_234921/A7S_A7_shutter_probe27.md).
+
+## Probe 28 action — verify the A7 static rejection path and trace deeper A7S callees
+
+Probe28 will independently recheck the A7 pointer slot and relocation, decode the three handler BLX callsites and the ARM veneer, capture the independent ARM direct caller window at 0x00BC18C4, and summarize all 107 relocation-backed function-pointer contexts by neighboring slot. This cross-check will keep the direct ARM caller distinct from the handler's indirect veneer route.
+
+On A7S, Probe28 will trace the next local callees from 0x00697DAE / 0x00697E8C (0x00697C26, 0x00697C58, 0x0067B9CC, 0x00697D34, 0x00697D86) and their tail targets 0x00693930, 0x006939E4 and 0x00697E68, alongside the 0x0067104C and 0x00678CEC getter behavior. The aim is to identify how the A7S path obtains message IDs and parameter values without assigning semantics from offsets alone.
+
+Probe28 exit criterion: establish the static A7 handler-to-zero-return veneer path directly from the three handler call instructions through the exact relative relocation and report the full pointer-table neighborhood statistics; decode the A7S next-level local graph and preserve its argument/data-flow observations. Runtime message acceptance, LIRO setter execution and shutter behavior remain separate proof stages.
