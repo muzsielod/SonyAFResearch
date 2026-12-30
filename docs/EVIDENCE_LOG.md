@@ -79,3 +79,11 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 - **Qualification:** The upstream value of that incoming `r3` argument is still unknown. No caller has yet been shown to pass the setter-derived state block `0x43E2CA2C`. This is evidence of argument forwarding, not yet evidence that the Silent Shutter setting is consumed.
 - **Confidence:** High for the visible stores and register moves at the five call sites; unresolved for upstream pointer identity.
 - **Reference:** [Probe 7 JSON](../reports/A7S_A7_ShutterProbe7_20261230_102754/A7S_A7_shutter_probe7.json), [Probe 7 report](../reports/A7S_A7_ShutterProbe7_20261230_102754/A7S_A7_shutter_probe7.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
+
+## E-010 — Probe 8 finds indirect-reference candidates but no direct callers above the five A7 wrappers
+
+- **Claim:** Probe 8 finds zero direct Thumb BL/BLX callers to each of the five wrapper functions from Probe 7. It also finds four raw Thumb-tagged function-pointer words referencing four wrapper addresses, at image VAs `0x43F73378`, `0x43F733A8`, `0x43F73440`, and `0x43F88C6C`. No raw pointer reference to the setter-derived A7 state block `0x43E2CA2C` or field `0x43E2CC4C` was found.
+- **Evidence type:** Direct raw-word scan and Thumb BL/BLX scan over the hash-verified A7 3.20 `av-cam.bin`; report generated with Python 3.15.2 and Capstone 5.0.7.
+- **Qualification:** The four function-pointer words may be vtable, callback, or registration entries, but the table structure and invocation sites are not yet established. Zero direct callers does not exclude virtual dispatch, indirect calls, callbacks, tail calls, computed addresses, or copied objects. No Silent Shutter state consumer is confirmed.
+- **Confidence:** High for the raw-word occurrences and the scan's zero direct-call result; unresolved for their runtime meaning.
+- **Reference:** [Probe 8 JSON](../reports/A7S_A7_ShutterProbe8_20261230_105203/A7S_A7_shutter_probe8.json), [Probe 8 report](../reports/A7S_A7_ShutterProbe8_20261230_105203/A7S_A7_shutter_probe8.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
