@@ -109,3 +109,8 @@ Probe 11 produced a strong initializer candidate: `MOVW lr,#0xAABE` at `0x439F14
 5. Preserve the alignment distinction between `0x43F9AEBE` (unaligned value `0xC21443F1`) and `0x43F9AEC0` (aligned in-image word `0x43EEC214`).
 
 **Exit criterion:** identify and verify the owner/consumer of the pointer-rich structure or document the exact unresolved references. Do not infer a Silent Shutter link without object provenance to `0x43E2CA2C`/`0x43E2CC4C`.
+
+
+## Probe 12 runner prepared (2026-12-30)
+
+The self-contained runner `A7S_A7_ShutterProbe12_AutoUpload.ps1` is ready (SHA-256 `5e3ba9205d2b84301952f3636eb41f43cd4ba07edfbbfdbb9d4e2d8331f6f656`). It will verify both firmware images, inspect the candidate initializer around `0x439F13FE`, search references to pointer slot `0x43F9F060`, map and disassemble Thumb-tagged entries under `0x43F9AAC0`, and look for references to the A7 Silent Shutter setter field. Synthetic tests passed for MOVW/MOVT reconstruction, PC-relative LDR addressing and PUSH pattern recognition; the actual firmware run and PowerShell execution remain pending.
