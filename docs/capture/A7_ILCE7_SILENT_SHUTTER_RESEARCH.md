@@ -302,7 +302,7 @@ The corrected automatic Probe 5 completed against both exact-hash firmware image
 - Capstone confirms each setter store before `BX LR`; the literal pool after the return is excluded from decoding.
 - No raw 32-bit pointer occurrences or PC-relative LDR-literal references to either derived state-block/field address were found.
 - The A7S field scan yielded 134 instruction candidates (76 reads, 58 writes); the A7 scan yielded 111 (65 reads, 46 writes). These remain displacement-only candidate sets.
-- The A7S candidate at `0x43813E90` is a strong, independently reproduced donor chain: load `[r3,#0x250]`, call converter `0x4379EC04`, compare the result with 2, store the converted capture type to capture-state `+0x78C`, and set capture-state `+0x748=1` when the result is 2. This agrees with the public A7S reconstruction.
+- The A7S candidate at `0x43813E90` structurally reproduces the published converter-to-capture sequence: load `[r3,#0x250]`, call converter `0x4379EC04`, compare the result with 2, store it to capture-state `+0x78C`, and set capture-state `+0x748=1` when the result is 2. This is a strong code-pattern match. However, the candidate's base register is loaded indirectly (`r3 = [r5]`), and Probe 5 found no direct references to the setter-derived block. The identity between this caller's object and the LIRO setter's state block therefore remains unproven, as in the qualification in the external A7S reconstruction.
 - The A7S selector table at `0x43BC1658` independently decodes to `[0,2]`.
 
 ### Original A7 interpretation
