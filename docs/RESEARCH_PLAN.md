@@ -121,3 +121,19 @@ The self-contained runner `A7S_A7_ShutterProbe12_AutoUpload.ps1` is ready (SHA-2
 Do not treat the Probe 11 store at `0x439F1418` as an active initializer write. Probe 12 found that function entry `0x439F13B0` sets `r5=0`, compares it with zero, and branches to `0x439F1620`, bypassing the block containing that store. Two direct BL callers to the function entry are known, but they do not prove execution of the skipped fallthrough. The only route that would change this conclusion is an alternate direct or indirect entry into the interior.
 
 Probe 13 (`A7S_A7_ShutterProbe13_AutoUpload.ps1`, SHA-256 `ae2fd665086b4b110405058806cc364dc699ab78fdf9f6a0562fffabcea49203`) will search full-image direct branch/call targets into the skipped body, check raw Thumb pointer references to the interior addresses, inspect BLX-register candidates in the function and table targets, and qualify the single pointer-slot LDR-literal candidate. Synthetic instruction-decoder and report-generation tests passed; PowerShell and actual firmware execution remain unverified here.
+
+
+## Probe 13 result and Probe 14 action (2026-12-30)
+
+Probe 13 is uploaded. Its key control-flow result corrects the Probe 12 interpretation: the branch at `0x439F13C4` skips the linear fall-through, but the branch destination at `0x439F1620` increments `0x43EDE784` and branches back to `0x439F13F0`. When the prior counter value in `r6` is zero, the `CBZ` at `0x439F13F0` enters `0x439F13FE`, where the code sets the byte at `0x43F9AABE` to 1. The end-of-block `CBZ r5` is also statically taken because `r5=0`, and the path reaches `0x439F1630` to increment the counter and exit. This is a conditional internal path from the normal entry, not an external alternate entry. The counter's initial/runtime value is still unknown. See E-016 and the reachability correction in the dedicated research record.
+
+Probe 13 also reported a halfword branch-pattern candidate at `0x439F1694 -> 0x439F1440`. The source is outside the bounded function window and may be code, data, or another routine; it is not accepted as a real edge yet.
+
+**Probe 14 should:**
+1. Dump the A7 bytes/words at `0x43EDE784` and nearby addresses; search raw, PC-relative, ADR, MOVW/MOVT and other computed references to determine the guard/counter storage's image placement and possible initialization.
+2. Reconstruct the function's minimal CFG with explicit conditional values: `0x439F13C4 -> 0x439F1620 -> 0x439F13F0`; `CBZ r6 -> 0x439F13FE`; and `CBZ r5 -> 0x439F1630`. Record the callsite contexts for both direct callers.
+3. Extract raw bytes and decode several aligned windows around `0x439F1670..0x439F16D0`, including `0x439F1694`. Identify nearby function prologues, literal/data boundaries, incoming branches, and reachable predecessor chains before classifying the `0x439F1694 -> 0x439F1440` pattern.
+4. Inspect the initializer's nearby data at `0x43F9AABE..0x43F9AAC0` and trace the direct helper callees at `0x439F24F0`, `0x439FE298`, `0x439F2694`, `0x439FE38C`, and `0x43B304D8` far enough to identify their roles and check for setter/capture-state references.
+5. Keep the two claims separate: proving this routine's one-time initialization path does not prove that the initialized object or its helpers consume Silent Shutter state. Continue to require a data-flow link to `0x43E2CA2C` / `0x43E2CC4C` or an independently traced sequence/capture path.
+
+**Exit criterion:** validate the counter/guard and the external branch source, and determine whether any initialized object/helper has a defensible link to the A7 Silent Shutter setter state. Do not infer shutter functionality from the one-time initialization store or table proximity.
