@@ -54,7 +54,7 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 
 ## E-007 — Probe 5 independently reproduces the A7S converter-to-capture-state path, but not an A7 equivalent
 
-- **Claim:** In A7S, code at `0x43813E90` loads the setting field at `[r3,#0x250]`, calls converter `0x4379EC04`, compares the converted type with 2, writes it to capture-state `+0x78C`, and sets capture-state `+0x748=1` for type 2. This agrees with the published A7S reconstruction.
+- **Claim:** In A7S, code at `0x43813E90` loads `[r3,#0x250]`, calls converter `0x4379EC04`, compares the result with 2, writes it to capture-state `+0x78C`, and sets capture-state `+0x748=1` for type 2. This matches the published A7S sequence. The base object remains indirectly loaded (`r3 = [r5]`), so its identity with the LIRO setter-derived state block is not independently proven by Probe 5.
 - **Evidence type:** Direct Capstone disassembly from the hash-verified A7S 3.20 image, included in the automatically uploaded Probe 5 JSON.
 - **A7 result:** No one of the 111 A7 `+0x220` candidates in Probe 5's scan windows displayed this same load/call/`cmp #2`/capture-state-store pattern. Some high-ranked matches were identified as vtable dispatches. Byte-read candidates at `0x43834744` and `0x437AB48A` remain unresolved because the base-register object provenance is not established.
 - **Qualification:** This rules out only the directly visible pattern in the scanned windows. An A7 implementation with different offsets, object layout, conversion structure, or indirect access remains possible.
