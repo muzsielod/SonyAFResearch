@@ -399,3 +399,29 @@ It validates both firmware hashes, writes JSON/Markdown/SUMMARY locally, then co
 
 
 **Probe 7 runner integrity:** the supplied `A7S_A7_ShutterProbe7_AutoUpload.ps1` has SHA-256 `5e2e3bda70469590e0bbf7bc37748d7b27114f084d31f35e8805258895bd1a58`. Its embedded Python passes syntax compilation in the preparation environment. A full local run against the user's firmware is still required to produce the evidence report.
+
+
+## Probe 7 result — five lookup callers forward their incoming r3 argument (2026-12-30)
+
+Probe 7 was uploaded in commit `92db54753d2e84bcbefb9568df5a150f590ec2eb` under `reports/A7S_A7_ShutterProbe7_20261230_102754/`.
+
+The five direct `BL` callers of A7 function `0x43834728` were recovered at call sites `0x437BBB98`, `0x437BBE3C`, `0x437BC1A4`, `0x4384642A`, and `0x43846DB0`. The callee reads its seventh AAPCS argument from `[sp,#0x20]` after a 24-byte PUSH, corresponding to caller call-SP+8. For each caller, the final write to that stack slot forwards the caller function's incoming `r3` value (via `r5` or `r6`); the caller functions do not construct the pointer locally at those call sites.
+
+This is a new interprocedural lead but does **not** identify the value of the original `r3` parameter. None of the five callers proves that the pointer is the setter-derived A7 state block `0x43E2CA2C`. Probe 8 therefore follows the incoming argument farther up the direct-call graph.
+
+## Probe 8 — recursive upstream argument provenance (prepared 2026-12-30)
+
+Probe 8 starts at the five caller functions recovered in Probe 7 (`0x437BB984`, `0x437BBC78`, `0x437BC0C8`, `0x43846310`, `0x43846B80`) and traces their incoming `r3` argument through direct Thumb `BL`/`BLX` callers. At each call site it records the origin of the forwarded argument, alternative PUSH-based function-entry candidates, surrounding instruction context, and any PC-relative literal that exactly matches the A7 setter-derived state block or field. If the value came from another incoming argument register, the trace continues one more caller level, with explicit depth and per-node limits.
+
+The automatic runner is `A7S_A7_ShutterProbe8_AutoUpload.ps1`. Save it in the local project's `tools` directory and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+& "C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\A7S_A7_ShutterProbe8_AutoUpload.ps1"
+```
+
+The runner verifies the same exact A7/A7S firmware identities, writes JSON/Markdown/SUMMARY locally, and automatically commits/pushes only the report directory to this research branch. It supports `-NoUpload` for a local-only run. It does not modify or upload firmware binaries.
+
+**Interpretation constraints:** this probe follows direct call edges and uses heuristic PUSH-based function-entry recovery and local linear register tracing. It may miss virtual dispatch, callbacks, tail calls, computed pointers, or nonstandard function prologues. An incoming argument that remains unresolved is not evidence that the object equals the LIRO state block. Even a confirmed state pointer would only establish a setting consumer; the imager-mode, capture-policy and curtain-actuation path would still need separate proof.
+
+**Runner integrity:** embedded Python syntax compilation and synthetic summary/Markdown/upstream-traversal tests pass. PowerShell execution and the full local firmware run remain to be tested on the user's Windows environment. SHA-256: `11262e43da11b57fcaee106eaa763f8c7b042b2fdae01f04216a4a048642396c`.
