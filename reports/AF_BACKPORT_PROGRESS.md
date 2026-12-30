@@ -518,3 +518,40 @@ The next bounded A7 II trace ran successfully against the locally verified AV-CA
 4. After the state/diagnostic plumbing is classified, return to the unresolved PhaseAF state-tag consumer, EyeFocus constructor/factory, and algorithmic A7/A7 II comparison. Only then assess whether a specific algorithmic change is a plausible backport candidate.
 
 **Current conclusion:** this run closes the immediate state-table and static member-chain questions. It strengthens the interpretation that the traced path is state/configuration plumbing, but does not yet reveal the later camera's AF performance algorithm.
+
+### 18. PhaseAF state-input dependency trace — executed and published (2026-12-30)
+
+The bounded follow-up completed and published its JSON, Markdown, and sanitized run log at commit `c3957d4df24a76e80f0701e2dc9498ffa1aa1227`.
+
+- Tool: `tools/avcam_phaseaf_state_input_followup_v1.py`
+- Tests: `tests/test_avcam_phaseaf_state_input_followup_v1.py` — 6 passed.
+- Runner: `tools/run_phaseaf_state_input_followup_with_log_v1.ps1`
+- Tool SHA-256: `858c88efea506e1812336986eadfcb6b3ab5c4c710a3f85c68ebaf43dfce6784`
+- Outputs: `reports/A7II_PhaseAF_state_input_followup_v1.json`, `reports/A7II_PhaseAF_state_input_followup_v1.md`
+- Run log: `reports/run_logs/phaseaf_state_input_followup_20261230_095945.log`
+- Verified A7 II AV-CAM: 12,127,544 bytes; SHA-256 `412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4`.
+
+#### Supported findings
+
+1. **The `0x1C90C0` getter resolves a PC-relative global-address candidate.** The function loads literal `0x9870AE` at `0x1C90C8`, executes `ADD r0,PC` at `0x1C90C2` (Thumb PC value `0x1C90C6`), then dereferences the computed address. The resulting candidate is `0xB53174`. The current report does not yet include the dword stored at that cell, so the getter's returned value and semantics remain unresolved.
+
+2. **The `0x3E65FC` helper reads a byte through the shared `0xB87280` table base.** Its literal at `0x3E6608` is `0x7A0C7C`; the ADD-PC at `0x3E6600` uses `0x3E6604`, resolving the base to `0xB87280`. The second literal is index `0x2794`, giving effective cell `0xB89A14`. The function loads a word from that cell and then reads one byte at the resulting address. The target word and byte value were not included in this report and must be inspected before assigning meaning.
+
+3. **The state-input branch is a layered predicate, not yet an AF-specific mode definition.** `0x5E3334` calls `0x5E3310`; if nonzero it returns 1. Otherwise it calls `0x1EDA0C`, then `0x1C9130`, and conditionally `0x1C9EA8`; the resulting paths return small scalar values. This supports a state/condition test interpretation, but the called functions' semantics are not yet established.
+
+4. **The S1 byte-store destination remains an address candidate only.** Cell `0xB900B8` contains `0x4403575B`, mapping to `0xAF475B`; `0x230D26` uses it as the destination base for `STRB r1,[r3]`. A 160-byte static window centred on that location is zero-filled. The low bit being set does not turn a byte-store address into a code pointer; the storage owner and runtime initialization remain unknown.
+
+#### Limits
+
+- The trace is bounded to three explicit roots and does not provide complete caller/xref coverage.
+- The global cells are static-image observations. Runtime initialization or relocation can change their values.
+- No AF-specific enum names, active runtime branch, subject detection, motion prediction, focus-drive algorithm, EyeFocus activation, performance gain, or backport compatibility has been proven.
+
+#### Next research plan
+
+1. Trace the explicit callees `0x5E3310`, `0x1EDA0C`, `0x1C9130`, and `0x1C9EA8`; keep each CFG bounded and preserve direct-call evidence.
+2. Read and classify the dword at `0xB53174`, the dword at `0xB89A14`, and the byte reached through the latter. Follow a data/code pointer only if the stored value maps consistently to the verified image and its use supports that classification.
+3. Inspect nearby data and justified writer/initializer paths for the `0xAF475B` byte-store target. Do not infer a function pointer from the odd address.
+4. Once these paths are classified, return to the original unresolved AF questions: PhaseAF state-tag consumer, EyeFocus constructor/factory and actual algorithmic A7/A7 II differences. The current evidence still points primarily to state/configuration plumbing, not a proven AF performance enhancement.
+
+**Current conclusion:** the most useful new lead is the shared table lookup at `0xB89A14` and the global getter at `0xB53174`. Decoding their stored values and the state predicate's callees is the next justified step; a firmware backport remains premature.
