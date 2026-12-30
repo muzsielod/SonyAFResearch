@@ -1007,7 +1007,7 @@ Probe 27 report: [JSON](../../reports/A7S_A7_ShutterProbe27_20261230_234921/A7S_
 
 ## Probe 28 action — verify the A7 static rejection path and trace deeper A7S callees
 
-Probe28 will independently recheck the A7 pointer slot and relocation, decode the three handler BLX callsites and the ARM veneer, capture the independent ARM direct caller window at 0x00BC18C4, and summarize all 107 relocation-backed function-pointer contexts by neighboring slot. This cross-check will keep the direct ARM caller distinct from the handler's indirect veneer route.
+Probe28 will independently recheck the A7 pointer slot and relocation, decode all four handler BLX callsites (the first three MsgID-gate calls and the fourth post-failure parameter-diagnostic call) and the ARM veneer, capture the independent ARM direct caller window at 0x00BC18C4, and summarize all 107 relocation-backed function-pointer contexts by neighboring slot. This cross-check will keep the direct ARM caller distinct from the handler's indirect veneer route.
 
 On A7S, Probe28 will trace the next local callees from 0x00697DAE / 0x00697E8C (0x00697C26, 0x00697C58, 0x0067B9CC, 0x00697D34, 0x00697D86) and their tail targets 0x00693930, 0x006939E4 and 0x00697E68, alongside the 0x0067104C and 0x00678CEC getter behavior. The aim is to identify how the A7S path obtains message IDs and parameter values without assigning semantics from offsets alone.
 
