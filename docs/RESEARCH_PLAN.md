@@ -428,3 +428,29 @@ These are exact static relocation links. The OSAL allocate/send/free imports app
 Windows runner: `A7S_A7_ShutterProbe26_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `c5dd35ffc4b62ccd5265e198d18888a2c36c9f46df43f4cc51452a8624f88e42`; 29,330 bytes). Embedded standalone helper: `A7S_A7_ShutterProbe26.py` (SHA-256 `ca94c5c9cf561f83c6b1a8b571d6525aefa30d43b4350bc4324f055309144ce5`; 23,521 bytes). The runner fetches the latest dedicated research branch into a fresh isolated temporary worktree, analyzes the exact-hash libraries from `_A7_Improvements`, uploads only timestamped JSON/Markdown/SUMMARY report files with a non-force refspec, then removes only the temporary worktree it created. The caller's existing detached worktree is not reset, switched, staged, or committed.
 
 Validation completed here: Python compilation passed; `PROBE26_SELF_TEST PASS`; the PowerShell embedded helper matches the standalone helper byte-for-byte. This environment has no PowerShell executable or Capstone package, so Windows PowerShell parsing/runtime and real-library function disassembly remain to be verified by the next Windows execution. The user's pinned venv previously ran Capstone 5.0.7 in Probes 21–25. No firmware or library inputs are modified.
+## Probe 26 result — A7 zero-return target versus A7S indexed-object helper (2026-12-30)
+
+Probe 26 completed and uploaded at commit `03793b3a021601b6724ed26f0c4f67651ea72bf5`, report directory `reports/A7S_A7_ShutterProbe26_20261230_231511/`. Both pinned libObj.so hashes matched. The report remained read-only.
+
+A7 veneer 0x001966C0 -> slot 0x01396A50 -> static relative pointer 0x0087F89D / Thumb code 0x0087F89C. This body is four instructions and sets r0=0 before returning. Its aligned pointer scan reaches the 80-hit output cap in `.data.rel.ro`; this suggests a widely reused default/fallback method pointer, but does not prove a vtable boundary or method name.
+
+A7S veneer 0x000E3EC8 -> slot 0x00EE4CD4 -> 0x0067BB55 / Thumb code 0x0067BB54. The 35-instruction helper reads `[r0,#0x348]`, uses a 0x5C stride and +0x34C offset in indexed address calculations, and calls 0x00697E8C twice, 0x00697DAE once and 0x0067104C twice. A7S veneer 0x000E40C8 -> slot 0x00EE4D70 -> 0x0067B3F9 / Thumb code 0x0067B3F8; that five-instruction thunk adjusts r0 by 0x14 and tail-branches to 0x00678CEC.
+
+Static implication requiring confirmation: if A7 handler calls at 0x00C947CE / 0x00C947DC / 0x00C947EA use the exact slot and static target above, those calls receive zero and cannot satisfy either 0x768E or 0x75E6. That would lead to the unsupported-MsgID diagnostic on this statically decoded route. This is not a runtime observation and is not yet a final conclusion about camera behavior. E-029 records the qualification.
+
+## Probe 27 objectives
+
+1. Re-verify both exact library identities and all Probe25 relative pointer slots/relocations before following them.
+2. For the A7 target 0x0087F89C, count all aligned raw/canonical-pointer occurrences without a low hit cap and retain bounded neighboring `.data.rel.ro` word/relocation contexts. Do not assign vtable/class identity solely from nearby pointer-like words.
+3. Scan `.text` independently in ARM and Thumb states for direct BL/BLX references to the Probe25 veneers and each relevant local code target. Report each mode, counts and sample callsites. Treat linear-sweep matches as heuristic candidates.
+4. On A7S, decode 0x00678CEC (tail target of 0x0067B3F8) and direct callees 0x00697E8C, 0x00697DAE and 0x0067104C. Record bounded CFGs, direct calls, branch exits and PC-relative literals.
+5. Preserve object arithmetic from 0x0067BB54 (object + 0x348 + 0x5C*index + 0x34C) and investigate its direct callee arguments before applying semantic names.
+6. Compare pointer-reference contexts and all discovered code references across A7/A7S. Keep the A7 zero-return implication conditional on exact call-to-veneer linkage; do not infer runtime execution, setter invocation, sensor mode or curtain suppression.
+
+**Probe 27 exit criterion:** validate the A7 zero-return target's actual use context and produce bounded direct-callee/tail-target traces for the A7S helper. If static evidence continues to show A7's handler calls the zero-return veneer, record that as a probable static unsupported path while explicitly retaining the runtime/relocation qualification.
+
+## Probe 27 runner prepared (2026-12-30)
+
+Windows runner: `A7S_A7_ShutterProbe27_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `9eb5e1be8a9705e7d3671cd6f1dad0a1e555fd6ed65a7c1a416670a3daaec569`; 36,976 bytes). Embedded standalone helper: `A7S_A7_ShutterProbe27.py` (SHA-256 `83c1d767dad435af1ea816902fed320a8be4bafd242a24db607be7e2451ef5ee`). The runner fetches the latest dedicated research branch into its own temporary worktree, analyzes the pinned firmware libraries from `_A7_Improvements`, and pushes only timestamped JSON/Markdown/SUMMARY output with a non-force refspec. It preserves the caller's existing detached worktree.
+
+Validation completed here: Python compilation passed; `PROBE27_SELF_TEST PASS`, including a synthetic aligned-pointer-context test; the embedded Python helper matches the standalone helper byte-for-byte. The runner builds on the previously integration-tested isolated-worktree uploader. No PowerShell executable is available in this environment, so Windows PowerShell parsing/runtime and real library analysis have not been tested for Probe27. The actual analysis still requires execution on the Windows machine. No firmware or library inputs are modified.
