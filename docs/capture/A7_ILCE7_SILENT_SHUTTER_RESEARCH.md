@@ -805,3 +805,43 @@ These helpers are kept distinct from the direct command dispatch helpers.
 **Current interpretation:** A7 and A7S both contain sequence-adjacent callsites that pass command `0x40E3` using matching argument positions to different helper addresses, plus corresponding bulk command-family and metadata-registration sites. The next decisive step is to compare A7 helper `0x00CB51A8` against A7S helper `0x009334FC`, resolve any branch/table/indirect-handler structure in the A7 helper, and compare the distinct metadata helpers. Neither sequence helper's successful message acceptance nor any link to A7 setter state/capture policy is established yet.
 
 Probe 21 report: [JSON](../../reports/A7S_A7_ShutterProbe21_20261230_162346/A7S_A7_shutter_probe21.json) · [Markdown](../../reports/A7S_A7_ShutterProbe21_20261230_162346/A7S_A7_shutter_probe21.md).
+## Probe 22 findings — A7 has the same 0x4000 TBH dispatcher and command 0x40E3 case (2026-12-30)
+
+Probe 22 verifies both exact-hash-matched A7/A7S libObj.so files and resolves the original A7 helper's command-family branch table. This materially strengthens the A7/A7S equivalence.
+
+### A7 dispatcher and selected command case
+
+- A7 sequence/message helper is `0x00CB51A8`. It uses two Thumb TBH tables, as does A7S helper `0x009334FC`.
+- A7's first table at `0x00CB51C4` handles the `0x3000` family. Its second table at `0x00CB53B0` subtracts `0x4000` and compares the resulting index against `0xF6`. Command `0x40E3` gives index `0xE3` (227), so it is within the accepted table range.
+- The second table base is `0x00CB53B4`. Entry 227 is at `0x00CB557A`, contains halfword `0x0569`, and branches to `0x00CB5E86`.
+- The A7 selected case stub at `0x00CB5E86` loads offset word `0x000078E4` from literal address `0x00CB5F68`, then loads a handler pointer using `LDR r6,[r5,r2]` at `0x00CB5E88`, and branches to shared indirect-call block `0x00CB5F00`. That block executes `BLX r6` at `0x00CB5F02`.
+- The A7S equivalent is already resolved: TBH `0x00933702`, entry `0x009338CC`, halfword `0x0565`, target `0x009341D0`, offset word `0x531C`, GOT slot `0x00F0042C`, and relocated Thumb handler `0x00918950`.
+
+### A7 handler pointer slot: calculation recovered, contents not yet read
+
+Probe 22's A7 resolver returned no pointer slot because it assumed the dispatcher base register was r4, while A7 code uses r5. The A7 prologue establishes r5 as follows:
+
+- `LDR.W r5,[pc,#0x940]` at `0x00CB51AE` reads literal word `0x007274AA` from `0x00CB5AF0`.
+- `ADD r5,pc` at `0x00CB51BA` adds the Thumb PC value for this 16-bit high-register ADD, which is instruction address + 4: `0x00CB51BE`.
+- The computed base candidate is therefore `0x013DC668`.
+- Adding the case-stub offset `0x78E4` yields candidate indexed function-pointer slot `0x013E3F4C`.
+
+This candidate lies outside the file's ordinary named section-header ranges recovered by the earlier parser, so the exact raw word and relocation cannot be assumed from section data. The next probe adds ELF program-header/PT_LOAD mapping and file-backed segment reads, allowing it to test whether `0x013E3F4C` actually maps to bytes and, if so, read the pointer and relocation.
+
+### Dispatcher comparison and correction to prior null-guard wording
+
+The A7 helper uses the same broad range-check → TBH → per-command stub → indexed indirect-call architecture as A7S. Their upper bounds differ: A7's second family accepts indexes through `0xF6`, while A7S checks through `0xFF`. Both include index `0xE3`.
+
+**Important control-flow qualification:** the `CB5EFE` / `93427E` CBZ blocks are reached from the out-of-range fallback branches, not from the selected in-range `0x40E3` TBH entries. They must not be described as null guards for the selected handler slots. The selected `0x40E3` stubs proceed to their shared indirect BLX blocks. Whether each slot is populated must be established by resolving the individual slot itself.
+
+### Metadata helper comparison
+
+The A7 metadata helper `0x00D2742C` and A7S helper `0x009A1880` have matching 62-instruction / 3-block shapes. Both receive the command ID in r2 and descriptor/type value `0x768E` in r3 from their respective metadata callsites. Both preserve the command ID and eventually forward it to their respective sequence/message helper:
+- A7 `0x00D274CA` calls `0x00CB51A8` with r0 restored from fp (the original command ID), plus temporary metadata arguments.
+- A7S `0x009A191E` calls `0x009334FC` in the corresponding stage.
+
+The metadata helpers also perform descriptor lookup / iteration and associated object operations before forwarding the command. This is consistent with the helpers being structurally analogous metadata-to-message construction paths, but the semantic names of their lookup helpers and descriptor structures are not recovered.
+
+**Current interpretation:** A7 and A7S both have a compiled Silent Shutter sequence callsite and a generic message helper with a command-family TBH dispatcher. A7's `0x40E3` branch-table entry is resolved to a case stub and an indexed handler-pointer load. The A7 pointer base and candidate slot are now arithmetically derived, but Probe 22 did not read the A7 slot because of its r5/r4 resolver limitation. This is not evidence that the A7 slot is empty. The next probe reads the candidate through PT_LOAD mappings and resolves any handler, while preserving the distinction between message-record serialization, the separate A7 LIRO setter at `0x43784C61`, setter state `0x43E2CA2C/0x43E2CC4C`, and downstream capture policy.
+
+Probe 22 report: [JSON](../../reports/A7S_A7_ShutterProbe22_20261230_185421/A7S_A7_shutter_probe22.json) · [Markdown](../../reports/A7S_A7_ShutterProbe22_20261230_185421/A7S_A7_shutter_probe22.md).
