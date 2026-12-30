@@ -70,3 +70,12 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 - **Evidence type:** Direct Capstone static disassembly and heuristic register slicing from the hash-verified Probe 6 report.
 - **Confidence:** High for the instructions; low for attribution to the LIRO state field.
 - **Reference:** [Probe 6 JSON](../reports/A7S_A7_ShutterProbe6_20261230_102046/A7S_A7_shutter_probe6.json), [Probe 6 report](../reports/A7S_A7_ShutterProbe6_20261230_102046/A7S_A7_shutter_probe6.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
+
+
+## E-009 — Probe 7 shows all five direct A7 lookup callers forward their incoming r3 parameter
+
+- **Claim:** The five direct `BL` callers of A7 function `0x43834728` place the caller's incoming `r3` value in the callee's seventh-argument stack slot (`call-SP+8`). The forwarding occurs through `r5` or `r6` in the recovered caller functions.
+- **Evidence type:** Direct Capstone disassembly plus heuristic stack-delta and register-origin tracing in the uploaded Probe 7 report.
+- **Qualification:** The upstream value of that incoming `r3` argument is still unknown. No caller has yet been shown to pass the setter-derived state block `0x43E2CA2C`. This is evidence of argument forwarding, not yet evidence that the Silent Shutter setting is consumed.
+- **Confidence:** High for the visible stores and register moves at the five call sites; unresolved for upstream pointer identity.
+- **Reference:** [Probe 7 JSON](../reports/A7S_A7_ShutterProbe7_20261230_102754/A7S_A7_shutter_probe7.json), [Probe 7 report](../reports/A7S_A7_ShutterProbe7_20261230_102754/A7S_A7_shutter_probe7.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
