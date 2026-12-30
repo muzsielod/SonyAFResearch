@@ -349,3 +349,28 @@ The initial Probe 6 attempt terminated during the Python analysis before creatin
 ## Probe 6 summary-format correction (2026-12-30)
 
 The full traceback from the diagnostic run identified a report-formatting defect, not a firmware-analysis failure. Probe 6 stores `field_offset` as a preformatted hexadecimal string (for example, `0x00000220`), but `build_summary()` attempted to apply Python's integer-only `:x` format code to that string. The correction prints the existing hex string directly. The embedded Python source compiles, and a synthetic regression test exercises `build_summary()` for both A7 (`0x00000220`) and A7S (`0x00000250`) successfully. This validation does not replace a full local run against the firmware images; rerun the corrected runner to generate and automatically publish the actual Probe 6 report.
+
+
+## Probe 6 results — two A7 object-flow leads, neither yet tied to the setter block (2026-12-30)
+
+Probe 6 was uploaded in commit `9a07cde71d613f8f2ffc84905cd77952279d686c` under `reports/A7S_A7_ShutterProbe6_20261230_102046/`. It records Python 3.15.2 and Capstone 5.0.7 in the actual run environment.
+
+### A7 candidate at 0x43834744
+
+The byte load is inside a clearly recovered function beginning at `0x43834728`. The base is loaded from a stack argument (`r4 = [sp,#0x20]`) and copied into `r2). The code compares `[r2 + 0x220]` against a byte at `[r0 + 0x634]`, then increments `r2` by `0x18` and repeats the comparison for five records. A match selects corresponding data from a record and copies fields into another structure.
+
+This is not yet a confirmed read of the Silent Shutter setting. It does, however, create a precise caller-side question: what pointer is supplied in the stack argument at `[sp,#0x20]`? If that argument is the setter-derived state block `0x43E2CA2C), the first record's byte at `+0x220` would be exactly the field written by LIRO. If it is some unrelated five-entry table, this is a displacement collision. Caller and stack-argument provenance is therefore the priority for Probe 7.
+
+### A7 candidate at 0x437AB48A
+
+The instruction `LDRB.W r3,[r4,#0x220]` is immediately followed by `STRB.W r3,[fp,#0x1B8]`. The wider window shows extensive field-by-field and blockwise copying between structures, including loops over 0x18-byte records. The candidate could therefore be part of a structure-copy/translation path, but the report could not recover the containing function entry or identify the origins of `r4` and `fp`.
+
+The read is a real decoded load and its value is propagated to another object. It is not yet proof that the source object is the LIRO state block or that the destination field is consumed by capture selection.
+
+### Other A7 candidate at 0x435F5DF8
+
+This lies in a repeated diagnostic/serialization-like sequence that reads alternating fields at offsets `0x1FC` through at least `0x23C` and passes each value to the same helper `0x435ADDE0`. The `+0x220` hit is one element in that adjacent-field sequence and should not currently be treated as evidence of a shutter-mode branch.
+
+### Updated conclusion
+
+Probe 6 has identified one potentially high-value caller argument to resolve and one possible structure-copy propagation path. No A7 consumer is confirmed yet. Probe 7 should recover callers, inspect the stack argument feeding `0x43834728`, widen function-entry search around `0x437AB48A`, and trace both source and destination object pointers. The A7S donor chain remains a comparison only.
