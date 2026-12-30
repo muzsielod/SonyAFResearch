@@ -1,0 +1,32 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 12
+Generated (UTC): 2026-12-30T09:48:04+00:00
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only. Both firmware images passed exact identity checks.
+
+RAW REFERENCE COUNTS:
+  computed_base_A 0x43F9AABE: 0
+  structure_base_B 0x43F9AAC0: 1
+  pointer_slot_to_base_B 0x43F9F060: 0
+  unaligned_read_A 0x43F9AEBE: 0
+  aligned_read_B 0x43F9AEC0: 0
+  setter_state_block 0x43E2CA2C: 0
+  setter_state_field 0x43E2CC4C: 0
+  initializer_candidate 0x439F13FE: 0
+  initializer_movw 0x439F1400: 0
+  initializer_movt 0x439F1408: 0
+  candidate_global_sl 0x43EDE75C: 0
+  candidate_global_fp 0x43EDE564: 0
+  candidate_global_r3 0x43EDE6A8: 0
+  loaded_object_1 0x43EEEFB8: 2
+  loaded_object_2 0x43DB6BA8: 1
+  loaded_object_3 0x43EEC214: 2
+  loaded_value_A 0xC21443F1: 1
+  loaded_value_B 0x36F843B1: 1
+  loaded_value_C 0x355843F4: 1
+
+Pointer table Thumb entries inspected: 15
+PC-relative candidate counts: {"adr16": 0, "ldr_literal16": 1, "ldr_literal32_positive": 0}
+MOVW/MOVT pair candidates: 7
+Direct BL callers to candidate starts: 10
+No firmware image was modified, repacked, or flashed.
