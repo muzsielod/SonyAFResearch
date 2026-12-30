@@ -64,3 +64,7 @@ This workstream is documented separately from autofocus and does not change the 
 ## Probe 8 finding and next action (2026-12-30)
 
 The five wrapper functions identified by Probe 7 have no direct Thumb BL/BLX callers in Probe 8. Four of them do have raw Thumb-tagged function-pointer words in A7 data space. The next probe therefore targets possible virtual/callback dispatch: inspect the surrounding pointer tables, references to their bases or slots, and indirect `BLX Rm` callsites; trace the actual incoming `r3` argument. These words are leads, not proof of active vtables or Silent Shutter use. The state-block consumer remains unconfirmed. See the dedicated research record and E-010 for addresses, raw report links, and limits.
+
+## Probe 9 finding and Probe 10 action (2026-12-30)
+
+Probe 9 found pointer clusters around four Thumb-tagged wrapper references but its limited literal/ADR xref decoder produced no code references or recoverable indirect BLX contexts. The wrappers themselves contain PC-relative literal loads, PC-base additions, and register-offset loads. Probe 10 therefore symbolically tracks these operations and SP-relative spills/reloads, then inspects adjacent Thumb-tagged target windows. This is a more targeted step than repeating raw displacement or literal-only scans. All table/object interpretations remain provisional until an invocation path and state-object identity are established.
