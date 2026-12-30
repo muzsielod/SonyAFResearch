@@ -60,3 +60,13 @@ Use one entry per claim or discovery. Distinguish manufacturer statements, indep
 - **Qualification:** This rules out only the directly visible pattern in the scanned windows. An A7 implementation with different offsets, object layout, conversion structure, or indirect access remains possible.
 - **Confidence:** High for the A7S instruction sequence and reported A7 candidate counts; no A7 silent-shutter consumer has been confirmed.
 - **Reference:** [Probe 5 JSON](../reports/A7S_A7_ShutterProbe5_20261230_095852/A7S_A7_shutter_probe5.json), [Probe 5 report](../reports/A7S_A7_ShutterProbe5_20261230_095852/A7S_A7_shutter_probe5.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
+
+
+## E-008 — Probe 6 identifies an A7 five-record lookup and structure-copy candidate at the +0x220 displacement
+
+- **Claim:** A7 code at `0x43834744` loads a byte from a stack-argument-supplied record array at offset `+0x220`, compares it to another object's byte, and repeats over five records separated by `0x18`. The argument pointer has not yet been resolved to the LIRO setter block, so this may be an unrelated lookup table or could expose the setter field if the caller passes the setter's state block.
+- **Additional lead:** At `0x437AB48A`, A7 code loads `[r4,#0x220]` and stores the byte to `[fp,#0x1B8]` while surrounding instructions copy multiple fields and arrays between structures. The containing function and source/destination pointer identities remain unresolved.
+- **Qualification:** These are decoded reads and value propagation, not confirmed Silent Shutter consumers. Probe 7 must recover callers and pointer origins before interpreting either path.
+- **Evidence type:** Direct Capstone static disassembly and heuristic register slicing from the hash-verified Probe 6 report.
+- **Confidence:** High for the instructions; low for attribution to the LIRO state field.
+- **Reference:** [Probe 6 JSON](../reports/A7S_A7_ShutterProbe6_20261230_102046/A7S_A7_shutter_probe6.json), [Probe 6 report](../reports/A7S_A7_ShutterProbe6_20261230_102046/A7S_A7_shutter_probe6.md), and [ILCE-7 silent-shutter research](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md).
