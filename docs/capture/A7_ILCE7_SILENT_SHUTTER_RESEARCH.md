@@ -951,3 +951,31 @@ The report observes ARM relocation type 22 (.rel.plt) for imported jump-slot ent
 **Interpretation:** Probe25 resolves the API boundary for the handler and the local callees, but still does not identify the two local function implementations used to obtain/convert the handler's message values. The output record is still not proven accepted by a downstream receiver. Probe26 will disassemble those three relative-relocation targets, their direct callees, and code/data references to determine whether they form the MsgID extraction/parameter conversion layer.
 
 Probe 25 report: [JSON](../../reports/A7S_A7_ShutterProbe25_20261230_230351/A7S_A7_shutter_probe25.json) · [Markdown](../../reports/A7S_A7_ShutterProbe25_20261230_230351/A7S_A7_shutter_probe25.md).
+## Probe 26 findings — the A7 local target returns zero; A7S follows a structured object path (2026-12-30)
+
+Probe 26 verified both exact library identities and followed the symbol-less R_ARM_RELATIVE pointers from Probe 25 into file-backed executable `.text`.
+
+### A7 target 0x0087F89C
+
+- Stub `0x001966C0` loads the pointer at slot `0x01396A50`; the static word is `0x0087F89D` with `.rel.dyn` relocation type 23 / symbol index 0. The Thumb code entry is `0x0087F89C`.
+- The complete bounded body is four instructions: `PUSH {r7,lr}`; `MOVS r0,#0`; `ADD r7,sp,#0`; `POP {r7,pc}`. There are no direct calls, branches, or PC-relative literals. The function therefore returns integer zero for all inputs in the decoded body.
+- Probe26's aligned-word scan found at least 80 references to the raw pointer in `.data.rel.ro` (the search cap was reached at 80); the handler's called veneer slot itself is one such reference. Its linear-sweep direct-call scan found no direct callers of the function address. These are consistent with a shared default/fallback method pointer, but no vtable boundary or C++ class/method identity has yet been proven.
+
+### A7S local helper 0x0067BB54 and thunk 0x0067B3F8
+
+- A7S slot `0x00EE4CD4` contains static pointer `0x0067BB55`, backed by `.rel.dyn` type 23 / symbol index 0; Thumb entry `0x0067BB54` is file-backed in executable `.text`.
+- The 35-instruction body reads an object field at `[r0,#0x348]`, uses multiplier `0x5C`, computes indexed addresses at `object + 0x348 + 0x5C*index + 0x34C`, and directly calls `0x00697E8C` twice, `0x00697DAE` once, and `0x0067104C` twice. It prepares two stack output values and returns normally. These memory/register operations are observed; their higher-level type/API semantics are not yet identified.
+- A7S slot `0x00EE4D70` contains pointer `0x0067B3F9`, also `.rel.dyn` type 23 / symbol index 0. Its Thumb entry `0x0067B3F8` adjusts r0 by `0x14`, restores the saved frame, then tail-branches to `0x00678CEC`. Probe26 did not yet decode that destination as part of this stub's control flow.
+- The two A7S local pointers each have two aligned static references in `.data.rel.ro`. Probe26's linear-sweep direct-call scan found no immediate direct BL/BLX references to the function addresses; the observed handler edges enter through the ARM veneers and relative pointer slots.
+
+### Interpretation and next question
+
+This is a substantial static implementation asymmetry: the A7-called veneer reaches a four-instruction zero-return routine, while the corresponding A7S veneer reaches a structured indexed-object helper. If the A7 handler's three calls at `0x00C947CE`, `0x00C947DC`, and `0x00C947EA` do use the exact slot/target resolved here, that target's zero return cannot satisfy either handler gate (`0x768E` or `0x75E6`) and the handler would take its `NON SUPPORTED MsgID` diagnostic path. This is a strong static-path implication, not a runtime observation; Probe27 will cross-check direct calls to the veneers, all pointer-table reference contexts, and the deeper A7S callees before treating the model difference as settled.
+
+Probe 26 report: [JSON](../../reports/A7S_A7_ShutterProbe26_20261230_231511/A7S_A7_shutter_probe26.json) · [Markdown](../../reports/A7S_A7_ShutterProbe26_20261230_231511/A7S_A7_shutter_probe26.md).
+
+## Probe 27 action — classify the A7 zero-return target and trace the A7S helper's callees
+
+Probe27 will inspect all aligned references to the three relative-pointer targets, with neighboring `.data.rel.ro` words and exact relocations, to test whether the A7 zero-return pointer is used as a repeated default method entry. It will scan `.text` for direct BL/BLX references to the veneers and code targets in both ARM and Thumb states. On A7S it will disassemble the 0x14-adjusting thunk destination `0x00678CEC` and the three direct callees from `0x0067BB54` (`0x00697E8C`, `0x00697DAE`, `0x0067104C`). It will retain uncertainty around stripped-function boundaries, class/vtable identities, and runtime relocation.
+
+Probe27 exit criterion: establish the static call/reference shape around the A7 zero-return target and obtain bounded CFG/call/literal inventories for the A7S local helper's direct callees and tail target. Do not equate any helper with a semantic API or infer live execution, LIRO setter mutation, or shutter behavior.
