@@ -1,0 +1,37 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 9
+Generated (UTC): 2026-12-30T09:01:12+00:00
+Python executable: C:\Users\Muzsi\Desktop\Projects\_A7_Improvements\tools\fwtool-repackaged-pr57\.venv\Scripts\python.exe
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only static analysis. Firmware images are hash-verified and not modified.
+
+=== WRAPPER FUNCTION-POINTER REFERENCES ===
+  0x437BB984 (lookup_caller_1): 1 raw refs [0x43F73378]
+  0x437BBC78 (lookup_caller_2): 1 raw refs [0x43F733A8]
+  0x437BC0C8 (lookup_caller_3): 1 raw refs [0x43F73440]
+  0x43846310 (lookup_caller_4): 0 raw refs [none]
+  0x43846B80 (lookup_caller_5): 1 raw refs [0x43F88C6C]
+
+=== DATA-WINDOW POINTER CLUSTERS ===
+  0x43F73328..0x43F7336C: 17 contiguous image-pointer words; wrapper hits=none
+  0x43F73378..0x43F7337C: 1 contiguous image-pointer words; wrapper hits=lookup_caller_1
+  0x43F733A8..0x43F733AC: 1 contiguous image-pointer words; wrapper hits=lookup_caller_2
+  0x43F733B8..0x43F733CC: 5 contiguous image-pointer words; wrapper hits=none
+  0x43F73440..0x43F73444: 1 contiguous image-pointer words; wrapper hits=lookup_caller_3
+  0x43F88C6C..0x43F88C70: 1 contiguous image-pointer words; wrapper hits=lookup_caller_5
+  0x43F88CA4..0x43F88CC0: 7 contiguous image-pointer words; wrapper hits=none
+
+=== CODE REFERENCES TO TABLE SLOTS / BASES ===
+LDR-literal/ADR code-reference candidates: 0
+
+Indirect BLX-register candidates in recovered xref windows: 0
+
+=== LIMITATIONS ===
+- The four raw function-pointer words are observations only; their data structures may be vtables, callbacks, registration records, or unrelated tables.
+- A 32-bit value that falls inside the firmware image is only classified as an image pointer candidate; it is not proven to be executable code or a live pointer.
+- LDR-literal/ADR xref scanning recognizes 16-bit forms and a subset of 32-bit LDR-literal forms. MOVW/MOVT, computed addresses, object-relative loads, relocations, and other encodings may be missed.
+- Function-start recovery uses heuristic PUSH patterns. Disassembly windows may include data or may begin at an alternative prologue candidate.
+- Only BLX-register instructions inside recovered xref windows are reported. This does not constitute a complete indirect-call graph and does not resolve every vtable slot/index.
+- No pointer or argument has yet been tied to the A7 Silent Shutter setter-derived state block 0x43E2CA2C / field 0x43E2CC4C.
+- Even a proven read of the setting byte would not establish electronic sensor readout, shutter policy, image transfer, or mechanical-curtain suppression.
+- No firmware image is modified, repacked, uploaded, or flashed by the analysis.
