@@ -1,0 +1,18 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 13
+Generated (UTC): 2026-12-30T10:30:10.602678+00:00
+Python: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+Capstone: 5.0.7
+Read-only. Both firmware images passed exact identity checks.
+
+FUNCTION / CONSTANT BRANCH:
+  Entry: 0x439F13B0
+  r5 initialized to zero: MOVW @0x439F13B6; MOVT @0x439F13BC
+  CMP r5,#0 @0x439F13C2; BEQ 0x439F1620 @0x439F13C4
+  Candidate store at 0x439F1418 is in skipped fallthrough body.
+  Branch encodings targeting candidate body range: 7
+  External-source branch encodings into body range: 1
+  Register-indirect BLX candidates in function: 0
+  Thumb table targets inspected: 15
+  Pointer-slot PC-relative candidates: 1
+  No active Silent Shutter consumer is established.
+No firmware image was modified, repacked, or flashed.
