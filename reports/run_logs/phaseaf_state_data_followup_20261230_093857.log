@@ -1,0 +1,54 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261230093857
+Username: <COMPUTER>\<WINDOWS_USER>
+RunAs User: <COMPUTER>\<WINDOWS_USER>
+Configuration Name:
+Machine: <COMPUTER> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 16536
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PhaseAF state/data follow-up; base HEAD 8c9e7cbce0be6883e4470dc76e1f9922f875a124
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+Tool SHA-256: 859676aacd8a5019115ac3c839a8e64647f4a4d8c264666e3412a2fc6bae4100
+Verified A7 II AV-CAM: 12127544 412658c5c3affe7bb6fe0e0002dee0724fb47237917c729f9051eccac26153a4
+state_mapping_table_2F3444 0x6dacac entries 0x0,0x1,0x2,0x3
+state_mapping_table_2F3460 0x6dacbc entries 0x1,0x2,0x3
+Dispatch cell: 0xb8d01c root 0x43541000
+Member cells: 5 first pointer 0x435410b4
+ member 0x1d4 cell 0x288 value 0x0 null_pointer
+ member 0x1d8 cell 0x28c value 0x0 null_pointer
+ member 0x1dc cell 0x290 value 0x0 null_pointer
+ member 0x1f0 cell 0x2a4 value 0x0 null_pointer
+ member 0x1f4 cell 0x2a8 value 0x0 null_pointer
+S1 byte-store target: 0x4403575b file offset 0xaf475b
+0x1c9edc state_input_source_1C9EDC instructions 32 blocks 5 calls 3
+0x1bac60 external_global_field_getter_1BAC60 instructions 3 blocks 1 calls 0
+JSON: <WORKTREE>\reports\A7II_PhaseAF_state_data_followup_v1.json
+Markdown: <WORKTREE>\reports\A7II_PhaseAF_state_data_followup_v1.md
+Firmware inputs read-only.
+Validated image identity, both state tables, shared root, +0x1DC member cell, and S1 byte-store target.
+state_mapping_table_2F3444 [(0, '0x0'), (1, '0x1'), (2, '0x2'), (3, '0x3')]
+state_mapping_table_2F3460 [(0, '0x1'), (1, '0x2'), (2, '0x3')]
+member 0x1d4 cell 0x288 value 0x0 null_pointer
+member 0x1d8 cell 0x28c value 0x0 null_pointer
+member 0x1dc cell 0x290 value 0x0 null_pointer
+member 0x1f0 cell 0x2a4 value 0x0 null_pointer
+member 0x1f4 cell 0x2a8 value 0x0 null_pointer
+S1 byte target 0x4403575b mapped 0xaf475b
+**********************
+Windows PowerShell transcript end
+End time: 20261230093900
+**********************
