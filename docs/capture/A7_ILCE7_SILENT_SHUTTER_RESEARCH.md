@@ -425,3 +425,42 @@ The runner verifies the same exact A7/A7S firmware identities, writes JSON/Markd
 **Interpretation constraints:** this probe follows direct call edges and uses heuristic PUSH-based function-entry recovery and local linear register tracing. It may miss virtual dispatch, callbacks, tail calls, computed pointers, or nonstandard function prologues. An incoming argument that remains unresolved is not evidence that the object equals the LIRO state block. Even a confirmed state pointer would only establish a setting consumer; the imager-mode, capture-policy and curtain-actuation path would still need separate proof.
 
 **Runner integrity:** embedded Python syntax compilation and synthetic summary/Markdown/upstream-traversal tests pass. PowerShell execution and the full local firmware run remain to be tested on the user's Windows environment. SHA-256: `dd25827826dd6a645edf4ec92f62c019162d281c049996eb179a07bd9475013b`. The traversal is capped at six direct callers per node and 50 total edges; caller prologue recovery searches back 0x3000 bytes per call to keep the recursive scan bounded.
+
+## Probe 8 result — direct-call upstream trace stops at indirect-reference candidates (2026-12-30)
+
+Probe 8 was uploaded under commit `5b0f0efc1017991b05be26d0f4fb28ef5f3f531f` in `reports/A7S_A7_ShutterProbe8_20261230_105203/`. The remote branch head was independently checked and equals that commit, despite the PowerShell runner printing a late `FAILED: To ...` line.
+
+The A7 trace found **zero direct Thumb BL/BLX callers** to each of the five wrapper functions identified in Probe 7:
+`0x437BB984`, `0x437BBC78`, `0x437BC0C8`, `0x43846310`, and `0x43846B80`. Consequently, Probe 8 generated no upstream argument-flow edges. This means the direct-call-only strategy could not find their callers; it does not demonstrate that the functions are unreachable or unused.
+
+The image contains four raw Thumb function-pointer words targeting four of the five wrapper entries:
+
+| Wrapper target | Pointer word location (image VA) | File offset | Raw word |
+|---|---:|---:|---:|
+| `0x437BB984` | `0x43F73378` | `0x00A32378` | `0x437BB985` |
+| `0x437BBC78` | `0x43F733A8` | `0x00A323A8` | `0x437BBC79` |
+| `0x437BC0C8` | `0x43F73440` | `0x00A32440` | `0x437BC0C9` |
+| `0x43846B80` | `0x43F88C6C` | `0x00A47C6C` | `0x43846B81` |
+
+No raw pointer word for `0x43846310` was found. These data locations are **indirect-dispatch/registration candidates**, not proven vtables or active callback entries. The surrounding table layout, references to its base, and the code that loads and invokes these pointers have not yet been resolved.
+
+Probe 8 also found zero raw references to the A7 state-block base `0x43E2CA2C` or field address `0x43E2CC4C`. This does not exclude computed pointers, copied structures, or access through an indirect object reference.
+
+### Updated interpretation
+
+The five wrapper functions receive their lookup-array pointer through their incoming `r3` parameter, as established by Probe 7, but Probe 8 cannot identify who supplies that parameter because it sees no direct call sites to the wrappers. The four Thumb-tagged data references suggest that at least some wrapper entries may be registered in a function-pointer table or invoked through virtual/callback dispatch. That possibility is the next concrete lead; it remains a hypothesis until the table and invoking code are traced.
+
+### Probe 9 — resolve indirect wrapper dispatch
+
+Probe 9 should:
+
+1. Dump aligned 32-bit words around each of the four pointer locations above (and the missing fifth wrapper's nearby data references), classifying values that point into executable image ranges.
+2. Identify whether the locations belong to contiguous function-pointer tables, separate vtables, callback registries, or unrelated data. Preserve raw bytes and file offsets.
+3. Search for references to the candidate table bases/slots, including PC-relative literal loads and code that obtains an object vptr or callback-table pointer.
+4. Locate indirect `BLX Rm` dispatch sites that can consume those table entries. For each candidate, recover the containing function, the slot/index calculation, and the live argument setup for `r0-r3`; especially determine the source of wrapper `r3`.
+5. Investigate the unreferenced wrapper `0x43846310` separately and test whether its address is constructed or referenced through a different representation.
+6. Revisit the `0x437AB48A` structure-copy lead only if the resulting pointer/object context can identify its source or destination structures.
+
+**Probe 9 exit criterion:** either identify a plausible indirect invocation path and trace its incoming `r3` value to a concrete object, or document why the observed function-pointer words cannot be connected to an invocation site. Do not classify a wrapper as an active Silent Shutter consumer unless the incoming object is tied to the setter-derived A7 state field and its value is shown to affect capture selection.
+
+The Probe 8 JSON and Markdown remain the controlling raw evidence; this interpretation is deliberately narrower than a claim that the setting is unused.
