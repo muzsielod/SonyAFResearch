@@ -88,3 +88,10 @@ The important A7 result is that four wrappers converge on computed base `0x43F9A
 5. Keep the A7 setter field `0x43E2CC4C` as an explicit negative/positive search target. A matching displacement alone is not enough; require a trace from the setter-derived state object.
 
 **Exit criterion:** identify the owner and role of at least one computed base/object and its call context, or document why the current static image cannot resolve it. Do not infer Silent Shutter use from address proximity or pointer-looking words.
+
+
+## Probe 11 runner prepared (2026-12-30)
+
+The self-contained runner is `A7S_A7_ShutterProbe11_AutoUpload.ps1` (SHA-256 `c993588372aa4f8db10279c36acecdf2fcec8fdbfe09b30f4dd6e1dda68c8e48`). Run it from the project's `tools` directory after saving the script there. It embeds its Python helper, validates both firmware hashes, scans the A7 image for raw, PC-relative and MOVW/MOVT references to the computed bases/objects and setter-state anchors, and automatically uploads only its timestamped report folder. The revised Git wrapper captures native stdout/stderr separately and verifies the remote branch ref instead of trusting printed push text.
+
+Synthetic Python tests passed for the instruction-pattern decoders and report generation. The PowerShell runtime and actual A7/A7S firmware scan have not been tested in this environment; the first real run remains the validation step.
