@@ -1,0 +1,77 @@
+# Probe 48 — decoder exception and camera dispatch candidates
+Read-only. Both libObj and ScalarDaemon hashes verified. Broad symbol/string inventory and bounded linear decoding; immediate hits are not proof of dispatch. Unnamed indexed tables remain unresolved.
+## A7
+Decoder exception candidates: [{"address": "0xfa79c2", "bytes": "404d464645003131496447656e657261746f7200696e76616c6964005b414e49", "string": "@MFFE"}]
+Errors: []
+- bin/sdmon.elf: 0 symbols, 1 strings, 0 immediate candidates
+- bin/wpa_supplicant: 0 symbols, 2 strings, 0 immediate candidates
+- lib/CautionConfig.so: 32 symbols, 32 strings, 0 immediate candidates
+- lib/cmn_view_processDataMgr.so: 3 symbols, 5 strings, 0 immediate candidates
+- lib/cmnviewMRUtil.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/libObj.so: 8 symbols, 119 strings, 0 immediate candidates
+- lib/libScalarDaemon.so: 109 symbols, 628 strings, 21 immediate candidates
+- lib/recUtil.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/viewUnified2.so: 2 symbols, 4 strings, 0 immediate candidates
+- lib/viewUnified3.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/viewUnified4.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/viewUnified5.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/viewUnified6.so: 1 symbols, 3 strings, 0 immediate candidates
+- lib/viewUnified7.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/viewUnified8.so: 1 symbols, 3 strings, 0 immediate candidates
+- lib/wrapperAperture.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperDriveMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperFaceDetectionSmileShutter.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperFlashCompensation.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageAspect.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageQuality.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageSize.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperIso.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperPanorama3DDirection.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperPanoramaMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperPeaking.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperProgramShift.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperSettingUtil.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperShutterSpeed.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperSoftSkinEffect.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperSpeedPriorityMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperWhiteBalance.so: 1 symbols, 1 strings, 0 immediate candidates
+## A7S
+Decoder exception candidates: [{"address": "0xbb083e", "bytes": "404d464645003131496447656e657261746f7200696e76616c6964005b414e49", "string": "@MFFE"}]
+Errors: []
+- bin/sdmon.elf: 0 symbols, 7 strings, 0 immediate candidates
+- bin/wpa_supplicant: 0 symbols, 2 strings, 0 immediate candidates
+- lib/CautionConfig.so: 32 symbols, 32 strings, 0 immediate candidates
+- lib/cmn_view_processDataMgr.so: 21 symbols, 24 strings, 4 immediate candidates
+- lib/cmnFnWrapper.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/CmnShootingInfoLayoutMgr.so: 3 symbols, 3 strings, 0 immediate candidates
+- lib/cmnviewMRUtil.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/libObj.so: 5 symbols, 115 strings, 0 immediate candidates
+- lib/libScalarDaemon.so: 118 symbols, 127 strings, 7 immediate candidates
+- lib/recUtil.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/viewUnified2.so: 14 symbols, 20 strings, 0 immediate candidates
+- lib/viewUnified3.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/viewUnified4.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/viewUnified5.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/viewUnified6.so: 1 symbols, 3 strings, 0 immediate candidates
+- lib/viewUnified7.so: 4 symbols, 6 strings, 0 immediate candidates
+- lib/viewUnified8.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperAperture.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperDriveMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperFaceDetectionSmileShutter.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperFlashCompensation.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageAspect.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageQuality.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperImageSize.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperIso.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperLocalArea.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperPanorama3DDirection.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperPanoramaMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperPeaking.so: 2 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperPictureProfile.so: 0 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperProgramShift.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperSettingUtil.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperShutterSpeed.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperSoftSkinEffect.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperSpeedPriorityMode.so: 1 symbols, 2 strings, 0 immediate candidates
+- lib/wrapperWhiteBalance.so: 1 symbols, 1 strings, 0 immediate candidates
+- lib/wrapperZebra.so: 1 symbols, 1 strings, 0 immediate candidates
