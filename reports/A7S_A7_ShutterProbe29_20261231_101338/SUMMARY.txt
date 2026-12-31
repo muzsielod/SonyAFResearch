@@ -1,0 +1,67 @@
+SONY A7 / A7S SILENT-SHUTTER PROBE 29
+Generated UTC: 2026-12-31T08:13:41+00:00
+Read-only; exact A7/A7S library identities verified.
+A7
+  library 21420748 bytes sha256 292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b
+  0x1966c0 slot 0x1396a50 -> 0x87f89d / code 0x87f89c
+  A7 handler veneer calls: 4; pointer refs: 107
+  A7 independent ARM BLX caller: 0xbc18c4
+  xref scans ARM=3412764 Thumb=5285233
+  xrefs 0x1966c0: 3928 candidate calls
+  xrefs 0x87f89c: 1 candidate calls
+  xrefs 0xc947c0: 0 candidate calls
+A7S
+  library 16184848 bytes sha256 084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65
+  0xe3ec8 slot 0xee4cd4 -> 0x67bb55 / code 0x67bb54
+  0xe40c8 slot 0xee4d70 -> 0x67b3f9 / code 0x67b3f8
+  0x67bb54 | 35 insns / 1 blocks | calls 5
+  0x67b3f8 | 5 insns / 1 blocks | calls 0
+  0x678cec | 4 insns / 1 blocks | calls 0
+  0x697e8c | 26 insns / 3 blocks | calls 5
+  0x697dae | 28 insns / 3 blocks | calls 5
+  0x67104c | 5 insns / 1 blocks | calls 0
+  0x697c26 | 14 insns / 3 blocks | calls 3
+  0x697c58 | 6 insns / 1 blocks | calls 1
+  0x67b9cc | 9 insns / 1 blocks | calls 0
+  0x697d34 | 4 insns / 1 blocks | calls 0
+  0x697d86 | 17 insns / 1 blocks | calls 2
+  0x693930 | 19 insns / 3 blocks | calls 1
+  0x6939e4 | 44 insns / 9 blocks | calls 4
+  0x697e68 | 15 insns / 1 blocks | calls 2
+  0x697ba4 | 13 insns / 3 blocks | calls 3
+  0x697c0e | 8 insns / 1 blocks | calls 1
+  0x692140 | 62 insns / 10 blocks | calls 12
+  0x691db4 | 5 insns / 1 blocks | calls 0
+  0x697d66 | 11 insns / 3 blocks | calls 3
+  0x69776c | 19 insns / 1 blocks | calls 2
+  0x66ea78 | 8 insns / 1 blocks | calls 0
+  0x693528 | 6 insns / 1 blocks | calls 1
+  0x6937ec | 95 insns / 20 blocks | calls 4
+  xref scans ARM=2603796 Thumb=3972712
+  xrefs 0xe3ec8: 3717 candidate calls
+  xrefs 0xe40c8: 2893 candidate calls
+  xrefs 0x66ea78: 9 candidate calls
+  xrefs 0x67104c: 6 candidate calls
+  xrefs 0x678cec: 0 candidate calls
+  xrefs 0x67b3f8: 0 candidate calls
+  xrefs 0x67b9cc: 22 candidate calls
+  xrefs 0x67bb54: 0 candidate calls
+  xrefs 0x691db4: 16 candidate calls
+  xrefs 0x692140: 5 candidate calls
+  xrefs 0x693528: 5 candidate calls
+  xrefs 0x6937ec: 0 candidate calls
+  xrefs 0x693930: 0 candidate calls
+  xrefs 0x6939e4: 0 candidate calls
+  xrefs 0x69776c: 2 candidate calls
+  xrefs 0x697ba4: 2 candidate calls
+  xrefs 0x697c0e: 1 candidate calls
+  xrefs 0x697c26: 13 candidate calls
+  xrefs 0x697c58: 9 candidate calls
+  xrefs 0x697d34: 5 candidate calls
+  xrefs 0x697d66: 8 candidate calls
+  xrefs 0x697d86: 1 candidate calls
+  xrefs 0x697dae: 4 candidate calls
+  xrefs 0x697e68: 0 candidate calls
+  xrefs 0x697e8c: 6 candidate calls
+No runtime execution, setter, sensor, or curtain effect is inferred.
+No firmware or library bytes were changed.
