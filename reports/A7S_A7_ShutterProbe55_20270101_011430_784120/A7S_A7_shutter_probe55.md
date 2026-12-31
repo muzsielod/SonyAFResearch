@@ -1,0 +1,62 @@
+# Probe 55 — Registry pointer and helper traces
+Read-only hash verified. Literal matches are candidates; runtime pointer values, registration and reachability are not established. IT instructions are recorded with following instructions decoded without predicate state; traces are overapproximations, not execution simulations.
+## A7
+- Registry literal: {'address': '0x451334', 'value': '0x1476240', 'relocation_symbol': '', 'has_relocation': True}
+- Pointer candidate: {'address': '0x1476240', 'value': None, 'relocation_symbol': None, 'has_relocation': False}
+- Literal load candidates: 48
+- mode_helper: 16 instructions; 0 calls; stops [['0x720422', 'pop'], ['0x720430', 'pop'], ['0x72042c', 'pop']]; pending []
+- interface_helper: 7 instructions; 1 calls; stops [['0x45f444', 'outside bound'], ['0x45134a', 'pop']]; pending []
+- resolver_0x451338: 7 instructions; 1 calls; stops [['0x45f444', 'outside bound'], ['0x45134a', 'pop']]; pending []
+- resolver_0x45127c: 36 instructions; 8 calls; stops [['0x4512d4', 'pop']]; pending []
+- resolver_0x4505aa: 10 instructions; 1 calls; stops [['0x4505c0', 'pop']]; pending []
+- resolver_0x44fe5e: 8 instructions; 0 calls; stops [['0x44fe6c', 'pop']]; pending []
+- resolver_0x4512e0: 30 instructions; 5 calls; stops [['0x451330', 'pop']]; pending []
+- resolver_0x45f444: 23 instructions; 2 calls; stops [['0x45f476', 'pop']]; pending []
+- resolver_0x45006e: 4 instructions; 0 calls; stops [['0x450074', 'pop']]; pending []
+- resolver_0x45051e: 4 instructions; 0 calls; stops [['0x450524', 'pop']]; pending []
+- resolver_0x45122e: 31 instructions; 5 calls; stops [['0x451278', 'pop.w']]; pending []
+- resolver_0x44ff16: 8 instructions; 0 calls; stops [['0x44ff26', 'pop']]; pending []
+- resolver_0x4511f2: 10 instructions; 2 calls; stops [['0x45120a', 'pop']]; pending []
+- resolver_0x4508fa: 9 instructions; 0 calls; stops [['0x45090a', 'pop']]; pending []
+- resolver_0x45057e: 4 instructions; 0 calls; stops [['0x450584', 'pop']]; pending []
+- resolver_0x4512d6: 4 instructions; 1 calls; stops [['0x4512de', 'pop']]; pending []
+- resolver_0x4505c2: 4 instructions; 1 calls; stops [['0x4505ca', 'pop']]; pending []
+- resolver_0x44fe6e: 5 instructions; 0 calls; stops [['0x44fe76', 'pop']]; pending []
+- resolver_0x44fb3e: 22 instructions; 2 calls; stops [['0x44fb74', 'pop']]; pending []
+- resolver_0x45f104: 26 instructions; 2 calls; stops [['0x45f148', 'pop']]; pending []
+- resolver_0x451214: 10 instructions; 2 calls; stops [['0x45122c', 'pop']]; pending []
+- resolver_0x450420: 4 instructions; 0 calls; stops [['0x450426', 'pop']]; pending []
+- resolver_0x450418: 4 instructions; 0 calls; stops [['0x45041e', 'pop']]; pending []
+- resolver_0x4511ea: 4 instructions; 0 calls; stops [['0x4511f0', 'pop']]; pending []
+- resolver_0x450948: 4 instructions; 0 calls; stops [['0x45094e', 'pop']]; pending []
+## A7S
+- Registry literal: {'address': '0x32ae18', 'value': '0xf78bc8', 'relocation_symbol': '', 'has_relocation': True}
+- Pointer candidate: {'address': '0xf78bc8', 'value': None, 'relocation_symbol': None, 'has_relocation': False}
+- Literal load candidates: 49
+- mode_helper: 16 instructions; 0 calls; stops [['0x5bd7de', 'pop'], ['0x5bd7ec', 'pop'], ['0x5bd7e8', 'pop']]; pending []
+- interface_helper: 7 instructions; 1 calls; stops [['0x2ea1e4', 'outside bound'], ['0x32ae2e', 'pop']]; pending []
+- resolver_0x32ae1c: 7 instructions; 1 calls; stops [['0x2ea1e4', 'outside bound'], ['0x32ae2e', 'pop']]; pending []
+- resolver_0x32ad5e: 36 instructions; 8 calls; stops [['0x32adb6', 'pop']]; pending []
+- resolver_0x32a528: 10 instructions; 1 calls; stops [['0x32a53e', 'pop']]; pending []
+- resolver_0x32a066: 8 instructions; 0 calls; stops [['0x32a074', 'pop']]; pending []
+- resolver_0x32adc4: 30 instructions; 5 calls; stops [['0x32ae14', 'pop']]; pending []
+- resolver_0x2ea1e4: 23 instructions; 2 calls; stops [['0x2ea216', 'pop']]; pending []
+- resolver_0x32a1f0: 4 instructions; 0 calls; stops [['0x32a1f6', 'pop']]; pending []
+- resolver_0x32a49c: 4 instructions; 0 calls; stops [['0x32a4a2', 'pop']]; pending []
+- resolver_0x32ad10: 31 instructions; 5 calls; stops [['0x32ad5a', 'pop.w']]; pending []
+- resolver_0x32a0da: 8 instructions; 0 calls; stops [['0x32a0ea', 'pop']]; pending []
+- resolver_0x32acd4: 10 instructions; 2 calls; stops [['0x32acec', 'pop']]; pending []
+- resolver_0x30eab2: 9 instructions; 0 calls; stops [['0x30eac2', 'pop']]; pending []
+- resolver_0x32a4fc: 4 instructions; 0 calls; stops [['0x32a502', 'pop']]; pending []
+- resolver_0x32adb8: 4 instructions; 1 calls; stops [['0x32adc0', 'pop']]; pending []
+- resolver_0x32a540: 4 instructions; 1 calls; stops [['0x32a548', 'pop']]; pending []
+- resolver_0x32a076: 5 instructions; 0 calls; stops [['0x32a07e', 'pop']]; pending []
+- resolver_0x329d7e: 22 instructions; 2 calls; stops [['0x329db4', 'pop']]; pending []
+- resolver_0x2e9e7c: 26 instructions; 2 calls; stops [['0x2e9ec0', 'pop']]; pending []
+- resolver_0x32acf6: 10 instructions; 2 calls; stops [['0x32ad0e', 'pop']]; pending []
+- resolver_0x32a41c: 4 instructions; 0 calls; stops [['0x32a422', 'pop']]; pending []
+- resolver_0x32a414: 4 instructions; 0 calls; stops [['0x32a41a', 'pop']]; pending []
+- resolver_0x32accc: 4 instructions; 0 calls; stops [['0x32acd2', 'pop']]; pending []
+- resolver_0x32a6ce: 4 instructions; 0 calls; stops [['0x32a6d4', 'pop']]; pending []
+## Next research steps
+Inspect candidate pointer stores and initialization callers; establish selector 8 registration and receiver identity. No hardware conclusion.
