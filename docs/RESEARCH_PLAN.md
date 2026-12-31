@@ -517,7 +517,7 @@ The exact ARM instruction at A7 `0x00BC18C4` is bytes `F4 F7 F2 FA`, decoded as 
 ## Probe 30 objectives
 
 1. Re-verify the pinned A7 and A7S `libObj.so` sizes and SHA-256 identities.
-2. Trace the remaining A7S leaves reached by Probe29: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4`, `0x00696C64), `0x00697B96`, `0x00691F38`, `0x00691E78`, `0x006935D4`, `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4`, `0x006920D8`, `0x00693536`, `0x0069361A`, and `0x0068E4E2`.
+2. Trace the remaining A7S leaves reached by Probe29: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4`, `0x00696C64`,  `0x00697B96`, `0x00691F38`, `0x00691E78`, `0x006935D4`, `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4`, `0x006920D8`, `0x00693536`, `0x0069361A`, and `0x0068E4E2`.
 3. Decode bounded Thumb CFGs and retain direct BL/BLX targets, conditional/unconditional branches, PC-relative literal loads, block/instruction limits, and file-backed executable mappings.
 4. Map each newly decoded function back to its originating Probe29 callsite/branch; leave indirect calls and unresolved dispatches open.
 5. Keep memory offsets and conversions at instruction level. Do not assign parameter names, class identity, unit semantics, or a command-transport role without independent evidence.
