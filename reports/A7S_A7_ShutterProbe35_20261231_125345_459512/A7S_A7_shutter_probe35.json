@@ -1,0 +1,2800 @@
+{
+  "probe": 35,
+  "read_only": true,
+  "models": {
+    "A7": {
+      "lib/cmn_view_processDataMgr.so": {
+        "sha256": "398ebfcd934358281863e284eb403f35730f96c972bb80db1f76d0a7c7b9f55a",
+        "traces": []
+      },
+      "lib/libScalarDaemon.so": {
+        "sha256": "58f28b1f0012a2b444e1d46a2f697412653e6388c66a17b4f5a9077cd29dd09f",
+        "traces": []
+      }
+    },
+    "A7S": {
+      "lib/cmn_view_processDataMgr.so": {
+        "sha256": "0a748a0ee455068f02c214e18ea66d84aad43387a95d0d914c4367932fd0aed4",
+        "traces": [
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterD1Ev",
+            "address": "0x6e2d1",
+            "size": 36,
+            "decoded_bytes": 36,
+            "instructions": [
+              {
+                "address": "0x6e2d0",
+                "bytes": "98b5",
+                "mnemonic": "push",
+                "operands": "{r3, r4, r7, lr}"
+              },
+              {
+                "address": "0x6e2d2",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x6e2d4",
+                "bytes": "054b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x14]"
+              },
+              {
+                "address": "0x6e2d6",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x6e2d8",
+                "bytes": "054a",
+                "mnemonic": "ldr",
+                "operands": "r2, [pc, #0x14]"
+              },
+              {
+                "address": "0x6e2da",
+                "bytes": "7b44",
+                "mnemonic": "add",
+                "operands": "r3, pc"
+              },
+              {
+                "address": "0x6e2dc",
+                "bytes": "9b58",
+                "mnemonic": "ldr",
+                "operands": "r3, [r3, r2]"
+              },
+              {
+                "address": "0x6e2de",
+                "bytes": "0833",
+                "mnemonic": "adds",
+                "operands": "r3, #8"
+              },
+              {
+                "address": "0x6e2e0",
+                "bytes": "0360",
+                "mnemonic": "str",
+                "operands": "r3, [r0]"
+              },
+              {
+                "address": "0x6e2e2",
+                "bytes": "fdf7baee",
+                "mnemonic": "blx",
+                "operands": "#0x6c058",
+                "call": true,
+                "target": "0x6c058",
+                "symbols": [],
+                "plt_slot": "0xc4b64",
+                "relocations": [
+                  {
+                    "name": "_ZN35CmnViewProcessDataElementCustomBaseD2Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x6e2e6",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x6e2e8",
+                "bytes": "98bd",
+                "mnemonic": "pop",
+                "operands": "{r3, r4, r7, pc}"
+              },
+              {
+                "address": "0x6e2ea",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x6e2ec",
+                "bytes": "b255",
+                "mnemonic": "strb",
+                "operands": "r2, [r6, r6]"
+              },
+              {
+                "address": "0x6e2ee",
+                "bytes": "0500",
+                "mnemonic": "movs",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x6e2f0",
+                "bytes": "0c15",
+                "mnemonic": "asrs",
+                "operands": "r4, r1, #0x14"
+              },
+              {
+                "address": "0x6e2f2",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterD2Ev",
+            "address": "0x6e2d1",
+            "size": 36,
+            "decoded_bytes": 36,
+            "instructions": [
+              {
+                "address": "0x6e2d0",
+                "bytes": "98b5",
+                "mnemonic": "push",
+                "operands": "{r3, r4, r7, lr}"
+              },
+              {
+                "address": "0x6e2d2",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x6e2d4",
+                "bytes": "054b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x14]"
+              },
+              {
+                "address": "0x6e2d6",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x6e2d8",
+                "bytes": "054a",
+                "mnemonic": "ldr",
+                "operands": "r2, [pc, #0x14]"
+              },
+              {
+                "address": "0x6e2da",
+                "bytes": "7b44",
+                "mnemonic": "add",
+                "operands": "r3, pc"
+              },
+              {
+                "address": "0x6e2dc",
+                "bytes": "9b58",
+                "mnemonic": "ldr",
+                "operands": "r3, [r3, r2]"
+              },
+              {
+                "address": "0x6e2de",
+                "bytes": "0833",
+                "mnemonic": "adds",
+                "operands": "r3, #8"
+              },
+              {
+                "address": "0x6e2e0",
+                "bytes": "0360",
+                "mnemonic": "str",
+                "operands": "r3, [r0]"
+              },
+              {
+                "address": "0x6e2e2",
+                "bytes": "fdf7baee",
+                "mnemonic": "blx",
+                "operands": "#0x6c058",
+                "call": true,
+                "target": "0x6c058",
+                "symbols": [],
+                "plt_slot": "0xc4b64",
+                "relocations": [
+                  {
+                    "name": "_ZN35CmnViewProcessDataElementCustomBaseD2Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x6e2e6",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x6e2e8",
+                "bytes": "98bd",
+                "mnemonic": "pop",
+                "operands": "{r3, r4, r7, pc}"
+              },
+              {
+                "address": "0x6e2ea",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x6e2ec",
+                "bytes": "b255",
+                "mnemonic": "strb",
+                "operands": "r2, [r6, r6]"
+              },
+              {
+                "address": "0x6e2ee",
+                "bytes": "0500",
+                "mnemonic": "movs",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x6e2f0",
+                "bytes": "0c15",
+                "mnemonic": "asrs",
+                "operands": "r4, r1, #0x14"
+              },
+              {
+                "address": "0x6e2f2",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterD0Ev",
+            "address": "0x737fd",
+            "size": 20,
+            "decoded_bytes": 20,
+            "instructions": [
+              {
+                "address": "0x737fc",
+                "bytes": "98b5",
+                "mnemonic": "push",
+                "operands": "{r3, r4, r7, lr}"
+              },
+              {
+                "address": "0x737fe",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x73800",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x73802",
+                "bytes": "f6f7c0e8",
+                "mnemonic": "blx",
+                "operands": "#0x69984",
+                "call": true,
+                "target": "0x69984",
+                "symbols": [],
+                "plt_slot": "0xc3f48",
+                "relocations": [
+                  {
+                    "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x73806",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x73808",
+                "bytes": "f5f7e8ea",
+                "mnemonic": "blx",
+                "operands": "#0x68ddc",
+                "call": true,
+                "target": "0x68ddc",
+                "symbols": [],
+                "plt_slot": "0xc3b94",
+                "relocations": [
+                  {
+                    "name": "_ZdlPv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x7380c",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x7380e",
+                "bytes": "98bd",
+                "mnemonic": "pop",
+                "operands": "{r3, r4, r7, pc}"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter11getInstanceEv",
+            "address": "0x73811",
+            "size": 92,
+            "decoded_bytes": 92,
+            "instructions": [
+              {
+                "address": "0x73810",
+                "bytes": "f8b5",
+                "mnemonic": "push",
+                "operands": "{r3, r4, r5, r6, r7, lr}"
+              },
+              {
+                "address": "0x73812",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x73814",
+                "bytes": "104c",
+                "mnemonic": "ldr",
+                "operands": "r4, [pc, #0x40]"
+              },
+              {
+                "address": "0x73816",
+                "bytes": "114b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x44]"
+              },
+              {
+                "address": "0x73818",
+                "bytes": "7c44",
+                "mnemonic": "add",
+                "operands": "r4, pc"
+              },
+              {
+                "address": "0x7381a",
+                "bytes": "e658",
+                "mnemonic": "ldr",
+                "operands": "r6, [r4, r3]"
+              },
+              {
+                "address": "0x7381c",
+                "bytes": "3368",
+                "mnemonic": "ldr",
+                "operands": "r3, [r6]"
+              },
+              {
+                "address": "0x7381e",
+                "bytes": "13f0010f",
+                "mnemonic": "tst.w",
+                "operands": "r3, #1"
+              },
+              {
+                "address": "0x73822",
+                "bytes": "0f4b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x3c]"
+              },
+              {
+                "address": "0x73824",
+                "bytes": "e558",
+                "mnemonic": "ldr",
+                "operands": "r5, [r4, r3]"
+              },
+              {
+                "address": "0x73826",
+                "bytes": "10d1",
+                "mnemonic": "bne",
+                "operands": "#0x7384a"
+              },
+              {
+                "address": "0x73828",
+                "bytes": "3046",
+                "mnemonic": "mov",
+                "operands": "r0, r6"
+              },
+              {
+                "address": "0x7382a",
+                "bytes": "f5f7dce9",
+                "mnemonic": "blx",
+                "operands": "#0x68be4",
+                "call": true,
+                "target": "0x68be4",
+                "symbols": [],
+                "plt_slot": "0xc3af8",
+                "relocations": [
+                  {
+                    "name": "__cxa_guard_acquire",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x7382e",
+                "bytes": "60b1",
+                "mnemonic": "cbz",
+                "operands": "r0, #0x7384a"
+              },
+              {
+                "address": "0x73830",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x73832",
+                "bytes": "f8f79aea",
+                "mnemonic": "blx",
+                "operands": "#0x6bd68",
+                "call": true,
+                "target": "0x6bd68",
+                "symbols": [],
+                "plt_slot": "0xc4a80",
+                "relocations": [
+                  {
+                    "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x73836",
+                "bytes": "3046",
+                "mnemonic": "mov",
+                "operands": "r0, r6"
+              },
+              {
+                "address": "0x73838",
+                "bytes": "f6f742eb",
+                "mnemonic": "blx",
+                "operands": "#0x69ec0",
+                "call": true,
+                "target": "0x69ec0",
+                "symbols": [],
+                "plt_slot": "0xc40ec",
+                "relocations": [
+                  {
+                    "name": "__cxa_guard_release",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x7383c",
+                "bytes": "094b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x24]"
+              },
+              {
+                "address": "0x7383e",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x73840",
+                "bytes": "e158",
+                "mnemonic": "ldr",
+                "operands": "r1, [r4, r3]"
+              },
+              {
+                "address": "0x73842",
+                "bytes": "094b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x24]"
+              },
+              {
+                "address": "0x73844",
+                "bytes": "e258",
+                "mnemonic": "ldr",
+                "operands": "r2, [r4, r3]"
+              },
+              {
+                "address": "0x73846",
+                "bytes": "f7f760ee",
+                "mnemonic": "blx",
+                "operands": "#0x6b508",
+                "call": true,
+                "target": "0x6b508",
+                "symbols": [],
+                "plt_slot": "0xc47d8",
+                "relocations": [
+                  {
+                    "name": "__aeabi_atexit",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x7384a",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x7384c",
+                "bytes": "f8bd",
+                "mnemonic": "pop",
+                "operands": "{r3, r4, r5, r6, r7, pc}"
+              },
+              {
+                "address": "0x7384e",
+                "bytes": "3046",
+                "mnemonic": "mov",
+                "operands": "r0, r6"
+              },
+              {
+                "address": "0x73850",
+                "bytes": "f8f744e9",
+                "mnemonic": "blx",
+                "operands": "#0x6badc",
+                "call": true,
+                "target": "0x6badc",
+                "symbols": [],
+                "plt_slot": "0xc49b4",
+                "relocations": [
+                  {
+                    "name": "__cxa_guard_abort",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x73854",
+                "bytes": "f5f7d2ed",
+                "mnemonic": "blx",
+                "operands": "#0x693fc",
+                "call": true,
+                "target": "0x693fc",
+                "symbols": [],
+                "plt_slot": "0xc3d84",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x73858",
+                "bytes": "7400",
+                "mnemonic": "lsls",
+                "operands": "r4, r6, #1"
+              },
+              {
+                "address": "0x7385a",
+                "bytes": "0500",
+                "mnemonic": "movs",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x7385c",
+                "bytes": "1417",
+                "mnemonic": "asrs",
+                "operands": "r4, r2, #0x1c"
+              },
+              {
+                "address": "0x7385e",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              },
+              {
+                "address": "0x73860",
+                "bytes": "6815",
+                "mnemonic": "asrs",
+                "operands": "r0, r5, #0x15"
+              },
+              {
+                "address": "0x73862",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              },
+              {
+                "address": "0x73864",
+                "bytes": "b018",
+                "mnemonic": "adds",
+                "operands": "r0, r6, r2"
+              },
+              {
+                "address": "0x73866",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              },
+              {
+                "address": "0x73868",
+                "bytes": "1c1b",
+                "mnemonic": "subs",
+                "operands": "r4, r3, r4"
+              },
+              {
+                "address": "0x7386a",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter12getProcessIdERi",
+            "address": "0x9dd59",
+            "size": 24,
+            "decoded_bytes": 24,
+            "instructions": [
+              {
+                "address": "0x9dd58",
+                "bytes": "8368",
+                "mnemonic": "ldr",
+                "operands": "r3, [r0, #8]"
+              },
+              {
+                "address": "0x9dd5a",
+                "bytes": "40f22b12",
+                "mnemonic": "movw",
+                "operands": "r2, #0x12b"
+              },
+              {
+                "address": "0x9dd5e",
+                "bytes": "80b5",
+                "mnemonic": "push",
+                "operands": "{r7, lr}"
+              },
+              {
+                "address": "0x9dd60",
+                "bytes": "9342",
+                "mnemonic": "cmp",
+                "operands": "r3, r2"
+              },
+              {
+                "address": "0x9dd62",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9dd64",
+                "bytes": "02d0",
+                "mnemonic": "beq",
+                "operands": "#0x9dd6c"
+              },
+              {
+                "address": "0x9dd66",
+                "bytes": "0b60",
+                "mnemonic": "str",
+                "operands": "r3, [r1]"
+              },
+              {
+                "address": "0x9dd68",
+                "bytes": "0120",
+                "mnemonic": "movs",
+                "operands": "r0, #1"
+              },
+              {
+                "address": "0x9dd6a",
+                "bytes": "80bd",
+                "mnemonic": "pop",
+                "operands": "{r7, pc}"
+              },
+              {
+                "address": "0x9dd6c",
+                "bytes": "0020",
+                "mnemonic": "movs",
+                "operands": "r0, #0"
+              },
+              {
+                "address": "0x9dd6e",
+                "bytes": "80bd",
+                "mnemonic": "pop",
+                "operands": "{r7, pc}"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter11isGrayedOutEv",
+            "address": "0x9dd71",
+            "size": 54,
+            "decoded_bytes": 54,
+            "instructions": [
+              {
+                "address": "0x9dd70",
+                "bytes": "90b5",
+                "mnemonic": "push",
+                "operands": "{r4, r7, lr}"
+              },
+              {
+                "address": "0x9dd72",
+                "bytes": "83b0",
+                "mnemonic": "sub",
+                "operands": "sp, #0xc"
+              },
+              {
+                "address": "0x9dd74",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9dd76",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9dd78",
+                "bytes": "381d",
+                "mnemonic": "adds",
+                "operands": "r0, r7, #4"
+              },
+              {
+                "address": "0x9dd7a",
+                "bytes": "cbf706ea",
+                "mnemonic": "blx",
+                "operands": "#0x69188",
+                "call": true,
+                "target": "0x69188",
+                "symbols": [],
+                "plt_slot": "0xc3cbc",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dd7e",
+                "bytes": "381d",
+                "mnemonic": "adds",
+                "operands": "r0, r7, #4"
+              },
+              {
+                "address": "0x9dd80",
+                "bytes": "6168",
+                "mnemonic": "ldr",
+                "operands": "r1, [r4, #4]"
+              },
+              {
+                "address": "0x9dd82",
+                "bytes": "40f24742",
+                "mnemonic": "movw",
+                "operands": "r2, #0x447"
+              },
+              {
+                "address": "0x9dd86",
+                "bytes": "cdf7c4ec",
+                "mnemonic": "blx",
+                "operands": "#0x6b710",
+                "call": true,
+                "target": "0x6b710",
+                "symbols": [],
+                "plt_slot": "0xc4880",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtil7isInhOnEP15ViewBaseProductj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dd8a",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9dd8c",
+                "bytes": "381d",
+                "mnemonic": "adds",
+                "operands": "r0, r7, #4"
+              },
+              {
+                "address": "0x9dd8e",
+                "bytes": "ccf7aeea",
+                "mnemonic": "blx",
+                "operands": "#0x6a2ec",
+                "call": true,
+                "target": "0x6a2ec",
+                "symbols": [],
+                "plt_slot": "0xc4238",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dd92",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9dd94",
+                "bytes": "07f10c07",
+                "mnemonic": "add.w",
+                "operands": "r7, r7, #0xc"
+              },
+              {
+                "address": "0x9dd98",
+                "bytes": "bd46",
+                "mnemonic": "mov",
+                "operands": "sp, r7"
+              },
+              {
+                "address": "0x9dd9a",
+                "bytes": "90bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r7, pc}"
+              },
+              {
+                "address": "0x9dd9c",
+                "bytes": "381d",
+                "mnemonic": "adds",
+                "operands": "r0, r7, #4"
+              },
+              {
+                "address": "0x9dd9e",
+                "bytes": "ccf7a6ea",
+                "mnemonic": "blx",
+                "operands": "#0x6a2ec",
+                "call": true,
+                "target": "0x6a2ec",
+                "symbols": [],
+                "plt_slot": "0xc4238",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dda2",
+                "bytes": "cbf72ceb",
+                "mnemonic": "blx",
+                "operands": "#0x693fc",
+                "call": true,
+                "target": "0x693fc",
+                "symbols": [],
+                "plt_slot": "0xc3d84",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter8getValueERi",
+            "address": "0x9dda9",
+            "size": 108,
+            "decoded_bytes": 108,
+            "instructions": [
+              {
+                "address": "0x9dda8",
+                "bytes": "90b5",
+                "mnemonic": "push",
+                "operands": "{r4, r7, lr}"
+              },
+              {
+                "address": "0x9ddaa",
+                "bytes": "83b0",
+                "mnemonic": "sub",
+                "operands": "sp, #0xc"
+              },
+              {
+                "address": "0x9ddac",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9ddae",
+                "bytes": "3846",
+                "mnemonic": "mov",
+                "operands": "r0, r7"
+              },
+              {
+                "address": "0x9ddb0",
+                "bytes": "0c46",
+                "mnemonic": "mov",
+                "operands": "r4, r1"
+              },
+              {
+                "address": "0x9ddb2",
+                "bytes": "cbf7cee9",
+                "mnemonic": "blx",
+                "operands": "#0x69150",
+                "call": true,
+                "target": "0x69150",
+                "symbols": [],
+                "plt_slot": "0xc3cac",
+                "relocations": [
+                  {
+                    "name": "_ZN9ParamListC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9ddb6",
+                "bytes": "1648",
+                "mnemonic": "ldr",
+                "operands": "r0, [pc, #0x58]"
+              },
+              {
+                "address": "0x9ddb8",
+                "bytes": "6c21",
+                "mnemonic": "movs",
+                "operands": "r1, #0x6c"
+              },
+              {
+                "address": "0x9ddba",
+                "bytes": "3a46",
+                "mnemonic": "mov",
+                "operands": "r2, r7"
+              },
+              {
+                "address": "0x9ddbc",
+                "bytes": "7844",
+                "mnemonic": "add",
+                "operands": "r0, pc"
+              },
+              {
+                "address": "0x9ddbe",
+                "bytes": "0023",
+                "mnemonic": "movs",
+                "operands": "r3, #0"
+              },
+              {
+                "address": "0x9ddc0",
+                "bytes": "cdf75ce8",
+                "mnemonic": "blx",
+                "operands": "#0x6ae7c",
+                "call": true,
+                "target": "0x6ae7c",
+                "symbols": [],
+                "plt_slot": "0xc45d0",
+                "relocations": [
+                  {
+                    "name": "_ZN21CmnViewModelIfWrapper12getModelInfoEPKciP9ParamListPKS2_",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9ddc4",
+                "bytes": "98b1",
+                "mnemonic": "cbz",
+                "operands": "r0, #0x9ddee"
+              },
+              {
+                "address": "0x9ddc6",
+                "bytes": "3846",
+                "mnemonic": "mov",
+                "operands": "r0, r7"
+              },
+              {
+                "address": "0x9ddc8",
+                "bytes": "40f29321",
+                "mnemonic": "movw",
+                "operands": "r1, #0x293"
+              },
+              {
+                "address": "0x9ddcc",
+                "bytes": "cbf7b8ee",
+                "mnemonic": "blx",
+                "operands": "#0x69b40",
+                "call": true,
+                "target": "0x69b40",
+                "symbols": [],
+                "plt_slot": "0xc3fd4",
+                "relocations": [
+                  {
+                    "name": "_ZN9PrmNumber3GETEPK9ParamListm",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9ddd0",
+                "bytes": "0346",
+                "mnemonic": "mov",
+                "operands": "r3, r0"
+              },
+              {
+                "address": "0x9ddd2",
+                "bytes": "70b1",
+                "mnemonic": "cbz",
+                "operands": "r0, #0x9ddf2"
+              },
+              {
+                "address": "0x9ddd4",
+                "bytes": "cdf756ea",
+                "mnemonic": "blx",
+                "operands": "#0x6b284",
+                "call": true,
+                "target": "0x6b284",
+                "symbols": [],
+                "plt_slot": "0xc4710",
+                "relocations": [
+                  {
+                    "name": "_ZNK9PrmNumber9getNumberEv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9ddd8",
+                "bytes": "0128",
+                "mnemonic": "cmp",
+                "operands": "r0, #1"
+              },
+              {
+                "address": "0x9ddda",
+                "bytes": "01d1",
+                "mnemonic": "bne",
+                "operands": "#0x9dde0"
+              },
+              {
+                "address": "0x9dddc",
+                "bytes": "2060",
+                "mnemonic": "str",
+                "operands": "r0, [r4]"
+              },
+              {
+                "address": "0x9ddde",
+                "bytes": "06e0",
+                "mnemonic": "b",
+                "operands": "#0x9ddee"
+              },
+              {
+                "address": "0x9dde0",
+                "bytes": "0228",
+                "mnemonic": "cmp",
+                "operands": "r0, #2"
+              },
+              {
+                "address": "0x9dde2",
+                "bytes": "4ff00003",
+                "mnemonic": "mov.w",
+                "operands": "r3, #0"
+              },
+              {
+                "address": "0x9dde6",
+                "bytes": "04d1",
+                "mnemonic": "bne",
+                "operands": "#0x9ddf2"
+              },
+              {
+                "address": "0x9dde8",
+                "bytes": "2360",
+                "mnemonic": "str",
+                "operands": "r3, [r4]"
+              },
+              {
+                "address": "0x9ddea",
+                "bytes": "0124",
+                "mnemonic": "movs",
+                "operands": "r4, #1"
+              },
+              {
+                "address": "0x9ddec",
+                "bytes": "02e0",
+                "mnemonic": "b",
+                "operands": "#0x9ddf4"
+              },
+              {
+                "address": "0x9ddee",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9ddf0",
+                "bytes": "00e0",
+                "mnemonic": "b",
+                "operands": "#0x9ddf4"
+              },
+              {
+                "address": "0x9ddf2",
+                "bytes": "1c46",
+                "mnemonic": "mov",
+                "operands": "r4, r3"
+              },
+              {
+                "address": "0x9ddf4",
+                "bytes": "3846",
+                "mnemonic": "mov",
+                "operands": "r0, r7"
+              },
+              {
+                "address": "0x9ddf6",
+                "bytes": "cdf702e9",
+                "mnemonic": "blx",
+                "operands": "#0x6affc",
+                "call": true,
+                "target": "0x6affc",
+                "symbols": [],
+                "plt_slot": "0xc4648",
+                "relocations": [
+                  {
+                    "name": "_ZN9ParamListD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9ddfa",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9ddfc",
+                "bytes": "07f10c07",
+                "mnemonic": "add.w",
+                "operands": "r7, r7, #0xc"
+              },
+              {
+                "address": "0x9de00",
+                "bytes": "bd46",
+                "mnemonic": "mov",
+                "operands": "sp, r7"
+              },
+              {
+                "address": "0x9de02",
+                "bytes": "90bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r7, pc}"
+              },
+              {
+                "address": "0x9de04",
+                "bytes": "3846",
+                "mnemonic": "mov",
+                "operands": "r0, r7"
+              },
+              {
+                "address": "0x9de06",
+                "bytes": "cdf7fae8",
+                "mnemonic": "blx",
+                "operands": "#0x6affc",
+                "call": true,
+                "target": "0x6affc",
+                "symbols": [],
+                "plt_slot": "0xc4648",
+                "relocations": [
+                  {
+                    "name": "_ZN9ParamListD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de0a",
+                "bytes": "cbf7f8ea",
+                "mnemonic": "blx",
+                "operands": "#0x693fc",
+                "call": true,
+                "target": "0x693fc",
+                "symbols": [],
+                "plt_slot": "0xc3d84",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de0e",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x9de10",
+                "bytes": "b65c",
+                "mnemonic": "ldrb",
+                "operands": "r6, [r6, r2]"
+              },
+              {
+                "address": "0x9de12",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterC1Ev",
+            "address": "0x9de15",
+            "size": 36,
+            "decoded_bytes": 36,
+            "instructions": [
+              {
+                "address": "0x9de14",
+                "bytes": "b0b5",
+                "mnemonic": "push",
+                "operands": "{r4, r5, r7, lr}"
+              },
+              {
+                "address": "0x9de16",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9de18",
+                "bytes": "054c",
+                "mnemonic": "ldr",
+                "operands": "r4, [pc, #0x14]"
+              },
+              {
+                "address": "0x9de1a",
+                "bytes": "0546",
+                "mnemonic": "mov",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x9de1c",
+                "bytes": "cbf752ec",
+                "mnemonic": "blx",
+                "operands": "#0x696c4",
+                "call": true,
+                "target": "0x696c4",
+                "symbols": [],
+                "plt_slot": "0xc3e68",
+                "relocations": [
+                  {
+                    "name": "_ZN35CmnViewProcessDataElementCustomBaseC2Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de20",
+                "bytes": "044b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x10]"
+              },
+              {
+                "address": "0x9de22",
+                "bytes": "7c44",
+                "mnemonic": "add",
+                "operands": "r4, pc"
+              },
+              {
+                "address": "0x9de24",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x9de26",
+                "bytes": "e358",
+                "mnemonic": "ldr",
+                "operands": "r3, [r4, r3]"
+              },
+              {
+                "address": "0x9de28",
+                "bytes": "0833",
+                "mnemonic": "adds",
+                "operands": "r3, #8"
+              },
+              {
+                "address": "0x9de2a",
+                "bytes": "2b60",
+                "mnemonic": "str",
+                "operands": "r3, [r5]"
+              },
+              {
+                "address": "0x9de2c",
+                "bytes": "b0bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r5, r7, pc}"
+              },
+              {
+                "address": "0x9de2e",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x9de30",
+                "bytes": "6a5a",
+                "mnemonic": "ldrh",
+                "operands": "r2, [r5, r1]"
+              },
+              {
+                "address": "0x9de32",
+                "bytes": "0200",
+                "mnemonic": "movs",
+                "operands": "r2, r0"
+              },
+              {
+                "address": "0x9de34",
+                "bytes": "0c15",
+                "mnemonic": "asrs",
+                "operands": "r4, r1, #0x14"
+              },
+              {
+                "address": "0x9de36",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutterC2Ev",
+            "address": "0x9de15",
+            "size": 36,
+            "decoded_bytes": 36,
+            "instructions": [
+              {
+                "address": "0x9de14",
+                "bytes": "b0b5",
+                "mnemonic": "push",
+                "operands": "{r4, r5, r7, lr}"
+              },
+              {
+                "address": "0x9de16",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9de18",
+                "bytes": "054c",
+                "mnemonic": "ldr",
+                "operands": "r4, [pc, #0x14]"
+              },
+              {
+                "address": "0x9de1a",
+                "bytes": "0546",
+                "mnemonic": "mov",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x9de1c",
+                "bytes": "cbf752ec",
+                "mnemonic": "blx",
+                "operands": "#0x696c4",
+                "call": true,
+                "target": "0x696c4",
+                "symbols": [],
+                "plt_slot": "0xc3e68",
+                "relocations": [
+                  {
+                    "name": "_ZN35CmnViewProcessDataElementCustomBaseC2Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de20",
+                "bytes": "044b",
+                "mnemonic": "ldr",
+                "operands": "r3, [pc, #0x10]"
+              },
+              {
+                "address": "0x9de22",
+                "bytes": "7c44",
+                "mnemonic": "add",
+                "operands": "r4, pc"
+              },
+              {
+                "address": "0x9de24",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x9de26",
+                "bytes": "e358",
+                "mnemonic": "ldr",
+                "operands": "r3, [r4, r3]"
+              },
+              {
+                "address": "0x9de28",
+                "bytes": "0833",
+                "mnemonic": "adds",
+                "operands": "r3, #8"
+              },
+              {
+                "address": "0x9de2a",
+                "bytes": "2b60",
+                "mnemonic": "str",
+                "operands": "r3, [r5]"
+              },
+              {
+                "address": "0x9de2c",
+                "bytes": "b0bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r5, r7, pc}"
+              },
+              {
+                "address": "0x9de2e",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x9de30",
+                "bytes": "6a5a",
+                "mnemonic": "ldrh",
+                "operands": "r2, [r5, r1]"
+              },
+              {
+                "address": "0x9de32",
+                "bytes": "0200",
+                "mnemonic": "movs",
+                "operands": "r2, r0"
+              },
+              {
+                "address": "0x9de34",
+                "bytes": "0c15",
+                "mnemonic": "asrs",
+                "operands": "r4, r1, #0x14"
+              },
+              {
+                "address": "0x9de36",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter26convertValueIdToModelValueEiRa",
+            "address": "0x9de39",
+            "size": 30,
+            "decoded_bytes": 30,
+            "instructions": [
+              {
+                "address": "0x9de38",
+                "bytes": "80b5",
+                "mnemonic": "push",
+                "operands": "{r7, lr}"
+              },
+              {
+                "address": "0x9de3a",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9de3c",
+                "bytes": "11b1",
+                "mnemonic": "cbz",
+                "operands": "r1, #0x9de44"
+              },
+              {
+                "address": "0x9de3e",
+                "bytes": "0129",
+                "mnemonic": "cmp",
+                "operands": "r1, #1"
+              },
+              {
+                "address": "0x9de40",
+                "bytes": "07d1",
+                "mnemonic": "bne",
+                "operands": "#0x9de52"
+              },
+              {
+                "address": "0x9de42",
+                "bytes": "03e0",
+                "mnemonic": "b",
+                "operands": "#0x9de4c"
+              },
+              {
+                "address": "0x9de44",
+                "bytes": "0223",
+                "mnemonic": "movs",
+                "operands": "r3, #2"
+              },
+              {
+                "address": "0x9de46",
+                "bytes": "0120",
+                "mnemonic": "movs",
+                "operands": "r0, #1"
+              },
+              {
+                "address": "0x9de48",
+                "bytes": "1370",
+                "mnemonic": "strb",
+                "operands": "r3, [r2]"
+              },
+              {
+                "address": "0x9de4a",
+                "bytes": "80bd",
+                "mnemonic": "pop",
+                "operands": "{r7, pc}"
+              },
+              {
+                "address": "0x9de4c",
+                "bytes": "1170",
+                "mnemonic": "strb",
+                "operands": "r1, [r2]"
+              },
+              {
+                "address": "0x9de4e",
+                "bytes": "0846",
+                "mnemonic": "mov",
+                "operands": "r0, r1"
+              },
+              {
+                "address": "0x9de50",
+                "bytes": "80bd",
+                "mnemonic": "pop",
+                "operands": "{r7, pc}"
+              },
+              {
+                "address": "0x9de52",
+                "bytes": "0020",
+                "mnemonic": "movs",
+                "operands": "r0, #0"
+              },
+              {
+                "address": "0x9de54",
+                "bytes": "80bd",
+                "mnemonic": "pop",
+                "operands": "{r7, pc}"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter21setValueToModelCustomEa",
+            "address": "0x9de59",
+            "size": 76,
+            "decoded_bytes": 76,
+            "instructions": [
+              {
+                "address": "0x9de58",
+                "bytes": "b0b5",
+                "mnemonic": "push",
+                "operands": "{r4, r5, r7, lr}"
+              },
+              {
+                "address": "0x9de5a",
+                "bytes": "1020",
+                "mnemonic": "movs",
+                "operands": "r0, #0x10"
+              },
+              {
+                "address": "0x9de5c",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9de5e",
+                "bytes": "0c46",
+                "mnemonic": "mov",
+                "operands": "r4, r1"
+              },
+              {
+                "address": "0x9de60",
+                "bytes": "ccf790ed",
+                "mnemonic": "blx",
+                "operands": "#0x6a984",
+                "call": true,
+                "target": "0x6a984",
+                "symbols": [],
+                "plt_slot": "0xc4444",
+                "relocations": [
+                  {
+                    "name": "_Znwj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de64",
+                "bytes": "2146",
+                "mnemonic": "mov",
+                "operands": "r1, r4"
+              },
+              {
+                "address": "0x9de66",
+                "bytes": "0546",
+                "mnemonic": "mov",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0x9de68",
+                "bytes": "cdf724ed",
+                "mnemonic": "blx",
+                "operands": "#0x6b8b4",
+                "call": true,
+                "target": "0x6b8b4",
+                "symbols": [],
+                "plt_slot": "0xc4904",
+                "relocations": [
+                  {
+                    "name": "_ZN9PrmNumberC1Ei",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de6c",
+                "bytes": "0820",
+                "mnemonic": "movs",
+                "operands": "r0, #8"
+              },
+              {
+                "address": "0x9de6e",
+                "bytes": "ccf78aed",
+                "mnemonic": "blx",
+                "operands": "#0x6a984",
+                "call": true,
+                "target": "0x6a984",
+                "symbols": [],
+                "plt_slot": "0xc4444",
+                "relocations": [
+                  {
+                    "name": "_Znwj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de72",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9de74",
+                "bytes": "cbf76ce9",
+                "mnemonic": "blx",
+                "operands": "#0x69150",
+                "call": true,
+                "target": "0x69150",
+                "symbols": [],
+                "plt_slot": "0xc3cac",
+                "relocations": [
+                  {
+                    "name": "_ZN9ParamListC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de78",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9de7a",
+                "bytes": "2a46",
+                "mnemonic": "mov",
+                "operands": "r2, r5"
+              },
+              {
+                "address": "0x9de7c",
+                "bytes": "40f29121",
+                "mnemonic": "movw",
+                "operands": "r1, #0x291"
+              },
+              {
+                "address": "0x9de80",
+                "bytes": "ccf76aee",
+                "mnemonic": "blx",
+                "operands": "#0x6ab58",
+                "call": true,
+                "target": "0x6ab58",
+                "symbols": [],
+                "plt_slot": "0xc44d4",
+                "relocations": [
+                  {
+                    "name": "_ZN9ParamList3addEmP9ParamBase",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de84",
+                "bytes": "0648",
+                "mnemonic": "ldr",
+                "operands": "r0, [pc, #0x18]"
+              },
+              {
+                "address": "0x9de86",
+                "bytes": "5b21",
+                "mnemonic": "movs",
+                "operands": "r1, #0x5b"
+              },
+              {
+                "address": "0x9de88",
+                "bytes": "2246",
+                "mnemonic": "mov",
+                "operands": "r2, r4"
+              },
+              {
+                "address": "0x9de8a",
+                "bytes": "7844",
+                "mnemonic": "add",
+                "operands": "r0, pc"
+              },
+              {
+                "address": "0x9de8c",
+                "bytes": "ccf7aaef",
+                "mnemonic": "blx",
+                "operands": "#0x6ade4",
+                "call": true,
+                "target": "0x6ade4",
+                "symbols": [],
+                "plt_slot": "0xc45a0",
+                "relocations": [
+                  {
+                    "name": "_ZN21CmnViewModelIfWrapper19requestModelExecuteEPKcmP9ParamList",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de90",
+                "bytes": "0120",
+                "mnemonic": "movs",
+                "operands": "r0, #1"
+              },
+              {
+                "address": "0x9de92",
+                "bytes": "b0bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r5, r7, pc}"
+              },
+              {
+                "address": "0x9de94",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9de96",
+                "bytes": "caf7a2ef",
+                "mnemonic": "blx",
+                "operands": "#0x68ddc",
+                "call": true,
+                "target": "0x68ddc",
+                "symbols": [],
+                "plt_slot": "0xc3b94",
+                "relocations": [
+                  {
+                    "name": "_ZdlPv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de9a",
+                "bytes": "cbf7b0ea",
+                "mnemonic": "blx",
+                "operands": "#0x693fc",
+                "call": true,
+                "target": "0x693fc",
+                "symbols": [],
+                "plt_slot": "0xc3d84",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9de9e",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x9dea0",
+                "bytes": "e85b",
+                "mnemonic": "ldrh",
+                "operands": "r0, [r5, r7]"
+              },
+              {
+                "address": "0x9dea2",
+                "bytes": "0000",
+                "mnemonic": "movs",
+                "operands": "r0, r0"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter22setValueToBackupCustomEa",
+            "address": "0x9dea5",
+            "size": 68,
+            "decoded_bytes": 68,
+            "instructions": [
+              {
+                "address": "0x9dea4",
+                "bytes": "90b5",
+                "mnemonic": "push",
+                "operands": "{r4, r7, lr}"
+              },
+              {
+                "address": "0x9dea6",
+                "bytes": "85b0",
+                "mnemonic": "sub",
+                "operands": "sp, #0x14"
+              },
+              {
+                "address": "0x9dea8",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9deaa",
+                "bytes": "07f10c00",
+                "mnemonic": "add.w",
+                "operands": "r0, r7, #0xc"
+              },
+              {
+                "address": "0x9deae",
+                "bytes": "f971",
+                "mnemonic": "strb",
+                "operands": "r1, [r7, #7]"
+              },
+              {
+                "address": "0x9deb0",
+                "bytes": "cbf76ae9",
+                "mnemonic": "blx",
+                "operands": "#0x69188",
+                "call": true,
+                "target": "0x69188",
+                "symbols": [],
+                "plt_slot": "0xc3cbc",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9deb4",
+                "bytes": "0b48",
+                "mnemonic": "ldr",
+                "operands": "r0, [pc, #0x2c]"
+              },
+              {
+                "address": "0x9deb6",
+                "bytes": "f91d",
+                "mnemonic": "adds",
+                "operands": "r1, r7, #7"
+              },
+              {
+                "address": "0x9deb8",
+                "bytes": "cdf75eeb",
+                "mnemonic": "blx",
+                "operands": "#0x6b578",
+                "call": true,
+                "target": "0x6b578",
+                "symbols": [],
+                "plt_slot": "0xc47fc",
+                "relocations": [
+                  {
+                    "name": "_ZN13BackupManager10Bkup_WriteEiPKv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9debc",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9debe",
+                "bytes": "07f10c00",
+                "mnemonic": "add.w",
+                "operands": "r0, r7, #0xc"
+              },
+              {
+                "address": "0x9dec2",
+                "bytes": "ccf714ea",
+                "mnemonic": "blx",
+                "operands": "#0x6a2ec",
+                "call": true,
+                "target": "0x6a2ec",
+                "symbols": [],
+                "plt_slot": "0xc4238",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dec6",
+                "bytes": "d4f10100",
+                "mnemonic": "rsbs.w",
+                "operands": "r0, r4, #1"
+              },
+              {
+                "address": "0x9deca",
+                "bytes": "38bf",
+                "mnemonic": "it",
+                "operands": "lo"
+              },
+              {
+                "address": "0x9decc",
+                "bytes": "0020",
+                "mnemonic": "movlo",
+                "operands": "r0, #0"
+              },
+              {
+                "address": "0x9dece",
+                "bytes": "07f11407",
+                "mnemonic": "add.w",
+                "operands": "r7, r7, #0x14"
+              },
+              {
+                "address": "0x9ded2",
+                "bytes": "bd46",
+                "mnemonic": "mov",
+                "operands": "sp, r7"
+              },
+              {
+                "address": "0x9ded4",
+                "bytes": "90bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r7, pc}"
+              },
+              {
+                "address": "0x9ded6",
+                "bytes": "07f10c00",
+                "mnemonic": "add.w",
+                "operands": "r0, r7, #0xc"
+              },
+              {
+                "address": "0x9deda",
+                "bytes": "ccf708ea",
+                "mnemonic": "blx",
+                "operands": "#0x6a2ec",
+                "call": true,
+                "target": "0x6a2ec",
+                "symbols": [],
+                "plt_slot": "0xc4238",
+                "relocations": [
+                  {
+                    "name": "_ZN18WrapperSettingUtilD1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dede",
+                "bytes": "cbf78eea",
+                "mnemonic": "blx",
+                "operands": "#0x693fc",
+                "call": true,
+                "target": "0x693fc",
+                "symbols": [],
+                "plt_slot": "0xc3d84",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9dee2",
+                "bytes": "00bf",
+                "mnemonic": "nop",
+                "operands": ""
+              },
+              {
+                "address": "0x9dee4",
+                "bytes": "2c0b",
+                "mnemonic": "lsrs",
+                "operands": "r4, r5, #0xc"
+              },
+              {
+                "address": "0x9dee6",
+                "bytes": "0701",
+                "mnemonic": "lsls",
+                "operands": "r7, r0, #4"
+              }
+            ]
+          },
+          {
+            "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter8setValueEi",
+            "address": "0x9dee9",
+            "size": 46,
+            "decoded_bytes": 46,
+            "instructions": [
+              {
+                "address": "0x9dee8",
+                "bytes": "90b5",
+                "mnemonic": "push",
+                "operands": "{r4, r7, lr}"
+              },
+              {
+                "address": "0x9deea",
+                "bytes": "83b0",
+                "mnemonic": "sub",
+                "operands": "sp, #0xc"
+              },
+              {
+                "address": "0x9deec",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x9deee",
+                "bytes": "fa1d",
+                "mnemonic": "adds",
+                "operands": "r2, r7, #7"
+              },
+              {
+                "address": "0x9def0",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x9def2",
+                "bytes": "cdf708ec",
+                "mnemonic": "blx",
+                "operands": "#0x6b704",
+                "call": true,
+                "target": "0x6b704",
+                "symbols": [],
+                "plt_slot": "0xc487c",
+                "relocations": [
+                  {
+                    "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter26convertValueIdToModelValueEiRa",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9def6",
+                "bytes": "50b1",
+                "mnemonic": "cbz",
+                "operands": "r0, #0x9df0e"
+              },
+              {
+                "address": "0x9def8",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9defa",
+                "bytes": "97f90710",
+                "mnemonic": "ldrsb.w",
+                "operands": "r1, [r7, #7]"
+              },
+              {
+                "address": "0x9defe",
+                "bytes": "cbf7e6ec",
+                "mnemonic": "blx",
+                "operands": "#0x698cc",
+                "call": true,
+                "target": "0x698cc",
+                "symbols": [],
+                "plt_slot": "0xc3f0c",
+                "relocations": [
+                  {
+                    "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter21setValueToModelCustomEa",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9df02",
+                "bytes": "20b1",
+                "mnemonic": "cbz",
+                "operands": "r0, #0x9df0e"
+              },
+              {
+                "address": "0x9df04",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x9df06",
+                "bytes": "97f90710",
+                "mnemonic": "ldrsb.w",
+                "operands": "r1, [r7, #7]"
+              },
+              {
+                "address": "0x9df0a",
+                "bytes": "cdf7b2eb",
+                "mnemonic": "blx",
+                "operands": "#0x6b670",
+                "call": true,
+                "target": "0x6b670",
+                "symbols": [],
+                "plt_slot": "0xc484c",
+                "relocations": [
+                  {
+                    "name": "_ZN44CmnViewProcessDataElementCustomSilentShutter22setValueToBackupCustomEa",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x9df0e",
+                "bytes": "07f10c07",
+                "mnemonic": "add.w",
+                "operands": "r7, r7, #0xc"
+              },
+              {
+                "address": "0x9df12",
+                "bytes": "bd46",
+                "mnemonic": "mov",
+                "operands": "sp, r7"
+              },
+              {
+                "address": "0x9df14",
+                "bytes": "90bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r7, pc}"
+              }
+            ]
+          }
+        ]
+      },
+      "lib/libScalarDaemon.so": {
+        "sha256": "9ec2744f6d502ac19e523b97acf94d85433964eb406b015376e29d8f598b9392",
+        "traces": [
+          {
+            "name": "_ZN12SCALARDAEMON32SystemEventIssuerCameraParameter20setSilentShutterModeEi",
+            "address": "0xf74b5",
+            "size": 70,
+            "decoded_bytes": 70,
+            "instructions": [
+              {
+                "address": "0xf74b4",
+                "bytes": "2de9f041",
+                "mnemonic": "push.w",
+                "operands": "{r4, r5, r6, r7, r8, lr}"
+              },
+              {
+                "address": "0xf74b8",
+                "bytes": "0546",
+                "mnemonic": "mov",
+                "operands": "r5, r0"
+              },
+              {
+                "address": "0xf74ba",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0xf74bc",
+                "bytes": "1020",
+                "mnemonic": "movs",
+                "operands": "r0, #0x10"
+              },
+              {
+                "address": "0xf74be",
+                "bytes": "e7f718e9",
+                "mnemonic": "blx",
+                "operands": "#0xde6f0",
+                "call": true,
+                "target": "0xde6f0",
+                "symbols": [],
+                "plt_slot": "0x1886c4",
+                "relocations": [
+                  {
+                    "name": "_Znwj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74c2",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0xf74c4",
+                "bytes": "e9f712ef",
+                "mnemonic": "blx",
+                "operands": "#0xe12ec",
+                "call": true,
+                "target": "0xe12ec",
+                "symbols": [],
+                "plt_slot": "0x189508",
+                "relocations": [
+                  {
+                    "name": "_ZN12SCALARDAEMON12SysParamListC1Ev",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74c8",
+                "bytes": "1020",
+                "mnemonic": "movs",
+                "operands": "r0, #0x10"
+              },
+              {
+                "address": "0xf74ca",
+                "bytes": "e7f712e9",
+                "mnemonic": "blx",
+                "operands": "#0xde6f0",
+                "call": true,
+                "target": "0xde6f0",
+                "symbols": [],
+                "plt_slot": "0x1886c4",
+                "relocations": [
+                  {
+                    "name": "_Znwj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74ce",
+                "bytes": "2946",
+                "mnemonic": "mov",
+                "operands": "r1, r5"
+              },
+              {
+                "address": "0xf74d0",
+                "bytes": "0646",
+                "mnemonic": "mov",
+                "operands": "r6, r0"
+              },
+              {
+                "address": "0xf74d2",
+                "bytes": "eff720eb",
+                "mnemonic": "blx",
+                "operands": "#0xe6b14",
+                "call": true,
+                "target": "0xe6b14",
+                "symbols": [],
+                "plt_slot": "0x18b184",
+                "relocations": [
+                  {
+                    "name": "_ZN9PrmNumberC1Ei",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74d6",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0xf74d8",
+                "bytes": "3246",
+                "mnemonic": "mov",
+                "operands": "r2, r6"
+              },
+              {
+                "address": "0xf74da",
+                "bytes": "40f29121",
+                "mnemonic": "movw",
+                "operands": "r1, #0x291"
+              },
+              {
+                "address": "0xf74de",
+                "bytes": "f0f7fee8",
+                "mnemonic": "blx",
+                "operands": "#0xe76dc",
+                "call": true,
+                "target": "0xe76dc",
+                "symbols": [],
+                "plt_slot": "0x18b554",
+                "relocations": [
+                  {
+                    "name": "_ZN12SCALARDAEMON12SysParamList3addEmP9ParamBase",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74e2",
+                "bytes": "0320",
+                "mnemonic": "movs",
+                "operands": "r0, #3"
+              },
+              {
+                "address": "0xf74e4",
+                "bytes": "5b21",
+                "mnemonic": "movs",
+                "operands": "r1, #0x5b"
+              },
+              {
+                "address": "0xf74e6",
+                "bytes": "2246",
+                "mnemonic": "mov",
+                "operands": "r2, r4"
+              },
+              {
+                "address": "0xf74e8",
+                "bytes": "bde8f041",
+                "mnemonic": "pop.w",
+                "operands": "{r4, r5, r6, r7, r8, lr}"
+              },
+              {
+                "address": "0xf74ec",
+                "bytes": "ecf7b0b9",
+                "mnemonic": "b.w",
+                "operands": "#0xe3850"
+              },
+              {
+                "address": "0xf74f0",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0xf74f2",
+                "bytes": "ebf73cef",
+                "mnemonic": "blx",
+                "operands": "#0xe336c",
+                "call": true,
+                "target": "0xe336c",
+                "symbols": [],
+                "plt_slot": "0x189f78",
+                "relocations": [
+                  {
+                    "name": "_ZdlPv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0xf74f6",
+                "bytes": "ecf706ee",
+                "mnemonic": "blx",
+                "operands": "#0xe4104",
+                "call": true,
+                "target": "0xe4104",
+                "symbols": [],
+                "plt_slot": "0x18a3e4",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "_ZN12SCALARDAEMON35CameraEventSilentShutterModeParamCbEPKNS_14ParameterEntryERSt4listIP13SDComMsgParamSaIS5_EE",
+            "address": "0x1019b9",
+            "size": 126,
+            "decoded_bytes": 126,
+            "instructions": [
+              {
+                "address": "0x1019b8",
+                "bytes": "f0b5",
+                "mnemonic": "push",
+                "operands": "{r4, r5, r6, r7, lr}"
+              },
+              {
+                "address": "0x1019ba",
+                "bytes": "83b0",
+                "mnemonic": "sub",
+                "operands": "sp, #0xc"
+              },
+              {
+                "address": "0x1019bc",
+                "bytes": "0646",
+                "mnemonic": "mov",
+                "operands": "r6, r0"
+              },
+              {
+                "address": "0x1019be",
+                "bytes": "0846",
+                "mnemonic": "mov",
+                "operands": "r0, r1"
+              },
+              {
+                "address": "0x1019c0",
+                "bytes": "00af",
+                "mnemonic": "add",
+                "operands": "r7, sp, #0"
+              },
+              {
+                "address": "0x1019c2",
+                "bytes": "0d46",
+                "mnemonic": "mov",
+                "operands": "r5, r1"
+              },
+              {
+                "address": "0x1019c4",
+                "bytes": "e1f7b6ee",
+                "mnemonic": "blx",
+                "operands": "#0xe3734",
+                "call": true,
+                "target": "0xe3734",
+                "symbols": [],
+                "plt_slot": "0x18a0b8",
+                "relocations": [
+                  {
+                    "name": "_ZNSt4listIP13SDComMsgParamSaIS1_EE5clearEv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x1019c8",
+                "bytes": "56b3",
+                "mnemonic": "cbz",
+                "operands": "r6, #0x101a20"
+              },
+              {
+                "address": "0x1019ca",
+                "bytes": "3046",
+                "mnemonic": "mov",
+                "operands": "r0, r6"
+              },
+              {
+                "address": "0x1019cc",
+                "bytes": "0024",
+                "mnemonic": "movs",
+                "operands": "r4, #0"
+              },
+              {
+                "address": "0x1019ce",
+                "bytes": "7c60",
+                "mnemonic": "str",
+                "operands": "r4, [r7, #4]"
+              },
+              {
+                "address": "0x1019d0",
+                "bytes": "ddf7a8ea",
+                "mnemonic": "blx",
+                "operands": "#0xdef24",
+                "call": true,
+                "target": "0xdef24",
+                "symbols": [],
+                "plt_slot": "0x188970",
+                "relocations": [
+                  {
+                    "name": "_ZNK12SCALARDAEMON14ParameterEntry14getParameterIdEv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x1019d4",
+                "bytes": "41f26543",
+                "mnemonic": "movw",
+                "operands": "r3, #0x1465"
+              },
+              {
+                "address": "0x1019d8",
+                "bytes": "9842",
+                "mnemonic": "cmp",
+                "operands": "r0, r3"
+              },
+              {
+                "address": "0x1019da",
+                "bytes": "22d1",
+                "mnemonic": "bne",
+                "operands": "#0x101a22"
+              },
+              {
+                "address": "0x1019dc",
+                "bytes": "3046",
+                "mnemonic": "mov",
+                "operands": "r0, r6"
+              },
+              {
+                "address": "0x1019de",
+                "bytes": "def7dced",
+                "mnemonic": "blx",
+                "operands": "#0xe0598",
+                "call": true,
+                "target": "0xe0598",
+                "symbols": [],
+                "plt_slot": "0x1890b8",
+                "relocations": [
+                  {
+                    "name": "_ZNK12SCALARDAEMON14ParameterEntry3getEv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x1019e2",
+                "bytes": "40f28d11",
+                "mnemonic": "movw",
+                "operands": "r1, #0x18d"
+              },
+              {
+                "address": "0x1019e6",
+                "bytes": "0246",
+                "mnemonic": "mov",
+                "operands": "r2, r0"
+              },
+              {
+                "address": "0x1019e8",
+                "bytes": "381d",
+                "mnemonic": "adds",
+                "operands": "r0, r7, #4"
+              },
+              {
+                "address": "0x1019ea",
+                "bytes": "e6f726ea",
+                "mnemonic": "blx",
+                "operands": "#0xe7e38",
+                "call": true,
+                "target": "0xe7e38",
+                "symbols": [],
+                "plt_slot": "0x18b7b8",
+                "relocations": [
+                  {
+                    "name": "_ZN12SCALARDAEMON35CommandProcessorCameraGetParameters18getSDComParamValueERiN15ScalarDaemonMsg29MSG_PARAM_ID_CAMERA_PARAMETEREi",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x1019ee",
+                "bytes": "0646",
+                "mnemonic": "mov",
+                "operands": "r6, r0"
+              },
+              {
+                "address": "0x1019f0",
+                "bytes": "b8b9",
+                "mnemonic": "cbnz",
+                "operands": "r0, #0x101a22"
+              },
+              {
+                "address": "0x1019f2",
+                "bytes": "1020",
+                "mnemonic": "movs",
+                "operands": "r0, #0x10"
+              },
+              {
+                "address": "0x1019f4",
+                "bytes": "dcf77cee",
+                "mnemonic": "blx",
+                "operands": "#0xde6f0",
+                "call": true,
+                "target": "0xde6f0",
+                "symbols": [],
+                "plt_slot": "0x1886c4",
+                "relocations": [
+                  {
+                    "name": "_Znwj",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x1019f8",
+                "bytes": "40f28d11",
+                "mnemonic": "movw",
+                "operands": "r1, #0x18d"
+              },
+              {
+                "address": "0x1019fc",
+                "bytes": "3246",
+                "mnemonic": "mov",
+                "operands": "r2, r6"
+              },
+              {
+                "address": "0x1019fe",
+                "bytes": "0446",
+                "mnemonic": "mov",
+                "operands": "r4, r0"
+              },
+              {
+                "address": "0x101a00",
+                "bytes": "e4f77cea",
+                "mnemonic": "blx",
+                "operands": "#0xe5efc",
+                "call": true,
+                "target": "0xe5efc",
+                "symbols": [],
+                "plt_slot": "0x18ad94",
+                "relocations": [
+                  {
+                    "name": "_ZN16SDComMsgIntParamC1Eti",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x101a04",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x101a06",
+                "bytes": "7968",
+                "mnemonic": "ldr",
+                "operands": "r1, [r7, #4]"
+              },
+              {
+                "address": "0x101a08",
+                "bytes": "e2f7eaee",
+                "mnemonic": "blx",
+                "operands": "#0xe47e0",
+                "call": true,
+                "target": "0xe47e0",
+                "symbols": [],
+                "plt_slot": "0x18a61c",
+                "relocations": [
+                  {
+                    "name": "_ZN16SDComMsgIntParam7setDataEi",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x101a0c",
+                "bytes": "07f10801",
+                "mnemonic": "add.w",
+                "operands": "r1, r7, #8"
+              },
+              {
+                "address": "0x101a10",
+                "bytes": "2846",
+                "mnemonic": "mov",
+                "operands": "r0, r5"
+              },
+              {
+                "address": "0x101a12",
+                "bytes": "41f8084d",
+                "mnemonic": "str",
+                "operands": "r4, [r1, #-0x8]!"
+              },
+              {
+                "address": "0x101a16",
+                "bytes": "3946",
+                "mnemonic": "mov",
+                "operands": "r1, r7"
+              },
+              {
+                "address": "0x101a18",
+                "bytes": "e6f75ced",
+                "mnemonic": "blx",
+                "operands": "#0xe84d4",
+                "call": true,
+                "target": "0xe84d4",
+                "symbols": [],
+                "plt_slot": "0x18b9d8",
+                "relocations": [
+                  {
+                    "name": "_ZNSt4listIP13SDComMsgParamSaIS1_EE9push_backERKS1_",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x101a1c",
+                "bytes": "0124",
+                "mnemonic": "movs",
+                "operands": "r4, #1"
+              },
+              {
+                "address": "0x101a1e",
+                "bytes": "00e0",
+                "mnemonic": "b",
+                "operands": "#0x101a22"
+              },
+              {
+                "address": "0x101a20",
+                "bytes": "3446",
+                "mnemonic": "mov",
+                "operands": "r4, r6"
+              },
+              {
+                "address": "0x101a22",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x101a24",
+                "bytes": "07f10c07",
+                "mnemonic": "add.w",
+                "operands": "r7, r7, #0xc"
+              },
+              {
+                "address": "0x101a28",
+                "bytes": "bd46",
+                "mnemonic": "mov",
+                "operands": "sp, r7"
+              },
+              {
+                "address": "0x101a2a",
+                "bytes": "f0bd",
+                "mnemonic": "pop",
+                "operands": "{r4, r5, r6, r7, pc}"
+              },
+              {
+                "address": "0x101a2c",
+                "bytes": "2046",
+                "mnemonic": "mov",
+                "operands": "r0, r4"
+              },
+              {
+                "address": "0x101a2e",
+                "bytes": "e1f79eec",
+                "mnemonic": "blx",
+                "operands": "#0xe336c",
+                "call": true,
+                "target": "0xe336c",
+                "symbols": [],
+                "plt_slot": "0x189f78",
+                "relocations": [
+                  {
+                    "name": "_ZdlPv",
+                    "type": 22
+                  }
+                ]
+              },
+              {
+                "address": "0x101a32",
+                "bytes": "e2f768eb",
+                "mnemonic": "blx",
+                "operands": "#0xe4104",
+                "call": true,
+                "target": "0xe4104",
+                "symbols": [],
+                "plt_slot": "0x18a3e4",
+                "relocations": [
+                  {
+                    "name": "__cxa_end_cleanup",
+                    "type": 22
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Linear symbol-bounded decoding may include literal pools or unreachable instructions.",
+    "Direct targets and PLT relocations are static candidates, not runtime call evidence.",
+    "Only libObj hashes are pre-established; target module hashes are recorded.",
+    "Indirect calls and IPC receiver semantics remain unresolved."
+  ]
+}
