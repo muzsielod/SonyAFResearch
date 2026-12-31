@@ -514,6 +514,8 @@ Probe29 report uploaded at `reports/A7S_A7_ShutterProbe29_20261231_101338/` (com
 
 The exact ARM instruction at A7 `0x00BC18C4` is bytes `F4 F7 F2 FA`, decoded as `BLX 0x0087F89C`. This confirms the independent direct call to the same four-instruction zero-return function; it is distinct from the handler's four indirect veneer calls. On A7S, the expanded 23-root report decodes `0x00697E68` and shows that `0x00697C26` lazily initializes `[object+0x10]` when null, while `0x00697C58` derives an inverted predicate from bit 1 of `[object+4]`. The `0x00697E8C` / `0x00697DAE` paths then select different helper/exit branches. These are opcode-level observations only.
 
+The Probe29 JSON helper-summary string contained an arithmetic transcription error: `0x348` is the index-source field offset. The instructions load the index from `[object+0x348]`, then calculate `object + 0x34C + 0x5C*index`. The corrected instruction-derived formula is used below and in the main research record.
+
 ## Probe 30 objectives
 
 1. Re-verify the pinned A7 and A7S `libObj.so` sizes and SHA-256 identities.
