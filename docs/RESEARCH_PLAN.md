@@ -434,7 +434,7 @@ Probe 26 completed and uploaded at commit `03793b3a021601b6724ed26f0c4f67651ea72
 
 A7 veneer 0x001966C0 -> slot 0x01396A50 -> static relative pointer 0x0087F89D / Thumb code 0x0087F89C. This body is four instructions and sets r0=0 before returning. Its aligned pointer scan reaches the 80-hit output cap in `.data.rel.ro`; this suggests a widely reused default/fallback method pointer, but does not prove a vtable boundary or method name.
 
-A7S veneer 0x000E3EC8 -> slot 0x00EE4CD4 -> 0x0067BB55 / Thumb code 0x0067BB54. The 35-instruction helper reads `[r0,#0x348]`, uses a 0x5C stride and +0x34C offset in indexed address calculations, and calls 0x00697E8C twice, 0x00697DAE once and 0x0067104C twice. A7S veneer 0x000E40C8 -> slot 0x00EE4D70 -> 0x0067B3F9 / Thumb code 0x0067B3F8; that five-instruction thunk adjusts r0 by 0x14 and tail-branches to 0x00678CEC.
+A7S veneer 0x000E3EC8 -> slot 0x00EE4CD4 -> 0x0067BB55 / Thumb code 0x0067BB54. The 35-instruction helper loads the index from `[r0,#0x348]`, uses a 0x5C stride and computes each member address as `object + 0x34C + 0x5C*index`, and calls 0x00697E8C twice, 0x00697DAE once and 0x0067104C twice. A7S veneer 0x000E40C8 -> slot 0x00EE4D70 -> 0x0067B3F9 / Thumb code 0x0067B3F8; that five-instruction thunk adjusts r0 by 0x14 and tail-branches to 0x00678CEC.
 
 Static implication requiring confirmation: if A7 handler calls at 0x00C947CE / 0x00C947DC / 0x00C947EA use the exact slot and static target above, those calls receive zero and cannot satisfy either 0x768E or 0x75E6. That would lead to the unsupported-MsgID diagnostic on this statically decoded route. This is not a runtime observation and is not yet a final conclusion about camera behavior. E-029 records the qualification.
 
@@ -444,7 +444,7 @@ Static implication requiring confirmation: if A7 handler calls at 0x00C947CE / 0
 2. For the A7 target 0x0087F89C, count all aligned raw/canonical-pointer occurrences without a low hit cap and retain bounded neighboring `.data.rel.ro` word/relocation contexts. Do not assign vtable/class identity solely from nearby pointer-like words.
 3. Scan `.text` independently in ARM and Thumb states for direct BL/BLX references to the Probe25 veneers and each relevant local code target. Report each mode, counts and sample callsites. Treat linear-sweep matches as heuristic candidates.
 4. On A7S, decode 0x00678CEC (tail target of 0x0067B3F8) and direct callees 0x00697E8C, 0x00697DAE and 0x0067104C. Record bounded CFGs, direct calls, branch exits and PC-relative literals.
-5. Preserve object arithmetic from 0x0067BB54 (object + 0x348 + 0x5C*index + 0x34C) and investigate its direct callee arguments before applying semantic names.
+5. Preserve object arithmetic from 0x0067BB54: load `index` from `[object+0x348]`, then compute `object + 0x34C + 0x5C*index` and investigate its direct callee arguments before applying semantic names.
 6. Compare pointer-reference contexts and all discovered code references across A7/A7S. Keep the A7 zero-return implication conditional on exact call-to-veneer linkage; do not infer runtime execution, setter invocation, sensor mode or curtain suppression.
 
 **Probe 27 exit criterion:** validate the A7 zero-return target's actual use context and produce bounded direct-callee/tail-target traces for the A7S helper. If static evidence continues to show A7's handler calls the zero-return veneer, record that as a probable static unsupported path while explicitly retaining the runtime/relocation qualification.
