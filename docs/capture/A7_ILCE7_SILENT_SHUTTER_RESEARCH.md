@@ -1061,6 +1061,10 @@ Probe29 decoded `0x00697E68` (15 instructions) and the additional direct callees
 - `0x0067BB54` still computes indexed members from `object + 0x34C + 0x5C*index`, where `index` is loaded from `[object+0x348]`. It passes pairs of payload pointers to `0x00697E8C`,  calls `0x00697DAE`,  and uses `0x0067104C` to load and arithmetic-negate two pointed-to 32-bit values before another `0x00697E8C` call.
 - `0x0067B9CC` converts a signed 32-bit integer to float, multiplies by a PC-relative float constant, and returns the float bits. No unit or parameter meaning is assigned.
 
+### Probe29 arithmetic correction
+
+The generated `helper_object_arithmetic` prose in the Probe29 JSON incorrectly included `+0x348` in the computed member pointer. The raw instruction sequence is authoritative: `LDR r0,[r4,#0x348]` loads the index value; `MLA r0,r6,r0,r4` computes `object + 0x5C*index`; `ADD r0,#0x34C` produces the final member address. The correct expression is `object + 0x34C + 0x5C*index`, where `index = *(uint32_t *)(object+0x348)`. The Probe29 JSON narrative string is superseded by this instruction-derived correction.
+
 ### Interpretation boundary
 
 The additional edges make the A7S indexed-object path more concrete: it has a lazily populated field, a bit-derived predicate, state-dependent helper branches, pointer-to-float conversion, and separate downstream paths. The trace still does not identify the object class, the meaning of its fields, or the end-to-end command/receiver role. No A7 LIRO setter execution, capture-policy selection, sensor readout, or curtain suppression is established.
