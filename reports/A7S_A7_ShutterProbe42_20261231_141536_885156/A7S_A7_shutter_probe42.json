@@ -1,0 +1,160 @@
+{
+  "A7": {
+    "elf_count": 315,
+    "hits": [
+      {
+        "path": "lib\\libScalarDaemon.so",
+        "sha256": "58f28b1f0012a2b444e1d46a2f697412653e6388c66a17b4f5a9077cd29dd09f",
+        "symbols": [
+          [
+            "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+            866289,
+            92,
+            "10",
+            "STT_FUNC"
+          ]
+        ],
+        "slots": [
+          1864156
+        ],
+        "callers": [
+          {
+            "name": "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            "address": "0xd3575",
+            "calls": [
+              "0xd358a"
+            ],
+            "instructions": [
+              {
+                "address": "0xd3574",
+                "instruction": "push {r4, r5, r7, lr}"
+              },
+              {
+                "address": "0xd3576",
+                "instruction": "add r7, sp, #0"
+              },
+              {
+                "address": "0xd3578",
+                "instruction": "mov r4, r0"
+              },
+              {
+                "address": "0xd357a",
+                "instruction": "blx #0xcd32c",
+                "target": "0xcd32c",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon10isExistentEv"
+              },
+              {
+                "address": "0xd357e",
+                "instruction": "cbz r0, #0xd358e"
+              },
+              {
+                "address": "0xd3580",
+                "instruction": "blx #0xd3224",
+                "target": "0xd3224",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon11getInstanceEv"
+              },
+              {
+                "address": "0xd3584",
+                "instruction": "mov r1, r4"
+              },
+              {
+                "address": "0xd3586",
+                "instruction": "pop.w {r4, r5, r7, lr}"
+              },
+              {
+                "address": "0xd358a",
+                "instruction": "b.w #0xd176c",
+                "target": "0xd176c",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE"
+              },
+              {
+                "address": "0xd358e",
+                "instruction": "pop {r4, r5, r7, pc}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "A7S": {
+    "elf_count": 322,
+    "hits": [
+      {
+        "path": "lib\\libScalarDaemon.so",
+        "sha256": "9ec2744f6d502ac19e523b97acf94d85433964eb406b015376e29d8f598b9392",
+        "symbols": [
+          [
+            "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE",
+            954267,
+            42,
+            "10",
+            "STT_FUNC"
+          ]
+        ],
+        "slots": [
+          1618588
+        ],
+        "callers": [
+          {
+            "name": "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            "address": "0xe8d5d",
+            "calls": [
+              "0xe8d72"
+            ],
+            "instructions": [
+              {
+                "address": "0xe8d5c",
+                "instruction": "push {r4, r5, r7, lr}"
+              },
+              {
+                "address": "0xe8d5e",
+                "instruction": "add r7, sp, #0"
+              },
+              {
+                "address": "0xe8d60",
+                "instruction": "mov r4, r0"
+              },
+              {
+                "address": "0xe8d62",
+                "instruction": "blx #0xe2530",
+                "target": "0xe2530",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon10isExistentEv"
+              },
+              {
+                "address": "0xe8d66",
+                "instruction": "cbz r0, #0xe8d76"
+              },
+              {
+                "address": "0xe8d68",
+                "instruction": "blx #0xe8b74",
+                "target": "0xe8b74",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon11getInstanceEv"
+              },
+              {
+                "address": "0xe8d6c",
+                "instruction": "mov r1, r4"
+              },
+              {
+                "address": "0xe8d6e",
+                "instruction": "pop.w {r4, r5, r7, lr}"
+              },
+              {
+                "address": "0xe8d72",
+                "instruction": "b.w #0xe6e7c",
+                "target": "0xe6e7c",
+                "relocation": "_ZN12SCALARDAEMON12ScalarDaemon17setGetEventIdFuncEPFmPKcmE"
+              },
+              {
+                "address": "0xe8d76",
+                "instruction": "pop {r4, r5, r7, pc}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+}
