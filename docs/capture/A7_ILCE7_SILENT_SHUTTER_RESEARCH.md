@@ -1083,10 +1083,10 @@ Probe30 uploaded at commit `113f29f3debc2db97571f8a59c5c9e8f80f7dff0`, report fo
 
 ### Instruction-level findings
 
-- `0x0069703A` performs four single-precision multiply/accumulate updates. It reads coefficient groups from `[r1+0x00..0x2C]`, combines three input scalars supplied through `r3`, `r2`,  and a stack argument, then adds the results into four destination floats at `[r0+0x30]`, `+0x34`, `+0x38`, and `+0x3C`.
-- `0x00696C64` loads sixteen single-precision values from `r1), iterates over four 16-byte groups from the `r2) input, performs four-component multiply-accumulate operations, writes a 0x40-byte scratch result, and calls `0x00696B32`. This is matrix-like numeric data processing at the instruction level; its domain meaning is unknown.
+- `0x0069703A` performs four single-precision multiply/accumulate updates. It reads coefficient groups from `[r1+0x00..0x2C]`, combines three input scalars supplied through `r3`, `r2`, and a stack argument, then adds the results into four destination floats at `[r0+0x30]`, `+0x34`, `+0x38`, and `+0x3C`.
+- `0x00696C64` loads sixteen single-precision values from `r1), iterates over four 16-byte groups from the `r2` input, performs four-component multiply-accumulate operations, writes a 0x40-byte scratch result, and calls `0x00696B32`. This is matrix-like numeric data processing at the instruction level; its domain meaning is unknown.
 - `0x006975F4` sums squares from three floating-point inputs, computes a square root when the comparison path requires it, tests the result, and then follows a path through ARM-state stub `0x000E0478`. The stub's imported target is not yet resolved.
-- `0x006935D4` obtains two pointer-derived values through PC-relative global references and writes a structured set of fields at offsets `0x00), `+0x04), `+0x08), `+0x0C), `+0x10), `+0x14), `+0x18), and `+0x1A) of the destination object. This is a concrete initialization pattern, not a recovered type.
+- `0x006935D4` obtains two pointer-derived values through PC-relative global references and writes a structured set of fields at offsets `0x00`, `+0x04`, `+0x08`, `+0x0C`, `+0x10`, `+0x14`, `+0x18`, and `+0x1A` of the destination object. This is a concrete initialization pattern, not a recovered type.
 - `0x00691B68` preserves the low two bits of a word, ORs in bits from its second argument, and stores the result. `0x00691B84` and `0x006920D8` read a word at object+4 and clear its low two bits before returning it.
 - `0x00691CC4` uses an ARM-state stub at `0x000E5DA4` on its null-input diagnostic path. The exact imported target and related message remain open.
 - `0x0069361A` reached the 180-instruction limit in Probe30. Its report is explicitly incomplete at that boundary; Probe31 raises the trace budget and separately traces its adjacent/related `0x006937EC` path.
@@ -1099,7 +1099,7 @@ Probe30 report: [JSON](../../reports/A7S_A7_ShutterProbe30_20261231_103705/A7S_A
 
 ## Probe 31 action — complete the capped A7S trace and resolve imported helper stubs
 
-Probe31 expands the A7S roots exposed by Probe30: `0x00693D42`, `0x00691B92`,  `0x00691D14`,  `0x00691D52`,  `0x00696B32`,  `0x0068E4FA`,  and higher-budget traces for `0x0069361A` and `0x006937EC`. It decodes the ARM-state stubs at `0x000E0478` and `0x000E5DA4`, retaining their PC-relative slot words and any exact `.rel.plt` / dynamic-symbol resolution.
+Probe31 expands the A7S roots exposed by Probe30: `0x00693D42`, `0x00691B92`, `0x00691D14`, `0x00691D52`, `0x00696B32`, `0x0068E4FA`, and higher-budget traces for `0x0069361A` and `0x006937EC`. It decodes the ARM-state stubs at `0x000E0478` and `0x000E5DA4`, retaining their PC-relative slot words and any exact `.rel.plt` / dynamic-symbol resolution.
 
 Probe30's control-flow walker did not extract the conditional target operand for Thumb `CBZ` / `CBNZ` instructions, because Capstone places the branch target in the second operand. Probe31 explicitly reads that second operand and queues it as a conditional CFG edge. Its self-test includes synthetic CBZ/CBNZ target checks. This is a tooling coverage correction, not a change to the firmware interpretation.
 
