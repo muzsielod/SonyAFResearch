@@ -933,7 +933,7 @@ Probe 25 traced each called ARM stub's first PC-relative/register-computed GOT s
 - 0x001973F8 -> .rel.plt type 22, `osal_valloc_msg_wait`.
 - 0x00198648 -> .rel.plt type 22, `osal_free_msg`.
 - 0x001992A8 -> .rel.plt type 22, `osal_snd_msg`.
-- 0x001966C0 -> .rel.dyn type 23 / symbol index 0, whose file-backed slot 0x01396A50 contains static Thumb pointer 0x0087F89D (code address 0x0087F89C). This is a relative relocation to in-library code, not an imported dynamic symbol; it is the next function to decode.
+- 0x001966C0 -> .rel.dyn type 23 / symbol index 0, whose file-backed slot 0x01396A50 contains static Thumb pointer 0x0087F89D (code address 0x0087F89C`. This is a relative relocation to in-library code, not an imported dynamic symbol; it is the next function to decode.
 
 ### A7S called-stub mapping
 
@@ -1048,17 +1048,17 @@ Probe29 uploaded at commit `b93f9f54e850f77453033cd628149600d5cb93a7`, report fo
 
 The instruction at `0x00BC18C4` was decoded independently in ARM state. Its exact bytes are `F4 F7 F2 FA`, decoding to `BLX 0x0087F89C`. The instruction is file-backed in an executable PT_LOAD segment. This confirms a direct ARM call to the same four-instruction Thumb routine reached indirectly by the handler's veneer.
 
-This direct caller is independent of the four handler callsites at `0x00C947CE`, `0x00C947DC`, `0x00C947EA`, and `0x00C94800`. It does not change the handler-specific analysis: the first three handler calls still go through veneer `0x001966C0`, slot `0x01396A50), and the static relative pointer to `0x0087F89C). The direct call proves a second static call edge, but the limited caller context does not identify its high-level purpose.
+This direct caller is independent of the four handler callsites at `0x00C947CE`, `0x00C947DC`, `0x00C947EA`, and `0x00C94800`. It does not change the handler-specific analysis: the first three handler calls still go through veneer `0x001966C0`, slot `0x01396A50`,  and the static relative pointer to `0x0087F89C`. The direct call proves a second static call edge, but the limited caller context does not identify its high-level purpose.
 
 ### A7S: 23 bounded traces now cover the omitted tail target and next helper layer
 
 Probe29 decoded `0x00697E68` (15 instructions) and the additional direct callees exposed by Probe28. Key register/memory observations:
 
-- `0x00697C26` checks `[object+0x10]`. When it is zero, the code calls `0x00697BA4`, `0x00697C0E`, and `0x00692140), then stores the retained value back to `[object+0x10]`. This establishes a lazy field-initialization pattern, not the field's semantic type.
+- `0x00697C26` checks `[object+0x10]`. When it is zero, the code calls `0x00697BA4`, `0x00697C0E`, and `0x00692140`,  then stores the retained value back to `[object+0x10]`. This establishes a lazy field-initialization pattern, not the field's semantic type.
 - `0x00691DB4` loads a 32-bit word from `[object+4]` and extracts bit 1. `0x00697C58` inverts that result with XOR 1 and zero-extends it, yielding a Boolean-like state predicate.
-- `0x00697E8C` and `0x00697DAE` both obtain the `+0x10` field and inspect the predicate. Their branches lead to different helper paths: `0x00697E8C` can tail-transfer to `0x006939E4` or `0x00697E68); `0x00697DAE` can tail-transfer to `0x00693930` or call `0x00697D86).
+- `0x00697E8C` and `0x00697DAE` both obtain the `+0x10` field and inspect the predicate. Their branches lead to different helper paths: `0x00697E8C` can tail-transfer to `0x006939E4` or `0x00697E68`; `0x00697DAE` can tail-transfer to `0x00693930` or call `0x00697D86`.
 - `0x00697E68` calls `0x00697D66`, prepares its arguments, then calls `0x0069703A`. `0x00697D66` uses the same `0x00697C26` / `0x00697C58` state path and branches to `0x00697D24` or `0x00697D44`.
-- `0x0067BB54` still computes indexed members from `object + 0x348 + 0x5C*index + 0x34C). It passes pairs of payload pointers to `0x00697E8C), calls `0x00697DAE), and uses `0x0067104C) to load and arithmetic-negate two pointed-to 32-bit values before another `0x00697E8C` call.
+- `0x0067BB54` still computes indexed members from `object + 0x348 + 0x5C*index + 0x34C`. It passes pairs of payload pointers to `0x00697E8C`,  calls `0x00697DAE`,  and uses `0x0067104C` to load and arithmetic-negate two pointed-to 32-bit values before another `0x00697E8C` call.
 - `0x0067B9CC` converts a signed 32-bit integer to float, multiplies by a PC-relative float constant, and returns the float bits. No unit or parameter meaning is assigned.
 
 ### Interpretation boundary
@@ -1069,6 +1069,6 @@ Probe29 report: [JSON](../../reports/A7S_A7_ShutterProbe29_20261231_101338/A7S_A
 
 ## Probe 30 action — trace the remaining A7S helper leaves
 
-Probe30 follows the next direct callees from the new Probe29 graph: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4), `0x00696C64`, the lazy-object initializer `0x00697B96), object lookup/initialization helpers `0x00691F38`, `0x00691E78), and `0x006935D4), plus the field helpers `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4), `0x006920D8), `0x00693536`, `0x0069361A), and `0x0068E4E2`. It verifies both exact library identities and emits bounded Thumb CFGs, direct calls, branches, and PC-relative literal observations. The objective is to determine what these local helper paths actually read/write before assigning any higher-level meaning.
+Probe30 follows the next direct callees from the new Probe29 graph: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4`,  `0x00696C64`, the lazy-object initializer `0x00697B96`,  object lookup/initialization helpers `0x00691F38`, `0x00691E78`,  and `0x006935D4`,  plus the field helpers `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4`,  `0x006920D8`,  `0x00693536`, `0x0069361A`,  and `0x0068E4E2`. It verifies both exact library identities and emits bounded Thumb CFGs, direct calls, branches, and PC-relative literal observations. The objective is to determine what these local helper paths actually read/write before assigning any higher-level meaning.
 
 Probe30 exit criterion: recover bounded disassembly for the remaining direct callees and map their memory effects/edges back to the Probe29 callsites. No runtime, receiver, setter, sensor, or curtain conclusion is inferred.
