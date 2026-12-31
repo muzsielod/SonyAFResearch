@@ -1,0 +1,78 @@
+{
+  "A7": {
+    "elf_count": 315,
+    "hits": [
+      {
+        "path": "lib\\libObj.so",
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "symbols": [
+          [
+            "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            0,
+            0,
+            "SHN_UNDEF",
+            "STT_NOTYPE"
+          ]
+        ],
+        "slots": [
+          20830972
+        ],
+        "callers": []
+      },
+      {
+        "path": "lib\\libScalarDaemon.so",
+        "sha256": "58f28b1f0012a2b444e1d46a2f697412653e6388c66a17b4f5a9077cd29dd09f",
+        "symbols": [
+          [
+            "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            865653,
+            28,
+            "10",
+            "STT_FUNC"
+          ]
+        ],
+        "slots": [],
+        "callers": []
+      }
+    ],
+    "errors": []
+  },
+  "A7S": {
+    "elf_count": 322,
+    "hits": [
+      {
+        "path": "lib\\libObj.so",
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "symbols": [
+          [
+            "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            0,
+            0,
+            "SHN_UNDEF",
+            "STT_NOTYPE"
+          ]
+        ],
+        "slots": [
+          15712576
+        ],
+        "callers": []
+      },
+      {
+        "path": "lib\\libScalarDaemon.so",
+        "sha256": "9ec2744f6d502ac19e523b97acf94d85433964eb406b015376e29d8f598b9392",
+        "symbols": [
+          [
+            "_ZN14ScalarDaemonIf17setGetEventIdFuncEPFjPKcjE",
+            953693,
+            28,
+            "10",
+            "STT_FUNC"
+          ]
+        ],
+        "slots": [],
+        "callers": []
+      }
+    ],
+    "errors": []
+  }
+}
