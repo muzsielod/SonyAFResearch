@@ -507,3 +507,26 @@ No receiver/setter/capture/sensor/curtain conclusion is added. E-031 records the
 Windows runner: `A7S_A7_ShutterProbe29_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `348423f9e6b3143f1c7a989fc336f5bb39b1e8741e070b95c9a55a0dab1f7159`; 45,414 bytes). Embedded standalone helper: `A7S_A7_ShutterProbe29.py` (SHA-256 `4b9065f5e1a4778c34fe808023b219e02a3aa937817520f7db55d5ac47151a22`; 39,573 bytes). The runner fetches the latest dedicated branch into its own detached temporary worktree, analyzes the pinned libraries from `_A7_Improvements`, uploads only timestamped JSON/Markdown/SUMMARY reports with a non-force refspec, then removes only its own temporary worktree.
 
 Validation in this environment: Python compilation passed; `PROBE29_SELF_TEST PASS`; the PowerShell-embedded helper matches the standalone helper byte-for-byte; static assertions confirm the isolated-worktree fetch/add/push flow, exact expected report names, and the inclusion of `0x00697E68` plus the newly exposed direct callees. PowerShell itself is unavailable here, so Windows PowerShell parsing/runtime and real-library analysis remain to be verified by the next Windows execution. No firmware or library inputs are modified.
+
+## Probe 29 result — exact A7 call confirmed; A7S helper graph expanded (2026-12-31)
+
+Probe29 report uploaded at `reports/A7S_A7_ShutterProbe29_20261231_101338/` (commit `b93f9f54e850f77453033cd628149600d5cb93a7`). Exact A7/A7S library identities matched; `read_only: true` and `libraries_modified: false`.
+
+The exact ARM instruction at A7 `0x00BC18C4` is bytes `F4 F7 F2 FA`, decoded as `BLX 0x0087F89C`. This confirms the independent direct call to the same four-instruction zero-return function; it is distinct from the handler's four indirect veneer calls. On A7S, the expanded 23-root report decodes `0x00697E68` and shows that `0x00697C26` lazily initializes `[object+0x10]` when null, while `0x00697C58` derives an inverted predicate from bit 1 of `[object+4]`. The `0x00697E8C` / `0x00697DAE` paths then select different helper/exit branches. These are opcode-level observations only.
+
+## Probe 30 objectives
+
+1. Re-verify the pinned A7 and A7S `libObj.so` sizes and SHA-256 identities.
+2. Trace the remaining A7S leaves reached by Probe29: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4`, `0x00696C64), `0x00697B96`, `0x00691F38`, `0x00691E78`, `0x006935D4`, `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4`, `0x006920D8`, `0x00693536`, `0x0069361A`, and `0x0068E4E2`.
+3. Decode bounded Thumb CFGs and retain direct BL/BLX targets, conditional/unconditional branches, PC-relative literal loads, block/instruction limits, and file-backed executable mappings.
+4. Map each newly decoded function back to its originating Probe29 callsite/branch; leave indirect calls and unresolved dispatches open.
+5. Keep memory offsets and conversions at instruction level. Do not assign parameter names, class identity, unit semantics, or a command-transport role without independent evidence.
+6. Maintain the boundary between local A7S helper logic, command record construction, message transport/receiver, A7 LIRO setter/state fields, capture-policy consumers, sensor readout, and physical curtain operations.
+
+**Probe30 exit criterion:** recover bounded leaf-function traces and identify any additional concrete memory/branch operations; do not infer receiver acceptance, A7 setter invocation, electronic readout, or curtain suppression.
+
+## Probe 30 runner prepared (2026-12-31)
+
+Windows runner: `A7S_A7_ShutterProbe30_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `a0a2e33f60c9c3383974d37fb72c58adae32d31f2cd710777964f6dd8b1ac900`; 20,734 bytes). Standalone helper: `A7S_A7_ShutterProbe30.py` (SHA-256 `5fe7e5834734ed8bb25cfd69f1ec4e36e7f48698fef83465695b74810b09a367`; 14,928 bytes); the runner embeds the helper byte-for-byte.
+
+Validation in this environment: Python compilation and `PROBE30_SELF_TEST` passed; static checks confirmed that the embedded helper matches the standalone helper, the runner uses the expected SonyAFResearch branch, creates an isolated detached worktree, stages only the three Probe30 report files, and pushes a non-force refspec. Windows PowerShell parsing and the real-library Capstone scan have not been run in this environment; the pinned Windows virtual environment and local library files must execute the probe. The user should store the runner in `_A7_Improvements\tools` and launch it from the actual SonyAFResearch worktree. No firmware/library inputs are modified.
