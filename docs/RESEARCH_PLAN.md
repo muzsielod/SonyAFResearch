@@ -532,3 +532,22 @@ The Probe29 JSON helper-summary string contained an arithmetic transcription err
 Windows runner: `A7S_A7_ShutterProbe30_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `a0a2e33f60c9c3383974d37fb72c58adae32d31f2cd710777964f6dd8b1ac900`; 20,734 bytes). Standalone helper: `A7S_A7_ShutterProbe30.py` (SHA-256 `5fe7e5834734ed8bb25cfd69f1ec4e36e7f48698fef83465695b74810b09a367`; 14,928 bytes); the runner embeds the helper byte-for-byte.
 
 Validation in this environment: Python compilation and `PROBE30_SELF_TEST` passed; static checks confirmed that the embedded helper matches the standalone helper, the runner uses the expected SonyAFResearch branch, creates an isolated detached worktree, stages only the three Probe30 report files, and pushes a non-force refspec. Windows PowerShell parsing and the real-library Capstone scan have not been run in this environment; the pinned Windows virtual environment and local library files must execute the probe. The user should store the runner in `_A7_Improvements\tools` and launch it from the actual SonyAFResearch worktree. No firmware/library inputs are modified.
+
+## Probe 30 result — A7S numeric helpers and object operations (2026-12-31)
+
+Probe30 uploaded at `reports/A7S_A7_ShutterProbe30_20261231_103705/` (commit `113f29f3debc2db97571f8a59c5c9e8f80f7dff0`). Both library hashes matched and the report confirmed read-only analysis with no library modifications. Seventeen new A7S roots were traced. The report identifies four-field floating-point accumulation at `0x0069703A), a four-iteration four-component transform/scratch-output path at `0x00696C64), a three-component square-root/check path at `0x006975F4), multiple offset-based object stores at `0x006935D4), and pointer-bit operations at `0x00691B68), `0x00691B84), and `0x006920D8`. Two ARM-state helper stubs, `0x000E0478` and `0x000E5DA4`, remain unresolved. The `0x0069361A` CFG reached the 180-instruction limit and requires an expanded trace.
+
+## Probe 31 objectives
+
+1. Re-verify both pinned A7/A7S `libObj.so` identities before decoding.
+2. Trace the additional A7S callees reached by Probe30: `0x00693D42`, `0x00691B92`, `0x00691D14`, `0x00691D52`, `0x00696B32), and `0x0068E4FA`.
+3. Re-run `0x0069361A` with a 420-instruction budget and `0x006937EC` with an expanded budget; preserve all block/instruction limits and distinguish function-tail targets from fall-through.
+4. Correctly extract Thumb `CBZ` and `CBNZ` branch targets from operand 2 (Capstone's second operand) and queue them as conditional CFG edges. Self-test the target extraction independently.
+5. Decode A7S ARM-state stubs `0x000E0478` and `0x000E5DA4`, calculate their PC-relative slots, and resolve exact dynamic relocations / symbol names where present.
+6. Maintain the boundary between local helpers, diagnostic logging, message transport/receiver, A7 LIRO setter/state fields, capture policy, sensor readout, and physical curtain operations.
+
+**Probe31 exit criterion:** account for all reachable conditional targets in the bounded traces, resolve the two ARM stubs if relocation metadata permits, and clearly report any remaining indirect branches or trace caps. No runtime, receiver, setter, sensor, or curtain conclusion is inferred.
+
+## Probe 31 runner prepared (2026-12-31)
+
+Windows runner: `A7S_A7_ShutterProbe31_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `39433c026bbebd18569c5b176636ba9a381e36a6a4fb1a2e0b38383e43371d9d`; 30,142 bytes). Standalone helper: `A7S_A7_ShutterProbe31.py` (SHA-256 `1026735e7162663fb575a9e10a918643c687923efdc972f960b6743e0bf0022e`; 22,668 bytes). Python compilation and `PROBE31_SELF_TEST` passed, including synthetic CBZ/CBNZ second-operand target checks; the embedded helper is byte-identical to the standalone file. The runner uses redirected files to capture Git stdout/stderr and makes decisions from Git's exit code. The actual Windows PowerShell execution and library scan remain to be tested. Store the runner in `_A7_Improvements\tools` and invoke it from the SonyAFResearch worktree. No firmware/library input is modified.
