@@ -964,7 +964,7 @@ Probe 26 verified both exact library identities and followed the symbol-less R_A
 ### A7S local helper 0x0067BB54 and thunk 0x0067B3F8
 
 - A7S slot `0x00EE4CD4` contains static pointer `0x0067BB55`, backed by `.rel.dyn` type 23 / symbol index 0; Thumb entry `0x0067BB54` is file-backed in executable `.text`.
-- The 35-instruction body reads an object field at `[r0,#0x348]`, uses multiplier `0x5C`, computes indexed addresses at `object + 0x348 + 0x5C*index + 0x34C`, and directly calls `0x00697E8C` twice, `0x00697DAE` once, and `0x0067104C` twice. It prepares two stack output values and returns normally. These memory/register operations are observed; their higher-level type/API semantics are not yet identified.
+- The 35-instruction body reads an index value from `[r0,#0x348]`, uses multiplier `0x5C`, and computes member addresses as `object + 0x34C + 0x5C*index`, and directly calls `0x00697E8C` twice, `0x00697DAE` once, and `0x0067104C` twice. It prepares two stack output values and returns normally. These memory/register operations are observed; their higher-level type/API semantics are not yet identified.
 - A7S slot `0x00EE4D70` contains pointer `0x0067B3F9`, also `.rel.dyn` type 23 / symbol index 0. Its Thumb entry `0x0067B3F8` adjusts r0 by `0x14`, restores the saved frame, then tail-branches to `0x00678CEC`. Probe26 did not yet decode that destination as part of this stub's control flow.
 - The two A7S local pointers each have two aligned static references in `.data.rel.ro`. Probe26's linear-sweep direct-call scan found no immediate direct BL/BLX references to the function addresses; the observed handler edges enter through the ARM veneers and relative pointer slots.
 
@@ -1026,7 +1026,7 @@ Probe28 completed and uploaded at commit `c810daf58d169b0e94f6e720c5cd01e3f7be8a
 
 ### A7S helper logic exposed by the expanded trace
 
-- `0x0067BB54` retains the object arithmetic previously observed: it reads a 32-bit value at `[object+0x348]`, uses a `0x5C` stride and computes member addresses at `object + 0x348 + 0x5C*index + 0x34C`. It calls `0x00697E8C`, `0x00697DAE`, and the word-dereference/negation helper `0x0067104C`.
+- `0x0067BB54` retains the object arithmetic previously observed: it reads a 32-bit index at `[object+0x348]`, uses a `0x5C` stride and computes member addresses at `object + 0x34C + 0x5C*index`. It calls `0x00697E8C`, `0x00697DAE`, and the word-dereference/negation helper `0x0067104C`.
 - `0x00697C26` checks `[object+0x10]`; when zero, it calls `0x00697BA4`, `0x00697C0E`, and `0x00692140`, then stores the value retained from `0x00697BA4` at `[object+0x10]` after the `0x00692140` call. The semantic object type is unknown.
 - `0x00697C58` calls `0x00691DB4`, XORs the return with one, and zero-extends the result to a byte. This is an observed Boolean-like transformation, not a named API.
 - `0x0067B9CC` dereferences a 32-bit input, converts the signed integer to float, multiplies by a PC-relative float constant, and returns the float bits in `r0`.
@@ -1058,7 +1058,7 @@ Probe29 decoded `0x00697E68` (15 instructions) and the additional direct callees
 - `0x00691DB4` loads a 32-bit word from `[object+4]` and extracts bit 1. `0x00697C58` inverts that result with XOR 1 and zero-extends it, yielding a Boolean-like state predicate.
 - `0x00697E8C` and `0x00697DAE` both obtain the `+0x10` field and inspect the predicate. Their branches lead to different helper paths: `0x00697E8C` can tail-transfer to `0x006939E4` or `0x00697E68`; `0x00697DAE` can tail-transfer to `0x00693930` or call `0x00697D86`.
 - `0x00697E68` calls `0x00697D66`, prepares its arguments, then calls `0x0069703A`. `0x00697D66` uses the same `0x00697C26` / `0x00697C58` state path and branches to `0x00697D24` or `0x00697D44`.
-- `0x0067BB54` still computes indexed members from `object + 0x348 + 0x5C*index + 0x34C`. It passes pairs of payload pointers to `0x00697E8C`,  calls `0x00697DAE`,  and uses `0x0067104C` to load and arithmetic-negate two pointed-to 32-bit values before another `0x00697E8C` call.
+- `0x0067BB54` still computes indexed members from `object + 0x34C + 0x5C*index`, where `index` is loaded from `[object+0x348]`. It passes pairs of payload pointers to `0x00697E8C`,  calls `0x00697DAE`,  and uses `0x0067104C` to load and arithmetic-negate two pointed-to 32-bit values before another `0x00697E8C` call.
 - `0x0067B9CC` converts a signed 32-bit integer to float, multiplies by a PC-relative float constant, and returns the float bits. No unit or parameter meaning is assigned.
 
 ### Interpretation boundary
