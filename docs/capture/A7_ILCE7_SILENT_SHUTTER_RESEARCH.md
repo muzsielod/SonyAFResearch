@@ -1076,3 +1076,37 @@ Probe29 report: [JSON](../../reports/A7S_A7_ShutterProbe29_20261231_101338/A7S_A
 Probe30 follows the next direct callees from the new Probe29 graph: `0x0069703A`, `0x00697D24`, `0x00697D44`, `0x006975F4`,  `0x00696C64`, the lazy-object initializer `0x00697B96`,  object lookup/initialization helpers `0x00691F38`, `0x00691E78`,  and `0x006935D4`,  plus the field helpers `0x00691B60`, `0x00691B68`, `0x00691B84`, `0x00691CC4`,  `0x006920D8`,  `0x00693536`, `0x0069361A`,  and `0x0068E4E2`. It verifies both exact library identities and emits bounded Thumb CFGs, direct calls, branches, and PC-relative literal observations. The objective is to determine what these local helper paths actually read/write before assigning any higher-level meaning.
 
 Probe30 exit criterion: recover bounded disassembly for the remaining direct callees and map their memory effects/edges back to the Probe29 callsites. No runtime, receiver, setter, sensor, or curtain conclusion is inferred.
+
+## Probe 30 result — A7S local helper leaves expose floating-point transforms and object operations (2026-12-31)
+
+Probe30 uploaded at commit `113f29f3debc2db97571f8a59c5c9e8f80f7dff0`, report folder `reports/A7S_A7_ShutterProbe30_20261231_103705/`. Both pinned `libObj.so` identities matched exactly. The report states `read_only: true` and `libraries_modified: false`; 17 new A7S roots were traced.
+
+### Instruction-level findings
+
+- `0x0069703A` performs four single-precision multiply/accumulate updates. It reads coefficient groups from `[r1+0x00..0x2C]), combines three input scalars supplied through `r3`, `r2), and a stack argument, then adds the results into four destination floats at `[r0+0x30]), `+0x34), `+0x38), and `+0x3C`.
+- `0x00696C64` loads sixteen single-precision values from `r1), iterates over four 16-byte groups from the `r2) input, performs four-component multiply-accumulate operations, writes a 0x40-byte scratch result, and calls `0x00696B32`. This is matrix-like numeric data processing at the instruction level; its domain meaning is unknown.
+- `0x006975F4` sums squares from three floating-point inputs, computes a square root when the comparison path requires it, tests the result, and then follows a path through ARM-state stub `0x000E0478). The stub's imported target is not yet resolved.
+- `0x006935D4` obtains two pointer-derived values through PC-relative global references and writes a structured set of fields at offsets `0x00), `+0x04), `+0x08), `+0x0C), `+0x10), `+0x14), `+0x18), and `+0x1A) of the destination object. This is a concrete initialization pattern, not a recovered type.
+- `0x00691B68` preserves the low two bits of a word, ORs in bits from its second argument, and stores the result. `0x00691B84` and `0x006920D8` read a word at object+4 and clear its low two bits before returning it.
+- `0x00691CC4` uses an ARM-state stub at `0x000E5DA4) on its null-input diagnostic path. The exact imported target and related message remain open.
+- `0x0069361A` reached the 180-instruction limit in Probe30. Its report is explicitly incomplete at that boundary; Probe31 raises the trace budget and separately traces its adjacent/related `0x006937EC` path.
+
+### Interpretation boundary
+
+The A7S local object graph now clearly contains numeric transforms, pointer/bit-field operations, structure initialization and diagnostic/validation paths. These observations help characterize the A7S helper implementation, but they do not prove that the entire graph is a Silent Shutter algorithm. Source-level names, units, class identity and actual runtime invocation remain unknown. No A7 receiver acceptance, A7 LIRO setter execution, capture-policy selection, IMX157 readout, or mechanical-curtain suppression is established.
+
+Probe30 report: [JSON](../../reports/A7S_A7_ShutterProbe30_20261231_103705/A7S_A7_shutter_probe30.json) · [Markdown](../../reports/A7S_A7_ShutterProbe30_20261231_103705/A7S_A7_shutter_probe30.md) · [Summary](../../reports/A7S_A7_ShutterProbe30_20261231_103705/SUMMARY.txt).
+
+## Probe 31 action — complete the capped A7S trace and resolve imported helper stubs
+
+Probe31 expands the A7S roots exposed by Probe30: `0x00693D42`, `0x00691B92), `0x00691D14), `0x00691D52), `0x00696B32), `0x0068E4FA), and higher-budget traces for `0x0069361A) and `0x006937EC). It decodes the ARM-state stubs at `0x000E0478` and `0x000E5DA4`, retaining their PC-relative slot words and any exact `.rel.plt` / dynamic-symbol resolution.
+
+Probe30's control-flow walker did not extract the conditional target operand for Thumb `CBZ` / `CBNZ` instructions, because Capstone places the branch target in the second operand. Probe31 explicitly reads that second operand and queues it as a conditional CFG edge. Its self-test includes synthetic CBZ/CBNZ target checks. This is a tooling coverage correction, not a change to the firmware interpretation.
+
+Probe31 exit criterion: trace the previously capped control-flow path without silently truncating it, enumerate all CBZ/CBNZ targets on the traced paths, map the two ARM stubs to exact dynamic imports where relocation metadata permits, and retain limits/indirect exits when a path remains unresolved. No runtime, receiver, setter, sensor, or curtain conclusion is inferred.
+
+## Probe 31 runner prepared (2026-12-31)
+
+Windows runner: `A7S_A7_ShutterProbe31_AutoUpload_IsolatedWorktree.ps1` (SHA-256 `39433c026bbebd18569c5b176636ba9a381e36a6a4fb1a2e0b38383e43371d9d`; 30,142 bytes). Standalone helper: `A7S_A7_ShutterProbe31.py` (SHA-256 `1026735e7162663fb575a9e10a918643c687923efdc972f960b6743e0bf0022e`; 22,668 bytes). The PowerShell runner embeds the helper byte-for-byte.
+
+Validation in this environment: Python compilation passed; `PROBE31_SELF_TEST PASS`, including explicit second-operand CBZ/CBNZ extraction checks; the embedded helper matches the standalone helper byte-for-byte. The runner captures Git stdout/stderr separately and checks the real Git exit code, avoiding PowerShell's prior NativeCommandError handling of ordinary Git progress. Windows PowerShell parsing and the real-library Capstone trace have not been run here. Store the runner in `_A7_Improvements\tools` and launch it from the actual SonyAFResearch worktree. No firmware/library inputs are modified.
