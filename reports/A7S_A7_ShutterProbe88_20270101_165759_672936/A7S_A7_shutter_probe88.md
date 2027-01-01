@@ -1,0 +1,267 @@
+# Probe 88 — Selector writer and parameter producer candidates
+
+Exact hash inputs. Read-only. Bounded candidate CFGs and overlapping Thumb halfword scans. Direct offsets are not receiver provenance; alias-based writes may be missed. Diagnostic references are local candidates.
+
+## A7
+### producer_traces
+Total: 2
+- {'root': '0x436c5180', 'stores': [['0x436c5194', 'c361', 'str', 'r3, [r0, #0x1c]'], ['0x436c519a', '80f80c31', 'strb.w', 'r3, [r0, #0x10c]'], ['0x436c51a0', '0093', 'str', 'r3, [sp]'], ['0x436c51be', '84f80c31', 'strb.w', 'r3, [r4, #0x10c]'], ['0x436c51d8', '84f82800', 'strb.w', 'r0, [r4, #0x28]'], ['0x436c5202', 'a372', 'strb', 'r3, [r4, #0xa]'], ['0x436c5206', 'e372', 'strb', 'r3, [r4, #0xb]'], ['0x436c521c', 'adf81630', 'strh.w', 'r3, [sp, #0x16]'], ['0x436c5224', 'a380', 'strh', 'r3, [r4, #4]'], ['0x436c523c', '8de80c00', 'stm.w', 'sp, {r2, r3}'], ['0x436c524a', '0293', 'str', 'r3, [sp, #8]'], ['0x436c5266', '0093', 'str', 'r3, [sp]'], ['0x436c526a', '0193', 'str', 'r3, [sp, #4]'], ['0x436c5270', '0293', 'str', 'r3, [sp, #8]']], 'calls': [['0x436c519e', '10d9', 'bls', '#0x436c51c2'], ['0x436c51ac', 'fff7fafd', 'bl', '#0x436c4da4'], ['0x436c51b8', '15f262fc', 'bl', '#0x438daa80'], ['0x436c51d0', 'def389ff', 'bl', '#0x43aa40e6'], ['0x436c51e6', '9847', 'blx', 'r3'], ['0x436c51f2', '02f0bdf9', 'bl', '#0x436c7570'], ['0x436c51fa', '01f0b5fd', 'bl', '#0x436c6d68'], ['0x436c5208', 'fff77afb', 'bl', '#0x436c4900'], ['0x436c5214', '9847', 'blx', 'r3'], ['0x436c522e', '01f0effc', 'bl', '#0x436c6c10'], ['0x436c5250', 'fff7a8fd', 'bl', '#0x436c4da4'], ['0x436c5258', '01f0dafc', 'bl', '#0x436c6c10'], ['0x436c5276', 'fff795fd', 'bl', '#0x436c4da4']]}
+- {'root': '0x436c5884', 'stores': [['0x436c58b0', '0093', 'str', 'r3, [sp]'], ['0x436c5906', '0792', 'str', 'r2, [sp, #0x1c]'], ['0x436c5928', '0094', 'str', 'r4, [sp]'], ['0x436c595a', '0693', 'str', 'r3, [sp, #0x18]'], ['0x436c5964', 'a5f812a0', 'strh.w', 'sl, [r5, #0x12]'], ['0x436c5968', 'a5f81480', 'strh.w', 'r8, [r5, #0x14]'], ['0x436c5acc', 'cdf800b0', 'str.w', 'fp, [sp]']], 'calls': [['0x436c589e', '01f0b7f9', 'bl', '#0x436c6c10'], ['0x436c58b6', 'fff775fa', 'bl', '#0x436c4da4'], ['0x436c58fe', 'def375fa', 'bl', '#0x43aa3dec'], ['0x436c5912', 'def36bfa', 'bl', '#0x43aa3dec'], ['0x436c592a', 'fff73bfa', 'bl', '#0x436c4da4'], ['0x436c5936', '15f2a3f8', 'bl', '#0x438daa80'], ['0x436c594e', 'def34dfa', 'bl', '#0x43aa3dec'], ['0x436c595c', '01f004fa', 'bl', '#0x436c6d68'], ['0x436c597e', 'def3b2fb', 'bl', '#0x43aa40e6'], ['0x436c5ad0', 'fff768f9', 'bl', '#0x436c4da4'], ['0x436c5ada', '14f2d1ff', 'bl', '#0x438daa80']]}
+### direct_field_access_candidates
+Total: 0
+### interface_strings
+Total: 8
+- {'address': '0x43c1bbf5', 'text': 'void CdcAppMcmd::SetMode(int, char**)'}
+- {'address': '0x43c3187d', 'text': 'void McMsgCore::SendResponseSetMode(const DefDataflowInfraMsg::MSG_HEADER&, OSAL_ID)'}
+- {'address': '0x43c320bc', 'text': 'void McMsgCore::ExecSetMode(void*, OSAL_ID)'}
+- {'address': '0x43c32175', 'text': 'void McMsgCore::SetMode(UInt8, UInt32)'}
+- {'address': '0x43c32513', 'text': 'void McMsgMcmd::ExecSetMode(int, char**)'}
+- {'address': '0x43c571d0', 'text': '[CAM_IMAGER]: Invalid SetExposure Error!! [drive_mode:%02x]'}
+- {'address': '0x43c5720c', 'text': '[CAM_IMAGER]: SetExposure:SHR = %d.'}
+- {'address': '0x43c57230', 'text': '[CAM_IMAGER]: ShutMode:%d is not supported.'}
+### local_diagnostic_references
+Total: 3
+- {'load': ['0x436c58b2', 'b44b', 'ldr', 'r3, [pc, #0x2d0]'], 'reference': '0x436c58b4', 'string': '[CAM_IMAGER]: Invalid SetExposure Error!! [drive_mode:%02x]'}
+- {'load': ['0x436c591e', '9f4b', 'ldr', 'r3, [pc, #0x27c]'], 'reference': '0x436c5926', 'string': '[CAM_IMAGER]: SetExposure:SHR = %d.'}
+- {'load': ['0x436c5ac2', '414b', 'ldr', 'r3, [pc, #0x104]'], 'reference': '0x436c5aca', 'string': '[CAM_IMAGER]: ShutMode:%d is not supported.'}
+
+## A7S
+### producer_traces
+Total: 7
+- {'root': '0x437c5458', 'stores': [['0x437c5466', '0193', 'str', 'r3, [sp, #4]'], ['0x437c548a', '0093', 'str', 'r3, [sp]'], ['0x437c5496', 'a7f82831', 'strh.w', 'r3, [r7, #0x128]'], ['0x437c549c', 'a7f82a31', 'strh.w', 'r3, [r7, #0x12a]'], ['0x437c54a2', '87f82d31', 'strb.w', 'r3, [r7, #0x12d]'], ['0x437c54a8', '87f82c31', 'strb.w', 'r3, [r7, #0x12c]'], ['0x437c54c0', '83e80300', 'stm.w', 'r3, {r0, r1}'], ['0x437c5502', 'a8f80000', 'strh.w', 'r0, [r8]'], ['0x437c5518', 'c8f80430', 'str.w', 'r3, [r8, #4]'], ['0x437c553a', 'a7f86831', 'strh.w', 'r3, [r7, #0x168]'], ['0x437c553e', 'a7f86a31', 'strh.w', 'r3, [r7, #0x16a]'], ['0x437c5542', '87f86c31', 'strb.w', 'r3, [r7, #0x16c]'], ['0x437c5546', '87f86d31', 'strb.w', 'r3, [r7, #0x16d]'], ['0x437c555a', 'c7f86491', 'str.w', 'sb, [r7, #0x164]'], ['0x437c555e', 'c7f86421', 'str.w', 'r2, [r7, #0x164]'], ['0x437c5568', '83e80700', 'stm.w', 'r3, {r0, r1, r2}'], ['0x437c55b2', '3370', 'strb', 'r3, [r6]'], ['0x437c55c6', '84f83a23', 'strb.w', 'r2, [r4, #0x33a]'], ['0x437c55d6', 'a4f8b804', 'strh.w', 'r0, [r4, #0x4b8]'], ['0x437c55da', 'a4f8b034', 'strh.w', 'r3, [r4, #0x4b0]'], ['0x437c55de', 'a4f8d624', 'strh.w', 'r2, [r4, #0x4d6]'], ['0x437c55e2', '4b80', 'strh', 'r3, [r1, #2]'], ['0x437c55ee', 'a4f8ba04', 'strh.w', 'r0, [r4, #0x4ba]'], ['0x437c55f2', 'a4f8b234', 'strh.w', 'r3, [r4, #0x4b2]'], ['0x437c55f6', 'a4f8d824', 'strh.w', 'r2, [r4, #0x4d8]'], ['0x437c55fa', '8b80', 'strh', 'r3, [r1, #4]'], ['0x437c55fe', 'a4f8bc04', 'strh.w', 'r0, [r4, #0x4bc]'], ['0x437c5602', 'a4f8b434', 'strh.w', 'r3, [r4, #0x4b4]'], ['0x437c5606', 'a4f8da24', 'strh.w', 'r2, [r4, #0x4da]'], ['0x437c560a', 'cb80', 'strh', 'r3, [r1, #6]'], ['0x437c5632', '7370', 'strb', 'r3, [r6, #1]'], ['0x437c5646', 'b370', 'strb', 'r3, [r6, #2]'], ['0x437c5660', '7070', 'strb', 'r0, [r6, #1]'], ['0x437c566a', 'b070', 'strb', 'r0, [r6, #2]'], ['0x437c5674', 'f070', 'strb', 'r0, [r6, #3]'], ['0x437c5694', '7370', 'strb', 'r3, [r6, #1]'], ['0x437c56a8', 'b370', 'strb', 'r3, [r6, #2]'], ['0x437c56ac', 'f370', 'strb', 'r3, [r6, #3]'], ['0x437c56c4', 'adf80c30', 'strh.w', 'r3, [sp, #0xc]'], ['0x437c56cc', '8df80e30', 'strb.w', 'r3, [sp, #0xe]'], ['0x437c56d4', '8df80f30', 'strb.w', 'r3, [sp, #0xf]'], ['0x437c56e2', '7070', 'strb', 'r0, [r6, #1]'], ['0x437c56ee', 'b070', 'strb', 'r0, [r6, #2]'], ['0x437c5708', '7370', 'strb', 'r3, [r6, #1]'], ['0x437c5710', '7070', 'strb', 'r0, [r6, #1]'], ['0x437c5714', 'b370', 'strb', 'r3, [r6, #2]'], ['0x437c5716', 'f370', 'strb', 'r3, [r6, #3]'], ['0x437c571c', '3371', 'strb', 'r3, [r6, #4]'], ['0x437c5724', '7371', 'strb', 'r3, [r6, #5]'], ['0x437c572a', 'b371', 'strb', 'r3, [r6, #6]'], ['0x437c5732', 'f371', 'strb', 'r3, [r6, #7]'], ['0x437c5738', '3372', 'strb', 'r3, [r6, #8]'], ['0x437c5740', '7372', 'strb', 'r3, [r6, #9]'], ['0x437c574e', '0370', 'strb', 'r3, [r0]']], 'calls': [['0x437c54ae', '1bf015f8', 'bl', '#0x437e04dc'], ['0x437c54ca', '96f025ff', 'bl', '#0x4385c318'], ['0x437c54d0', '27f3d3ff', 'bl', '#0x43aed47a'], ['0x437c54e0', '27f3bdff', 'bl', '#0x43aed45e'], ['0x437c54e4', '13f0daff', 'bl', '#0x437d949c'], ['0x437c54fa', '1ff021fa', 'bl', '#0x437e4940'], ['0x437c5508', '1ff042fa', 'bl', '#0x437e4990'], ['0x437c552a', '85f0b9fc', 'bl', '#0x4384aea0'], ['0x437c5530', '98f5b2fc', 'bl', '#0x4355de98'], ['0x437c5582', '15db', 'blt', '#0x437c55b0'], ['0x437c5586', '0ddd', 'ble', '#0x437c55a4'], ['0x437c5628', '43f308fd', 'bl', '#0x43b0903c'], ['0x437c563c', '43f3fefc', 'bl', '#0x43b0903c'], ['0x437c5650', '43f3f4fc', 'bl', '#0x43b0903c'], ['0x437c565c', '43f37cfc', 'bl', '#0x43b08f58'], ['0x437c5666', '43f377fc', 'bl', '#0x43b08f58'], ['0x437c5670', '43f372fc', 'bl', '#0x43b08f58'], ['0x437c568a', '43f3d7fc', 'bl', '#0x43b0903c'], ['0x437c569e', '43f3cdfc', 'bl', '#0x43b0903c'], ['0x437c56d8', '2bf112f8', 'bl', '#0x438f0700'], ['0x437c56de', '43f33bfc', 'bl', '#0x43b08f58'], ['0x437c56e8', '43f336fc', 'bl', '#0x43b08f58'], ['0x437c56fe', '43f39dfc', 'bl', '#0x43b0903c'], ['0x437c570c', '43f324fc', 'bl', '#0x43b08f58'], ['0x437c5750', '02f022fd', 'bl', '#0x437c8198'], ['0x437c575c', '1cf028fc', 'bl', '#0x437e1fb0']]}
+- {'root': '0x437b8948', 'stores': [['0x437b8958', '2060', 'str', 'r0, [r4]'], ['0x437b8966', 'a571', 'strb', 'r5, [r4, #6]'], ['0x437b8968', '6671', 'strb', 'r6, [r4, #5]'], ['0x437b896a', '2071', 'strb', 'r0, [r4, #4]']], 'calls': [['0x437b8962', 'fff79dff', 'bl', '#0x437b88a0']]}
+- {'root': '0x438b7728', 'stores': [['0x438b775c', '84f85136', 'strb.w', 'r3, [r4, #0x651]'], ['0x438b7760', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], ['0x438b7764', 'c4f84816', 'str.w', 'r1, [r4, #0x648]'], ['0x438b7768', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], ['0x438b776c', '84f85036', 'strb.w', 'r3, [r4, #0x650]'], ['0x438b778e', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], ['0x438b7798', 'a4f8ae36', 'strh.w', 'r3, [r4, #0x6ae]'], ['0x438b77d4', 'a4f84c76', 'strh.w', 'r7, [r4, #0x64c]'], ['0x438b7872', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], ['0x438b78f6', '0096', 'str', 'r6, [sp]']], 'calls': [['0x438b7734', '30f29bfd', 'bl', '#0x43ae826e'], ['0x438b773a', '31f269fb', 'bl', '#0x43ae8e10'], ['0x438b7742', '70f7b7fe', 'bl', '#0x438284b4'], ['0x438b7748', '43f1deff', 'bl', '#0x439fb708'], ['0x438b7750', '43f1daff', 'bl', '#0x439fb708'], ['0x438b777c', '65f294ff', 'bl', '#0x43b1d6a8'], ['0x438b779c', '3bf624f8', 'bl', '#0x436f27e8'], ['0x438b77ac', '3bf6c4f8', 'bl', '#0x436f2938'], ['0x438b77b0', '3bf61af8', 'bl', '#0x436f27e8'], ['0x438b77be', '3bf6e3f8', 'bl', '#0x436f2988'], ['0x438b77c2', '3bf611f8', 'bl', '#0x436f27e8'], ['0x438b77c6', '21f2e1ff', 'bl', '#0x43ad978c'], ['0x438b77ca', '3bf60df8', 'bl', '#0x436f27e8'], ['0x438b77d0', '21f2dfff', 'bl', '#0x43ad9792'], ['0x438b77da', '3bf605f8', 'bl', '#0x436f27e8'], ['0x438b77e0', '21f2d7ff', 'bl', '#0x43ad9792'], ['0x438b77ee', '43f18bff', 'bl', '#0x439fb708'], ['0x438b77fa', '3af6f5ff', 'bl', '#0x436f27e8'], ['0x438b77fe', '21f295ff', 'bl', '#0x43ad972c'], ['0x438b7804', '29f6b8fe', 'bl', '#0x436e1578'], ['0x438b7808', '2af640f9', 'bl', '#0x436e1a8c'], ['0x438b781a', 'a6f43dfb', 'bl', '#0x4355de98'], ['0x438b7822', 'a6f439fb', 'bl', '#0x4355de98'], ['0x438b7842', 'eaf6a7f9', 'bl', '#0x437a1b94'], ['0x438b7868', '3ef0fcff', 'bl', '#0x438f6864'], ['0x438b78a6', '3af69fff', 'bl', '#0x436f27e8'], ['0x438b78aa', '21f27dff', 'bl', '#0x43ad97a8'], ['0x438b78e0', '13f2b6fa', 'bl', '#0x43acae50'], ['0x438b78e8', '13f2b2fa', 'bl', '#0x43acae50'], ['0x438b78f8', '01f778f9', 'bl', '#0x437b8bec'], ['0x438b7902', 'eaf665f9', 'bl', '#0x437a1bd0'], ['0x438b7908', 'eaf69af9', 'bl', '#0x437a1c40']]}
+- {'root': '0x438b7bb0', 'stores': [['0x438b7cd2', '84f85136', 'strb.w', 'r3, [r4, #0x651]'], ['0x438b7cdc', 'a4f8ae36', 'strh.w', 'r3, [r4, #0x6ae]'], ['0x438b7ce2', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], ['0x438b7ce6', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], ['0x438b7cea', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], ['0x438b7cee', '84f85036', 'strb.w', 'r3, [r4, #0x650]'], ['0x438b7dd0', 'cdf80080', 'str.w', 'r8, [sp]'], ['0x438b7e54', '84f82030', 'strb.w', 'r3, [r4, #0x20]'], ['0x438b7e62', 'c5f8b030', 'str.w', 'r3, [r5, #0xb0]']], 'calls': [['0x438b7bb6', '30f2c6f9', 'bl', '#0x43ae7f46'], ['0x438b7bc2', '31f225f9', 'bl', '#0x43ae8e10'], ['0x438b7bd6', '30f24afb', 'bl', '#0x43ae826e'], ['0x438b7be0', 'fff7ccff', 'bl', '#0x438b7b7c'], ['0x438b7bfe', '30f2aff9', 'bl', '#0x43ae7f60'], ['0x438b7c04', 'a7f4c0f9', 'bl', '#0x4355ef88'], ['0x438b7c0c', 'a7f458fa', 'bl', '#0x4355f0c0'], ['0x438b7c1e', 'a7f431fa', 'bl', '#0x4355f084'], ['0x438b7c2a', '3ef01bfe', 'bl', '#0x438f6864'], ['0x438b7c30', '65f2b1fc', 'bl', '#0x43b1d596'], ['0x438b7c36', '65f2e1fc', 'bl', '#0x43b1d5fc'], ['0x438b7c3c', 'fef7a2fe', 'bl', '#0x438b6984'], ['0x438b7c52', '71f771fa', 'bl', '#0x43829138'], ['0x438b7c62', '30f2d5fa', 'bl', '#0x43ae8210'], ['0x438b7c94', '47f25cff', 'bl', '#0x43affb50'], ['0x438b7ca4', 'fef76efe', 'bl', '#0x438b6984'], ['0x438b7cba', 'fff75fff', 'bl', '#0x438b7b7c'], ['0x438b7ccc', '3ff022fa', 'bl', '#0x438f7114'], ['0x438b7cfe', '65f2d3fc', 'bl', '#0x43b1d6a8'], ['0x438b7d02', '3af671fd', 'bl', '#0x436f27e8'], ['0x438b7d0c', '3af614fe', 'bl', '#0x436f2938'], ['0x438b7d10', '3af66afd', 'bl', '#0x436f27e8'], ['0x438b7d1c', '3af634fe', 'bl', '#0x436f2988'], ['0x438b7d20', '3af662fd', 'bl', '#0x436f27e8'], ['0x438b7d24', '21f232fd', 'bl', '#0x43ad978c'], ['0x438b7d28', '3af65efd', 'bl', '#0x436f27e8'], ['0x438b7d30', '3af65afd', 'bl', '#0x436f27e8'], ['0x438b7d36', '21f22cfd', 'bl', '#0x43ad9792'], ['0x438b7d54', 'e9f61eff', 'bl', '#0x437a1b94'], ['0x438b7d80', '3ef070fd', 'bl', '#0x438f6864'], ['0x438b7d84', '3af630fd', 'bl', '#0x436f27e8'], ['0x438b7d88', '21f20efd', 'bl', '#0x43ad97a8'], ['0x438b7db6', '13f24bf8', 'bl', '#0x43acae50'], ['0x438b7dc4', '13f244f8', 'bl', '#0x43acae50'], ['0x438b7dd4', '00f70aff', 'bl', '#0x437b8bec'], ['0x438b7dde', 'e9f6f7fe', 'bl', '#0x437a1bd0'], ['0x438b7dee', '30f2d0f8', 'bl', '#0x43ae7f92'], ['0x438b7dfa', '3ef033fd', 'bl', '#0x438f6864'], ['0x438b7e0c', '65f2e7fb', 'bl', '#0x43b1d5de'], ['0x438b7e18', '30f2a2f8', 'bl', '#0x43ae7f60'], ['0x438b7e24', '3ef01efd', 'bl', '#0x438f6864'], ['0x438b7e2a', '65f2e7fb', 'bl', '#0x43b1d5fc'], ['0x438b7e38', '3ff06cf9', 'bl', '#0x438f7114'], ['0x438b7e4a', '71f775f9', 'bl', '#0x43829138'], ['0x438b7e6c', 'e9f6e8fe', 'bl', '#0x437a1c40']]}
+- {'root': '0x438bba48', 'stores': [['0x438bbac6', 'adf87421', 'strh.w', 'r2, [sp, #0x174]'], ['0x438bbace', '8df87831', 'strb.w', 'r3, [sp, #0x178]'], ['0x438bbad2', 'adf87621', 'strh.w', 'r2, [sp, #0x176]'], ['0x438bbae6', '8df87931', 'strb.w', 'r3, [sp, #0x179]'], ['0x438bbaee', '5393', 'str', 'r3, [sp, #0x14c]'], ['0x438bbb06', '0093', 'str', 'r3, [sp]'], ['0x438bbb1e', '83e80300', 'stm.w', 'r3, {r0, r1}'], ['0x438bbb28', 'a4f8ae36', 'strh.w', 'r3, [r4, #0x6ae]'], ['0x438bbb84', '85f8b510', 'strb.w', 'r1, [r5, #0xb5]'], ['0x438bbb88', '85f8b720', 'strb.w', 'r2, [r5, #0xb7]'], ['0x438bbb96', '85f8b610', 'strb.w', 'r1, [r5, #0xb6]'], ['0x438bbb9a', '85f8b820', 'strb.w', 'r2, [r5, #0xb8]'], ['0x438bbbba', '3092', 'str', 'r2, [sp, #0xc0]'], ['0x438bbbc0', '3193', 'str', 'r3, [sp, #0xc4]'], ['0x438bbbe6', '3193', 'str', 'r3, [sp, #0xc4]'], ['0x438bbbee', '3092', 'str', 'r2, [sp, #0xc0]'], ['0x438bbc14', '1166', 'str', 'r1, [r2, #0x60]'], ['0x438bbc18', 'd162', 'str', 'r1, [r2, #0x2c]'], ['0x438bbc1c', '1163', 'str', 'r1, [r2, #0x30]'], ['0x438bbc28', '5063', 'str', 'r0, [r2, #0x34]'], ['0x438bbc2e', '9363', 'str', 'r3, [r2, #0x38]'], ['0x438bbc5a', '03f8041d', 'strb', 'r1, [r3, #-0x4]!'], ['0x438bbc94', '5693', 'str', 'r3, [sp, #0x158]'], ['0x438bbc9a', '8df85c31', 'strb.w', 'r3, [sp, #0x15c]'], ['0x438bbca2', '8df85d31', 'strb.w', 'r3, [sp, #0x15d]'], ['0x438bbcaa', '8df85e31', 'strb.w', 'r3, [sp, #0x15e]'], ['0x438bbcb2', '8df85f31', 'strb.w', 'r3, [sp, #0x15f]'], ['0x438bbd20', '01f81c3d', 'strb', 'r3, [r1, #-0x1c]!'], ['0x438bbd66', '0096', 'str', 'r6, [sp]'], ['0x438bbdb4', '7562', 'str', 'r5, [r6, #0x24]'], ['0x438bbde0', '83f8ac20', 'strb.w', 'r2, [r3, #0xac]'], ['0x438bbdea', '83f8ac20', 'strb.w', 'r2, [r3, #0xac]']], 'calls': [['0x438bba4e', '2cf27afa', 'bl', '#0x43ae7f46'], ['0x438bba5c', '2cf207fc', 'bl', '#0x43ae826e'], ['0x438bba62', 'a3f491fa', 'bl', '#0x4355ef88'], ['0x438bba68', '2df2d2f9', 'bl', '#0x43ae8e10'], ['0x438bba78', '02f0a2fc', 'bl', '#0x438be3c0'], ['0x438bba7e', '6bf7f7f9', 'bl', '#0x43826e70'], ['0x438bba8c', 'fcf65cff', 'bl', '#0x437b8948'], ['0x438bba90', '36f6aafe', 'bl', '#0x436f27e8'], ['0x438bba96', '36f63bff', 'bl', '#0x436f2910'], ['0x438bba9a', '36f6a5fe', 'bl', '#0x436f27e8'], ['0x438bbaa6', '36f6cffe', 'bl', '#0x436f2848'], ['0x438bbab6', 'fcf637ff', 'bl', '#0x437b8928'], ['0x438bbb10', '09f7a2fc', 'bl', '#0x437c5458'], ['0x438bbb2c', '36f65cfe', 'bl', '#0x436f27e8'], ['0x438bbb3c', '36f6fcfe', 'bl', '#0x436f2938'], ['0x438bbb40', '36f652fe', 'bl', '#0x436f27e8'], ['0x438bbb4e', '36f61bff', 'bl', '#0x436f2988'], ['0x438bbb52', '36f649fe', 'bl', '#0x436f27e8'], ['0x438bbb58', '1df21bfe', 'bl', '#0x43ad9792'], ['0x438bbb6e', 'e6f611f8', 'bl', '#0x437a1b94'], ['0x438bbba0', '99f5bafa', 'bl', '#0x43655118'], ['0x438bbc36', '6af7f9f8', 'bl', '#0x43825e2c'], ['0x438bbc60', '06f770fb', 'bl', '#0x437c2344'], ['0x438bbc6c', '12f2eaf9', 'bl', '#0x43ace044'], ['0x438bbc74', '6af790fe', 'bl', '#0x43826998'], ['0x438bbc88', '3af20afe', 'bl', '#0x43af68a0'], ['0x438bbcb6', '53f761fe', 'bl', '#0x4380f97c'], ['0x438bbcba', '36f695fd', 'bl', '#0x436f27e8'], ['0x438bbcbe', '1df273fd', 'bl', '#0x43ad97a8'], ['0x438bbcd0', '3af2e9fd', 'bl', '#0x43af68a6'], ['0x438bbcde', '03d3', 'blo', '#0x438bbce8'], ['0x438bbce4', '3af2e2fd', 'bl', '#0x43af68ac'], ['0x438bbcec', '10f203fe', 'bl', '#0x43acc8f6'], ['0x438bbcf8', '3bf00cfa', 'bl', '#0x438f7114'], ['0x438bbcfc', '30f2a4f8', 'bl', '#0x43aebe48'], ['0x438bbd08', '30f2a2f8', 'bl', '#0x43aebe50'], ['0x438bbd14', '3bf0fef9', 'bl', '#0x438f7114'], ['0x438bbd2c', '30f299f8', 'bl', '#0x43aebe62'], ['0x438bbd38', '3bf0ecf9', 'bl', '#0x438f7114'], ['0x438bbd4e', '0ff27ff8', 'bl', '#0x43acae50'], ['0x438bbd5a', '0ff279f8', 'bl', '#0x43acae50'], ['0x438bbd68', 'fcf640ff', 'bl', '#0x437b8bec'], ['0x438bbd72', 'e5f62dff', 'bl', '#0x437a1bd0'], ['0x438bbd7e', '02f039fb', 'bl', '#0x438be3f4'], ['0x438bbd8a', '02f033fb', 'bl', '#0x438be3f4'], ['0x438bbd90', '02f016fb', 'bl', '#0x438be3c0'], ['0x438bbda6', '2cf2dbf8', 'bl', '#0x43ae7f60'], ['0x438bbdf4', 'e5f624ff', 'bl', '#0x437a1c40']]}
+- {'root': '0x438b6984', 'stores': [['0x438b699a', '1a76', 'strb', 'r2, [r3, #0x18]'], ['0x438b69de', '5d63', 'str', 'r5, [r3, #0x34]'], ['0x438b6a68', '1176', 'strb', 'r1, [r2, #0x18]'], ['0x438b6a78', 'c4f83057', 'str.w', 'r5, [r4, #0x730]'], ['0x438b6aba', 'c4f83037', 'str.w', 'r3, [r4, #0x730]'], ['0x438b6ac2', '1a76', 'strb', 'r2, [r3, #0x18]']], 'calls': [['0x438b698e', '67f28cfd', 'bl', '#0x43b1e4aa'], ['0x438b69c4', '3bf610ff', 'bl', '#0x436f27e8'], ['0x438b69cc', '3bf678ff', 'bl', '#0x436f28c0'], ['0x438b69e2', '3bf601ff', 'bl', '#0x436f27e8'], ['0x438b69ea', '3bf669ff', 'bl', '#0x436f28c0'], ['0x438b6a12', '40f211f8', 'bl', '#0x43af6a38'], ['0x438b6a42', '40f067fb', 'bl', '#0x438f7114'], ['0x438b6aac', '0ad9', 'bls', '#0x438b6ac4'], ['0x438b6af4', '67f2eefc', 'bl', '#0x43b1e4d4'], ['0x438b6afc', 'a7f4ccf9', 'bl', '#0x4355de98']]}
+- {'root': '0x43b1d6a8', 'stores': [['0x43b1d6d8', '84f84357', 'strb.w', 'r5, [r4, #0x743]'], ['0x43b1d6e0', '84f84337', 'strb.w', 'r3, [r4, #0x743]']], 'calls': [['0x43b1d6b2', 'd5f799f0', 'bl', '#0x436f27e8'], ['0x43b1d6b6', 'bcf73ff8', 'bl', '#0x43ad9738'], ['0x43b1d6c4', 'def620f8', 'bl', '#0x439fb708'], ['0x43b1d6cc', 'def61cf8', 'bl', '#0x439fb708'], ['0x43b1d6ee', 'f6d9', 'bls', '#0x43b1d6de']]}
+### direct_field_access_candidates
+Total: 270
+- {'instruction': ['0x43547cd4', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43552b52', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594b88', 'd0f84866', 'ldr.w', 'r6, [r0, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594bb4', 'c4f84856', 'str.w', 'r5, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594bba', 'c4f84c36', 'str.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594bd6', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594be4', 'd0f84c36', 'ldr.w', 'r3, [r0, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594c1c', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594c28', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594ca8', 'c4f84c56', 'str.w', 'r5, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594cb2', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594cca', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594cd6', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594d0a', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594d18', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594d4c', 'c4f84c16', 'str.w', 'r1, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594d52', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594d82', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594d8a', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594dc6', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594dd4', '94f84836', 'ldrb.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43594e10', 'c4f84c26', 'str.w', 'r2, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43594e1a', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x435b139c', 'd4f84c06', 'ldr.w', 'r0, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435b13f2', 'd4f84806', 'ldr.w', 'r0, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x435bfdb2', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x435bfdb8', 'c4f84c36', 'str.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435bfdbe', 'c4f85036', 'str.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x435e4d7e', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x435e4d84', 'dff84c16', 'ldr.w', 'r1, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435e4d88', 'dff84c26', 'ldr.w', 'r2, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435ece9e', '8cf85046', 'strb.w', 'r4, [ip, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x435f24c0', 'dff84c96', 'ldr.w', 'sb, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435f24c6', 'dff84c86', 'ldr.w', 'r8, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435f24ca', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x435f3fb4', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43633ea8', 'dff84c16', 'ldr.w', 'r1, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x436392e8', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4363b108', 'dff84826', 'ldr.w', 'r2, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43642c5a', 'dff85016', 'ldr.w', 'r1, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4364e90e', '90f85036', 'ldrb.w', 'r3, [r0, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4364e970', '80f85036', 'strb.w', 'r3, [r0, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4364e974', '96f85056', 'ldrb.w', 'r5, [r6, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4364e9cc', '86f85036', 'strb.w', 'r3, [r6, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4364fc78', '85f85006', 'strb.w', 'r0, [r5, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x436671a8', 'dff84806', 'ldr.w', 'r0, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4368160c', 'c3f84946', 'str.w', 'r4, [r3, #0x649]'], 'displacement': '0x649'}
+- {'instruction': ['0x436914c6', 'd3f84836', 'ldr.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x436914de', 'd3f85036', 'ldr.w', 'r3, [r3, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43691608', 'd3f84836', 'ldr.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4369161c', 'd3f85036', 'ldr.w', 'r3, [r3, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43697848', 'd3f84836', 'ldr.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x436978ea', 'd3f84836', 'ldr.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4369b13c', '80f84846', 'strb.w', 'r4, [r0, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4369b172', '80f84846', 'strb.w', 'r4, [r0, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x436a0d8c', 'cef85046', 'str.w', 'r4, [lr, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x436a1f32', 'd3f84c36', 'ldr.w', 'r3, [r3, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x436aaea2', '8cf84846', 'strb.w', 'r4, [ip, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x436d2848', 'd3f84846', 'ldr.w', 'r4, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x436f1fa4', '89f84a46', 'strb.w', 'r4, [sb, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x436f6ad2', '9cf85046', 'ldrb.w', 'r4, [ip, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x436fe6e4', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x436fe6ee', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x436ffd44', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x436ffd48', 'dff84c66', 'ldr.w', 'r6, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43710d6c', 'dff848e6', 'ldr.w', 'lr, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4371c152', 'dff85026', 'ldr.w', 'r2, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4371c156', 'dff85066', 'ldr.w', 'r6, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4371cc2a', 'dff84816', 'ldr.w', 'r1, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43720fbc', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43720fc4', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4372782a', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43727836', 'dff84826', 'ldr.w', 'r2, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4372ca24', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4372ca30', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4372ddec', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4372ecc0', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4373ad58', 'dff85026', 'ldr.w', 'r2, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x437529c8', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43756d3c', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4375adf6', 'dff85056', 'ldr.w', 'r5, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4375adfa', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4375f432', 'dff85046', 'ldr.w', 'r4, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4376311e', 'dff84846', 'ldr.w', 'r4, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4376bc34', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4376f6d4', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4376f6de', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43774b6c', 'dff84c06', 'ldr.w', 'r0, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437837c6', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4378aff6', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43797eca', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4379db04', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437b49aa', 'dff84c06', 'ldr.w', 'r0, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437c35dc', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437c37a8', 'd5f84c36', 'ldr.w', 'r3, [r5, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437cdcb4', 'd4f84c36', 'ldr.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437cddbc', 'd4f84c06', 'ldr.w', 'r0, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437d3e0a', 'dff84816', 'ldr.w', 'r1, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437d9b28', '93f84826', 'ldrb.w', 'r2, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437d9b32', '83f84826', 'strb.w', 'r2, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437d9b3a', '83f84826', 'strb.w', 'r2, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437dae48', 'a2f84a36', 'strh.w', 'r3, [r2, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x437dc044', 'a4f84aa6', 'strh.w', 'sl, [r4, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x437dc048', 'a4f84c96', 'strh.w', 'sb, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc04c', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x437dc050', 'a4f85026', 'strh.w', 'r2, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x437dc056', 'a4f84a26', 'strh.w', 'r2, [r4, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x437dc05a', 'a4f84ca6', 'strh.w', 'sl, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc05e', 'a4f84e96', 'strh.w', 'sb, [r4, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x437dc062', 'a4f85086', 'strh.w', 'r8, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x437dc58a', 'c6f84826', 'str.w', 'r2, [r6, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437dc590', 'c6f84c26', 'str.w', 'r2, [r6, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc596', 'c6f85026', 'str.w', 'r2, [r6, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x437dc698', 'd6f84816', 'ldr.w', 'r1, [r6, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437dc6b8', 'd6f84c26', 'ldr.w', 'r2, [r6, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc736', 'd6f84c36', 'ldr.w', 'r3, [r6, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc74c', 'd6f84c26', 'ldr.w', 'r2, [r6, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437dc774', 'd6f84806', 'ldr.w', 'r0, [r6, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437dc784', 'd6f84806', 'ldr.w', 'r0, [r6, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437dc938', 'd1f84c26', 'ldr.w', 'r2, [r1, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437e7a0c', 'd5f84816', 'ldr.w', 'r1, [r5, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437e96be', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x437e9dce', 'd7f84c36', 'ldr.w', 'r3, [r7, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437f9338', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437fdb92', 'dff84c26', 'ldr.w', 'r2, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x437fdb9a', 'dff84816', 'ldr.w', 'r1, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4380f7c2', 'd5f84836', 'ldr.w', 'r3, [r5, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4380f7c6', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4380f7ca', 'd5f84c36', 'ldr.w', 'r3, [r5, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4380f7ce', 'c4f84c36', 'str.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4380f7d2', 'd5f85036', 'ldr.w', 'r3, [r5, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4380f7d6', 'c4f85036', 'str.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438108fc', 'd5f84836', 'ldr.w', 'r3, [r5, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43810900', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43810904', 'd5f84c36', 'ldr.w', 'r3, [r5, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43810908', 'c4f84c36', 'str.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4381090c', 'd5f85036', 'ldr.w', 'r3, [r5, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43810910', 'c4f85036', 'str.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4381df66', 'dff85036', 'ldr.w', 'r3, [pc, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4382621a', 'dff84c06', 'ldr.w', 'r0, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43847e02', 'd4f85036', 'ldr.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4384822e', 'd4f85076', 'ldr.w', 'r7, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438483ce', 'b4f85006', 'ldrh.w', 'r0, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43848482', 'd4f85006', 'ldr.w', 'r0, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438484b4', 'b4f85056', 'ldrh.w', 'r5, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x4384a2ea', 'd5f84c26', 'ldr.w', 'r2, [r5, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x4384f0e0', 'dff84886', 'ldr.w', 'r8, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43853f76', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x4385f1e2', 'dff84806', 'ldr.w', 'r0, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43886a38', '93f84836', 'ldrb.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43890db2', '83f84826', 'strb.w', 'r2, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x43890db8', '83f84926', 'strb.w', 'r2, [r3, #0x649]'], 'displacement': '0x649'}
+- {'instruction': ['0x43890dbe', '83f84a26', 'strb.w', 'r2, [r3, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x43890dc4', '83f84b26', 'strb.w', 'r2, [r3, #0x64b]'], 'displacement': '0x64b'}
+- {'instruction': ['0x43890dca', '83f84c26', 'strb.w', 'r2, [r3, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x43890dd0', '83f84d26', 'strb.w', 'r2, [r3, #0x64d]'], 'displacement': '0x64d'}
+- {'instruction': ['0x43890dd6', '83f84e26', 'strb.w', 'r2, [r3, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x43890ddc', '83f84f26', 'strb.w', 'r2, [r3, #0x64f]'], 'displacement': '0x64f'}
+- {'instruction': ['0x43890de2', '83f85026', 'strb.w', 'r2, [r3, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x43890de8', '83f85126', 'strb.w', 'r2, [r3, #0x651]'], 'displacement': '0x651'}
+- {'instruction': ['0x4389aa42', 'dff84856', 'ldr.w', 'r5, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b6002', '84f84ff6', 'strb.w', 'pc, [r4, #0x64f]'], 'displacement': '0x64f'}
+- {'instruction': ['0x438b6450', '8bf84ff6', 'strb.w', 'pc, [fp, #0x64f]'], 'displacement': '0x64f'}
+- {'instruction': ['0x438b6df8', 'dff84806', 'ldr.w', 'r0, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b6e96', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b6e9a', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b6e9e', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x438b6ea2', '84f85036', 'strb.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438b6ea8', '84f85136', 'strb.w', 'r3, [r4, #0x651]'], 'displacement': '0x651'}
+- {'instruction': ['0x438b6ed4', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b775c', '84f85136', 'strb.w', 'r3, [r4, #0x651]'], 'displacement': '0x651'}
+- {'instruction': ['0x438b7760', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b7764', 'c4f84816', 'str.w', 'r1, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b7768', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x438b776c', '84f85036', 'strb.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438b7784', 'b4f84c76', 'ldrh.w', 'r7, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b778e', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b77d4', 'a4f84c76', 'strh.w', 'r7, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b7872', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b7cd2', '84f85136', 'strb.w', 'r3, [r4, #0x651]'], 'displacement': '0x651'}
+- {'instruction': ['0x438b7ce2', 'a4f84c36', 'strh.w', 'r3, [r4, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438b7ce6', 'c4f84836', 'str.w', 'r3, [r4, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438b7cea', 'a4f84e36', 'strh.w', 'r3, [r4, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x438b7cee', '84f85036', 'strb.w', 'r3, [r4, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438cb6d6', 'dff84836', 'ldr.w', 'r3, [pc, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438cde4a', 'd0f85006', 'ldr.w', 'r0, [r0, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438cdf3e', 'd0f84c56', 'ldr.w', 'r5, [r0, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438d0d10', 'b3f84c26', 'ldrh.w', 'r2, [r3, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438d0d16', 'b3f84c26', 'ldrh.w', 'r2, [r3, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438d0d1e', 'b3f84a26', 'ldrh.w', 'r2, [r3, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x438d0d24', 'b3f84a26', 'ldrh.w', 'r2, [r3, #0x64a]'], 'displacement': '0x64a'}
+- {'instruction': ['0x438d0d2c', 'b3f85026', 'ldrh.w', 'r2, [r3, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438d0d32', 'b3f85026', 'ldrh.w', 'r2, [r3, #0x650]'], 'displacement': '0x650'}
+- {'instruction': ['0x438d0d3a', 'b3f84e26', 'ldrh.w', 'r2, [r3, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x438d0d40', 'b3f84e36', 'ldrh.w', 'r3, [r3, #0x64e]'], 'displacement': '0x64e'}
+- {'instruction': ['0x438d327e', '93f84836', 'ldrb.w', 'r3, [r3, #0x648]'], 'displacement': '0x648'}
+- {'instruction': ['0x438d8072', 'dff84c36', 'ldr.w', 'r3, [pc, #0x64c]'], 'displacement': '0x64c'}
+- {'instruction': ['0x438d8be6', 'dcf85146', 'ldr.w', 'r4, [ip, #0x651]'], 'displacement': '0x651'}
+- {'instruction': ['0x438e18f8', '86f84946', 'strb.w', 'r4, [r6, #0x649]'], 'displacement': '0x649'}
+- {'instruction': ['0x438f00b2', '8ef84846', 'strb.w', 'r4, [lr, #0x648]'], 'displacement': '0x648'}
+### interface_strings
+Total: 15
+- {'address': '0x43c538ae', 'text': 'void CdcAppMcmd::SetMode(int, char**)'}
+- {'address': '0x43c6a95b', 'text': 'void McMsgCore::ExecSetMode(void*, OSAL_ID)'}
+- {'address': '0x43c6a987', 'text': 'void McMsgCore::SetMode(UInt8, UInt8, UInt32)'}
+- {'address': '0x43c6aaa3', 'text': 'void McMsgCore::SendResponseSetMode(const DefDataflowInfraMsg::MSG_HEADER&, OSAL_ID)'}
+- {'address': '0x43c6bab7', 'text': 'void McMsgMcmd::ExecSetMode(int, char**)'}
+- {'address': '0x43c6f36a', 'text': 'void McSyncSetMode::ReExecuteSetMode()'}
+- {'address': '0x43c9bd9b', 'text': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetMode(Camera::Imager::ModeRsvParam*)'}
+- {'address': '0x43c9bdfe', 'text': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetExposure(Camera::Imager::ExpRsvParam*, short unsigned int)'}
+- {'address': '0x43c9be78', 'text': 'bool Camera::Imager::C_Imager::CheckRamdomTriggerInhibit(Camera::Imager::ModeRsvParam*, Camera::Imager::RandomTrigParam*)'}
+- {'address': '0x43c9bfe9', 'text': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::GetParam(Camera::Imager::ModeRsvParam*, Camera::Imager::DrvParam*)'}
+- {'address': '0x43c9c14b', 'text': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetExposure_ZAF(Camera::Imager::ZafExpRsvParam*, short unsigned int)'}
+- {'address': '0x43c9c1cc', 'text': 'bool Camera::Imager::C_Imager::GetTransModeState(Camera::Imager::ModeRsvParam*, Camera::Imager::ModeRsvParam*)'}
+- {'address': '0x43c9c87a', 'text': 'SetExposure:SHR = %d.'}
+- {'address': '0x43c9c890', 'text': '@SetExposure MAKERNOTE WRITE INHIBIT STATE'}
+- {'address': '0x43c9c8bb', 'text': 'ShutMode:%d is not supported.'}
+### local_diagnostic_references
+Total: 9
+- {'load': ['0x436f2850', '0649', 'ldr', 'r1, [pc, #0x18]'], 'reference': '0x436f2854', 'string': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::GetParam(Camera::Imager::ModeRsvParam*, Camera::Imager::DrvParam*)'}
+- {'load': ['0x436f28a0', '0649', 'ldr', 'r1, [pc, #0x18]'], 'reference': '0x436f28a4', 'string': 'bool Camera::Imager::C_Imager::GetTransModeState(Camera::Imager::ModeRsvParam*, Camera::Imager::ModeRsvParam*)'}
+- {'load': ['0x436f2916', '0749', 'ldr', 'r1, [pc, #0x1c]'], 'reference': '0x436f291a', 'string': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetMode(Camera::Imager::ModeRsvParam*)'}
+- {'load': ['0x436f293e', '0749', 'ldr', 'r1, [pc, #0x1c]'], 'reference': '0x436f2942', 'string': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetExposure(Camera::Imager::ExpRsvParam*, short unsigned int)'}
+- {'load': ['0x436f2966', '0749', 'ldr', 'r1, [pc, #0x1c]'], 'reference': '0x436f296a', 'string': 'Camera::Imager::IMAGER_ERROR_CODE Camera::Imager::C_Imager::SetExposure_ZAF(Camera::Imager::ZafExpRsvParam*, short unsigned int)'}
+- {'load': ['0x436f29e0', '0749', 'ldr', 'r1, [pc, #0x1c]'], 'reference': '0x436f29e4', 'string': 'bool Camera::Imager::C_Imager::CheckRamdomTriggerInhibit(Camera::Imager::ModeRsvParam*, Camera::Imager::RandomTrigParam*)'}
+- {'load': ['0x436f41ec', '6b48', 'ldr', 'r0, [pc, #0x1ac]'], 'reference': '0x436f41f2', 'string': 'SetExposure:SHR = %d.'}
+- {'load': ['0x436f4222', '6148', 'ldr', 'r0, [pc, #0x184]'], 'reference': '0x436f4224', 'string': '@SetExposure MAKERNOTE WRITE INHIBIT STATE'}
+- {'load': ['0x436f42fc', '2d48', 'ldr', 'r0, [pc, #0xb4]'], 'reference': '0x436f4300', 'string': 'ShutMode:%d is not supported.'}
