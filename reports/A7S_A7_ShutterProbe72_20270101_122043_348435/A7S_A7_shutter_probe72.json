@@ -1,0 +1,395 @@
+{
+  "a7_imager_diagnostic": {
+    "cfg_reachable_instruction_count": 120,
+    "cfg_returns": [
+      "0x436c5b7c"
+    ],
+    "cfg_unresolved_edges": [
+      {
+        "address": "0x436c598a",
+        "reason": "table branch [pc, fp]"
+      }
+    ],
+    "diagnostic_path_instructions": [
+      {
+        "address": "0x436c58c8",
+        "mnemonic": "ldrb.w",
+        "op_str": "fp, [r1, #7]"
+      },
+      {
+        "address": "0x436c5982",
+        "mnemonic": "cmp.w",
+        "op_str": "fp, #4"
+      },
+      {
+        "address": "0x436c5986",
+        "mnemonic": "bhi.w",
+        "op_str": "#0x436c5ac2"
+      },
+      {
+        "address": "0x436c5ad4",
+        "mnemonic": "ldr",
+        "op_str": "r0, [pc, #0xf4]"
+      },
+      {
+        "address": "0x436c5ad6",
+        "mnemonic": "mov",
+        "op_str": "r1, fp"
+      },
+      {
+        "address": "0x436c5ad8",
+        "mnemonic": "add",
+        "op_str": "r0, pc"
+      },
+      {
+        "address": "0x436c5ada",
+        "mnemonic": "bl",
+        "op_str": "#0x438daa80"
+      },
+      {
+        "address": "0x436c5ade",
+        "mnemonic": "movs",
+        "op_str": "r0, #1"
+      },
+      {
+        "address": "0x436c5ae0",
+        "mnemonic": "b",
+        "op_str": "#0x436c5b7a"
+      }
+    ],
+    "linear_sweep_instruction_count": 4757539,
+    "routine_entry_candidate": "0x436c5886",
+    "set_exposure_error_start": "0x43c571de",
+    "shut_mode_error_start": "0x43c5723e",
+    "string_references": [
+      {
+        "address_construction": {
+          "address": "0x436c5ad8",
+          "mnemonic": "add",
+          "op_str": "r0, pc"
+        },
+        "literal_load": "0x436c5ad4",
+        "target": "0x43c5723e",
+        "target_name": "shut_mode_error"
+      }
+    ]
+  },
+  "efc_metadata": {
+    "A7": {
+      "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+        {
+          "file_offset": "0x1023030",
+          "va": "0x1023030"
+        },
+        {
+          "file_offset": "0x102306a",
+          "va": "0x102306a"
+        }
+      ],
+      "SequenceSetFrontEShutterMode": [
+        {
+          "file_offset": "0x1138681",
+          "va": "0x1138681"
+        }
+      ],
+      "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+        {
+          "file_offset": "0x11149b3",
+          "va": "0x11149b3"
+        }
+      ],
+      "pvt_SetFrontEShutterMode": [
+        {
+          "file_offset": "0x1022fdf",
+          "va": "0x1022fdf"
+        }
+      ]
+    },
+    "A7S": {
+      "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+        {
+          "file_offset": "0xc313ed",
+          "va": "0xc313ed"
+        },
+        {
+          "file_offset": "0xc31427",
+          "va": "0xc31427"
+        }
+      ],
+      "SequenceSetFrontEShutterMode": [
+        {
+          "file_offset": "0xcf6b8e",
+          "va": "0xcf6b8e"
+        }
+      ],
+      "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+        {
+          "file_offset": "0xcd195b",
+          "va": "0xcd195b"
+        }
+      ],
+      "pvt_SetFrontEShutterMode": [
+        {
+          "file_offset": "0xc313c2",
+          "va": "0xc313c2"
+        }
+      ]
+    }
+  },
+  "firmware_modified": false,
+  "generated_utc": "2027-01-01T10:20:44.416575+00:00",
+  "identity": {
+    "av_cam": {
+      "A7": {
+        "name": "av-cam.bin",
+        "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+        "size": 10884172,
+        "verified": true
+      },
+      "A7S": {
+        "name": "av-cam.bin",
+        "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+        "size": 11455416,
+        "verified": true
+      }
+    },
+    "libObj": {
+      "A7": {
+        "name": "libObj.so",
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "size": 21420748,
+        "verified": true
+      },
+      "A7S": {
+        "name": "libObj.so",
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "size": 16184848,
+        "verified": true
+      }
+    }
+  },
+  "interpretation": {
+    "a7": [
+      "Probe 67 found no exact-address read through its modeled aliases. Existing +0x220 readers at 0x43834744, 0x437AB48A, and 0x43A474A2 lack proven identity with state base 0x43E2CA2C.",
+      "A7 still has no established downstream state consumer or equivalent capture-policy path. Candidate field readers are not promoted by displacement similarity."
+    ],
+    "a7s": [
+      "At 0x43813E90, the capture path dereferences the pointer returned by 0x437B38EC, reads [object+0x250], calls converter 0x4379EC04, stores the result at capture+0x78C, and sets capture+0x748 when the result is 2.",
+      "The getter resolves to pointer cell 0x43EA70A0; its static image word is zero. The setter-derived base 0x43EA1D84 and field 0x43EA1FD4 are also zero in the static image. Runtime pointer-cell initialization and object identity are not proven.",
+      "The selector at 0x43826D58 maps type 2 to drive modes 0x4E/0x4F under its input conditions. The policy at 0x438649BC has a separate type-2 path and an independent +0x424 flag path. The external A7S reconstruction resolves type 2 to class 0 and identifies the independent flag as EFC-related; local bytes do not prove physical curtain movement."
+    ],
+    "efc": [
+      "Both A7 and A7S libObj.so contain FrontEShutter sequence, command, and parameter identifiers plus a SetFrontEShutterModeForLiro unsupported-MsgID diagnostic. These are application metadata, not proof of an active setter-to-capture path.",
+      "The A7S policy provides a useful static contrast between the silent-type branch and a separate EFC-flag branch. No matching A7 capture-policy implementation or physical curtain effect is established by this probe.",
+      "Do not confuse SequenceFcStartFaceDetectionCmd with the separate SequenceSetFrontEShutterMode class."
+    ],
+    "imx157": [
+      "A7 contains one modeled Thumb relative-PC reference to the full ShutMode diagnostic at 0x43C5723E, from a bounded function-entry candidate at 0x436C5886. The entry saves r1 and loads r11 from [r1+7]; a reachable BHI after comparing r11 with 4 leads to the diagnostic path. The path passes r11 to logger candidate 0x438DAA80 and returns with r0=1. This supports a shutter-mode validation path, but does not name the method or establish the meaning of modes 0-4. No modeled reference to the full Invalid SetExposure Error!! string start at 0x43C571DE was found.",
+      "A7 IMX157/C_ImagerCtrl/SetRead strings and the candidate table at 0x43B8E584 remain identification anchors only. No sensor readout mode or timing semantics are established.",
+      "The previously reported A7 mode-data candidate at file offset 0x64D584 / VA 0x43B8E584 remains semantically unidentified."
+    ]
+  },
+  "probe": 72,
+  "read_only": true,
+  "report_directory": "reports\\A7S_A7_ShutterProbe72_20270101_122043_348435",
+  "sensor_strings": {
+    "A7": {
+      "C_ImagerCtrl": [
+        {
+          "file_offset": "0x716686",
+          "va": "0x43c57686"
+        }
+      ],
+      "IMX157": [
+        {
+          "file_offset": "0x71667e",
+          "va": "0x43c5767e"
+        }
+      ],
+      "Invalid SetExposure Error!!": [
+        {
+          "file_offset": "0x7161de",
+          "va": "0x43c571de"
+        }
+      ],
+      "Invalid SetRead Error!!": [
+        {
+          "file_offset": "0x7163a0",
+          "va": "0x43c573a0"
+        }
+      ],
+      "ShutMode:%d is not supported.": [
+        {
+          "file_offset": "0x71623e",
+          "va": "0x43c5723e"
+        }
+      ]
+    },
+    "A7S": {
+      "C_ImagerCtrl": [
+        {
+          "file_offset": "0x75b631",
+          "va": "0x43c9c631"
+        },
+        {
+          "file_offset": "0x75bdee",
+          "va": "0x43c9cdee"
+        }
+      ],
+      "IMX235": [
+        {
+          "file_offset": "0x75bde6",
+          "va": "0x43c9cde6"
+        },
+        {
+          "file_offset": "0x75bdfb",
+          "va": "0x43c9cdfb"
+        }
+      ],
+      "SetExposure": [
+        {
+          "file_offset": "0x75ae3a",
+          "va": "0x43c9be3a"
+        },
+        {
+          "file_offset": "0x75b187",
+          "va": "0x43c9c187"
+        },
+        {
+          "file_offset": "0x75b87a",
+          "va": "0x43c9c87a"
+        },
+        {
+          "file_offset": "0x75b891",
+          "va": "0x43c9c891"
+        }
+      ],
+      "SetRead": [
+        {
+          "file_offset": "0x722b17",
+          "va": "0x43c63b17"
+        },
+        {
+          "file_offset": "0x75ad59",
+          "va": "0x43c9bd59"
+        },
+        {
+          "file_offset": "0x75b0a4",
+          "va": "0x43c9c0a4"
+        },
+        {
+          "file_offset": "0x75bb9b",
+          "va": "0x43c9cb9b"
+        },
+        {
+          "file_offset": "0x75bbeb",
+          "va": "0x43c9cbeb"
+        },
+        {
+          "file_offset": "0x769b99",
+          "va": "0x43caab99"
+        }
+      ],
+      "ShutMode:%d is not supported.": [
+        {
+          "file_offset": "0x75b8bb",
+          "va": "0x43c9c8bb"
+        }
+      ]
+    }
+  },
+  "sources": [
+    "A7S external reconstruction: nicolvus/a6000-fw-decomp, commit a16f4bfa2aaa1fa1e7b7607fb22646f3c3ae7c30, docs/capture/a7s-silent-reconstruction.md",
+    "A7S curtain trace: nicolvus/a6000-fw-decomp, docs/capture/s52-a7s-curtain-trace.md",
+    "A7S class-to-exposure propagation: nicolvus/a6000-fw-decomp, docs/capture/s52-shutmode-propagation.md",
+    "A7S flag consumer cross-check: nicolvus/a6000-fw-decomp, work/claude/s52_silent_flag_consumers.md",
+    "Local state-address scan: reports/A7S_A7_ShutterProbe67_20270101_095530_630296/A7S_A7_shutter_probe67.md",
+    "Local EFC metadata inventory: reports/A7S_A7_ShutterProbe33_20261231_123603_391045/A7S_A7_shutter_probe33.json"
+  ],
+  "static_state_words": {
+    "A7": {
+      "setter_state_base": {
+        "address": "0x43e2ca2c",
+        "file_offset": "0x8eba2c",
+        "word": "0x0"
+      },
+      "setter_state_field": {
+        "address": "0x43e2cc4c",
+        "file_offset": "0x8ebc4c",
+        "word": "0x0"
+      }
+    },
+    "A7S": {
+      "setter_state_base": {
+        "address": "0x43ea1d84",
+        "file_offset": "0x960d84",
+        "word": "0x0"
+      },
+      "setter_state_field": {
+        "address": "0x43ea1fd4",
+        "file_offset": "0x960fd4",
+        "word": "0x0"
+      },
+      "state_pointer_cell": {
+        "address": "0x43ea70a0",
+        "file_offset": "0x9660a0",
+        "word": "0x0"
+      }
+    }
+  },
+  "title": "A7S capture-policy rebase and A7/IMX157 anchors",
+  "windows": {
+    "A7": {
+      "copied_byte_candidate": {
+        "address": "0x437ab464",
+        "decoded_instructions_before_return_or_end": 24,
+        "return_instruction_address": null,
+        "size": 80
+      },
+      "generic_field_accessor": {
+        "address": "0x43a47490",
+        "decoded_instructions_before_return_or_end": 9,
+        "return_instruction_address": "0x43a474a6",
+        "size": 32
+      },
+      "stack_argument_reader": {
+        "address": "0x43834728",
+        "decoded_instructions_before_return_or_end": 35,
+        "return_instruction_address": null,
+        "size": 96
+      }
+    },
+    "A7S": {
+      "capture_consumer": {
+        "address": "0x43813e8c",
+        "decoded_instructions_before_return_or_end": 24,
+        "return_instruction_address": null,
+        "size": 74
+      },
+      "capture_selector": {
+        "address": "0x43826d58",
+        "decoded_instructions_before_return_or_end": 19,
+        "return_instruction_address": "0x43826d7e",
+        "size": 88
+      },
+      "converter": {
+        "address": "0x4379ec04",
+        "decoded_instructions_before_return_or_end": 29,
+        "return_instruction_address": "0x4379ec4a",
+        "size": 84
+      },
+      "shutter_class_policy": {
+        "address": "0x438649bc",
+        "decoded_instructions_before_return_or_end": 63,
+        "return_instruction_address": null,
+        "size": 144
+      },
+      "state_pointer_getter": {
+        "address": "0x437b38ec",
+        "decoded_instructions_before_return_or_end": 3,
+        "return_instruction_address": "0x437b38f0",
+        "size": 16
+      }
+    }
+  }
+}
