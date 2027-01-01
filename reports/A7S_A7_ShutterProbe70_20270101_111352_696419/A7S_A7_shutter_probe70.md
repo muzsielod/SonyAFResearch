@@ -16,7 +16,7 @@ Read-only A7/A7S hash-verified ARM/Thumb analysis; no firmware modification.
   - At `0x437bcc0a`, r0 is `0x43f7344c`; this call has helper `0x43abac68` as its candidate target only on the `CBZ r1` path (`r1 == 0`); the nonzero path assigns `0x437bc3f8`. Bounded tracking gives r3 cursor cell `0x43e4e014` (static word `0x0`) and r6 context `0x43f1ec82`. These are not verified runtime values.
 - A7S: 0 direct immediate calls; 93 bounded register-indirect candidates; raw tagged/untagged pointer-word offsets {'Thumb-tagged': [], 'untagged': []}.
   - Dominant candidate caller `0x437e0974`: 93/93 candidate sites are reachable in the recovered CFG.
-  - A7S also has a conditional setup: `CBZ r1` at `0x437e0982` reaches helper `0x43aeeb4e`; the nonzero path candidate is `0x44024540`.
+  - A7S also has a conditional setup: `CBZ r1` at `0x437e0982` reaches helper `0x43aeeb4e`; the nonzero path candidate is `0x437e05d4`.
 
 ## A7 candidate region
 - `0x43f7344c` maps to file offset `0xa3244c` and has 1024 possible 8-byte slots. The helper's count byte terminates after 23 active records at `0x43f73504`.

@@ -1,6 +1,6 @@
 {
   "probe": 70,
-  "generated_utc": "2027-01-01T09:18:24.076500+00:00",
+  "generated_utc": "2027-01-01T09:23:59.294473+00:00",
   "scope": "Read-only ARM/Thumb control-flow, helper-reference, argument, and descriptor-prefix analysis for Probe 69's A7 candidate helper.",
   "image_base": "0x43541000",
   "inputs": {
@@ -23181,6 +23181,7 @@
           "mnemonic": "cbz",
           "register": "r1",
           "taken_target": "0x437bc78c",
+          "fallthrough": "0x437bc77c",
           "taken_definitions": [
             {
               "address": "0x437bc790",
@@ -23193,6 +23194,22 @@
               },
               "resolved_pointer": "0x43abac69",
               "resolved_target": "0x43abac68",
+              "target_mode": "Thumb",
+              "origin": "PC-relative LDR plus ADD-PC"
+            }
+          ],
+          "fallthrough_definitions": [
+            {
+              "address": "0x437bc77e",
+              "mnemonic": "add",
+              "op_str": "r4, pc",
+              "literal_load": {
+                "address": "0x437bc77c",
+                "literal_address": "0x437bc788",
+                "value": "0xfffffc77"
+              },
+              "resolved_pointer": "0x437bc3f9",
+              "resolved_target": "0x437bc3f8",
               "target_mode": "Thumb",
               "origin": "PC-relative LDR plus ADD-PC"
             }
@@ -34776,6 +34793,7 @@
           "mnemonic": "cbz",
           "register": "r1",
           "taken_target": "0x437e0994",
+          "fallthrough": "0x437e0984",
           "taken_definitions": [
             {
               "address": "0x437e0998",
@@ -34788,6 +34806,22 @@
               },
               "resolved_pointer": "0x43aeeb4f",
               "resolved_target": "0x43aeeb4e",
+              "target_mode": "Thumb",
+              "origin": "PC-relative LDR plus ADD-PC"
+            }
+          ],
+          "fallthrough_definitions": [
+            {
+              "address": "0x437e0986",
+              "mnemonic": "add",
+              "op_str": "r4, pc",
+              "literal_load": {
+                "address": "0x437e0984",
+                "literal_address": "0x437e0990",
+                "value": "0xfffffc4b"
+              },
+              "resolved_pointer": "0x437e05d5",
+              "resolved_target": "0x437e05d4",
               "target_mode": "Thumb",
               "origin": "PC-relative LDR plus ADD-PC"
             }
