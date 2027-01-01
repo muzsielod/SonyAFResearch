@@ -184,7 +184,7 @@
       "Do not confuse SequenceFcStartFaceDetectionCmd with the separate SequenceSetFrontEShutterMode class."
     ],
     "imx157": [
-      "A7 contains one modeled Thumb relative-PC reference to the full ShutMode diagnostic at 0x43C5723E, from a bounded function-entry candidate at 0x436C5886. The entry saves r1 and loads r11 from [r1+7]; a reachable BHI after comparing r11 with 4 leads to the diagnostic path. The path passes r11 to logger candidate 0x438DAA80 and returns with r0=1. This supports a shutter-mode validation path, but does not name the method or establish the meaning of modes 0-4. No modeled reference to the full Invalid SetExposure Error!! string start at 0x43C571DE was found.",
+      "A7 contains one modeled Thumb relative-PC reference to the full ShutMode diagnostic at 0x43C5723E, from a bounded function-entry candidate at 0x436C5886. The entry saves r1 and loads r11 from [r1+7]; a reachable BHI after comparing r11 with 4 leads to the diagnostic path. The path passes r11 to logger candidate 0x438DAA80 and returns with r0=1, assuming r11 is preserved across intervening calls under the ABI; the callee bodies were not all verified. This supports a shutter-mode validation path, but does not name the method or establish the meaning of modes 0-4. No modeled reference to the full Invalid SetExposure Error!! string start at 0x43C571DE was found.",
       "A7 IMX157/C_ImagerCtrl/SetRead strings and the candidate table at 0x43B8E584 remain identification anchors only. No sensor readout mode or timing semantics are established.",
       "The previously reported A7 mode-data candidate at file offset 0x64D584 / VA 0x43B8E584 remains semantically unidentified."
     ]

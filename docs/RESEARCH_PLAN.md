@@ -53,13 +53,25 @@ This workstream is documented separately from autofocus and does not change the 
 - [x] Confirm a structured ILCE-7 LIRO dispatch row for command `0x40E3`.
 - [x] Confirm the A7 handler stores the payload byte at state offset `+0x220`; A7S uses `+0x250`.
 - [x] Run Capstone-based displacement scans to produce follow-up candidates.
-- [ ] Trace the A7-specific downstream state consumer/converter, if one exists.
+- [x] Trace the A7S state consumer through capture-type selection and shutter-class policy; preserve runtime pointer/object identity as unresolved.
+- [ ] Trace an A7-specific downstream state consumer/converter, if one exists; displacement-only candidates are insufficient.
 - [ ] Resolve the A7 application message/sequence to the LIRO command path.
 - [ ] Identify the A7 IMX157 SetMode/SetRead/SetExposure functions and semantic mode table.
+- [ ] Trace the `SequenceSetFrontEShutterMode` message path as a separate EFC positive control.
 - [ ] Trace capture policy, sensor readout, packet flags, and mechanical-curtain sequencing.
 - [ ] Make a feasibility decision and a reversible test specification only after the static path is closed.
 
-**Current status:** promising low-level setter evidence, but no confirmed A7 end-to-end electronic-capture path. No firmware modifications, repacking for installation, or flashing have been performed. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for hashes, addresses, caveats, and the next probe plan.
+**Current status (Probe 72):** A7 has a registered `0x40E3` handler and setter field, but the statically analyzed application gate returns zero and no downstream A7 state consumer or capture-policy path is established. The A7S comparison has a static state-consumer-to-capture-policy chain, but its getter pointer cell is zero in the static image and its identity with the setter-derived block is unproven. A7 Probe 72 found a referenced `ShutMode` validation path, not sensor-mode semantics. FrontEShutter names are metadata only. No firmware modification, repacking, device access, or flashing has occurred. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for evidence and limits.
+
+## Probe 73 — A7S consumer-state object identity
+
+- **Hypothesis:** the object returned through A7S getter `0x437B38EC` and consumed at `[object+0x250]` is the state block whose setter-derived field is `0x43EA1FD4`.
+- **Direct relevance:** validates that the recovered donor policy chain consumes the Silent Shutter setter state rather than an unrelated object with the same field offset.
+- **Expected evidence:** references and stores to pointer cell `0x43EA70A0`; bounded writer/initializer and caller path; provenance to `0x43EA1D84` or a documented static-analysis limit. A7 comparison only where independently anchored.
+- **Exit criterion:** establish a static alias from the getter cell to the setter-derived block, or enumerate supported writer/caller forms and document remaining runtime-only uncertainty.
+- **Suspension conditions:** do not repeat global displacement scans or expand unrelated tables; stop if no supported pointer-cell writer or alias appears. No runtime, firmware, camera, or hardware work.
+
+**Sequenced follow-on:** investigate A7 IMX157 from routine-entry candidate `0x436C5886`, first resolving its `TBB [pc, fp]` targets and callers; separately trace the EFC message path. Do not assign method or mode names from strings alone, transfer A7S values into A7, or equate a software flag with physical curtain movement. Each follow-on probe must state its hypothesis, relevance, expected evidence, exit criterion, and suspension conditions before execution.
 
 ## Probe 8 finding and next action (2026-12-30)
 
