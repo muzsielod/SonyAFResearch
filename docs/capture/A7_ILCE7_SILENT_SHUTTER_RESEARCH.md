@@ -1,6 +1,6 @@
 # ILCE-7 Silent-Shutter Capability Research
 
-**Status (2027-01-01; through Probe 68):** read-only static reconnaissance in progress. The original ILCE-7 contains the `0x40E3` LIRO handler and writes its command byte to an A7-specific state field, but the A7 application handler's static message-ID gate resolves to a zero-return routine. Probe 66 resolved paired event-lifecycle helpers to `Event::getParamList` and `ParamList::get` lookups; Probes 67–68 then confirmed the exact setter-state addresses and its separate zero-initialization writes, but found no exact-address reader in the modeled pointer forms. Five generic A7 candidate-reader callsites forward an unresolved pointer, and four corresponding wrapper entries occur as opaque embedded function pointers with no direct ARM/Thumb call xrefs. Neither trace connects those candidates to Silent Shutter. The normal A7 Silent Shutter message path therefore appears statically unsupported; runtime behavior and any alternate path remain unproven. No evidence yet demonstrates electronic sensor readout or suppression of either mechanical curtain.
+**Status (2027-01-01; through Probe 69):** read-only static reconnaissance in progress. The original ILCE-7 contains the `0x40E3` LIRO handler and writes its command byte to an A7-specific state field, but the A7 application handler's static message-ID gate resolves to a zero-return routine. Probe 66 resolved paired event-lifecycle helpers to `Event::getParamList` and `ParamList::get` lookups; Probes 67–69 confirmed the exact setter-state addresses and its separate zero-initialization writes, but found no exact-address reader in the modeled pointer forms. Five generic A7 candidate-reader callsites forward an unresolved pointer, and four corresponding wrapper entries occur as embedded function pointers without tracked code-side reads or direct ARM/Thumb call xrefs. Probe 69 also resolved one nearby indirect helper call, but it passes a separate candidate-region address and does not load those wrapper pointers. Neither trace connects the candidates to Silent Shutter. The normal A7 Silent Shutter message path therefore appears statically unsupported; runtime behavior and any alternate path remain unproven. No evidence yet demonstrates electronic sensor readout or suppression of either mechanical curtain.
 
 This is a parallel firmware-capability workstream for the same original ILCE-7 body. It is intentionally kept separate from the autofocus research questions: the presence of this work in SonyAFResearch does not imply that silent-shutter work improves autofocus.
 
@@ -187,28 +187,29 @@ Only after Phases A–D:
 These external references describe the A7S/A6000 work, not the original A7. A7-specific conclusions in this document must come from the ILCE-7 3.20 image and must be revalidated as the analysis proceeds.
 
 
-## Current handover — 2027-01-01, through Probe 68
+## Current handover — 2027-01-01, through Probe 69
 
 ### Workspace and provenance
 
 - Repository: `muzsielod/SonyAFResearch`; dedicated branch: `research/a7-ilce7-silent-shutter`.
 - Probe 67 report: `reports/A7S_A7_ShutterProbe67_20270101_095530_630296/`; report commit `dcf584682023a4374a64ed5b42e4fa343600c874`.
-- Probe 68 is the latest completed and verified report: `reports/A7S_A7_ShutterProbe68_20270101_100503_911535/`; report commit `5583256798a679dfe85b089c8de4351077bf5754`.
-- The dedicated branch was advanced by isolated Probe 63–68 report uploads. The local checkout is aligned with `origin/research/a7-ilce7-silent-shutter` at `5583256798a679dfe85b089c8de4351077bf5754` before this handover-document update. The repository's `main` branch was not checked out or changed.
-- Probe 63–68 sources and the existing Python environment remain in the external `_A7_Improvements\tools` workspace. Their synthetic self-tests and complete real-input report-generation paths passed; each upload staged only its two report files, pushed, and verified the remote commit SHA.
-- All analysis is offline and read-only. No firmware/library was changed, repacked, transferred, or flashed. Only authored Probe 63–68 Markdown/JSON reports were uploaded.
+- Probe 68 report: `reports/A7S_A7_ShutterProbe68_20270101_100503_911535/`; report commit `5583256798a679dfe85b089c8de4351077bf5754`.
+- Probe 69 is the latest completed and verified report: `reports/A7S_A7_ShutterProbe69_20270101_103737_899060/`; report commit `c7a4ae357ef3dae9d11a787e9714879fcca80a57`.
+- The dedicated branch was advanced by isolated Probe 63–69 report uploads. The local checkout was fast-forwarded to the verified Probe 69 report commit before this handover-document update. The repository's `main` branch was not checked out or changed.
+- Probe 63–69 sources and the existing Python environment remain in the external `_A7_Improvements\tools` workspace. Their synthetic self-tests and complete real-input report-generation paths passed; the Probe 69 upload staged only its two report files, pushed, and verified the remote commit SHA.
+- All analysis is offline and read-only. No firmware/library was changed, repacked, transferred, or flashed. Only authored Probe 63–69 Markdown/JSON reports were uploaded.
 
-### 2026-12-31 baseline progress estimates — evidence check after Probe 68
+### 2026-12-31 baseline progress estimates — evidence check after Probe 69
 
-The supplied estimate was approximately 25–30% overall, with the following area estimates. The status column checks those estimates against the evidence through Probe 68; it does not claim that the percentages are measured completion values.
+The supplied estimate was approximately 25–30% overall, with the following area estimates. The status column checks those estimates against the evidence through Probe 69; it does not claim that the percentages are measured completion values.
 
-| Research area | 2026-12-31 estimate | Evidence status through Probe 68 |
+| Research area | 2026-12-31 estimate | Evidence status through Probe 69 |
 |---|---:|---|
 | A7 firmware identification and `0x40E3` registration | 90% | Confirmed for the narrow static claim: firmware identity, dispatch-table row, handler, and payload-byte store are established. Runtime reachability is not implied. |
 | LIRO setter and state-field identification | 85% | Setter and A7-specific `+0x220` field are confirmed; Probe 67 also resolves separate zero-initialization writes. No exact-address read is established. |
 | Application dispatch and message construction | 50% | Partial: Silent Shutter metadata and the A7 handler path are present, but the analyzed message-ID gate returns zero and the successful construction path is not established. |
 | Connecting the application path to the setter | 15% | Still unresolved: no end-to-end application-to-`0x40E3` setter link; Probe 66's lifecycle utilities do not supply one. |
-| A7 capture policy and state consumers | 5% | Still unresolved: Probe 67's bounded absolute-alias scan found only the setter and bulk-initialization writes; Probe 68 left the generic `+0x220` reader's forwarded pointer unresolved. No capture-policy decision is confirmed. |
+| A7 capture policy and state consumers | 5% | Still unresolved: Probe 67 found no exact-address reads; Probe 68 left the generic `+0x220` reader's forwarded pointer unresolved; Probe 69 found no code-side access to the four embedded wrapper-pointer cells. A nearby helper call does not resolve the reader or any capture-policy decision. |
 | IMX157 sensor readout and electronic modes | 0% | No mode or timing semantics established; candidate tables remain unidentified. |
 | Mechanical-curtain suppression | 0% | No A7 curtain-control or suppression path established. |
 | Backport implementation and validation | 0% | Correctly deferred; static prerequisites are unresolved and no firmware or device changes are permitted in this research phase. |
@@ -227,7 +228,7 @@ Verified local artifact identities:
 | A7S `av-cam.bin` | 11,455,416 | `b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e` |
 | A7S `libObj.so` | 16,184,848 | `084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65` |
 
-The separately extracted A7S and `A7S_pr57_stage` libraries/images have identical hashes for these listed A7S artifacts. The extracted A7S firmware-data container was not found at the expected model-specific path; do not report its identity as verified. Python is `3.15.2` from `_A7_Improvements\tools\fwtool-repackaged-pr57\.venv`; Probe 63–68 synthetic self-tests and full report runs pass there with Capstone and pyelftools importable.
+The separately extracted A7S and `A7S_pr57_stage` libraries/images have identical hashes for these listed A7S artifacts. The extracted A7S firmware-data container was not found at the expected model-specific path; do not report its identity as verified. Python is `3.15.2` from `_A7_Improvements\tools\fwtool-repackaged-pr57\.venv`; Probe 63–69 synthetic self-tests and full report runs pass there with Capstone and pyelftools importable.
 
 ### Consolidated Probe 32+ history
 
@@ -244,6 +245,7 @@ The separately extracted A7S and `A7S_pr57_stage` libraries/images have identica
 - **Probe 66:** followed the non-NULL lifecycle branches and resolved the indirect ARM/Thumb veneers through ELF `.rel.plt` entries. In both models, the event call resolves to `_ZNK5Event12getParamListEv`; the query wrapper sets `r2=1` and resolves to `_ZNK9ParamList3getEmm`. `getObjLifeCycleFromEvent` passes key `0x16060004`, while `getTopLifeCycleFromEvent` passes `0x16060005`; on a non-NULL query result, the return helper loads `[r0 + 0xC]`. A7 GOT slots are `0x13DCA38` / `0x13DF700`; A7S slots are `0xEFB408` / `0xEFD648`. These results identify a bounded event-parameter lookup utility, not a Silent Shutter callback, registry insertion, or capture path. Report: `reports/A7S_A7_ShutterProbe66_20270101_093142_318833/`.
 - **Probe 67:** verified A7/A7S `av-cam.bin` hashes and swept the full images in Thumb and ARM modes for exact state addresses, literal-plus-PC constructions, adjacent MOVW/MOVT pairs, and tracked MOV aliases. It recovered the known setter stores at A7 `0x43784C68` -> `0x43E2CC4C` and A7S `0x437A9CB8` -> `0x43EA1FD4`, plus each model's bulk initializer: A7 `0x43785FFE` and A7S `0x437AAFC4` store zero (`r5` was set to zero) to the same field amid many other state writes. Each initializer also writes a halfword at its state-block base. No exact-address reads were recovered by the modeled alias tracker; Probe 5's `+0x220`/`+0x250` candidates remain unlinked to these blocks. Report: `reports/A7S_A7_ShutterProbe67_20270101_095530_630296/`.
 - **Probe 68:** confirmed that the five A7 direct calls to candidate reader `0x43834728` are inside wrapper routines that copy entry `r3` to `r5` or `r6` and pass it in the reader's caller `sp+8` slot. Full-image ARM/Thumb sweeps found no direct BL/BLX xrefs to those five wrapper entries. Four entries have exact Thumb function-pointer words at file offsets `0xA32378`, `0xA323A8`, `0xA32440`, and `0xA47C6C`; the surrounding embedded data and dispatch consumer remain unresolved. These pointer words do not establish a state-block or Silent Shutter connection. Report: `reports/A7S_A7_ShutterProbe68_20270101_100503_911535/`.
+- **Probe 69:** swept the A7/A7S images in ARM and Thumb modes, confirming the four embedded A7 words resolve to Probe 68 wrapper entries, while finding no tracked code-side reads of those cells and no direct calls to the five wrapper entries. The only tracked A7 data accesses are a read and write of adjacent address `0x43F73430` (read value `2`); another PC-relative construction supplies `0x43F7344C` in `r0` to `BLX r4` at `0x437BCC0A`. A bounded backward definition trace resolves `r4` through `LDR` `0x437BC78C` / `ADD` `0x437BC790` to helper `0x43ABAC68` (Thumb). This call does not load a wrapper-pointer cell and is not evidence of callback or virtual dispatch. In A7S, the independent donor/converter targets have two direct Thumb-call xrefs each; no A7 table layout was presumed. Report: `reports/A7S_A7_ShutterProbe69_20270101_103737_899060/`.
 
 The underlying per-probe JSON and Markdown reports are the controlling evidence; this summary does not upgrade any candidate, heuristic function boundary, linear-sweep xref, or bounded trace into proof of runtime execution.
 
@@ -258,6 +260,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 - The paired lifecycle utilities in both libraries call `Event::getParamList` and `ParamList::get` with keys `0x16060004` / `0x16060005`, then return the parameter object's field at `+0xC`. Their successful path is now resolved through relocation-backed import veneers; its relationship to Silent Shutter remains unproven.
 - Probe 67 exactly resolves the A7/A7S setter-derived state bases and fields, and identifies a separate zeroing initializer write to each field. The bounded literal-plus-PC/MOV-alias scan recovered no exact-address reads; this is not a proof against unsupported pointer forms or indirect accesses.
 - Probe 68 confirms the five generic A7 candidate-reader wrappers forward their incoming `r3` argument to `0x43834728` as `sp+8`. Four wrapper addresses occur as embedded Thumb function-pointer words, but no direct ARM/Thumb calls to those wrapper entries were recovered and the data structure/dispatch path is unknown.
+- Probe 69 confirms the four embedded words at `0x43F73378`, `0x43F733A8`, `0x43F73440`, and `0x43F88C6C` point to four Probe 68 wrapper entries; no tracked code-side reads of these cells or direct calls to the five wrappers were found. The only tracked data accesses in the candidate region are a read/write of adjacent `0x43F73430`. A separate `BLX r4` at `0x437BCC0A` receives constructed address `0x43F7344C` in `r0` and resolves to helper `0x43ABAC68` (Thumb); this is not a wrapper-cell dispatch and its argument's meaning is unknown.
 - The checked-out firmware package and extracted A7/A7S `av-cam.bin` and `libObj.so` identities match the hashes recorded above and in earlier reports.
 
 **Strong hypotheses, not established conclusions**
@@ -269,6 +272,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 - Probe 66 confirms the successful lookup operation and imported methods, but does not prove that the lifecycle keys are registry selectors, callback IDs, or Silent Shutter identifiers.
 - The exact state-field initializer stores found by Probe 67 are writes of zero in bulk state initialization, not evidence of a consumer.
 - The Probe 68 embedded Thumb pointers and generic field-displacement readers do not prove a callback, capture-state object, or connection to the LIRO setter.
+- Probe 69's nearby helper call and candidate-region address do not identify a callback table, virtual table, state consumer, or connection to Silent Shutter; the four pointer cells remain pointer-only evidence.
 - A7's static zero-return gate suggests its ordinary `0x40E3` message route cannot reach the success branch as analyzed. An alternate route, runtime pointer substitution, or independent capture mechanism has not been ruled out.
 
 **Disproved or explicitly rejected interpretations**
@@ -291,7 +295,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 | Event-model map | `@M00F` -> `model/STILL_REC` | Relocation-backed string mapping confirmed; shutter handler registration not proven |
 | Singleton candidate | A7 `0x01476240` (`.bss`), lazy path `0x45250C`, constructor `0x4523B8`, table `0xF85A60`; A7S `0x00F78BC8` (`.bss`), lazy path `0x32BF72`, constructor `0x32BE18`, table `0xBA4B40` | Adjacent `15TopologyManager` strings support a type-name candidate; registry role, key 8, and shutter registration remain unproven |
 | Event lifecycle | A7 `0x44FC18` / `0x44FC84`; A7S `0x329E20` / `0x329E8C`; `Event::getParamList`, `ParamList::get`, keys `0x16060004` / `0x16060005` | Successful parameter lookup and returned field `+0xC` confirmed in bounded paths; callback registration and shutter linkage remain unknown |
-| A7 candidate field reader | routine `0x43834728`; caller sites `0x437BBB98`, `0x437BBE3C`, `0x437BC1A4`, `0x4384642A`, `0x43846DB0`; state field `0x43E2CC4C` | Five calls pass an unresolved pointer in `sp+8`; four wrapper entries have opaque function-pointer words; no exact state alias or reader is confirmed |
+| A7 candidate field reader / pointer cells | routine `0x43834728`; wrapper cells `0x43F73378`, `0x43F733A8`, `0x43F73440`, `0x43F88C6C`; adjacent helper call `0x437BCC0A` -> `0x43ABAC68` | Five calls pass an unresolved pointer in `sp+8`; no wrapper-cell reads or direct calls are confirmed. The helper receives `0x43F7344C` in `r0`; neither its argument nor the surrounding data structure is semantically identified |
 | Sensor/readout | A7 `IMX157`; A7S `IMX235` | A7-specific modes, timing, and electronic readout semantics unknown |
 | Physical shutter | No verified A7 curtain-control path | First/second curtain suppression and restoration unknown |
 
@@ -299,7 +303,7 @@ Still unproven: whether an A7 application path can pass the `0x40E3` handler's g
 
 ### Next investigation and safety boundary
 
-Probe 63–68 are complete and uploaded. Probe 66 resolved the non-NULL path through A7 helper/return candidates `0x44FC08` / `0x44FC00` and A7S analogues `0x2EA1C0` / `0x2EA1B8`; the returned values come from lifecycle-parameter records, but no callback or Silent Shutter connection was found. Probes 67–68 pivoted to the A7 setter/state consumer: the verified field is `0x43E2CC4C` (state base `0x43E2CA2C` plus `0x220`), and the A7S comparison field is `0x43EA1FD4` (`0x43EA1D84` plus `0x250`). Probe 67 recovered the setter and zeroing initializer writes but no exact-address reads through the modeled pointer forms. Probe 68 traced the five candidate-reader calls to wrapper entry arguments, then found no direct wrapper call xrefs; four function-pointer words sit in opaque embedded data. The next bounded step is to trace code references to those data regions and determine whether a dispatch consumer invokes any wrapper, while keeping its table role and relation to the state block unproven. If that does not resolve the caller pointer, pivot to a bounded capture-policy trace rather than extending the TopologyManager hypothesis or repeating global displacement scans. Preserve unknowns and do not equate numeric constants with semantics. Do not expand into patching, firmware modification/repacking, device installation, flashing, or autofocus work.
+Probes 63–69 are complete and uploaded. Probe 66 resolved the non-NULL path through A7 helper/return candidates `0x44FC08` / `0x44FC00` and A7S analogues `0x2EA1C0` / `0x2EA1B8`; the returned values come from lifecycle-parameter records, but no callback or Silent Shutter connection was found. Probes 67–69 pivoted to the A7 setter/state consumer: the verified field is `0x43E2CC4C` (state base `0x43E2CA2C` plus `0x220`), and the A7S comparison field is `0x43EA1FD4` (`0x43EA1D84` plus `0x250`). Probe 67 recovered the setter and zeroing initializer writes but no exact-address reads through the modeled pointer forms. Probe 68 traced the five candidate-reader calls to wrapper entry arguments, then found no direct wrapper call xrefs; Probe 69 found neither code-side reads of four embedded wrapper-pointer cells nor direct calls to the wrapper entries. It did resolve one nearby `BLX r4` to helper `0x43ABAC68`, with candidate-region address `0x43F7344C` passed in `r0`; this does not establish table dispatch or the helper argument's meaning. The next bounded step is to inspect this helper's use of the passed address to determine whether it clarifies the adjacent data region, without assuming it consumes the wrapper-pointer cells. If it does not resolve a relevant state/capture path, pivot to a bounded capture-policy trace rather than extending the TopologyManager hypothesis or repeating global displacement scans. Preserve unknowns and do not equate numeric constants with semantics. Do not expand into patching, firmware modification/repacking, device installation, flashing, or autofocus work.
 
 Before any report upload, verify exact input hashes, run synthetic tests and the complete real-input report-generation path, inspect both JSON/Markdown outputs, and prove only that report directory is staged. The existing Probe 62 workflow uses a detached temporary worktree on the dedicated branch, pushes the report, and checks the remote ref SHA; use that isolation pattern, not the active checkout's unrelated contents. Commit only authored documentation/report outputs on `research/a7-ilce7-silent-shutter`; never modify `main`.
 
@@ -310,11 +314,11 @@ $root = 'C:\Users\Muzsi\Desktop\Projects\_A7_Improvements'
 $python = Join-Path $root 'tools\fwtool-repackaged-pr57\.venv\Scripts\python.exe'
 $repo = 'C:\Users\Muzsi\Documents\GitHub\SonyAFResearch'
 & $python (Join-Path $root 'tools\Probe67.py') --self-test --project-root $root --repo $repo
-& $python (Join-Path $root 'tools\Probe68.py') --self-test --project-root $root --repo $repo
-& $python (Join-Path $root 'tools\Probe68.py') --output-dir (Join-Path $root 'reports\A7S_A7_ShutterProbe68_local') --project-root $root --repo $repo
-# Probes 67–68 reports are already uploaded; resume with the documented bounded table-reference trace.
-# Current remote report head before the handover-document commit:
-5583256798a679dfe85b089c8de4351077bf5754
+& $python (Join-Path $root 'tools\Probe69.py') --self-test --project-root $root --repo $repo
+& $python (Join-Path $root 'tools\Probe69.py') --output-dir (Join-Path $root 'reports\A7S_A7_ShutterProbe69_local') --project-root $root --repo $repo
+# Probe 69 report is uploaded; the next evidence-led target is helper 0x43ABAC68 and argument 0x43F7344C.
+# Probe 69 report commit:
+c7a4ae357ef3dae9d11a787e9714879fcca80a57
 ```
 
 
