@@ -1,0 +1,409 @@
+{
+  "a7_a7s_structure_comparison": {
+    "A7": {
+      "bypass_helper": "0x436C6C10; object+0x21c",
+      "controller_state_test": "[r0+0x1c] == 0x11 (load immediately before candidate entry)",
+      "field_write": "[r5+0x340] halfword stores on selectors 1 and 4",
+      "object_register": "r5 = r0",
+      "selector": "[r1+7] -> fp",
+      "tbb_index": "fp",
+      "tbb_targets": [
+        {
+          "entry_byte": 3,
+          "index": 0,
+          "table_address": "0x436c598e",
+          "target": "0x436c5994"
+        },
+        {
+          "entry_byte": 11,
+          "index": 1,
+          "table_address": "0x436c598f",
+          "target": "0x436c59a4"
+        },
+        {
+          "entry_byte": 43,
+          "index": 2,
+          "table_address": "0x436c5990",
+          "target": "0x436c59e4"
+        },
+        {
+          "entry_byte": 96,
+          "index": 3,
+          "table_address": "0x436c5991",
+          "target": "0x436c5a4e"
+        },
+        {
+          "entry_byte": 122,
+          "index": 4,
+          "table_address": "0x436c5992",
+          "target": "0x436c5a82"
+        }
+      ]
+    },
+    "A7S": {
+      "bypass_helper": "0x436F5DB8; object+0x13c",
+      "controller_state_test": "[r0+0x1ac] == 0x11",
+      "field_write": "different structure offsets; see full bounded CFG",
+      "object_register": "r4 = r0",
+      "selector": "[sl+9] -> r6",
+      "tbb_index": "r6",
+      "tbb_targets": [
+        {
+          "entry_byte": 3,
+          "index": 0,
+          "table_address": "0x436f4246",
+          "target": "0x436f424c"
+        },
+        {
+          "entry_byte": 11,
+          "index": 1,
+          "table_address": "0x436f4247",
+          "target": "0x436f425c"
+        },
+        {
+          "entry_byte": 91,
+          "index": 2,
+          "table_address": "0x436f4248",
+          "target": "0x436f42fc"
+        },
+        {
+          "entry_byte": 37,
+          "index": 3,
+          "table_address": "0x436f4249",
+          "target": "0x436f4290"
+        },
+        {
+          "entry_byte": 63,
+          "index": 4,
+          "table_address": "0x436f424a",
+          "target": "0x436f42c4"
+        }
+      ]
+    },
+    "conclusion": "Both routines have five-case dispatch and a 0x11 bypass, but their selector offsets, object offsets, helper targets, lookup fields, and target branches differ. This supports structural relation only; it does not map selector values or prove matching sensor/shutter behavior."
+  },
+  "comparison_matrix": [
+    {
+      "evidence": "No model-specific mechanical-still readout/curtain chain recovered in these bounded probes.",
+      "path": "A7 mechanical still",
+      "status": "unknown"
+    },
+    {
+      "evidence": "libObj contains EFCS sequence/message identifiers and unsupported-MsgID diagnostic; no proven firmware consumer path.",
+      "path": "A7 EFCS still",
+      "status": "metadata only"
+    },
+    {
+      "evidence": "Only MovieCodec, movie-command, and LiveView SET_JPEG string anchors; no mode-to-sensor configuration or still-resolution link recovered.",
+      "path": "A7 movie/live view",
+      "status": "string anchors only"
+    },
+    {
+      "evidence": "Probe 72 static capture consumer reads object+0x250, converts state, sets capture type 2 and a separate policy flag; pointer-cell/object identity and physical curtain action remain unproven.",
+      "path": "A7S fully electronic still",
+      "status": "bounded software policy path"
+    },
+    {
+      "evidence": "Five-way TBB selector read from [r1+7], distinct structure/flag and arithmetic paths; caller and mode meaning unknown.",
+      "path": "A7 IMX157 candidate",
+      "status": "bounded dispatcher; mode unknown"
+    },
+    {
+      "evidence": "Five-way TBB selector read from [sl+9]; different object fields, helper targets, switch bytes, and branch code.",
+      "path": "A7S IMX235 analog",
+      "status": "structural similarity only"
+    }
+  ],
+  "direct_relevance": "Separate electronic sensor readout evidence from still exposure dimensions, timing, buffering, and curtain policy.",
+  "efc_application_metadata": {
+    "A7": {
+      "libObj": {
+        "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+          {
+            "address": "0x1023030",
+            "context": "MSGID_SET_FRONT_ESHUTTER_MODE_CMD (err)",
+            "offset": "0x1023030"
+          },
+          {
+            "address": "0x102306a",
+            "context": "MSGID_SET_FRONT_ESHUTTER_MODE_CMD",
+            "offset": "0x102306a"
+          }
+        ],
+        "SequenceSetFrontEShutterMode": [
+          {
+            "address": "0x1138681",
+            "context": "SequenceSetFrontEShutterModeE",
+            "offset": "0x1138681"
+          }
+        ],
+        "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+          {
+            "address": "0x11149b3",
+            "context": "SetFrontEShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####",
+            "offset": "0x11149b3"
+          }
+        ],
+        "pvt_SetFrontEShutterMode": [
+          {
+            "address": "0x1022fdf",
+            "context": "pvt_SetFrontEShutterMode",
+            "offset": "0x1022fdf"
+          }
+        ]
+      }
+    },
+    "A7S": {
+      "libObj": {
+        "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+          {
+            "address": "0xc313ed",
+            "context": "MSGID_SET_FRONT_ESHUTTER_MODE_CMD (err)",
+            "offset": "0xc313ed"
+          },
+          {
+            "address": "0xc31427",
+            "context": "MSGID_SET_FRONT_ESHUTTER_MODE_CMD",
+            "offset": "0xc31427"
+          }
+        ],
+        "SequenceSetFrontEShutterMode": [
+          {
+            "address": "0xcf6b8e",
+            "context": "SequenceSetFrontEShutterModeE",
+            "offset": "0xcf6b8e"
+          }
+        ],
+        "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+          {
+            "address": "0xcd195b",
+            "context": "SetFrontEShutterModeForLiro NON SUPPORTED MsgID[0x%04x]#####",
+            "offset": "0xcd195b"
+          }
+        ],
+        "pvt_SetFrontEShutterMode": [
+          {
+            "address": "0xc313c2",
+            "context": "pvt_SetFrontEShutterMode",
+            "offset": "0xc313c2"
+          }
+        ]
+      }
+    }
+  },
+  "exit_criterion": "Build a bounded comparison only from verified code/data-flow anchors and stop where static linkage is absent.",
+  "firmware_string_anchors": {
+    "A7": {
+      "av_cam": {
+        "LiveView SET_JPEG***": [
+          {
+            "address": "0x43ca4487",
+            "context": "LiveView SET_JPEG***",
+            "offset": "0x763487"
+          }
+        ],
+        "MovieCodec_131H/src/include/mcConfig.h": [
+          {
+            "address": "0x43c0c556",
+            "context": "MovieCodec_131H/src/include/mcConfig.h",
+            "offset": "0x6cb556"
+          }
+        ],
+        "movie codec command": [
+          {
+            "address": "0x43c315f0",
+            "context": "movie codec command",
+            "offset": "0x6f05f0"
+          }
+        ]
+      },
+      "sensor_strings": {
+        "C_ImagerCtrl": [
+          {
+            "address": "0x43c57686",
+            "context": "C_ImagerCtrlE",
+            "offset": "0x716686"
+          }
+        ],
+        "IMX157": [
+          {
+            "address": "0x43c5767e",
+            "context": "IMX15712C_ImagerCtrlE",
+            "offset": "0x71667e"
+          }
+        ],
+        "Invalid SetExposure Error!!": [
+          {
+            "address": "0x43c571de",
+            "context": "Invalid SetExposure Error!! [drive_mode:%02x]",
+            "offset": "0x7161de"
+          }
+        ],
+        "Invalid SetRead Error!!": [
+          {
+            "address": "0x43c573a0",
+            "context": "Invalid SetRead Error!! [drive_mode:%02x]",
+            "offset": "0x7163a0"
+          }
+        ],
+        "ShutMode:%d is not supported.": [
+          {
+            "address": "0x43c5723e",
+            "context": "ShutMode:%d is not supported.",
+            "offset": "0x71623e"
+          }
+        ]
+      }
+    },
+    "A7S": {
+      "av_cam": {
+        "LiveView SET_JPEG***": [
+          {
+            "address": "0x43cdaa8a",
+            "context": "LiveView SET_JPEG***",
+            "offset": "0x799a8a"
+          }
+        ],
+        "MovieCodec_131H/src/include/mcConfig.h": [
+          {
+            "address": "0x43c40bec",
+            "context": "MovieCodec_131H/src/include/mcConfig.h",
+            "offset": "0x6ffbec"
+          }
+        ],
+        "movie codec command": [
+          {
+            "address": "0x43c6a788",
+            "context": "movie codec command",
+            "offset": "0x729788"
+          }
+        ]
+      },
+      "sensor_strings": {
+        "C_ImagerCtrl": [
+          {
+            "address": "0x43c9c631",
+            "context": "C_ImagerCtrl::Execute(0) [NowDriveMode:%02x] [SIFSyncCode:%02x]",
+            "offset": "0x75b631"
+          },
+          {
+            "address": "0x43c9cdee",
+            "context": "C_ImagerCtrl_IMX235E",
+            "offset": "0x75bdee"
+          }
+        ],
+        "IMX235": [
+          {
+            "address": "0x43c9cde6",
+            "context": "IMX23519C_ImagerCtrl_IMX235E",
+            "offset": "0x75bde6"
+          },
+          {
+            "address": "0x43c9cdfb",
+            "context": "IMX235E",
+            "offset": "0x75bdfb"
+          }
+        ],
+        "SetExposure": [
+          {
+            "address": "0x43c9be3a",
+            "context": "SetExposure(Camera::Imager::ExpRsvParam*, short unsigned int)",
+            "offset": "0x75ae3a"
+          },
+          {
+            "address": "0x43c9c187",
+            "context": "SetExposure_ZAF(Camera::Imager::ZafExpRsvParam*, short unsigned int)",
+            "offset": "0x75b187"
+          },
+          {
+            "address": "0x43c9c87a",
+            "context": "SetExposure:SHR = %d.",
+            "offset": "0x75b87a"
+          },
+          {
+            "address": "0x43c9c891",
+            "context": "SetExposure MAKERNOTE WRITE INHIBIT STATE",
+            "offset": "0x75b891"
+          }
+        ],
+        "SetRead": [
+          {
+            "address": "0x43c63b17",
+            "context": "SetReadBlock(UInt16)",
+            "offset": "0x722b17"
+          },
+          {
+            "address": "0x43c9bd59",
+            "context": "SetRead_ZAF(Camera::Imager::ZafReadRsvParam*, short unsigned int)",
+            "offset": "0x75ad59"
+          },
+          {
+            "address": "0x43c9c0a4",
+            "context": "SetRead(Camera::Imager::ReadRsvParam*, short unsigned int, bool)",
+            "offset": "0x75b0a4"
+          },
+          {
+            "address": "0x43c9cb9b",
+            "context": "SetRead() | minus gain setting. [NextDriveMode:%02x][RecvAGC:%02x][SetAGC:%02x]",
+            "offset": "0x75bb9b"
+          },
+          {
+            "address": "0x43c9cbeb",
+            "context": "SetRead AD Error. [imager_enob:%02x]",
+            "offset": "0x75bbeb"
+          },
+          {
+            "address": "0x43caab99",
+            "context": "SetReadImageParam()        [CapMode:%d] [ExposureID:%d] [ContID:%d] [BDROSeq:%d] [BDRObase:%d] [",
+            "offset": "0x769b99"
+          }
+        ],
+        "ShutMode:%d is not supported.": [
+          {
+            "address": "0x43c9c8bb",
+            "context": "ShutMode:%d is not supported.",
+            "offset": "0x75b8bb"
+          }
+        ]
+      }
+    }
+  },
+  "generated_utc": "2027-01-01T12:28:36.631782+00:00",
+  "hypothesis": "A7/A7S firmware contains separable mechanical-still, EFCS-still, movie/live-view, and A7S silent-still paths; the A7S IMX235 routine at 0x436F4168 is a structural analog of A7 0x436C5886 but model-specific.",
+  "identity": {
+    "av_cam": {
+      "A7": {
+        "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+        "size": 10884172,
+        "verified": true
+      },
+      "A7S": {
+        "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+        "size": 11455416,
+        "verified": true
+      }
+    },
+    "libObj": {
+      "A7": {
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "size": 21420748,
+        "verified": true
+      },
+      "A7S": {
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "size": 16184848,
+        "verified": true
+      }
+    }
+  },
+  "probe": 76,
+  "read_only": true,
+  "readout_capability_limits": [
+    "A movie/live-view string or streaming command does not prove full-resolution still readout, still exposure timing, or suppression of mechanical curtains.",
+    "The A7S capture policy is static software evidence; pointer-cell identity and physical actuator response remain unverified.",
+    "Neither A7 IMX157 selectors nor A7S IMX235 selector values are semantically named."
+  ],
+  "report_directory": "reports/A7S_A7_ShutterProbe76_20270101_142718_0415",
+  "suspension_conditions": "Do not expand unrelated movie/capture subsystems without a sensor-mode-specific anchor; no firmware modification, device, or hardware work.",
+  "title": "Bounded still, EFCS, movie/live-view, and A7S comparison"
+}
