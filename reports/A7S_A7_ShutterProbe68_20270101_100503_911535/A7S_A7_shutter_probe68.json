@@ -1,0 +1,457 @@
+{
+  "probe": 68,
+  "generated_utc": "2027-01-01T08:06:01.308996+00:00",
+  "scope": "read-only A7 direct-call provenance for the five wrappers that pass a pointer to the 0x43834728 candidate reader",
+  "image_base": "0x43541000",
+  "inputs": {
+    "A7": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha3_unpacked_unpacked\\av-cam.bin",
+      "size": 10884172,
+      "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+      "identity_verified": true
+    },
+    "A7S": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha3_unpacked_unpacked\\av-cam.bin",
+      "size": 11455416,
+      "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+      "identity_verified": true
+    }
+  },
+  "a7_state_base": "0x43e2ca2c",
+  "linear_sweep_instruction_counts": {
+    "thumb": 4757539,
+    "arm": 2721043
+  },
+  "wrapper_entries": [
+    {
+      "name": "wrapper_1",
+      "inner_call": "0x437bbb98",
+      "saved_register": "r5",
+      "address": "0x437bb984",
+      "entry": "0x437bb984",
+      "forwarding_moves": [
+        {
+          "address": "0x437bb98a",
+          "mnemonic": "mov",
+          "op_str": "r5, r3",
+          "size": 2
+        }
+      ],
+      "stack_argument_stores": [
+        {
+          "address": "0x437bbb52",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x437bbb92",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        }
+      ],
+      "target_instruction": {
+        "address": "0x437bbb98",
+        "mnemonic": "bl",
+        "op_str": "#0x43834728",
+        "size": 4
+      },
+      "calls_candidate_reader": true,
+      "forwards_r3_to_reader_stack_argument": true,
+      "direct_call_xrefs": {
+        "thumb": [],
+        "arm": []
+      },
+      "thumb_function_pointer_cells": [
+        {
+          "file_offset": "0xa32378",
+          "virtual_address": "0x43f73378",
+          "surrounding_words": [
+            {
+              "file_offset": "0xa32368",
+              "virtual_address": "0x43f73368",
+              "value": "0x43f733d0"
+            },
+            {
+              "file_offset": "0xa3236c",
+              "virtual_address": "0x43f7336c",
+              "value": "0x3"
+            },
+            {
+              "file_offset": "0xa32370",
+              "virtual_address": "0x43f73370",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32374",
+              "virtual_address": "0x43f73374",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32378",
+              "virtual_address": "0x43f73378",
+              "value": "0x437bb985"
+            },
+            {
+              "file_offset": "0xa3237c",
+              "virtual_address": "0x43f7337c",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32380",
+              "virtual_address": "0x43f73380",
+              "value": "0x43aba961"
+            },
+            {
+              "file_offset": "0xa32384",
+              "virtual_address": "0x43f73384",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32388",
+              "virtual_address": "0x43f73388",
+              "value": "0x0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrapper_2",
+      "inner_call": "0x437bbe3c",
+      "saved_register": "r5",
+      "address": "0x437bbc78",
+      "entry": "0x437bbc78",
+      "forwarding_moves": [
+        {
+          "address": "0x437bbc7c",
+          "mnemonic": "mov",
+          "op_str": "r5, r3",
+          "size": 2
+        }
+      ],
+      "stack_argument_stores": [
+        {
+          "address": "0x437bbdea",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x437bbe32",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        }
+      ],
+      "target_instruction": {
+        "address": "0x437bbe3c",
+        "mnemonic": "bl",
+        "op_str": "#0x43834728",
+        "size": 4
+      },
+      "calls_candidate_reader": true,
+      "forwards_r3_to_reader_stack_argument": true,
+      "direct_call_xrefs": {
+        "thumb": [],
+        "arm": []
+      },
+      "thumb_function_pointer_cells": [
+        {
+          "file_offset": "0xa323a8",
+          "virtual_address": "0x43f733a8",
+          "surrounding_words": [
+            {
+              "file_offset": "0xa32398",
+              "virtual_address": "0x43f73398",
+              "value": "0x43abaa05"
+            },
+            {
+              "file_offset": "0xa3239c",
+              "virtual_address": "0x43f7339c",
+              "value": "0x10"
+            },
+            {
+              "file_offset": "0xa323a0",
+              "virtual_address": "0x43f733a0",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa323a4",
+              "virtual_address": "0x43f733a4",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa323a8",
+              "virtual_address": "0x43f733a8",
+              "value": "0x437bbc79"
+            },
+            {
+              "file_offset": "0xa323ac",
+              "virtual_address": "0x43f733ac",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa323b0",
+              "virtual_address": "0x43f733b0",
+              "value": "0x43abaa7d"
+            },
+            {
+              "file_offset": "0xa323b4",
+              "virtual_address": "0x43f733b4",
+              "value": "0xc"
+            },
+            {
+              "file_offset": "0xa323b8",
+              "virtual_address": "0x43f733b8",
+              "value": "0x43abaabf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrapper_3",
+      "inner_call": "0x437bc1a4",
+      "saved_register": "r6",
+      "address": "0x437bc0c8",
+      "entry": "0x437bc0c8",
+      "forwarding_moves": [
+        {
+          "address": "0x437bc0ce",
+          "mnemonic": "mov",
+          "op_str": "r6, r3",
+          "size": 2
+        }
+      ],
+      "stack_argument_stores": [
+        {
+          "address": "0x437bc14a",
+          "mnemonic": "str",
+          "op_str": "r6, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x437bc196",
+          "mnemonic": "str",
+          "op_str": "r6, [sp, #8]",
+          "size": 2
+        }
+      ],
+      "target_instruction": {
+        "address": "0x437bc1a4",
+        "mnemonic": "bl",
+        "op_str": "#0x43834728",
+        "size": 4
+      },
+      "calls_candidate_reader": true,
+      "forwards_r3_to_reader_stack_argument": true,
+      "direct_call_xrefs": {
+        "thumb": [],
+        "arm": []
+      },
+      "thumb_function_pointer_cells": [
+        {
+          "file_offset": "0xa32440",
+          "virtual_address": "0x43f73440",
+          "surrounding_words": [
+            {
+              "file_offset": "0xa32430",
+              "virtual_address": "0x43f73430",
+              "value": "0x2"
+            },
+            {
+              "file_offset": "0xa32434",
+              "virtual_address": "0x43f73434",
+              "value": "0xf"
+            },
+            {
+              "file_offset": "0xa32438",
+              "virtual_address": "0x43f73438",
+              "value": "0x437bbf79"
+            },
+            {
+              "file_offset": "0xa3243c",
+              "virtual_address": "0x43f7343c",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32440",
+              "virtual_address": "0x43f73440",
+              "value": "0x437bc0c9"
+            },
+            {
+              "file_offset": "0xa32444",
+              "virtual_address": "0x43f73444",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa32448",
+              "virtual_address": "0x43f73448",
+              "value": "0x437bbf89"
+            },
+            {
+              "file_offset": "0xa3244c",
+              "virtual_address": "0x43f7344c",
+              "value": "0x20486"
+            },
+            {
+              "file_offset": "0xa32450",
+              "virtual_address": "0x43f73450",
+              "value": "0x43e3e0cc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrapper_4",
+      "inner_call": "0x4384642a",
+      "saved_register": "r6",
+      "address": "0x43846310",
+      "entry": "0x43846310",
+      "forwarding_moves": [
+        {
+          "address": "0x43846316",
+          "mnemonic": "mov",
+          "op_str": "r6, r3",
+          "size": 2
+        }
+      ],
+      "stack_argument_stores": [
+        {
+          "address": "0x438463d0",
+          "mnemonic": "str",
+          "op_str": "r6, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x4384641c",
+          "mnemonic": "str",
+          "op_str": "r6, [sp, #8]",
+          "size": 2
+        }
+      ],
+      "target_instruction": {
+        "address": "0x4384642a",
+        "mnemonic": "bl",
+        "op_str": "#0x43834728",
+        "size": 4
+      },
+      "calls_candidate_reader": true,
+      "forwards_r3_to_reader_stack_argument": true,
+      "direct_call_xrefs": {
+        "thumb": [],
+        "arm": []
+      },
+      "thumb_function_pointer_cells": []
+    },
+    {
+      "name": "wrapper_5",
+      "inner_call": "0x43846db0",
+      "saved_register": "r5",
+      "address": "0x43846b80",
+      "entry": "0x43846b80",
+      "forwarding_moves": [
+        {
+          "address": "0x43846b8a",
+          "mnemonic": "mov",
+          "op_str": "r5, r3",
+          "size": 2
+        }
+      ],
+      "stack_argument_stores": [
+        {
+          "address": "0x43846c4e",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x43846d0c",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        },
+        {
+          "address": "0x43846da6",
+          "mnemonic": "str",
+          "op_str": "r5, [sp, #8]",
+          "size": 2
+        }
+      ],
+      "target_instruction": {
+        "address": "0x43846db0",
+        "mnemonic": "bl",
+        "op_str": "#0x43834728",
+        "size": 4
+      },
+      "calls_candidate_reader": true,
+      "forwards_r3_to_reader_stack_argument": true,
+      "direct_call_xrefs": {
+        "thumb": [],
+        "arm": []
+      },
+      "thumb_function_pointer_cells": [
+        {
+          "file_offset": "0xa47c6c",
+          "virtual_address": "0x43f88c6c",
+          "surrounding_words": [
+            {
+              "file_offset": "0xa47c5c",
+              "virtual_address": "0x43f88c5c",
+              "value": "0x43ad8d0f"
+            },
+            {
+              "file_offset": "0xa47c60",
+              "virtual_address": "0x43f88c60",
+              "value": "0x5"
+            },
+            {
+              "file_offset": "0xa47c64",
+              "virtual_address": "0x43f88c64",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa47c68",
+              "virtual_address": "0x43f88c68",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa47c6c",
+              "virtual_address": "0x43f88c6c",
+              "value": "0x43846b81"
+            },
+            {
+              "file_offset": "0xa47c70",
+              "virtual_address": "0x43f88c70",
+              "value": "0x0"
+            },
+            {
+              "file_offset": "0xa47c74",
+              "virtual_address": "0x43f88c74",
+              "value": "0x43ad8edd"
+            },
+            {
+              "file_offset": "0xa47c78",
+              "virtual_address": "0x43f88c78",
+              "value": "0xb"
+            },
+            {
+              "file_offset": "0xa47c7c",
+              "virtual_address": "0x43f88c7c",
+              "value": "0x0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The full-image ARM/Thumb scans are linear sweeps; function boundaries and runtime reachability are not proven by a decoded instruction.",
+    "Callsite alias recovery is bounded to the preceding 48 decoded instructions and does not model stack spills, branch paths, indirect calls, or callee side effects.",
+    "A known absolute alias is reported only when a literal-plus-PC construction or a supported MOV/ADD alias resolves inside that bounded window.",
+    "No conclusion about the A7S equivalent wrapper or capture semantics is made by this A7-focused probe."
+  ]
+}
