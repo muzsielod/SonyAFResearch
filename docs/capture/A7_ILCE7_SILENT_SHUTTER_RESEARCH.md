@@ -1,6 +1,6 @@
 # ILCE-7 Silent-Shutter Capability Research
 
-**Status (2027-01-01):** read-only static reconnaissance in progress. The original ILCE-7 contains the `0x40E3` LIRO handler and writes its command byte to an A7-specific state field, but the A7 application handler's static message-ID gate resolves to a zero-return routine. The normal A7 Silent Shutter message path therefore appears statically unsupported; runtime behavior and any alternate path remain unproven. No evidence yet demonstrates electronic sensor readout or suppression of either mechanical curtain.
+**Status (2027-01-01; through Probe 66):** read-only static reconnaissance in progress. The original ILCE-7 contains the `0x40E3` LIRO handler and writes its command byte to an A7-specific state field, but the A7 application handler's static message-ID gate resolves to a zero-return routine. Probe 66 resolved paired event-lifecycle helpers to `Event::getParamList` and `ParamList::get` lookups; this closes a utility-level trace but does not connect it to Silent Shutter. The normal A7 Silent Shutter message path therefore appears statically unsupported; runtime behavior and any alternate path remain unproven. No evidence yet demonstrates electronic sensor readout or suppression of either mechanical curtain.
 
 This is a parallel firmware-capability workstream for the same original ILCE-7 body. It is intentionally kept separate from the autofocus research questions: the presence of this work in SonyAFResearch does not imply that silent-shutter work improves autofocus.
 
@@ -187,15 +187,32 @@ Only after Phases A–D:
 These external references describe the A7S/A6000 work, not the original A7. A7-specific conclusions in this document must come from the ILCE-7 3.20 image and must be revalidated as the analysis proceeds.
 
 
-## Current handover — 2027-01-01, through Probe 65
+## Current handover — 2027-01-01, through Probe 66
 
 ### Workspace and provenance
 
 - Repository: `muzsielod/SonyAFResearch`; dedicated branch: `research/a7-ilce7-silent-shutter`.
-- Probe 65 is the latest completed and verified report: `reports/A7S_A7_ShutterProbe65_20270101_092152_699202/`; report commit `5c9b5cacd3164460c36519ab68e69d7fd100075b`.
-- The dedicated branch was fast-forwarded from the supplied Probe 62 handover, then advanced by isolated Probe 63, 64, and 65 report uploads. The local checkout is aligned with `origin/research/a7-ilce7-silent-shutter` before this handover-document update. The repository's `main` branch was not checked out or changed.
-- Probe 63–65 sources and the existing Python environment remain in the external `_A7_Improvements\tools` workspace. Their synthetic self-tests and complete real-input report-generation paths passed; each upload regenerated its report in a detached worktree, staged exactly the two report files, pushed, and verified the remote commit SHA.
-- All analysis is offline and read-only. No firmware/library was changed, repacked, transferred, or flashed. Only authored Probe 63–65 Markdown/JSON reports were uploaded.
+- Probe 66 is the latest completed and verified report: `reports/A7S_A7_ShutterProbe66_20270101_093142_318833/`; report commit `cbe9d75027358a843ebc8b67459a82ddc9876de6`.
+- The dedicated branch was advanced by isolated Probe 63–66 report uploads. The local checkout is aligned with `origin/research/a7-ilce7-silent-shutter` before this handover-document update. The repository's `main` branch was not checked out or changed.
+- Probe 63–66 sources and the existing Python environment remain in the external `_A7_Improvements\tools` workspace. Their synthetic self-tests and complete real-input report-generation paths passed; each upload staged only its two report files, pushed, and verified the remote commit SHA.
+- All analysis is offline and read-only. No firmware/library was changed, repacked, transferred, or flashed. Only authored Probe 63–66 Markdown/JSON reports were uploaded.
+
+### 2026-12-31 baseline progress estimates — evidence check after Probe 66
+
+The supplied estimate was approximately 25–30% overall, with the following area estimates. The status column checks those estimates against the evidence through Probe 66; it does not claim that the percentages are measured completion values.
+
+| Research area | 2026-12-31 estimate | Evidence status through Probe 66 |
+|---|---:|---|
+| A7 firmware identification and `0x40E3` registration | 90% | Confirmed for the narrow static claim: firmware identity, dispatch-table row, handler, and payload-byte store are established. Runtime reachability is not implied. |
+| LIRO setter and state-field identification | 85% | Confirmed for the setter and A7-specific `+0x220` field; downstream consumers remain unidentified. |
+| Application dispatch and message construction | 50% | Partial: Silent Shutter metadata and the A7 handler path are present, but the analyzed message-ID gate returns zero and the successful construction path is not established. |
+| Connecting the application path to the setter | 15% | Still unresolved: no end-to-end application-to-`0x40E3` setter link; Probe 66's lifecycle utilities do not supply one. |
+| A7 capture policy and state consumers | 5% | Still unresolved: no confirmed consumer of the A7 state field or capture-policy decision. |
+| IMX157 sensor readout and electronic modes | 0% | No mode or timing semantics established; candidate tables remain unidentified. |
+| Mechanical-curtain suppression | 0% | No A7 curtain-control or suppression path established. |
+| Backport implementation and validation | 0% | Correctly deferred; static prerequisites are unresolved and no firmware or device changes are permitted in this research phase. |
+
+The 25–30% aggregate remains a rough estimate of investigation coverage only. No weighting or completion definition was supplied, so it is not recalculated as a probability of feasibility, implementation readiness, or likelihood that silent capture works.
 
 Verified local artifact identities:
 
@@ -223,6 +240,7 @@ The separately extracted A7S and `A7S_pr57_stage` libraries/images have identica
 - **Probe 63:** verified the same A7/A7S library identities and found 48/49 PC-relative references to the candidate `.bss` cells. In bounded linear traces, A7 `0x45250C` and A7S `0x32BF72` each check the cell, allocate `0xB0` bytes when empty, call constructor candidates `0x4523B8` / `0x32BE18`, then store the returned pointer at `0x01476240` / `0x00F78BC8`. Separate cleanup candidates at A7 `0x44FCF4` and A7S `0x329EFC` call an indirect method and clear the cell. Each model has two literal-reference traces with exact-cell stores. These establish a plausible singleton/object lifecycle around the candidate globals, not the object's semantic type, event registration, or any Silent Shutter relationship. Report: `reports/A7S_A7_ShutterProbe63_20270101_091151_195340/`.
 - **Probe 64:** resolved the constructor literal loads to A7 `.rodata` table `0xF85A60` and A7S table `0xBA4B40`; each constructor stores that table pointer at the candidate object's base. Each table has four `.rel.dyn` type-23 entries resolving to Thumb code in `.text`. Immediately after the four entries is the same length-prefixed text `15TopologyManager`. This supports, but does not prove, that the Probe 63 singleton is a TopologyManager object; it does not establish its ABI role, a registry relationship, or any Silent Shutter callback. Report: `reports/A7S_A7_ShutterProbe64_20270101_091544_345959/`.
 - **Probe 65:** matched `getObjLifeCycleFromEvent` and `getTopLifeCycleFromEvent` diagnostic strings to bounded A7/A7S Thumb windows. Both functions have NULL checks for the event, parameter list, and parameter number. The values `0x57`–`0x5C` are passed in `r0` to a common helper on these NULL/error branches; `0x5B` is the helper argument for the `getTopLifeCycleFromEvent` parameter-list-null branch. This numeric overlap does not show that it is the separate Silent Shutter command `0x5B`. Successful lifecycle lookup, callback registration, and a link to shutter capture remain unproven. Report: `reports/A7S_A7_ShutterProbe65_20270101_092152_699202/`.
+- **Probe 66:** followed the non-NULL lifecycle branches and resolved the indirect ARM/Thumb veneers through ELF `.rel.plt` entries. In both models, the event call resolves to `_ZNK5Event12getParamListEv`; the query wrapper sets `r2=1` and resolves to `_ZNK9ParamList3getEmm`. `getObjLifeCycleFromEvent` passes key `0x16060004`, while `getTopLifeCycleFromEvent` passes `0x16060005`; on a non-NULL query result, the return helper loads `[r0 + 0xC]`. A7 GOT slots are `0x13DCA38` / `0x13DF700`; A7S slots are `0xEFB408` / `0xEFD648`. These results identify a bounded event-parameter lookup utility, not a Silent Shutter callback, registry insertion, or capture path. Report: `reports/A7S_A7_ShutterProbe66_20270101_093142_318833/`.
 
 The underlying per-probe JSON and Markdown reports are the controlling evidence; this summary does not upgrade any candidate, heuristic function boundary, linear-sweep xref, or bounded trace into proof of runtime execution.
 
@@ -234,6 +252,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 - Both A7 and A7S `libObj.so` contain the Silent Shutter sequence metadata, parameter/value identifiers, and a populated relocation-backed `0x40E3` message handler.
 - In A7 `libObj.so`, the selected `0x40E3` handler calls veneer `0x001966C0`; its relative relocation slot `0x01396A50` points to `0x0087F89C`, a four-instruction routine that returns zero. The handler compares that result with nonzero accepted gate values `0x768E` and `0x75E6`; its analyzed path therefore takes the explicit unsupported-MsgID diagnostic rather than the record-builder success branch. This is a strong conclusion about this statically linked handler path, not proof that every possible A7 route is unsupported.
 - The A7S selected handler resolves to a nontrivial indexed-object helper path and serializes the command conditionally. The A7S donor path does not prove equivalent A7 capture behavior.
+- The paired lifecycle utilities in both libraries call `Event::getParamList` and `ParamList::get` with keys `0x16060004` / `0x16060005`, then return the parameter object's field at `+0xC`. Their successful path is now resolved through relocation-backed import veneers; its relationship to Silent Shutter remains unproven.
 - The checked-out firmware package and extracted A7/A7S `av-cam.bin` and `libObj.so` identities match the hashes recorded above and in earlier reports.
 
 **Strong hypotheses, not established conclusions**
@@ -242,6 +261,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 - The globals `0x01476240` / `0x00F78BC8` are likely singleton pointers to a TopologyManager-like object: each model's constructor installs a four-entry relocated method table adjacent to a length-prefixed `TopologyManager` name candidate. This does not establish that it is an interface/event registry, nor its relation to Silent Shutter.
 - Probe 63/64 establish a parallel lazy-allocation and constructor-table shape across both models. Different constructor callees, method targets, and relocations require model-specific analysis; parallel structure does not prove equivalent behavior.
 - Probe 65 supports event-lifecycle utilities in the TopologyManager diagnostic family. The inspected windows show NULL/error handling, not a successful lifecycle result or a Silent Shutter callback.
+- Probe 66 confirms the successful lookup operation and imported methods, but does not prove that the lifecycle keys are registry selectors, callback IDs, or Silent Shutter identifiers.
 - A7's static zero-return gate suggests its ordinary `0x40E3` message route cannot reach the success branch as analyzed. An alternate route, runtime pointer substitution, or independent capture mechanism has not been ruled out.
 
 **Disproved or explicitly rejected interpretations**
@@ -263,7 +283,7 @@ The underlying per-probe JSON and Markdown reports are the controlling evidence;
 | Sequence/configuration | `SequenceSetSilentShutterMode`; `pvt_SetSilentShutterMode`; command `0x5B` / parameter `0x291`; query `0x6C` / parameter `0x293` | Metadata/event candidates; complete receiver-to-firmware path unproven |
 | Event-model map | `@M00F` -> `model/STILL_REC` | Relocation-backed string mapping confirmed; shutter handler registration not proven |
 | Singleton candidate | A7 `0x01476240` (`.bss`), lazy path `0x45250C`, constructor `0x4523B8`, table `0xF85A60`; A7S `0x00F78BC8` (`.bss`), lazy path `0x32BF72`, constructor `0x32BE18`, table `0xBA4B40` | Adjacent `15TopologyManager` strings support a type-name candidate; registry role, key 8, and shutter registration remain unproven |
-| Event lifecycle | A7 `getObjLifeCycleFromEvent` `0x44FC18`, `getTopLifeCycleFromEvent` `0x44FC84`; A7S `0x329E20`, `0x329E8C` | Diagnostic strings and NULL-path helper arguments confirmed; successful event/callback linkage unknown |
+| Event lifecycle | A7 `0x44FC18` / `0x44FC84`; A7S `0x329E20` / `0x329E8C`; `Event::getParamList`, `ParamList::get`, keys `0x16060004` / `0x16060005` | Successful parameter lookup and returned field `+0xC` confirmed in bounded paths; callback registration and shutter linkage remain unknown |
 | Sensor/readout | A7 `IMX157`; A7S `IMX235` | A7-specific modes, timing, and electronic readout semantics unknown |
 | Physical shutter | No verified A7 curtain-control path | First/second curtain suppression and restoration unknown |
 
@@ -271,7 +291,7 @@ Still unproven: whether an A7 application path can pass the `0x40E3` handler's g
 
 ### Next investigation and safety boundary
 
-Probe 63–65 are complete and uploaded. Probe 66 should trace the non-null path through A7 helper/return candidates `0x44FC08` / `0x44FC00` and A7S analogues `0x2EA1C0` / `0x2EA1B8`, while separately characterizing the NULL-path diagnostic helpers `0x44FAA8` / `0x329CE8`. Test for event-key or callback dataflow and seek a direct link to an established Silent Shutter event or setter; if none appears, redirect to the stronger setter/receiver path rather than broadening the TopologyManager hypothesis. Preserve unknowns and do not equate matching class-like names or numeric constants with matching semantics. Do not expand into patching, firmware modification/repacking, device installation, flashing, or autofocus work.
+Probe 63–66 are complete and uploaded. Probe 66 resolved the non-NULL path through A7 helper/return candidates `0x44FC08` / `0x44FC00` and A7S analogues `0x2EA1C0` / `0x2EA1B8`; the returned values come from lifecycle-parameter records, but no callback or Silent Shutter connection was found. Probe 67 should pivot to the direct A7 setter/state-consumer path: use the confirmed field `0x43E2CC4C` (state base `0x43E2CA2C` plus `0x220`) and A7S comparison field `0x43EA1FD4` (`0x43EA1D84` plus `0x250`) to refine existing Probe 4 displacement candidates with exact-address, literal, MOVW/MOVT, relocation, and pointer-alias evidence. Keep setter, initializer, and reader classifications separate and retain branch context; do not repeat a broad displacement sweep. If no high-confidence consumer emerges, report the exact reference forms covered and pivot to a bounded capture-policy trace rather than extending the TopologyManager registry hypothesis. Preserve unknowns and do not equate numeric constants with semantics. Do not expand into patching, firmware modification/repacking, device installation, flashing, or autofocus work.
 
 Before any report upload, verify exact input hashes, run synthetic tests and the complete real-input report-generation path, inspect both JSON/Markdown outputs, and prove only that report directory is staged. The existing Probe 62 workflow uses a detached temporary worktree on the dedicated branch, pushes the report, and checks the remote ref SHA; use that isolation pattern, not the active checkout's unrelated contents. Commit only authored documentation/report outputs on `research/a7-ilce7-silent-shutter`; never modify `main`.
 
@@ -289,8 +309,10 @@ $repo = 'C:\Users\Muzsi\Documents\GitHub\SonyAFResearch'
 & $python (Join-Path $root 'tools\Probe64.py') --output-dir (Join-Path $root 'reports\A7S_A7_ShutterProbe64_local') --project-root $root --repo $repo
 & $python (Join-Path $root 'tools\Probe65.py') --self-test --project-root $root --repo $repo
 & $python (Join-Path $root 'tools\Probe65.py') --output-dir (Join-Path $root 'reports\A7S_A7_ShutterProbe65_local') --project-root $root --repo $repo
-# Latest verified report: reports\A7S_A7_ShutterProbe65_20270101_092152_699202
-# Latest verified report commit: 5c9b5cacd3164460c36519ab68e69d7fd100075b
+& $python (Join-Path $root 'tools\Probe66.py') --self-test --project-root $root --repo $repo
+& $python (Join-Path $root 'tools\Probe66.py') --output-dir (Join-Path $root 'reports\A7S_A7_ShutterProbe66_local') --project-root $root --repo $repo
+# Latest verified report: reports\A7S_A7_ShutterProbe66_20270101_093142_318833
+# Latest verified report commit: cbe9d75027358a843ebc8b67459a82ddc9876de6
 ```
 
 
