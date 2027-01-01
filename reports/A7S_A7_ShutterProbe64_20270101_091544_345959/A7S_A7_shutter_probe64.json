@@ -1,0 +1,531 @@
+{
+  "probe": 64,
+  "generated_utc": "2027-01-01T07:15:44.998320+00:00",
+  "scope": "read-only constructor table and ELF relocation analysis",
+  "models": {
+    "A7": {
+      "input": {
+        "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+        "size": 21420748,
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "identity_verified": true
+      },
+      "constructor": {
+        "address": "0x4523b8",
+        "literal_load": [
+          "0x4523c6",
+          "ldr",
+          "r3, [pc, #0x13c]"
+        ],
+        "literal_address": "0x452504",
+        "table_address": "0xf85a60",
+        "vptr_store": [
+          "0x4523da",
+          "str",
+          "r3, [r5], #0x18"
+        ]
+      },
+      "table": {
+        "section": ".rodata",
+        "entry_count": 4,
+        "entries": [
+          {
+            "index": 0,
+            "slot": "0xf85a60",
+            "encoded_pointer": "0x452271",
+            "target": "0x452270",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 16276064,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x452270",
+                "push.w",
+                "{r4, r5, r6, r7, r8, sb, sl, fp, lr}"
+              ],
+              [
+                "0x452274",
+                "sub",
+                "sp, #0x14"
+              ],
+              [
+                "0x452276",
+                "ldr",
+                "r3, [pc, #0x128]"
+              ],
+              [
+                "0x452278",
+                "mov",
+                "r4, r0"
+              ],
+              [
+                "0x45227a",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x45227c",
+                "movs",
+                "r1, #0x80"
+              ],
+              [
+                "0x45227e",
+                "str",
+                "r3, [r0]"
+              ],
+              [
+                "0x452280",
+                "ldr",
+                "r0, [r0, #4]"
+              ],
+              [
+                "0x452282",
+                "bl",
+                "#0x4e9ab4"
+              ],
+              [
+                "0x452286",
+                "add.w",
+                "sl, r4, #0x78"
+              ]
+            ]
+          },
+          {
+            "index": 1,
+            "slot": "0xf85a64",
+            "encoded_pointer": "0x4523a5",
+            "target": "0x4523a4",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 16276068,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x4523a4",
+                "push",
+                "{r3, r4, r7, lr}"
+              ],
+              [
+                "0x4523a6",
+                "mov",
+                "r4, r0"
+              ],
+              [
+                "0x4523a8",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x4523aa",
+                "bl",
+                "#0x452270"
+              ],
+              [
+                "0x4523ae",
+                "mov",
+                "r0, r4"
+              ],
+              [
+                "0x4523b0",
+                "blx",
+                "#0x192040"
+              ],
+              [
+                "0x4523b4",
+                "mov",
+                "r0, r4"
+              ],
+              [
+                "0x4523b6",
+                "pop",
+                "{r3, r4, r7, pc}"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "slot": "0xf85a68",
+            "encoded_pointer": "0x454fbd",
+            "target": "0x454fbc",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 16276072,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x454fbc",
+                "push",
+                "{r4, r5, r7, lr}"
+              ],
+              [
+                "0x454fbe",
+                "sub",
+                "sp, #8"
+              ],
+              [
+                "0x454fc0",
+                "mov",
+                "r5, r0"
+              ],
+              [
+                "0x454fc2",
+                "add",
+                "r7, sp, #8"
+              ],
+              [
+                "0x454fc4",
+                "mov",
+                "r4, r1"
+              ],
+              [
+                "0x454fc6",
+                "cmp",
+                "r1, #0"
+              ],
+              [
+                "0x454fc8",
+                "beq.w",
+                "#0x455214"
+              ],
+              [
+                "0x454fcc",
+                "mov",
+                "r0, r1"
+              ],
+              [
+                "0x454fce",
+                "blx",
+                "#0x18fce8"
+              ],
+              [
+                "0x454fd2",
+                "ldr",
+                "r3, [pc, #0x1b4]"
+              ]
+            ]
+          },
+          {
+            "index": 3,
+            "slot": "0xf85a6c",
+            "encoded_pointer": "0x44f9bf",
+            "target": "0x44f9be",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 16276076,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x44f9be",
+                "push",
+                "{r7, lr}"
+              ],
+              [
+                "0x44f9c0",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x44f9c2",
+                "pop",
+                "{r7, pc}"
+              ]
+            ]
+          }
+        ],
+        "adjacent_name_address": "0xf85a70",
+        "adjacent_name_bytes": "15TopologyManager",
+        "length_prefixed_name_candidate": "TopologyManager"
+      }
+    },
+    "A7S": {
+      "input": {
+        "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+        "size": 16184848,
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "identity_verified": true
+      },
+      "constructor": {
+        "address": "0x32be18",
+        "literal_load": [
+          "0x32be26",
+          "ldr",
+          "r3, [pc, #0x13c]"
+        ],
+        "literal_address": "0x32bf64",
+        "table_address": "0xba4b40",
+        "vptr_store": [
+          "0x32be3a",
+          "str",
+          "r3, [r5], #0x18"
+        ]
+      },
+      "table": {
+        "section": ".rodata",
+        "entry_count": 4,
+        "entries": [
+          {
+            "index": 0,
+            "slot": "0xba4b40",
+            "encoded_pointer": "0x32bcd1",
+            "target": "0x32bcd0",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 12208960,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x32bcd0",
+                "push.w",
+                "{r4, r5, r6, r7, r8, sb, sl, fp, lr}"
+              ],
+              [
+                "0x32bcd4",
+                "sub",
+                "sp, #0x14"
+              ],
+              [
+                "0x32bcd6",
+                "ldr",
+                "r3, [pc, #0x128]"
+              ],
+              [
+                "0x32bcd8",
+                "mov",
+                "r4, r0"
+              ],
+              [
+                "0x32bcda",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x32bcdc",
+                "movs",
+                "r1, #0x80"
+              ],
+              [
+                "0x32bcde",
+                "str",
+                "r3, [r0]"
+              ],
+              [
+                "0x32bce0",
+                "ldr",
+                "r0, [r0, #4]"
+              ],
+              [
+                "0x32bce2",
+                "bl",
+                "#0x378498"
+              ],
+              [
+                "0x32bce6",
+                "add.w",
+                "sl, r4, #0x78"
+              ]
+            ]
+          },
+          {
+            "index": 1,
+            "slot": "0xba4b44",
+            "encoded_pointer": "0x32be05",
+            "target": "0x32be04",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 12208964,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x32be04",
+                "push",
+                "{r3, r4, r7, lr}"
+              ],
+              [
+                "0x32be06",
+                "mov",
+                "r4, r0"
+              ],
+              [
+                "0x32be08",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x32be0a",
+                "bl",
+                "#0x32bcd0"
+              ],
+              [
+                "0x32be0e",
+                "mov",
+                "r0, r4"
+              ],
+              [
+                "0x32be10",
+                "blx",
+                "#0xe09f4"
+              ],
+              [
+                "0x32be14",
+                "mov",
+                "r0, r4"
+              ],
+              [
+                "0x32be16",
+                "pop",
+                "{r3, r4, r7, pc}"
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "slot": "0xba4b48",
+            "encoded_pointer": "0x32dea5",
+            "target": "0x32dea4",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 12208968,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x32dea4",
+                "push",
+                "{r4, r5, r7, lr}"
+              ],
+              [
+                "0x32dea6",
+                "sub",
+                "sp, #8"
+              ],
+              [
+                "0x32dea8",
+                "mov",
+                "r5, r0"
+              ],
+              [
+                "0x32deaa",
+                "add",
+                "r7, sp, #8"
+              ],
+              [
+                "0x32deac",
+                "mov",
+                "r4, r1"
+              ],
+              [
+                "0x32deae",
+                "cmp",
+                "r1, #0"
+              ],
+              [
+                "0x32deb0",
+                "beq.w",
+                "#0x32e0fc"
+              ],
+              [
+                "0x32deb4",
+                "mov",
+                "r0, r1"
+              ],
+              [
+                "0x32deb6",
+                "blx",
+                "#0xdeeb4"
+              ],
+              [
+                "0x32deba",
+                "ldr",
+                "r3, [pc, #0x1b4]"
+              ]
+            ]
+          },
+          {
+            "index": 3,
+            "slot": "0xba4b4c",
+            "encoded_pointer": "0x329c15",
+            "target": "0x329c14",
+            "target_section": ".text",
+            "relocations": [
+              {
+                "offset": 12208972,
+                "section": ".rel.dyn",
+                "type": 23,
+                "symbol_index": 0,
+                "addend": null
+              }
+            ],
+            "preview": [
+              [
+                "0x329c14",
+                "push",
+                "{r7, lr}"
+              ],
+              [
+                "0x329c16",
+                "add",
+                "r7, sp, #0"
+              ],
+              [
+                "0x329c18",
+                "pop",
+                "{r7, pc}"
+              ]
+            ]
+          }
+        ],
+        "adjacent_name_address": "0xba4b50",
+        "adjacent_name_bytes": "15TopologyManager",
+        "length_prefixed_name_candidate": "TopologyManager"
+      }
+    }
+  },
+  "interpretation_limits": [
+    "Adjacent length-prefixed text is a class-name candidate, not proof of RTTI or ABI layout.",
+    "Executable pointers and constructor stores do not establish runtime dispatch or method semantics.",
+    "Relocation entries and bounded instruction previews do not reconstruct complete functions.",
+    "Matching table layout across models does not prove equivalent behavior."
+  ]
+}
