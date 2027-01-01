@@ -1,0 +1,252 @@
+{
+  "probe": 69,
+  "generated_utc": "2027-01-01T08:42:28.089108+00:00",
+  "scope": "read-only ARM/Thumb scan for code-side accesses and indirect dispatch through Probe 68 A7 pointer cells",
+  "image_base": "0x43541000",
+  "inputs": {
+    "A7": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha3_unpacked_unpacked\\av-cam.bin",
+      "size": 10884172,
+      "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+      "identity_verified": true
+    },
+    "A7S": {
+      "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha3_unpacked_unpacked\\av-cam.bin",
+      "size": 11455416,
+      "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+      "identity_verified": true
+    }
+  },
+  "a7_pointer_regions": [
+    {
+      "name": "A7 wrapper-pointer cluster",
+      "start": "0x43f73360",
+      "end": "0x43f73470"
+    },
+    {
+      "name": "A7 separate wrapper-pointer cell",
+      "start": "0x43f88c50",
+      "end": "0x43f88c90"
+    }
+  ],
+  "a7_pointer_cells": [
+    {
+      "wrapper": "wrapper_1",
+      "address": "0x43f73378",
+      "file_offset": "0xa32378",
+      "value": "0x437bb985",
+      "thumb_target": "0x437bb984",
+      "resolves_to_expected_wrapper": true,
+      "raw_pointer_offsets": [
+        "0xa32378"
+      ]
+    },
+    {
+      "wrapper": "wrapper_2",
+      "address": "0x43f733a8",
+      "file_offset": "0xa323a8",
+      "value": "0x437bbc79",
+      "thumb_target": "0x437bbc78",
+      "resolves_to_expected_wrapper": true,
+      "raw_pointer_offsets": [
+        "0xa323a8"
+      ]
+    },
+    {
+      "wrapper": "wrapper_3",
+      "address": "0x43f73440",
+      "file_offset": "0xa32440",
+      "value": "0x437bc0c9",
+      "thumb_target": "0x437bc0c8",
+      "resolves_to_expected_wrapper": true,
+      "raw_pointer_offsets": [
+        "0xa32440"
+      ]
+    },
+    {
+      "wrapper": "wrapper_4",
+      "address": null,
+      "value": null,
+      "thumb_target": null,
+      "raw_pointer_offsets": []
+    },
+    {
+      "wrapper": "wrapper_5",
+      "address": "0x43f88c6c",
+      "file_offset": "0xa47c6c",
+      "value": "0x43846b81",
+      "thumb_target": "0x43846b80",
+      "resolves_to_expected_wrapper": true,
+      "raw_pointer_offsets": [
+        "0xa47c6c"
+      ]
+    }
+  ],
+  "a7_scans": {
+    "thumb": {
+      "linear_sweep_instruction_count": 4757539,
+      "relative_table_address_constructions": [
+        {
+          "address": "0x437bbf8c",
+          "mode": "thumb",
+          "target": "0x43f73430",
+          "register": "r3"
+        },
+        {
+          "address": "0x437bc1e2",
+          "mode": "thumb",
+          "target": "0x43f73430",
+          "register": "r3"
+        },
+        {
+          "address": "0x437bcc06",
+          "mode": "thumb",
+          "target": "0x43f7344c",
+          "register": "r0"
+        }
+      ],
+      "table_accesses": [
+        {
+          "address": "0x437bbf8e",
+          "mnemonic": "ldr",
+          "op_str": "r3, [r3]",
+          "effective_address": "0x43f73430",
+          "region": "A7 wrapper-pointer cluster",
+          "access": "read",
+          "base_register": "r3",
+          "displacement": 0,
+          "loaded_value": "0x2",
+          "loaded_candidate": null
+        },
+        {
+          "address": "0x437bc1e4",
+          "mnemonic": "str",
+          "op_str": "r2, [r3]",
+          "effective_address": "0x43f73430",
+          "region": "A7 wrapper-pointer cluster",
+          "access": "write",
+          "base_register": "r3",
+          "displacement": 0
+        }
+      ],
+      "indirect_calls": [
+        {
+          "call_site": "0x437bcc0a",
+          "register": "r4",
+          "loaded_pointer": null,
+          "resolved_candidate": null,
+          "last_definition": {
+            "address": "0x437bc790",
+            "mnemonic": "add",
+            "op_str": "r4, pc"
+          },
+          "resolved_target": "0x43abac68",
+          "target_mode": "Thumb",
+          "origin": "bounded literal-load plus ADD-PC",
+          "candidate_region_address_arguments": {
+            "r0": "0x43f7344c"
+          },
+          "dispatch_classification": "indirect helper call with candidate-region address argument",
+          "preceding_table_access": null,
+          "mode": "thumb"
+        }
+      ],
+      "direct_calls": {
+        "0x437bb984": [],
+        "0x437bbc78": [],
+        "0x437bc0c8": [],
+        "0x43846310": [],
+        "0x43846b80": []
+      }
+    },
+    "arm": {
+      "linear_sweep_instruction_count": 2721043,
+      "relative_table_address_constructions": [],
+      "table_accesses": [],
+      "indirect_calls": [],
+      "direct_calls": {
+        "0x437bb984": [],
+        "0x437bbc78": [],
+        "0x437bc0c8": [],
+        "0x43846310": [],
+        "0x43846b80": []
+      }
+    }
+  },
+  "a7s_comparison_targets": [
+    {
+      "address": "0x43813d90",
+      "name": "A7S donor conversion routine"
+    },
+    {
+      "address": "0x4379ec04",
+      "name": "A7S silent-type converter"
+    }
+  ],
+  "a7s_code_pointers": [
+    {
+      "candidate": "A7S donor conversion routine",
+      "address": "0x43813d90",
+      "thumb_pointer_offsets": [
+        "0xaeb0d8"
+      ]
+    },
+    {
+      "candidate": "A7S silent-type converter",
+      "address": "0x4379ec04",
+      "thumb_pointer_offsets": []
+    }
+  ],
+  "a7s_scans": {
+    "thumb": {
+      "linear_sweep_instruction_count": 5019348,
+      "relative_table_address_constructions": [],
+      "table_accesses": [],
+      "indirect_calls": [],
+      "direct_calls": {
+        "0x43813d90": [
+          {
+            "call_site": "0x43b157fa",
+            "target": "0x43813d90",
+            "mode": "thumb"
+          },
+          {
+            "call_site": "0x43b15890",
+            "target": "0x43813d90",
+            "mode": "thumb"
+          }
+        ],
+        "0x4379ec04": [
+          {
+            "call_site": "0x437b6f74",
+            "target": "0x4379ec04",
+            "mode": "thumb"
+          },
+          {
+            "call_site": "0x43813e94",
+            "target": "0x4379ec04",
+            "mode": "thumb"
+          }
+        ]
+      }
+    },
+    "arm": {
+      "linear_sweep_instruction_count": 2863854,
+      "relative_table_address_constructions": [],
+      "table_accesses": [],
+      "indirect_calls": [],
+      "direct_calls": {
+        "0x43813d90": [],
+        "0x4379ec04": []
+      }
+    }
+  },
+  "limits": [
+    "The full-image ARM/Thumb scans are linear candidate sweeps, not recovered function boundaries or proof of runtime reachability.",
+    "The tracker supports PC-relative literal plus ADD-PC construction, simple MOV aliases, and static word loads from mapped aliases; it does not model stack spills, object provenance, arbitrary arithmetic, relocations, or all virtual-call patterns.",
+    "For relevant BLX-register sites, target recovery is a bounded backward last-definition check for a PC-relative literal load plus ADD-PC; it is not control-flow or function-boundary recovery.",
+    "A function pointer stored in a static region is table evidence only unless a code-side load and indirect call are both resolved.",
+    "A7S targets are the independently observed donor conversion routine and converter; no A7 table-cell address or layout is transplanted to A7S.",
+    "A missing static reference is not proof that a runtime or indirect consumer does not exist."
+  ]
+}
