@@ -1,0 +1,1373 @@
+{
+  "probe": 65,
+  "generated_utc": "2027-01-01T07:21:53.405467+00:00",
+  "scope": "read-only bounded analysis of TopologyManager event-lifecycle candidates",
+  "models": {
+    "A7": {
+      "input": {
+        "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7\\decrypted\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+        "size": 21420748,
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "identity_verified": true
+      },
+      "methods": [
+        {
+          "name": "getObjLifeCycleFromEvent",
+          "start": "0x44fc18",
+          "bounded_size": 90,
+          "rows": [
+            [
+              "0x44fc18",
+              "push",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x44fc1a",
+              "mov",
+              "r4, r1"
+            ],
+            [
+              "0x44fc1c",
+              "add",
+              "r7, sp, #0"
+            ],
+            [
+              "0x44fc1e",
+              "cbz",
+              "r1, #0x44fc5c"
+            ],
+            [
+              "0x44fc20",
+              "mov",
+              "r0, r1"
+            ],
+            [
+              "0x44fc22",
+              "blx",
+              "#0x18ff98"
+            ],
+            [
+              "0x44fc26",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x44fc28",
+              "cbz",
+              "r0, #0x44fc4c"
+            ],
+            [
+              "0x44fc2a",
+              "ldr",
+              "r1, [pc, #0x48]"
+            ],
+            [
+              "0x44fc2c",
+              "bl",
+              "#0x44fc08"
+            ],
+            [
+              "0x44fc30",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x44fc32",
+              "cbz",
+              "r0, #0x44fc3c"
+            ],
+            [
+              "0x44fc34",
+              "pop.w",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x44fc38",
+              "b.w",
+              "#0x44fc00"
+            ],
+            [
+              "0x44fc3c",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fc3e",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fc40",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fc42",
+              "ldr",
+              "r3, [pc, #0x34]"
+            ],
+            [
+              "0x44fc44",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fc48",
+              "movs",
+              "r0, #0x57"
+            ],
+            [
+              "0x44fc4a",
+              "b",
+              "#0x44fc6a"
+            ],
+            [
+              "0x44fc4c",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fc4e",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fc50",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fc52",
+              "ldr",
+              "r3, [pc, #0x28]"
+            ],
+            [
+              "0x44fc54",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fc58",
+              "movs",
+              "r0, #0x58"
+            ],
+            [
+              "0x44fc5a",
+              "b",
+              "#0x44fc6a"
+            ],
+            [
+              "0x44fc5c",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fc5e",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fc60",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fc62",
+              "ldr",
+              "r3, [pc, #0x1c]"
+            ],
+            [
+              "0x44fc64",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fc68",
+              "movs",
+              "r0, #0x59"
+            ],
+            [
+              "0x44fc6a",
+              "bl",
+              "#0x44faa8"
+            ],
+            [
+              "0x44fc6e",
+              "mov",
+              "r0, r4"
+            ],
+            [
+              "0x44fc70",
+              "pop",
+              "{r4, r5, r7, pc}"
+            ]
+          ],
+          "pc_relative_literals": [
+            {
+              "site": "0x44fc2a",
+              "address": "0x44fc74",
+              "value": "0x16060004"
+            },
+            {
+              "site": "0x44fc42",
+              "address": "0x44fc78",
+              "value": "0xf85a82"
+            },
+            {
+              "site": "0x44fc52",
+              "address": "0x44fc7c",
+              "value": "0xf85ac5"
+            },
+            {
+              "site": "0x44fc62",
+              "address": "0x44fc80",
+              "value": "0xf85b08"
+            }
+          ],
+          "calls": [
+            {
+              "site": "0x44fc22",
+              "target": "0x18ff98",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc2c",
+              "target": "0x44fc08",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc44",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc54",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc64",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc6a",
+              "target": "0x44faa8",
+              "indirect": null
+            }
+          ],
+          "branches": [
+            {
+              "site": "0x44fc1e",
+              "mnemonic": "cbz",
+              "target": "0x44fc5c"
+            },
+            {
+              "site": "0x44fc28",
+              "mnemonic": "cbz",
+              "target": "0x44fc4c"
+            },
+            {
+              "site": "0x44fc32",
+              "mnemonic": "cbz",
+              "target": "0x44fc3c"
+            },
+            {
+              "site": "0x44fc38",
+              "mnemonic": "b.w",
+              "target": "0x44fc00"
+            },
+            {
+              "site": "0x44fc4a",
+              "mnemonic": "b",
+              "target": "0x44fc6a"
+            },
+            {
+              "site": "0x44fc5a",
+              "mnemonic": "b",
+              "target": "0x44fc6a"
+            }
+          ],
+          "r0_helper_argument_candidates": [
+            {
+              "site": "0x44fc48",
+              "value": "0x57",
+              "call_site": "0x44fc6a",
+              "call_target": "0x44faa8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc58",
+              "value": "0x58",
+              "call_site": "0x44fc6a",
+              "call_target": "0x44faa8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc68",
+              "value": "0x59",
+              "call_site": "0x44fc6a",
+              "call_target": "0x44faa8",
+              "indirect": null
+            }
+          ],
+          "matching_log_strings": [
+            {
+              "address": "0xf85a82",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xf85ac5",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xf85b08",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ],
+          "referenced_matching_strings": [
+            {
+              "address": "0xf85a82",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xf85ac5",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xf85b08",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ]
+        },
+        {
+          "name": "getTopLifeCycleFromEvent",
+          "start": "0x44fc84",
+          "bounded_size": 90,
+          "rows": [
+            [
+              "0x44fc84",
+              "push",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x44fc86",
+              "mov",
+              "r4, r1"
+            ],
+            [
+              "0x44fc88",
+              "add",
+              "r7, sp, #0"
+            ],
+            [
+              "0x44fc8a",
+              "cbz",
+              "r1, #0x44fcc8"
+            ],
+            [
+              "0x44fc8c",
+              "mov",
+              "r0, r1"
+            ],
+            [
+              "0x44fc8e",
+              "blx",
+              "#0x18ff98"
+            ],
+            [
+              "0x44fc92",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x44fc94",
+              "cbz",
+              "r0, #0x44fcb8"
+            ],
+            [
+              "0x44fc96",
+              "ldr",
+              "r1, [pc, #0x48]"
+            ],
+            [
+              "0x44fc98",
+              "bl",
+              "#0x44fc08"
+            ],
+            [
+              "0x44fc9c",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x44fc9e",
+              "cbz",
+              "r0, #0x44fca8"
+            ],
+            [
+              "0x44fca0",
+              "pop.w",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x44fca4",
+              "b.w",
+              "#0x44fc00"
+            ],
+            [
+              "0x44fca8",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fcaa",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fcac",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fcae",
+              "ldr",
+              "r3, [pc, #0x34]"
+            ],
+            [
+              "0x44fcb0",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fcb4",
+              "movs",
+              "r0, #0x5a"
+            ],
+            [
+              "0x44fcb6",
+              "b",
+              "#0x44fcd6"
+            ],
+            [
+              "0x44fcb8",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fcba",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fcbc",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fcbe",
+              "ldr",
+              "r3, [pc, #0x28]"
+            ],
+            [
+              "0x44fcc0",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fcc4",
+              "movs",
+              "r0, #0x5b"
+            ],
+            [
+              "0x44fcc6",
+              "b",
+              "#0x44fcd6"
+            ],
+            [
+              "0x44fcc8",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x44fcca",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x44fccc",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x44fcce",
+              "ldr",
+              "r3, [pc, #0x1c]"
+            ],
+            [
+              "0x44fcd0",
+              "blx",
+              "#0x1911b8"
+            ],
+            [
+              "0x44fcd4",
+              "movs",
+              "r0, #0x5c"
+            ],
+            [
+              "0x44fcd6",
+              "bl",
+              "#0x44faa8"
+            ],
+            [
+              "0x44fcda",
+              "mov",
+              "r0, r4"
+            ],
+            [
+              "0x44fcdc",
+              "pop",
+              "{r4, r5, r7, pc}"
+            ]
+          ],
+          "pc_relative_literals": [
+            {
+              "site": "0x44fc96",
+              "address": "0x44fce0",
+              "value": "0x16060005"
+            },
+            {
+              "site": "0x44fcae",
+              "address": "0x44fce4",
+              "value": "0xf85b47"
+            },
+            {
+              "site": "0x44fcbe",
+              "address": "0x44fce8",
+              "value": "0xf85b8a"
+            },
+            {
+              "site": "0x44fcce",
+              "address": "0x44fcec",
+              "value": "0xf85bcd"
+            }
+          ],
+          "calls": [
+            {
+              "site": "0x44fc8e",
+              "target": "0x18ff98",
+              "indirect": null
+            },
+            {
+              "site": "0x44fc98",
+              "target": "0x44fc08",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcb0",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcc0",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcd0",
+              "target": "0x1911b8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcd6",
+              "target": "0x44faa8",
+              "indirect": null
+            }
+          ],
+          "branches": [
+            {
+              "site": "0x44fc8a",
+              "mnemonic": "cbz",
+              "target": "0x44fcc8"
+            },
+            {
+              "site": "0x44fc94",
+              "mnemonic": "cbz",
+              "target": "0x44fcb8"
+            },
+            {
+              "site": "0x44fc9e",
+              "mnemonic": "cbz",
+              "target": "0x44fca8"
+            },
+            {
+              "site": "0x44fca4",
+              "mnemonic": "b.w",
+              "target": "0x44fc00"
+            },
+            {
+              "site": "0x44fcb6",
+              "mnemonic": "b",
+              "target": "0x44fcd6"
+            },
+            {
+              "site": "0x44fcc6",
+              "mnemonic": "b",
+              "target": "0x44fcd6"
+            }
+          ],
+          "r0_helper_argument_candidates": [
+            {
+              "site": "0x44fcb4",
+              "value": "0x5a",
+              "call_site": "0x44fcd6",
+              "call_target": "0x44faa8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcc4",
+              "value": "0x5b",
+              "call_site": "0x44fcd6",
+              "call_target": "0x44faa8",
+              "indirect": null
+            },
+            {
+              "site": "0x44fcd4",
+              "value": "0x5c",
+              "call_site": "0x44fcd6",
+              "call_target": "0x44faa8",
+              "indirect": null
+            }
+          ],
+          "matching_log_strings": [
+            {
+              "address": "0xf85b47",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xf85b8a",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xf85bcd",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ],
+          "referenced_matching_strings": [
+            {
+              "address": "0xf85b47",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xf85b8a",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xf85bcd",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ]
+        }
+      ]
+    },
+    "A7S": {
+      "input": {
+        "path": "C:\\Users\\Muzsi\\Desktop\\Projects\\_A7_Improvements\\extracted\\A7S\\firmware.tar_unpacked\\0700_part_image\\dev\\nflasha15_unpacked_unpacked\\lib\\libObj.so",
+        "size": 16184848,
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "identity_verified": true
+      },
+      "methods": [
+        {
+          "name": "getObjLifeCycleFromEvent",
+          "start": "0x329e20",
+          "bounded_size": 90,
+          "rows": [
+            [
+              "0x329e20",
+              "push",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x329e22",
+              "mov",
+              "r4, r1"
+            ],
+            [
+              "0x329e24",
+              "add",
+              "r7, sp, #0"
+            ],
+            [
+              "0x329e26",
+              "cbz",
+              "r1, #0x329e64"
+            ],
+            [
+              "0x329e28",
+              "mov",
+              "r0, r1"
+            ],
+            [
+              "0x329e2a",
+              "blx",
+              "#0xdf0cc"
+            ],
+            [
+              "0x329e2e",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x329e30",
+              "cbz",
+              "r0, #0x329e54"
+            ],
+            [
+              "0x329e32",
+              "ldr",
+              "r1, [pc, #0x48]"
+            ],
+            [
+              "0x329e34",
+              "bl",
+              "#0x2ea1c0"
+            ],
+            [
+              "0x329e38",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x329e3a",
+              "cbz",
+              "r0, #0x329e44"
+            ],
+            [
+              "0x329e3c",
+              "pop.w",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x329e40",
+              "b.w",
+              "#0x2ea1b8"
+            ],
+            [
+              "0x329e44",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329e46",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329e48",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329e4a",
+              "ldr",
+              "r3, [pc, #0x34]"
+            ],
+            [
+              "0x329e4c",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329e50",
+              "movs",
+              "r0, #0x57"
+            ],
+            [
+              "0x329e52",
+              "b",
+              "#0x329e72"
+            ],
+            [
+              "0x329e54",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329e56",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329e58",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329e5a",
+              "ldr",
+              "r3, [pc, #0x28]"
+            ],
+            [
+              "0x329e5c",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329e60",
+              "movs",
+              "r0, #0x58"
+            ],
+            [
+              "0x329e62",
+              "b",
+              "#0x329e72"
+            ],
+            [
+              "0x329e64",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329e66",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329e68",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329e6a",
+              "ldr",
+              "r3, [pc, #0x1c]"
+            ],
+            [
+              "0x329e6c",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329e70",
+              "movs",
+              "r0, #0x59"
+            ],
+            [
+              "0x329e72",
+              "bl",
+              "#0x329ce8"
+            ],
+            [
+              "0x329e76",
+              "mov",
+              "r0, r4"
+            ],
+            [
+              "0x329e78",
+              "pop",
+              "{r4, r5, r7, pc}"
+            ]
+          ],
+          "pc_relative_literals": [
+            {
+              "site": "0x329e32",
+              "address": "0x329e7c",
+              "value": "0x16060004"
+            },
+            {
+              "site": "0x329e4a",
+              "address": "0x329e80",
+              "value": "0xba4b62"
+            },
+            {
+              "site": "0x329e5a",
+              "address": "0x329e84",
+              "value": "0xba4ba5"
+            },
+            {
+              "site": "0x329e6a",
+              "address": "0x329e88",
+              "value": "0xba4be8"
+            }
+          ],
+          "calls": [
+            {
+              "site": "0x329e2a",
+              "target": "0xdf0cc",
+              "indirect": null
+            },
+            {
+              "site": "0x329e34",
+              "target": "0x2ea1c0",
+              "indirect": null
+            },
+            {
+              "site": "0x329e4c",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329e5c",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329e6c",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329e72",
+              "target": "0x329ce8",
+              "indirect": null
+            }
+          ],
+          "branches": [
+            {
+              "site": "0x329e26",
+              "mnemonic": "cbz",
+              "target": "0x329e64"
+            },
+            {
+              "site": "0x329e30",
+              "mnemonic": "cbz",
+              "target": "0x329e54"
+            },
+            {
+              "site": "0x329e3a",
+              "mnemonic": "cbz",
+              "target": "0x329e44"
+            },
+            {
+              "site": "0x329e40",
+              "mnemonic": "b.w",
+              "target": "0x2ea1b8"
+            },
+            {
+              "site": "0x329e52",
+              "mnemonic": "b",
+              "target": "0x329e72"
+            },
+            {
+              "site": "0x329e62",
+              "mnemonic": "b",
+              "target": "0x329e72"
+            }
+          ],
+          "r0_helper_argument_candidates": [
+            {
+              "site": "0x329e50",
+              "value": "0x57",
+              "call_site": "0x329e72",
+              "call_target": "0x329ce8",
+              "indirect": null
+            },
+            {
+              "site": "0x329e60",
+              "value": "0x58",
+              "call_site": "0x329e72",
+              "call_target": "0x329ce8",
+              "indirect": null
+            },
+            {
+              "site": "0x329e70",
+              "value": "0x59",
+              "call_site": "0x329e72",
+              "call_target": "0x329ce8",
+              "indirect": null
+            }
+          ],
+          "matching_log_strings": [
+            {
+              "address": "0xba4b62",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xba4ba5",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xba4be8",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ],
+          "referenced_matching_strings": [
+            {
+              "address": "0xba4b62",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xba4ba5",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xba4be8",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getObjLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ]
+        },
+        {
+          "name": "getTopLifeCycleFromEvent",
+          "start": "0x329e8c",
+          "bounded_size": 90,
+          "rows": [
+            [
+              "0x329e8c",
+              "push",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x329e8e",
+              "mov",
+              "r4, r1"
+            ],
+            [
+              "0x329e90",
+              "add",
+              "r7, sp, #0"
+            ],
+            [
+              "0x329e92",
+              "cbz",
+              "r1, #0x329ed0"
+            ],
+            [
+              "0x329e94",
+              "mov",
+              "r0, r1"
+            ],
+            [
+              "0x329e96",
+              "blx",
+              "#0xdf0cc"
+            ],
+            [
+              "0x329e9a",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x329e9c",
+              "cbz",
+              "r0, #0x329ec0"
+            ],
+            [
+              "0x329e9e",
+              "ldr",
+              "r1, [pc, #0x48]"
+            ],
+            [
+              "0x329ea0",
+              "bl",
+              "#0x2ea1c0"
+            ],
+            [
+              "0x329ea4",
+              "mov",
+              "r4, r0"
+            ],
+            [
+              "0x329ea6",
+              "cbz",
+              "r0, #0x329eb0"
+            ],
+            [
+              "0x329ea8",
+              "pop.w",
+              "{r4, r5, r7, lr}"
+            ],
+            [
+              "0x329eac",
+              "b.w",
+              "#0x2ea1b8"
+            ],
+            [
+              "0x329eb0",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329eb2",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329eb4",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329eb6",
+              "ldr",
+              "r3, [pc, #0x34]"
+            ],
+            [
+              "0x329eb8",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329ebc",
+              "movs",
+              "r0, #0x5a"
+            ],
+            [
+              "0x329ebe",
+              "b",
+              "#0x329ede"
+            ],
+            [
+              "0x329ec0",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329ec2",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329ec4",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329ec6",
+              "ldr",
+              "r3, [pc, #0x28]"
+            ],
+            [
+              "0x329ec8",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329ecc",
+              "movs",
+              "r0, #0x5b"
+            ],
+            [
+              "0x329ece",
+              "b",
+              "#0x329ede"
+            ],
+            [
+              "0x329ed0",
+              "movs",
+              "r0, #1"
+            ],
+            [
+              "0x329ed2",
+              "movs",
+              "r1, #0xa"
+            ],
+            [
+              "0x329ed4",
+              "mov",
+              "r2, r4"
+            ],
+            [
+              "0x329ed6",
+              "ldr",
+              "r3, [pc, #0x1c]"
+            ],
+            [
+              "0x329ed8",
+              "blx",
+              "#0xdfea8"
+            ],
+            [
+              "0x329edc",
+              "movs",
+              "r0, #0x5c"
+            ],
+            [
+              "0x329ede",
+              "bl",
+              "#0x329ce8"
+            ],
+            [
+              "0x329ee2",
+              "mov",
+              "r0, r4"
+            ],
+            [
+              "0x329ee4",
+              "pop",
+              "{r4, r5, r7, pc}"
+            ]
+          ],
+          "pc_relative_literals": [
+            {
+              "site": "0x329e9e",
+              "address": "0x329ee8",
+              "value": "0x16060005"
+            },
+            {
+              "site": "0x329eb6",
+              "address": "0x329eec",
+              "value": "0xba4c27"
+            },
+            {
+              "site": "0x329ec6",
+              "address": "0x329ef0",
+              "value": "0xba4c6a"
+            },
+            {
+              "site": "0x329ed6",
+              "address": "0x329ef4",
+              "value": "0xba4cad"
+            }
+          ],
+          "calls": [
+            {
+              "site": "0x329e96",
+              "target": "0xdf0cc",
+              "indirect": null
+            },
+            {
+              "site": "0x329ea0",
+              "target": "0x2ea1c0",
+              "indirect": null
+            },
+            {
+              "site": "0x329eb8",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329ec8",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329ed8",
+              "target": "0xdfea8",
+              "indirect": null
+            },
+            {
+              "site": "0x329ede",
+              "target": "0x329ce8",
+              "indirect": null
+            }
+          ],
+          "branches": [
+            {
+              "site": "0x329e92",
+              "mnemonic": "cbz",
+              "target": "0x329ed0"
+            },
+            {
+              "site": "0x329e9c",
+              "mnemonic": "cbz",
+              "target": "0x329ec0"
+            },
+            {
+              "site": "0x329ea6",
+              "mnemonic": "cbz",
+              "target": "0x329eb0"
+            },
+            {
+              "site": "0x329eac",
+              "mnemonic": "b.w",
+              "target": "0x2ea1b8"
+            },
+            {
+              "site": "0x329ebe",
+              "mnemonic": "b",
+              "target": "0x329ede"
+            },
+            {
+              "site": "0x329ece",
+              "mnemonic": "b",
+              "target": "0x329ede"
+            }
+          ],
+          "r0_helper_argument_candidates": [
+            {
+              "site": "0x329ebc",
+              "value": "0x5a",
+              "call_site": "0x329ede",
+              "call_target": "0x329ce8",
+              "indirect": null
+            },
+            {
+              "site": "0x329ecc",
+              "value": "0x5b",
+              "call_site": "0x329ede",
+              "call_target": "0x329ce8",
+              "indirect": null
+            },
+            {
+              "site": "0x329edc",
+              "value": "0x5c",
+              "call_site": "0x329ede",
+              "call_target": "0x329ce8",
+              "indirect": null
+            }
+          ],
+          "matching_log_strings": [
+            {
+              "address": "0xba4c27",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xba4c6a",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xba4cad",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ],
+          "referenced_matching_strings": [
+            {
+              "address": "0xba4c27",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pPrmNumber==NULL"
+            },
+            {
+              "address": "0xba4c6a",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() l_pParamList==NULL"
+            },
+            {
+              "address": "0xba4cad",
+              "section": ".rodata",
+              "text": "[WRPPR_TOPOLOGY] TM::getTopLifeCycleFromEvent() a_pEvent==NULL"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "The decoded windows use candidate method boundaries and do not simulate conditional branches.",
+    "Log labels and NULL-path helper arguments do not prove a successful registry lookup or event callback.",
+    "The numeric 0x5B helper-argument candidate is not evidence of identity with the separate Silent Shutter command 0x5B.",
+    "No path from these lifecycle helpers to the Silent Shutter setter, sensor mode, or curtain control is established."
+  ]
+}
