@@ -1,0 +1,546 @@
+{
+  "probe": 71,
+  "generated_utc": "2027-01-01T09:38:08.506105+00:00",
+  "scope": "Bounded follow-up to Probe 70: refine one A7 helper call's arguments and the 23-record region; reuse its verified full-image ARM/Thumb xref scan.",
+  "prior_evidence": {
+    "probe70_report": "reports/A7S_A7_ShutterProbe70_20270101_111352_696419/A7S_A7_shutter_probe70.json",
+    "probe70_branch_head": null,
+    "full_image_scan_repeated": false,
+    "scan_qualification": "The direct/indirect counts below are Probe 70's hash-matched linear-sweep results, not independent proof of runtime reachability."
+  },
+  "inputs": {
+    "A7": {
+      "size": 10884172,
+      "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+      "identity_verified": true
+    },
+    "A7S": {
+      "size": 11455416,
+      "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+      "identity_verified": true
+    }
+  },
+  "callers": {
+    "A7": {
+      "direct_immediate_calls_to_helper": 0,
+      "bounded_register_indirect_candidates": 92,
+      "candidate_caller_entry": "0x437bc76c",
+      "candidate_sites_cfg_reachable": 92,
+      "candidate_callsite_samples": [
+        "0x437bc7ac",
+        "0x437bc7c8",
+        "0x437bc7e2",
+        "0x437bc7fc",
+        "0x437bc81a",
+        "0x437bd096",
+        "0x437bd0b0",
+        "0x437bd2b4"
+      ],
+      "raw_helper_pointer_words": {
+        "thumb_tagged_word_offsets": [],
+        "untagged_word_offsets": []
+      },
+      "raw_table_base_pointer_words": {
+        "thumb_tagged_word_offsets": [],
+        "untagged_word_offsets": []
+      }
+    },
+    "A7S": {
+      "direct_immediate_calls_to_helper": 0,
+      "bounded_register_indirect_candidates": 93,
+      "candidate_caller_entry": "0x437e0974",
+      "candidate_sites_cfg_reachable": 93,
+      "helper_address": "0x43aeeb4e",
+      "exact_helper_instruction_match": true,
+      "first_independent_table_candidate": {
+        "address": "0x44000974",
+        "active_records": 6,
+        "terminator": "0x440009a4"
+      }
+    }
+  },
+  "a7_callsite": {
+    "call_site": "0x437bcc0a",
+    "target_register": "r4",
+    "target_only_on_entry_r1_zero_path": true,
+    "entry_branch": "0x437bc77a",
+    "r0_table_base": {
+      "load_instruction": "0x437bcbfa",
+      "literal_address": "0x437bd484",
+      "literal_word": "0x7b6842",
+      "add_instruction": "0x437bcc06",
+      "resolved_value": "0x43f7344c"
+    },
+    "r1_source_instruction": {
+      "address": "0x437bcbfe",
+      "bytes": "2946",
+      "mnemonic": "mov",
+      "op_str": "r1, r5"
+    },
+    "r1_source_register": "r5",
+    "r5_unique_reaching_definition": {
+      "address": "0x437bc770",
+      "bytes": "0546",
+      "mnemonic": "mov",
+      "op_str": "r5, r0"
+    },
+    "caller_entry_instruction": {
+      "address": "0x437bc76c",
+      "bytes": "2de9f047",
+      "mnemonic": "push.w",
+      "op_str": "{r4, r5, r6, r7, r8, sb, sl, lr}"
+    },
+    "r1_dynamic_value": "copied from the caller function's entry r0; the upstream caller value is not statically resolved",
+    "r3_cursor_cell": "0x43e4e014",
+    "r3_cursor_static_word": "0x0",
+    "callsite_condition": {
+      "value_source": {
+        "address": "0x437bcbf2",
+        "bytes": "3b7b",
+        "mnemonic": "ldrb",
+        "op_str": "r3, [r7, #0xc]"
+      },
+      "test": {
+        "address": "0x437bcbf4",
+        "bytes": "13f0020f",
+        "mnemonic": "tst.w",
+        "op_str": "r3, #2"
+      },
+      "branch": {
+        "address": "0x437bcbf8",
+        "bytes": "08d0",
+        "mnemonic": "beq",
+        "op_str": "#0x437bcc0c"
+      },
+      "meaning": "the branch skips this call when the tested bit is clear; this call requires the tested bit to be set"
+    },
+    "helper_r1_behavior": "The helper's first instruction overwrites incoming r1 with [r3] before using it; callsite r1 is not consumed by this helper body.",
+    "instruction_context": [
+      {
+        "address": "0x437bcbf2",
+        "bytes": "3b7b",
+        "mnemonic": "ldrb",
+        "op_str": "r3, [r7, #0xc]"
+      },
+      {
+        "address": "0x437bcbf4",
+        "bytes": "13f0020f",
+        "mnemonic": "tst.w",
+        "op_str": "r3, #2"
+      },
+      {
+        "address": "0x437bcbf8",
+        "bytes": "08d0",
+        "mnemonic": "beq",
+        "op_str": "#0x437bcc0c"
+      },
+      {
+        "address": "0x437bcbfa",
+        "bytes": "dff88808",
+        "mnemonic": "ldr.w",
+        "op_str": "r0, [pc, #0x888]"
+      },
+      {
+        "address": "0x437bcbfe",
+        "bytes": "2946",
+        "mnemonic": "mov",
+        "op_str": "r1, r5"
+      },
+      {
+        "address": "0x437bcc00",
+        "bytes": "dff88438",
+        "mnemonic": "ldr.w",
+        "op_str": "r3, [pc, #0x884]"
+      },
+      {
+        "address": "0x437bcc04",
+        "bytes": "3246",
+        "mnemonic": "mov",
+        "op_str": "r2, r6"
+      },
+      {
+        "address": "0x437bcc06",
+        "bytes": "7844",
+        "mnemonic": "add",
+        "op_str": "r0, pc"
+      },
+      {
+        "address": "0x437bcc08",
+        "bytes": "7b44",
+        "mnemonic": "add",
+        "op_str": "r3, pc"
+      },
+      {
+        "address": "0x437bcc0a",
+        "bytes": "a047",
+        "mnemonic": "blx",
+        "op_str": "r4"
+      }
+    ]
+  },
+  "a7_records": {
+    "base": "0x43f7344c",
+    "file_offset": "0xa3244c",
+    "record_size": 8,
+    "observed_layout_only": [
+      {
+        "offset": 0,
+        "width": 2,
+        "raw_role": "field_00_u16"
+      },
+      {
+        "offset": 2,
+        "width": 1,
+        "raw_role": "field_02_u8 (terminator/count byte)"
+      },
+      {
+        "offset": 3,
+        "width": 1,
+        "raw_role": "field_03_u8"
+      },
+      {
+        "offset": 4,
+        "width": 4,
+        "raw_role": "field_04_u32"
+      }
+    ],
+    "active_count": 23,
+    "terminator": {
+      "index": 23,
+      "address": "0x43f73504",
+      "field_00_u16": "0x0",
+      "field_02_u8": 0,
+      "field_03_u8": 0,
+      "field_04_u32": "0x0"
+    },
+    "active_count_values": [
+      2
+    ],
+    "distinct_field_00_values": 22,
+    "records": [
+      {
+        "index": 0,
+        "address": "0x43f7344c",
+        "field_00_u16": "0x486",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0cc"
+      },
+      {
+        "index": 1,
+        "address": "0x43f73454",
+        "field_00_u16": "0x487",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0ce"
+      },
+      {
+        "index": 2,
+        "address": "0x43f7345c",
+        "field_00_u16": "0x488",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0d0"
+      },
+      {
+        "index": 3,
+        "address": "0x43f73464",
+        "field_00_u16": "0x489",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0d2"
+      },
+      {
+        "index": 4,
+        "address": "0x43f7346c",
+        "field_00_u16": "0x48a",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0d4"
+      },
+      {
+        "index": 5,
+        "address": "0x43f73474",
+        "field_00_u16": "0x48b",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0d8"
+      },
+      {
+        "index": 6,
+        "address": "0x43f7347c",
+        "field_00_u16": "0x48c",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0da"
+      },
+      {
+        "index": 7,
+        "address": "0x43f73484",
+        "field_00_u16": "0x48d",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0dc"
+      },
+      {
+        "index": 8,
+        "address": "0x43f7348c",
+        "field_00_u16": "0x486",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0cc"
+      },
+      {
+        "index": 9,
+        "address": "0x43f73494",
+        "field_00_u16": "0x48e",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0de"
+      },
+      {
+        "index": 10,
+        "address": "0x43f7349c",
+        "field_00_u16": "0x48f",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0e0"
+      },
+      {
+        "index": 11,
+        "address": "0x43f734a4",
+        "field_00_u16": "0x490",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0e2"
+      },
+      {
+        "index": 12,
+        "address": "0x43f734ac",
+        "field_00_u16": "0x491",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e3e0e4"
+      },
+      {
+        "index": 13,
+        "address": "0x43f734b4",
+        "field_00_u16": "0x492",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43efa524"
+      },
+      {
+        "index": 14,
+        "address": "0x43f734bc",
+        "field_00_u16": "0x493",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43efa526"
+      },
+      {
+        "index": 15,
+        "address": "0x43f734c4",
+        "field_00_u16": "0x494",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43efa528"
+      },
+      {
+        "index": 16,
+        "address": "0x43f734cc",
+        "field_00_u16": "0x495",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43efa52a"
+      },
+      {
+        "index": 17,
+        "address": "0x43f734d4",
+        "field_00_u16": "0x496",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fd4"
+      },
+      {
+        "index": 18,
+        "address": "0x43f734dc",
+        "field_00_u16": "0x497",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fd0"
+      },
+      {
+        "index": 19,
+        "address": "0x43f734e4",
+        "field_00_u16": "0x498",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fd2"
+      },
+      {
+        "index": 20,
+        "address": "0x43f734ec",
+        "field_00_u16": "0x499",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fd8"
+      },
+      {
+        "index": 21,
+        "address": "0x43f734f4",
+        "field_00_u16": "0x49a",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fdc"
+      },
+      {
+        "index": 22,
+        "address": "0x43f734fc",
+        "field_00_u16": "0x49b",
+        "field_02_u8": 2,
+        "field_03_u8": 0,
+        "field_04_u32": "0x43e86fe0"
+      }
+    ],
+    "field_04_mapped_values": [
+      {
+        "record_index": 0,
+        "value": "0x43e3e0cc",
+        "file_offset": "0x8fd0cc"
+      },
+      {
+        "record_index": 1,
+        "value": "0x43e3e0ce",
+        "file_offset": "0x8fd0ce"
+      },
+      {
+        "record_index": 2,
+        "value": "0x43e3e0d0",
+        "file_offset": "0x8fd0d0"
+      },
+      {
+        "record_index": 3,
+        "value": "0x43e3e0d2",
+        "file_offset": "0x8fd0d2"
+      },
+      {
+        "record_index": 4,
+        "value": "0x43e3e0d4",
+        "file_offset": "0x8fd0d4"
+      },
+      {
+        "record_index": 5,
+        "value": "0x43e3e0d8",
+        "file_offset": "0x8fd0d8"
+      },
+      {
+        "record_index": 6,
+        "value": "0x43e3e0da",
+        "file_offset": "0x8fd0da"
+      },
+      {
+        "record_index": 7,
+        "value": "0x43e3e0dc",
+        "file_offset": "0x8fd0dc"
+      },
+      {
+        "record_index": 8,
+        "value": "0x43e3e0cc",
+        "file_offset": "0x8fd0cc"
+      },
+      {
+        "record_index": 9,
+        "value": "0x43e3e0de",
+        "file_offset": "0x8fd0de"
+      },
+      {
+        "record_index": 10,
+        "value": "0x43e3e0e0",
+        "file_offset": "0x8fd0e0"
+      },
+      {
+        "record_index": 11,
+        "value": "0x43e3e0e2",
+        "file_offset": "0x8fd0e2"
+      },
+      {
+        "record_index": 12,
+        "value": "0x43e3e0e4",
+        "file_offset": "0x8fd0e4"
+      },
+      {
+        "record_index": 13,
+        "value": "0x43efa524",
+        "file_offset": "0x9b9524"
+      },
+      {
+        "record_index": 14,
+        "value": "0x43efa526",
+        "file_offset": "0x9b9526"
+      },
+      {
+        "record_index": 15,
+        "value": "0x43efa528",
+        "file_offset": "0x9b9528"
+      },
+      {
+        "record_index": 16,
+        "value": "0x43efa52a",
+        "file_offset": "0x9b952a"
+      },
+      {
+        "record_index": 17,
+        "value": "0x43e86fd4",
+        "file_offset": "0x945fd4"
+      },
+      {
+        "record_index": 18,
+        "value": "0x43e86fd0",
+        "file_offset": "0x945fd0"
+      },
+      {
+        "record_index": 19,
+        "value": "0x43e86fd2",
+        "file_offset": "0x945fd2"
+      },
+      {
+        "record_index": 20,
+        "value": "0x43e86fd8",
+        "file_offset": "0x945fd8"
+      },
+      {
+        "record_index": 21,
+        "value": "0x43e86fdc",
+        "file_offset": "0x945fdc"
+      },
+      {
+        "record_index": 22,
+        "value": "0x43e86fe0",
+        "file_offset": "0x945fe0"
+      }
+    ],
+    "direct_matches_to_known_a7_state_anchors": [],
+    "capture_policy_anchor_status": "No exact A7 capture-policy function/address anchor has been established in the preceding reports; this probe checks known setter/state anchors only."
+  },
+  "conclusion": {
+    "confirmed": [
+      "Probe 70's scan finds no direct immediate helper calls; it reports 92 A7 and 93 A7S bounded BLX-register candidates in the dominant caller candidates.",
+      "The A7 target call receives a statically constructed r0 table base 0x43F7344C and a cursor-cell address 0x43E4E014.",
+      "At the callsite, r1 is copied from r5; valid-boundary CFG reaching definitions identify the sole write as mov r5,r0 at 0x437BC770, immediately after the 32-bit caller-entry push at 0x437BC76C. An overlapping halfword decode at 0x437BC76E is not an instruction.",
+      "The helper overwrites incoming r1 with [r3] before using r1.",
+      "The A7 region has 23 active 8-byte records, each with field_02_u8 equal to 2, followed by an all-zero 8-byte terminator."
+    ],
+    "not_established": [
+      "The upstream source/value of caller-entry r0, runtime reachability of the helper branch, and runtime cursor contents.",
+      "Any semantic names for the record fields or a capture-policy relationship.",
+      "Any direct table-record reference to the known A7 state block, setter field, or setter code."
+    ]
+  },
+  "limits": [
+    "Caller counts and candidate-site attribution are inherited from Probe 70's full-image linear sweep; code-as-data, unsupported dispatch forms, or path merges can cause false candidates or omissions.",
+    "CFG reaching definitions identify register writes, not the values returned by indirect calls or dynamic memory at runtime.",
+    "The table field layout is byte-confirmed only. field_00_u16 is not assigned a semantic name, and field_04_u32 is not proven to be a pointer.",
+    "No exact A7 capture-policy anchor is yet available, so a negative direct-match check cannot exclude an indirect semantic relationship."
+  ]
+}
