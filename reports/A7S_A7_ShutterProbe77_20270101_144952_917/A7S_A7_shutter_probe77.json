@@ -1,0 +1,428 @@
+{
+  "probe": 77,
+  "read_only": true,
+  "hypothesis": "EFCS still-path metadata in libObj can be followed to a concrete sequence/state consumer and capture-policy edge in A7, with A7S as a bounded comparison.",
+  "direct_relevance": "Tests EFCS as the closest still-capture positive control without equating it to fully electronic silent readout.",
+  "expected_evidence": "EFCS command/handler/caller references, state-field provenance, sensor/readout/timing operations, or mechanical-curtain policy branches.",
+  "exit_criterion": "Establish a state-to-capture-path edge or a model-to-model code-structure comparison; otherwise record the narrow unresolved dependency and stop.",
+  "suspension_condition": "Stop if evidence remains limited to strings, identifiers, RTTI, or isolated metadata without a supported object/caller/capture edge.",
+  "exit_criterion_met": false,
+  "result_classification": "suspension_condition_met_unresolved_dependency",
+  "models": {
+    "A7": {
+      "av-cam.bin": {
+        "size": 10884172,
+        "sha256": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+        "verified": true
+      },
+      "av_cam_efcs_string_hits": {
+        "FrontEShutter": [],
+        "ESHUTTER": [],
+        "ElectronicShutter": [],
+        "FrontCurtain": []
+      },
+      "libObj.so": {
+        "size": 21420748,
+        "sha256": "292483e6a66c58888c18e336ff1748b0a745b38212a5cb89f2c3f129fa1dfd1b",
+        "verified": true
+      },
+      "efcs_metadata": {
+        "elf": {
+          "class": 32,
+          "little_endian": true,
+          "machine": "EM_ARM",
+          "load_segments": [
+            {
+              "file_offset": "0x0",
+              "virtual_address": "0x0",
+              "file_size": "0x132aec0",
+              "executable": true
+            },
+            {
+              "file_offset": "0x132b000",
+              "virtual_address": "0x1333000",
+              "file_size": "0x142568",
+              "executable": false
+            }
+          ]
+        },
+        "terms": {
+          "N7CamUser28SequenceSetFrontEShutterModeE": [
+            {
+              "file_offset": "0x1138676",
+              "virtual_address": "0x1138676",
+              "references": [
+                {
+                  "file_offset": "0x13c9dec",
+                  "virtual_address": "0x13d1dec",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "pvt_SetFrontEShutterMode": [
+            {
+              "file_offset": "0x1022fdf",
+              "virtual_address": "0x1022fdf",
+              "references": []
+            }
+          ],
+          "pvt_ActionSetFrontEShutterMode": [
+            {
+              "file_offset": "0x102308c",
+              "virtual_address": "0x102308c",
+              "references": []
+            }
+          ],
+          "Failed ObjCamera::MSGID_SET_FRONT_ESHUTTER_MODE_CMD (err)": [
+            {
+              "file_offset": "0x102301e",
+              "virtual_address": "0x102301e",
+              "references": []
+            }
+          ],
+          "Issued ObjCamera::MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+            {
+              "file_offset": "0x1023058",
+              "virtual_address": "0x1023058",
+              "references": []
+            }
+          ],
+          "pvt_ActionObjectFrontEShutterModeCmp": [
+            {
+              "file_offset": "0x10271fd",
+              "virtual_address": "0x10271fd",
+              "references": []
+            }
+          ],
+          "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+            {
+              "file_offset": "0x1023030",
+              "virtual_address": "0x1023030",
+              "references": []
+            },
+            {
+              "file_offset": "0x102306a",
+              "virtual_address": "0x102306a",
+              "references": [
+                {
+                  "file_offset": "0x133e2d0",
+                  "virtual_address": "0x13462d0",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "MSGID_SET_FRONT_ESHUTTER_MODE_CMP": [
+            {
+              "file_offset": "0x115dfb5",
+              "virtual_address": "0x115dfb5",
+              "references": [
+                {
+                  "file_offset": "0x133e2d4",
+                  "virtual_address": "0x13462d4",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "PARAMID_DATA_FRONT_E_SHUTTER_MODE": [
+            {
+              "file_offset": "0x10230bd",
+              "virtual_address": "0x10230bd",
+              "references": []
+            }
+          ],
+          "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+            {
+              "file_offset": "0x11149b3",
+              "virtual_address": "0x11149b3",
+              "references": []
+            }
+          ]
+        },
+        "message_identifier_pair": {
+          "command": {
+            "all_occurrences": [
+              "0x1023030",
+              "0x102306a"
+            ],
+            "file_offset": "0x102306a",
+            "virtual_address": "0x102306a",
+            "pointer_slots": [
+              "0x133e2d0"
+            ],
+            "pointer_slot_details": [
+              {
+                "file_offset": "0x133e2d0",
+                "virtual_address": "0x13462d0",
+                "sections": [
+                  ".data.rel.ro"
+                ],
+                "executable_segment": false,
+                "relocation_section_bytes": null
+              }
+            ]
+          },
+          "comparison": {
+            "all_occurrences": [
+              "0x115dfb5"
+            ],
+            "file_offset": "0x115dfb5",
+            "virtual_address": "0x115dfb5",
+            "pointer_slots": [
+              "0x133e2d4"
+            ],
+            "pointer_slot_details": [
+              {
+                "file_offset": "0x133e2d4",
+                "virtual_address": "0x13462d4",
+                "sections": [
+                  ".data.rel.ro"
+                ],
+                "executable_segment": false,
+                "relocation_section_bytes": null
+              }
+            ]
+          },
+          "adjacent_pointer_slots": true,
+          "message_list_address": "0x13462d0",
+          "message_list_raw_reference_details": [
+            {
+              "file_offset": "0x5ffbc",
+              "virtual_address": "0x5ffbc",
+              "sections": [
+                ".rel.dyn"
+              ],
+              "executable_segment": true,
+              "relocation_section_bytes": ".rel.dyn"
+            }
+          ]
+        },
+        "direct_raw_pointer_references_in_executable_segments": []
+      }
+    },
+    "A7S": {
+      "av-cam.bin": {
+        "size": 11455416,
+        "sha256": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e",
+        "verified": true
+      },
+      "av_cam_efcs_string_hits": {
+        "FrontEShutter": [],
+        "ESHUTTER": [],
+        "ElectronicShutter": [],
+        "FrontCurtain": []
+      },
+      "libObj.so": {
+        "size": 16184848,
+        "sha256": "084d4c3a2a7730c919c5059e1caeb0551b52ccb653f5c4fb945358727a2c4f65",
+        "verified": true
+      },
+      "efcs_metadata": {
+        "elf": {
+          "class": 32,
+          "little_endian": true,
+          "machine": "EM_ARM",
+          "load_segments": [
+            {
+              "file_offset": "0x0",
+              "virtual_address": "0x0",
+              "file_size": "0xe97310",
+              "executable": true
+            },
+            {
+              "file_offset": "0xe97310",
+              "virtual_address": "0xe9f310",
+              "file_size": "0xd7d70",
+              "executable": false
+            }
+          ]
+        },
+        "terms": {
+          "N7CamUser28SequenceSetFrontEShutterModeE": [
+            {
+              "file_offset": "0xcf6b83",
+              "virtual_address": "0xcf6b83",
+              "references": [
+                {
+                  "file_offset": "0xee7f1c",
+                  "virtual_address": "0xeeff1c",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "pvt_SetFrontEShutterMode": [
+            {
+              "file_offset": "0xc313c2",
+              "virtual_address": "0xc313c2",
+              "references": []
+            }
+          ],
+          "pvt_ActionSetFrontEShutterMode": [
+            {
+              "file_offset": "0xc31449",
+              "virtual_address": "0xc31449",
+              "references": []
+            }
+          ],
+          "Failed ObjCamera::MSGID_SET_FRONT_ESHUTTER_MODE_CMD (err)": [
+            {
+              "file_offset": "0xc313db",
+              "virtual_address": "0xc313db",
+              "references": []
+            }
+          ],
+          "Issued ObjCamera::MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+            {
+              "file_offset": "0xc31415",
+              "virtual_address": "0xc31415",
+              "references": []
+            }
+          ],
+          "pvt_ActionObjectFrontEShutterModeCmp": [
+            {
+              "file_offset": "0xc33f56",
+              "virtual_address": "0xc33f56",
+              "references": []
+            }
+          ],
+          "MSGID_SET_FRONT_ESHUTTER_MODE_CMD": [
+            {
+              "file_offset": "0xc313ed",
+              "virtual_address": "0xc313ed",
+              "references": []
+            },
+            {
+              "file_offset": "0xc31427",
+              "virtual_address": "0xc31427",
+              "references": [
+                {
+                  "file_offset": "0xea7c6c",
+                  "virtual_address": "0xeafc6c",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "MSGID_SET_FRONT_ESHUTTER_MODE_CMP": [
+            {
+              "file_offset": "0xd1ef76",
+              "virtual_address": "0xd1ef76",
+              "references": [
+                {
+                  "file_offset": "0xea7c70",
+                  "virtual_address": "0xeafc70",
+                  "sections": [
+                    ".data.rel.ro"
+                  ],
+                  "executable_segment": false,
+                  "relocation_section_bytes": null
+                }
+              ]
+            }
+          ],
+          "PARAMID_DATA_FRONT_E_SHUTTER_MODE": [
+            {
+              "file_offset": "0xc2e234",
+              "virtual_address": "0xc2e234",
+              "references": []
+            }
+          ],
+          "SetFrontEShutterModeForLiro NON SUPPORTED MsgID": [
+            {
+              "file_offset": "0xcd195b",
+              "virtual_address": "0xcd195b",
+              "references": []
+            }
+          ]
+        },
+        "message_identifier_pair": {
+          "command": {
+            "all_occurrences": [
+              "0xc313ed",
+              "0xc31427"
+            ],
+            "file_offset": "0xc31427",
+            "virtual_address": "0xc31427",
+            "pointer_slots": [
+              "0xea7c6c"
+            ],
+            "pointer_slot_details": [
+              {
+                "file_offset": "0xea7c6c",
+                "virtual_address": "0xeafc6c",
+                "sections": [
+                  ".data.rel.ro"
+                ],
+                "executable_segment": false,
+                "relocation_section_bytes": null
+              }
+            ]
+          },
+          "comparison": {
+            "all_occurrences": [
+              "0xd1ef76"
+            ],
+            "file_offset": "0xd1ef76",
+            "virtual_address": "0xd1ef76",
+            "pointer_slots": [
+              "0xea7c70"
+            ],
+            "pointer_slot_details": [
+              {
+                "file_offset": "0xea7c70",
+                "virtual_address": "0xeafc70",
+                "sections": [
+                  ".data.rel.ro"
+                ],
+                "executable_segment": false,
+                "relocation_section_bytes": null
+              }
+            ]
+          },
+          "adjacent_pointer_slots": true,
+          "message_list_address": "0xeafc6c",
+          "message_list_raw_reference_details": [
+            {
+              "file_offset": "0x4dce4",
+              "virtual_address": "0x4dce4",
+              "sections": [
+                ".rel.dyn"
+              ],
+              "executable_segment": true,
+              "relocation_section_bytes": ".rel.dyn"
+            }
+          ]
+        },
+        "direct_raw_pointer_references_in_executable_segments": []
+      }
+    }
+  },
+  "limits": [
+    "Raw pointer-word references do not enumerate PC-relative, MOVW/MOVT, GOT-relative, or computed-address references.",
+    "RTTI and message-name tables establish compiled metadata, not runtime registration or execution.",
+    "No runtime, sensor, actuator, or physical curtain behavior is inferred."
+  ]
+}
