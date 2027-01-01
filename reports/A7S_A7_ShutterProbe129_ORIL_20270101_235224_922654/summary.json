@@ -1,0 +1,137 @@
+{
+  "probe": 129,
+  "baseline": "b6d4798c2788339facd5773c3ce37b50cc3b3fd6",
+  "read_only": true,
+  "input_hashes": {
+    "A7": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+    "A7S": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e"
+  },
+  "script_sha256": "4dfe6b9d1807510ce9d153ce935250ab4f3072c69f7673c90ba5d33aa3d777c5",
+  "capstone": "5.0.7",
+  "workers": 6,
+  "limitations": [
+    "Static heuristic only; no runtime binding, hardware support or safe backport proven.",
+    "Raw pointer and BL scans include possible data/overlap false positives.",
+    "Thumb CFG does not resolve indirect calls, ARM-mode calls, IT predication or jump tables; local windows and budgets can omit paths."
+  ],
+  "results": {
+    "A7": {
+      "slot_matches_probe128": true,
+      "ctor_direct_bl_candidates": 0,
+      "alternate_entry_bl_candidates": {},
+      "getter_bl_candidates": 231,
+      "global_cell_idiom_candidates": 1,
+      "functions_traced": 44,
+      "instructions_traced": 2126,
+      "pending_functions": 0,
+      "depth_omitted": 7,
+      "mode_immediate_hits": 5,
+      "mode_hits_sample": [
+        {
+          "root": "0x436c5008",
+          "value": "0x11",
+          "site": "0x436c5016",
+          "instruction": "cmp r6, #0x11",
+          "raw": "112e"
+        },
+        {
+          "root": "0x436c5008",
+          "value": "0xff",
+          "site": "0x436c5072",
+          "instruction": "cmp r0, #0xff",
+          "raw": "ff28"
+        },
+        {
+          "root": "0x43aa40e6",
+          "value": "0xff",
+          "site": "0x43aa40fe",
+          "instruction": "movs r0, #0xff",
+          "raw": "ff20"
+        },
+        {
+          "root": "0x43995ec8",
+          "value": "0x11",
+          "site": "0x439962aa",
+          "instruction": "sub.w r2, r5, #0x11",
+          "raw": "a5f11102"
+        },
+        {
+          "root": "0x43995ec8",
+          "value": "0x11",
+          "site": "0x43996b3a",
+          "instruction": "sub.w ip, r6, #0x11",
+          "raw": "a6f1110c"
+        }
+      ],
+      "paired_mode_word_candidates": 5,
+      "candidate_pairs_with_raw_pointer_refs": 0
+    },
+    "A7S": {
+      "slot_matches_probe128": true,
+      "ctor_direct_bl_candidates": 1,
+      "alternate_entry_bl_candidates": {
+        "0x436f3fc0": 1
+      },
+      "getter_bl_candidates": 271,
+      "global_cell_idiom_candidates": 1,
+      "functions_traced": 41,
+      "instructions_traced": 1797,
+      "pending_functions": 0,
+      "depth_omitted": 10,
+      "mode_immediate_hits": 7,
+      "mode_hits_sample": [
+        {
+          "root": "0x436f3464",
+          "value": "0x11",
+          "site": "0x436f346a",
+          "instruction": "cmp r3, #0x11",
+          "raw": "112b"
+        },
+        {
+          "root": "0x436f3464",
+          "value": "0xff",
+          "site": "0x436f34c0",
+          "instruction": "cmp r0, #0xff",
+          "raw": "ff28"
+        },
+        {
+          "root": "0x43826d58",
+          "value": "0x4e",
+          "site": "0x43826d7c",
+          "instruction": "movs r0, #0x4e",
+          "raw": "4e20"
+        },
+        {
+          "root": "0x43826d58",
+          "value": "0x4f",
+          "site": "0x43826da6",
+          "instruction": "movs r0, #0x4f",
+          "raw": "4f20"
+        },
+        {
+          "root": "0x43ada284",
+          "value": "0xff",
+          "site": "0x43ada29c",
+          "instruction": "movs r0, #0xff",
+          "raw": "ff20"
+        },
+        {
+          "root": "0x439b04c8",
+          "value": "0x11",
+          "site": "0x439b08aa",
+          "instruction": "sub.w r2, r5, #0x11",
+          "raw": "a5f11102"
+        },
+        {
+          "root": "0x439b04c8",
+          "value": "0x11",
+          "site": "0x439b113a",
+          "instruction": "sub.w ip, r6, #0x11",
+          "raw": "a6f1110c"
+        }
+      ],
+      "paired_mode_word_candidates": 6,
+      "candidate_pairs_with_raw_pointer_refs": 0
+    }
+  }
+}
