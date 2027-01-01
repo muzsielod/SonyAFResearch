@@ -200,8 +200,8 @@ These external references describe the A7S/A6000 work, not the original A7. A7-s
 - Probe 72 report: `reports/A7S_A7_ShutterProbe72_20270101_122043_348435/`; report commit `3c25c73a9d369535938d43cae64a66e886f6c38e`. The isolated upload staged only its JSON/Markdown outputs, pushed, and verified the remote SHA.
 - Probe 73 report: `reports/A7S_A7_ShutterProbe73_20270101_124136_776996/`; report commit `0b7a4e5e4994f129bcfcfc4656802cd0771a1107`. The isolated upload staged only its JSON/Markdown outputs, pushed, and verified the remote SHA.
 - Probe 74 report: `reports/A7S_A7_ShutterProbe74_20270101_131847_005194/`; report commit `c474596b4094c9f7a5fefd69df2c9e0a5fb5b393`. The isolated upload staged only its JSON/Markdown outputs, pushed, and verified the remote SHA.
-- Probe 75 report: `reports/A7S_A7_ShutterProbe75_20270101_142718_0415/`; Probe 76 report: `reports/A7S_A7_ShutterProbe76_20270101_142718_0415/`. Both use hash-verified A7/A7S `av-cam.bin` and `libObj.so`; synthetic tests and full real-input generation passed.
-- Probe 75/76 publication stages only the two report directories and this research documentation; `main` is not checked out or changed. Probe scripts and firmware inputs remain outside the repository.
+- Probe 75 report: `reports/A7S_A7_ShutterProbe75_20270101_142718_0415/`; Probe 76 report: `reports/A7S_A7_ShutterProbe76_20270101_142718_0415/`. Both use hash-verified A7/A7S `av-cam.bin` and `libObj.so`; synthetic tests and full real-input generation passed. Reports and docs were published at commit `834ad7c8ad23add5649a35e223eb3eeb0b7093f5`; the remote branch SHA was verified.
+- Publication staged only these reports and research documentation; `main` was not checked out or changed. Probe scripts and firmware inputs remain outside the repository.
 - All analysis is offline and read-only. No firmware/library was changed, repacked, transferred, or flashed. Only authored Markdown/JSON reports and this research documentation are published.
 
 ### 2026-12-31 baseline progress estimates — evidence check through Probe 76
