@@ -61,17 +61,27 @@ This workstream is documented separately from autofocus and does not change the 
 - [ ] Trace capture policy, sensor readout, packet flags, and mechanical-curtain sequencing.
 - [ ] Make a feasibility decision and a reversible test specification only after the static path is closed.
 
-**Current status (Probe 72):** A7 has a registered `0x40E3` handler and setter field, but the statically analyzed application gate returns zero and no downstream A7 state consumer or capture-policy path is established. The A7S comparison has a static state-consumer-to-capture-policy chain, but its getter pointer cell is zero in the static image and its identity with the setter-derived block is unproven. A7 Probe 72 found a referenced `ShutMode` validation path, not sensor-mode semantics. FrontEShutter names are metadata only. No firmware modification, repacking, device access, or flashing has occurred. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for evidence and limits.
+**Current status (Probe 73):** A7 has a registered `0x40E3` handler and setter field, but the statically analyzed application gate returns zero and no downstream A7 state consumer or capture-policy path is established. The A7S comparison has a static state-consumer-to-capture-policy chain and four modeled reads through getter cell `0x43EA70A0`; no supported-form writer or static alias to setter-derived block `0x43EA1D84` was found, so runtime object identity remains unproven. A7 Probe 72 found a referenced `ShutMode` validation path, not sensor-mode semantics. FrontEShutter names are metadata only. No firmware modification, repacking, device access, or flashing has occurred. See [the dedicated research record](capture/A7_ILCE7_SILENT_SHUTTER_RESEARCH.md) for evidence and limits.
 
-## Probe 73 — A7S consumer-state object identity
+## Probe 73 — A7S consumer-state object identity (completed)
 
 - **Hypothesis:** the object returned through A7S getter `0x437B38EC` and consumed at `[object+0x250]` is the state block whose setter-derived field is `0x43EA1FD4`.
 - **Direct relevance:** validates that the recovered donor policy chain consumes the Silent Shutter setter state rather than an unrelated object with the same field offset.
 - **Expected evidence:** references and stores to pointer cell `0x43EA70A0`; bounded writer/initializer and caller path; provenance to `0x43EA1D84` or a documented static-analysis limit. A7 comparison only where independently anchored.
-- **Exit criterion:** establish a static alias from the getter cell to the setter-derived block, or enumerate supported writer/caller forms and document remaining runtime-only uncertainty.
-- **Suspension conditions:** do not repeat global displacement scans or expand unrelated tables; stop if no supported pointer-cell writer or alias appears. No runtime, firmware, camera, or hardware work.
+- **Exit criterion:** enumerate supported writer/caller forms and document remaining runtime-only uncertainty if no static alias is recovered.
+- **Result:** the complete hash-verified real-input scan found four exact modeled Thumb reads through `0x43EA70A0`, including a direct sequence that dereferences the cell, reads `[object+0x250]`, calls converter `0x4379EC04`, and stores its result. It found no modeled write, raw pointer-word occurrence, or static alias to `0x43EA1D84`. A7 had no established equivalent getter path. This does not prove runtime object identity or capture reachability.
+- **Suspension conditions:** do not repeat global displacement scans or expand unrelated tables; the missing supported-form writer/alias met the stop condition. No runtime, firmware, camera, or hardware work.
+- **Report:** [JSON](../reports/A7S_A7_ShutterProbe73_20270101_124136_776996/A7S_A7_shutter_probe73.json) · [Markdown](../reports/A7S_A7_ShutterProbe73_20270101_124136_776996/A7S_A7_shutter_probe73.md); report commit `0b7a4e5e4994f129bcfcfc4656802cd0771a1107`.
 
-**Sequenced follow-on:** investigate A7 IMX157 from routine-entry candidate `0x436C5886`, first resolving its `TBB [pc, fp]` targets and callers; separately trace the EFC message path. Do not assign method or mode names from strings alone, transfer A7S values into A7, or equate a software flag with physical curtain movement. Each follow-on probe must state its hypothesis, relevance, expected evidence, exit criterion, and suspension conditions before execution.
+## Probe 74 — A7 IMX157 mode-table and caller provenance
+
+- **Hypothesis:** the bounded routine candidate at `0x436C5886` contains an A7 IMX157 exposure/readout mode dispatch whose `TBB [pc, fp]` targets and callers can be recovered statically.
+- **Direct relevance:** this is the current A7-specific anchor tying the investigation to a sensor-mode diagnostic; resolving it may identify mode handling without assuming A7S equivalence.
+- **Expected evidence:** validated instruction boundaries and entry; resolved TBB table base, entries, and targets; bounded callers/input provenance; only directly supported links to sensor modes or readout policy.
+- **Exit criterion:** recover an auditable bounded dispatch and mode-value constraints, or record why table/caller evidence is insufficient.
+- **Suspension conditions:** do not assign method/mode names from strings alone, transfer A7S values to A7, or expand into unrelated sensor analysis if no shutter/readout-specific connection is established. Static analysis only; no firmware modification, repacking, device, or hardware work.
+
+**Sequenced follow-on:** separately trace the EFC path from `SequenceSetFrontEShutterMode` as a positive control. Do not equate EFC metadata/software flags with physical curtain movement. Each probe must state its hypothesis, relevance, expected evidence, exit criterion, and suspension conditions.
 
 ## Probe 8 finding and next action (2026-12-30)
 
