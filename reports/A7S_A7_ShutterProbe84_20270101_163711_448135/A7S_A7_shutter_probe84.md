@@ -1,0 +1,297 @@
+# Probe 84 — Store provenance and dispatcher tables
+
+Exact hash inputs. No firmware changes. Candidate entry points and pointer references are not proven ownership.
+
+## A7
+### Store candidates
+- 0x436c5a94 candidate roots: ['0x436c55d8', '0x436c5884']
+- 0x436c63e8 candidate roots: ['0x436c6114', '0x436c63a4']
+- 0x436c7710 candidate roots: ['0x436c76e4']
+### Switch guard
+- 0x436c596c 8f4a ldr r2, [pc, #0x23c]
+- 0x436c596e 1846 mov r0, r3
+- 0x436c5970 8f4b ldr r3, [pc, #0x23c]
+- 0x436c5972 e969 ldr r1, [r5, #0x1c]
+- 0x436c5974 b758 ldr r7, [r6, r2]
+- 0x436c5976 8f4a ldr r2, [pc, #0x23c]
+- 0x436c5978 b458 ldr r4, [r6, r2]
+- 0x436c597a f258 ldr r2, [r6, r3]
+- 0x436c597c 2123 movs r3, #0x21
+- 0x436c597e def3b2fb bl #0x43aa40e6
+- 0x436c5982 bbf1040f cmp.w fp, #4
+- 0x436c5986 00f29c80 bhi.w #0x436c5ac2
+- 0x436c598a dfe80bf0 tbb [pc, fp]
+### Selector 0
+### Selector 1
+### Selector 2
+### Selector 3
+### Selector 4
+### Table words
+- {'index': -32, 'address': '0x43f4b800', 'word': '0x43aa3c3b'}
+- {'index': -31, 'address': '0x43f4b804', 'word': '0x43aa3c09'}
+- {'index': -30, 'address': '0x43f4b808', 'word': '0x43aa3c0d'}
+- {'index': -29, 'address': '0x43f4b80c', 'word': '0x43aa3c31'}
+- {'index': -28, 'address': '0x43f4b810', 'word': '0x43aa3c3f'}
+- {'index': -27, 'address': '0x43f4b814', 'word': '0x43aa3c49'}
+- {'index': -26, 'address': '0x43f4b818', 'word': '0x43aa3c35'}
+- {'index': -25, 'address': '0x43f4b81c', 'word': '0x43aa3c6f'}
+- {'index': -24, 'address': '0x43f4b820', 'word': '0x43aa3c73'}
+- {'index': -23, 'address': '0x43f4b824', 'word': '0x43aa3c77'}
+- {'index': -22, 'address': '0x43f4b828', 'word': '0x43aa3c85'}
+- {'index': -21, 'address': '0x43f4b82c', 'word': '0x43aa3c4b'}
+- {'index': -20, 'address': '0x43f4b830', 'word': '0x43aa3c57'}
+- {'index': -19, 'address': '0x43f4b834', 'word': '0x43aa3c63'}
+- {'index': -18, 'address': '0x43f4b838', 'word': '0x43988231'}
+- {'index': -17, 'address': '0x43f4b83c', 'word': '0x43988231'}
+- {'index': -16, 'address': '0x43f4b840', 'word': '0x43988231'}
+- {'index': -15, 'address': '0x43f4b844', 'word': '0x43988231'}
+- {'index': -14, 'address': '0x43f4b848', 'word': '0x43988231'}
+- {'index': -13, 'address': '0x43f4b84c', 'word': '0x43aa3c43'}
+- {'index': -12, 'address': '0x43f4b850', 'word': '0x43aa3c91'}
+- {'index': -11, 'address': '0x43f4b854', 'word': '0x0'}
+- {'index': -10, 'address': '0x43f4b858', 'word': '0x0'}
+- {'index': -9, 'address': '0x43f4b85c', 'word': '0x43f6869c'}
+- {'index': -8, 'address': '0x43f4b860', 'word': '0x436c4cfd'}
+- {'index': -7, 'address': '0x43f4b864', 'word': '0x436c4cb9'}
+- {'index': -6, 'address': '0x43f4b868', 'word': '0x436c4619'}
+- {'index': -5, 'address': '0x43f4b86c', 'word': '0x436c48d5'}
+- {'index': -4, 'address': '0x43f4b870', 'word': '0x436c5439'}
+- {'index': -3, 'address': '0x43f4b874', 'word': '0x436c52a1'}
+- {'index': -2, 'address': '0x43f4b878', 'word': '0x436c5181'}
+- {'index': -1, 'address': '0x43f4b87c', 'word': '0x436c5009'}
+- {'index': 0, 'address': '0x43f4b880', 'word': '0x436c5885'}
+- {'index': 1, 'address': '0x43f4b884', 'word': '0x43aa3c01'}
+- {'index': 2, 'address': '0x43f4b888', 'word': '0x436c5cb9'}
+- {'index': 3, 'address': '0x43f4b88c', 'word': '0x43aa3c05'}
+- {'index': 4, 'address': '0x43f4b890', 'word': '0x436c67f1'}
+- {'index': 5, 'address': '0x43f4b894', 'word': '0x436c4ef9'}
+- {'index': 6, 'address': '0x43f4b898', 'word': '0x436c55d9'}
+- {'index': 7, 'address': '0x43f4b89c', 'word': '0x436c63a5'}
+- {'index': 8, 'address': '0x43f4b8a0', 'word': '0x436c4fc5'}
+- {'index': 9, 'address': '0x43f4b8a4', 'word': '0x436c4e51'}
+- {'index': 10, 'address': '0x43f4b8a8', 'word': '0x436c4bad'}
+- {'index': 11, 'address': '0x43f4b8ac', 'word': '0x43aa3dbd'}
+- {'index': 12, 'address': '0x43f4b8b0', 'word': '0x436c4bc1'}
+- {'index': 13, 'address': '0x43f4b8b4', 'word': '0x436c6115'}
+- {'index': 14, 'address': '0x43f4b8b8', 'word': '0x436c488d'}
+- {'index': 15, 'address': '0x43f4b8bc', 'word': '0x43aa3c39'}
+- {'index': 16, 'address': '0x43f4b8c0', 'word': '0x436c4c39'}
+- {'index': 17, 'address': '0x43f4b8c4', 'word': '0x43aa3d75'}
+- {'index': 18, 'address': '0x43f4b8c8', 'word': '0x43543379'}
+- {'index': 19, 'address': '0x43f4b8cc', 'word': '0x436c4c91'}
+- {'index': 20, 'address': '0x43f4b8d0', 'word': '0x43aa3db1'}
+- {'index': 21, 'address': '0x43f4b8d4', 'word': '0x43aa3db7'}
+- {'index': 22, 'address': '0x43f4b8d8', 'word': '0x43aa3c35'}
+- {'index': 23, 'address': '0x43f4b8dc', 'word': '0x43aa3c6f'}
+- {'index': 24, 'address': '0x43f4b8e0', 'word': '0x43aa3c73'}
+- {'index': 25, 'address': '0x43f4b8e4', 'word': '0x43aa3c77'}
+- {'index': 26, 'address': '0x43f4b8e8', 'word': '0x43aa3c85'}
+- {'index': 27, 'address': '0x43f4b8ec', 'word': '0x43543771'}
+- {'index': 28, 'address': '0x43f4b8f0', 'word': '0x43543439'}
+- {'index': 29, 'address': '0x43f4b8f4', 'word': '0x43aa3c63'}
+- {'index': 30, 'address': '0x43f4b8f8', 'word': '0x436c4c55'}
+- {'index': 31, 'address': '0x43f4b8fc', 'word': '0x436c4f6d'}
+- {'index': 32, 'address': '0x43f4b900', 'word': '0x436c4bd5'}
+### Aligned pointer references
+- {'location': '0x43f9f3bc', 'target': '0x43f4b858', 'relative_index': -10}
+
+## A7S
+### Store candidates
+- 0x436f3d74 candidate roots: ['0x436f3900', '0x436f3914', '0x436f3928', '0x436f3974', '0x436f3990', '0x436f3a40', '0x436f3a98', '0x436f3ac0', '0x436f3b44', '0x436f3c98']
+- 0x436f5be4 candidate roots: ['0x436f5a14']
+### Switch guard
+- 0x436f4222 6148 ldr r0, [pc, #0x184]
+- 0x436f4224 7844 add r0, pc
+- 0x436f4226 02f275ff bl #0x438f7114
+- 0x436f422a 04e0 b #0x436f4236
+- 0x436f422c 0123 movs r3, #1
+- 0x436f422e a4f81080 strh.w r8, [r4, #0x10]
+- 0x436f4232 6782 strh r7, [r4, #0x12]
+- 0x436f4234 6376 strb r3, [r4, #0x19]
+- 0x436f4236 5d4b ldr r3, [pc, #0x174]
+- 0x436f4238 ea58 ldr r2, [r5, r3]
+- 0x436f423a 5d4b ldr r3, [pc, #0x174]
+- 0x436f423c eb58 ldr r3, [r5, r3]
+- 0x436f423e 042e cmp r6, #4
+- 0x436f4240 5cd8 bhi #0x436f42fc
+- 0x436f4242 dfe806f0 tbb [pc, r6]
+### Selector 0
+- 0x436f433c d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f4340 d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4344 9142 cmp r1, r2
+- 0x436f4346 07d0 beq #0x436f4358
+- 0x436f4348 1b48 ldr r0, [pc, #0x6c]
+- 0x436f434a 4346 mov r3, r8
+- 0x436f434c 8de88002 stm.w sp, {r7, sb}
+- 0x436f4350 7844 add r0, pc
+- 0x436f4352 0296 str r6, [sp, #8]
+- 0x436f4354 02f2defe bl #0x438f7114
+- 0x436f4358 2846 mov r0, r5
+- 0x436f435a 0821 movs r1, #8
+- 0x436f435c 01f02cfd bl #0x436f5db8
+- 0x436f4360 60b1 cbz r0, #0x436f437c
+- 0x436f4362 1648 ldr r0, [pc, #0x58]
+- 0x436f4364 4346 mov r3, r8
+- 0x436f4366 d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f436a 7844 add r0, pc
+- 0x436f436c d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4370 8de88002 stm.w sp, {r7, sb}
+- 0x436f4374 0296 str r6, [sp, #8]
+- 0x436f4376 02f2cdfe bl #0x438f7114
+- 0x436f437a 0020 movs r0, #0
+- 0x436f437c 04b0 add sp, #0x10
+- 0x436f437e bde8f087 pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+### Selector 1
+- 0x436f433c d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f4340 d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4344 9142 cmp r1, r2
+- 0x436f4346 07d0 beq #0x436f4358
+- 0x436f4348 1b48 ldr r0, [pc, #0x6c]
+- 0x436f434a 4346 mov r3, r8
+- 0x436f434c 8de88002 stm.w sp, {r7, sb}
+- 0x436f4350 7844 add r0, pc
+- 0x436f4352 0296 str r6, [sp, #8]
+- 0x436f4354 02f2defe bl #0x438f7114
+- 0x436f4358 2846 mov r0, r5
+- 0x436f435a 0821 movs r1, #8
+- 0x436f435c 01f02cfd bl #0x436f5db8
+- 0x436f4360 60b1 cbz r0, #0x436f437c
+- 0x436f4362 1648 ldr r0, [pc, #0x58]
+- 0x436f4364 4346 mov r3, r8
+- 0x436f4366 d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f436a 7844 add r0, pc
+- 0x436f436c d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4370 8de88002 stm.w sp, {r7, sb}
+- 0x436f4374 0296 str r6, [sp, #8]
+- 0x436f4376 02f2cdfe bl #0x438f7114
+- 0x436f437a 0020 movs r0, #0
+- 0x436f437c 04b0 add sp, #0x10
+- 0x436f437e bde8f087 pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+### Selector 2
+- 0x436f42fc 2d48 ldr r0, [pc, #0xb4]
+- 0x436f42fe 3146 mov r1, r6
+- 0x436f4300 7844 add r0, pc
+- 0x436f4302 02f207ff bl #0x438f7114
+- 0x436f4306 0120 movs r0, #1
+- 0x436f4308 38e0 b #0x436f437c
+### Selector 3
+- 0x436f433c d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f4340 d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4344 9142 cmp r1, r2
+- 0x436f4346 07d0 beq #0x436f4358
+- 0x436f4348 1b48 ldr r0, [pc, #0x6c]
+- 0x436f434a 4346 mov r3, r8
+- 0x436f434c 8de88002 stm.w sp, {r7, sb}
+- 0x436f4350 7844 add r0, pc
+- 0x436f4352 0296 str r6, [sp, #8]
+- 0x436f4354 02f2defe bl #0x438f7114
+- 0x436f4358 2846 mov r0, r5
+- 0x436f435a 0821 movs r1, #8
+- 0x436f435c 01f02cfd bl #0x436f5db8
+- 0x436f4360 60b1 cbz r0, #0x436f437c
+- 0x436f4362 1648 ldr r0, [pc, #0x58]
+- 0x436f4364 4346 mov r3, r8
+- 0x436f4366 d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f436a 7844 add r0, pc
+- 0x436f436c d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4370 8de88002 stm.w sp, {r7, sb}
+- 0x436f4374 0296 str r6, [sp, #8]
+- 0x436f4376 02f2cdfe bl #0x438f7114
+- 0x436f437a 0020 movs r0, #0
+- 0x436f437c 04b0 add sp, #0x10
+- 0x436f437e bde8f087 pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+### Selector 4
+- 0x436f433c d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f4340 d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4344 9142 cmp r1, r2
+- 0x436f4346 07d0 beq #0x436f4358
+- 0x436f4348 1b48 ldr r0, [pc, #0x6c]
+- 0x436f434a 4346 mov r3, r8
+- 0x436f434c 8de88002 stm.w sp, {r7, sb}
+- 0x436f4350 7844 add r0, pc
+- 0x436f4352 0296 str r6, [sp, #8]
+- 0x436f4354 02f2defe bl #0x438f7114
+- 0x436f4358 2846 mov r0, r5
+- 0x436f435a 0821 movs r1, #8
+- 0x436f435c 01f02cfd bl #0x436f5db8
+- 0x436f4360 60b1 cbz r0, #0x436f437c
+- 0x436f4362 1648 ldr r0, [pc, #0x58]
+- 0x436f4364 4346 mov r3, r8
+- 0x436f4366 d4f8b011 ldr.w r1, [r4, #0x1b0]
+- 0x436f436a 7844 add r0, pc
+- 0x436f436c d4f8ac21 ldr.w r2, [r4, #0x1ac]
+- 0x436f4370 8de88002 stm.w sp, {r7, sb}
+- 0x436f4374 0296 str r6, [sp, #8]
+- 0x436f4376 02f2cdfe bl #0x438f7114
+- 0x436f437a 0020 movs r0, #0
+- 0x436f437c 04b0 add sp, #0x10
+- 0x436f437e bde8f087 pop.w {r4, r5, r6, r7, r8, sb, sl, pc}
+### Table words
+- {'index': -32, 'address': '0x43fcdff8', 'word': '0x436f326d'}
+- {'index': -31, 'address': '0x43fcdffc', 'word': '0x436f3191'}
+- {'index': -30, 'address': '0x43fce000', 'word': '0x43ad9899'}
+- {'index': -29, 'address': '0x43fce004', 'word': '0x43ad996b'}
+- {'index': -28, 'address': '0x43fce008', 'word': '0x43ad98bd'}
+- {'index': -27, 'address': '0x43fce00c', 'word': '0x439a2695'}
+- {'index': -26, 'address': '0x43fce010', 'word': '0x439a2695'}
+- {'index': -25, 'address': '0x43fce014', 'word': '0x43ad9853'}
+- {'index': -24, 'address': '0x43fce018', 'word': '0x439a2695'}
+- {'index': -23, 'address': '0x43fce01c', 'word': '0x43ad9891'}
+- {'index': -22, 'address': '0x43fce020', 'word': '0x43ad98bb'}
+- {'index': -21, 'address': '0x43fce024', 'word': '0x0'}
+- {'index': -20, 'address': '0x43fce028', 'word': '0x0'}
+- {'index': -19, 'address': '0x43fce02c', 'word': '0x43fee358'}
+- {'index': -18, 'address': '0x43fce030', 'word': '0x436f3645'}
+- {'index': -17, 'address': '0x43fce034', 'word': '0x43ad9b79'}
+- {'index': -16, 'address': '0x43fce038', 'word': '0x436f381d'}
+- {'index': -15, 'address': '0x43fce03c', 'word': '0x43ad9b8b'}
+- {'index': -14, 'address': '0x43fce040', 'word': '0x436f362d'}
+- {'index': -13, 'address': '0x43fce044', 'word': '0x436f3639'}
+- {'index': -12, 'address': '0x43fce048', 'word': '0x0'}
+- {'index': -11, 'address': '0x43fce04c', 'word': '0x43feeb20'}
+- {'index': -10, 'address': '0x43fce050', 'word': '0x436f27b5'}
+- {'index': -9, 'address': '0x43fce054', 'word': '0x43ad9841'}
+- {'index': -8, 'address': '0x43fce058', 'word': '0x436f3f29'}
+- {'index': -7, 'address': '0x43fce05c', 'word': '0x436f3ee5'}
+- {'index': -6, 'address': '0x43fce060', 'word': '0x436f2af5'}
+- {'index': -5, 'address': '0x43fce064', 'word': '0x436f2ae1'}
+- {'index': -4, 'address': '0x43fce068', 'word': '0x436f3db9'}
+- {'index': -3, 'address': '0x43fce06c', 'word': '0x436f3c99'}
+- {'index': -2, 'address': '0x43fce070', 'word': '0x436f3b45'}
+- {'index': -1, 'address': '0x43fce074', 'word': '0x436f3465'}
+- {'index': 0, 'address': '0x43fce078', 'word': '0x436f4169'}
+- {'index': 1, 'address': '0x43fce07c', 'word': '0x43ad9855'}
+- {'index': 2, 'address': '0x43fce080', 'word': '0x436f4a95'}
+- {'index': 3, 'address': '0x43fce084', 'word': '0x43ad9859'}
+- {'index': 4, 'address': '0x43fce088', 'word': '0x436f5a15'}
+- {'index': 5, 'address': '0x43fce08c', 'word': '0x436f3a41'}
+- {'index': 6, 'address': '0x43fce090', 'word': '0x436f35c1'}
+- {'index': 7, 'address': '0x43fce094', 'word': '0x436f53f5'}
+- {'index': 8, 'address': '0x43fce098', 'word': '0x43ad9e75'}
+- {'index': 9, 'address': '0x43fce09c', 'word': '0x43ad98cb'}
+- {'index': 10, 'address': '0x43fce0a0', 'word': '0x436f3901'}
+- {'index': 11, 'address': '0x43fce0a4', 'word': '0x43ad9e51'}
+- {'index': 12, 'address': '0x43fce0a8', 'word': '0x436f3915'}
+- {'index': 13, 'address': '0x43fce0ac', 'word': '0x436f4421'}
+- {'index': 14, 'address': '0x43fce0b0', 'word': '0x436f2ac1'}
+- {'index': 15, 'address': '0x43fce0b4', 'word': '0x436f3975'}
+- {'index': 16, 'address': '0x43fce0b8', 'word': '0x43ad9e09'}
+- {'index': 17, 'address': '0x43fce0bc', 'word': '0x435437b9'}
+- {'index': 18, 'address': '0x43fce0c0', 'word': '0x436f3a99'}
+- {'index': 19, 'address': '0x43fce0c4', 'word': '0x43ad9e45'}
+- {'index': 20, 'address': '0x43fce0c8', 'word': '0x43ad9e4b'}
+- {'index': 21, 'address': '0x43fce0cc', 'word': '0x43ad98a5'}
+- {'index': 22, 'address': '0x43fce0d0', 'word': '0x43ad98a9'}
+- {'index': 23, 'address': '0x43fce0d4', 'word': '0x43ad98ad'}
+- {'index': 24, 'address': '0x43fce0d8', 'word': '0x43543b91'}
+- {'index': 25, 'address': '0x43fce0dc', 'word': '0x43543879'}
+- {'index': 26, 'address': '0x43fce0e0', 'word': '0x43ad9899'}
+- {'index': 27, 'address': '0x43fce0e4', 'word': '0x43ad996b'}
+- {'index': 28, 'address': '0x43fce0e8', 'word': '0x43ad98bd'}
+- {'index': 29, 'address': '0x43fce0ec', 'word': '0x436f3ac1'}
+- {'index': 30, 'address': '0x43fce0f0', 'word': '0x436f3929'}
+- {'index': 31, 'address': '0x43fce0f4', 'word': '0x43ad9e07'}
+- {'index': 32, 'address': '0x43fce0f8', 'word': '0x436f3991'}
+### Aligned pointer references
+- {'location': '0x44026b84', 'target': '0x43fce028', 'relative_index': -20}
+- {'location': '0x4402ac80', 'target': '0x43fce048', 'relative_index': -12}
