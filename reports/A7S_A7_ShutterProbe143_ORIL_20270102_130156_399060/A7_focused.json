@@ -1,0 +1,187 @@
+{
+  "sites": {
+    "0x439e20be": {
+      "start": "0x439e20c2",
+      "events": [],
+      "states": 3,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439e20c2",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439e20c4",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439e20c6",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x439e21f6": {
+      "start": "0x439e21fa",
+      "events": [],
+      "states": 5,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439e21fa",
+          "instruction": "movs r5, #0x54",
+          "raw": "5425"
+        },
+        {
+          "site": "0x439e21fc",
+          "instruction": "muls r5, r6, r5",
+          "raw": "7543"
+        },
+        {
+          "site": "0x439e21fe",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439e2200",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439e2202",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x439e23a0": {
+      "start": "0x439e23a4",
+      "events": [],
+      "states": 3,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439e23a4",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439e23a6",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439e23a8",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x439e7622": {
+      "start": "0x439e7626",
+      "events": [],
+      "states": 3,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439e7626",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439e7628",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439e762a",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x439e9f8c": {
+      "start": "0x439e9f90",
+      "events": [],
+      "states": 3,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439e9f90",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439e9f92",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439e9f94",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x439eb3f2": {
+      "start": "0x439eb3f6",
+      "events": [],
+      "states": 3,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x439eb3f6",
+          "instruction": "ldr r3, [r0]",
+          "raw": "0368"
+        },
+        {
+          "site": "0x439eb3f8",
+          "instruction": "ldr r3, [r3, #0x50]",
+          "raw": "1b6d"
+        },
+        {
+          "site": "0x439eb3fa",
+          "instruction": "blx r3",
+          "raw": "9847"
+        }
+      ]
+    },
+    "0x43abcb18": {
+      "start": "0x43abcb1c",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false,
+      "rows": [
+        {
+          "site": "0x43abcb1c",
+          "instruction": "bl #0x43aa3d6c",
+          "raw": "e7f726f9"
+        }
+      ]
+    }
+  },
+  "note": "Stop paths that lost all tracked receiver aliases before dispatch. Tracks word spills and reloads at fixed stack offsets. Indexed accesses, writeback and indirect aliases can be missed. Pruning is not proof of absence."
+}

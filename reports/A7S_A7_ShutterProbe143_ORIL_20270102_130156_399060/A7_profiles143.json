@@ -1,0 +1,127 @@
+{
+  "records": {
+    "0x43f9838e": {
+      "identifier": "0x54",
+      "record": {
+        "index": 51,
+        "cell": "0x43f67f90",
+        "base": "0x43f9838c",
+        "destination": "0x43f9838e",
+        "initial_byte": 44,
+        "halfword": "0x2c",
+        "known": true,
+        "prefix": null
+      },
+      "profiles": [
+        {
+          "cell": "0x43f68340",
+          "target": "0x43f9838e",
+          "index": 27,
+          "before": [
+            81,
+            81,
+            81,
+            56,
+            56,
+            81,
+            81,
+            81,
+            81,
+            56,
+            81,
+            81,
+            81,
+            81,
+            56,
+            56
+          ],
+          "after": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "refs": {
+            "total": 0,
+            "sites": []
+          }
+        }
+      ]
+    },
+    "0x43f98666": {
+      "identifier": "0x5f",
+      "record": {
+        "index": 56,
+        "cell": "0x43f67fa4",
+        "base": "0x43f98664",
+        "destination": "0x43f98666",
+        "initial_byte": 64,
+        "halfword": "0x40",
+        "known": true,
+        "prefix": null
+      },
+      "profiles": [
+        {
+          "cell": "0x43f68390",
+          "target": "0x43f98666",
+          "index": 31,
+          "before": [
+            0,
+            0,
+            0,
+            88,
+            88,
+            80,
+            80,
+            80,
+            80,
+            88,
+            0,
+            80,
+            80,
+            80,
+            88,
+            88
+          ],
+          "after": [
+            64,
+            64,
+            64,
+            79,
+            79,
+            68,
+            68,
+            76,
+            76,
+            76,
+            64,
+            68,
+            68,
+            68,
+            76,
+            76
+          ],
+          "refs": {
+            "total": 0,
+            "sites": []
+          }
+        }
+      ]
+    }
+  },
+  "total": 0,
+  "links": [],
+  "note": "Neighboring bytes may belong to other records. Physical meaning unknown."
+}
