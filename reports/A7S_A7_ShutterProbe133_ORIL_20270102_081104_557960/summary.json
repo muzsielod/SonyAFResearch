@@ -1,0 +1,654 @@
+{
+  "probe": 133,
+  "baseline": "2b2c26787ccc0f741dc37284a94f0f0030e28ebb",
+  "read_only": true,
+  "input_hashes": {
+    "A7": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+    "A7S": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e"
+  },
+  "script_sha256": "9119bad37308177b3b16d45a8077934591f0327e8e009540f40d5c72676ca6bc",
+  "capstone": "5.0.7",
+  "workers": 6,
+  "limitations": [
+    "Static heuristic only; no runtime binding, hardware support or safe backport proven.",
+    "Raw pointer and BL scans include possible data/overlap false positives.",
+    "Mixed-mode CFG is bounded; indirect calls, conditional execution and jump tables are not fully resolved. Static symbolic values are not runtime observations."
+  ],
+  "results": {
+    "models": {
+      "A7": {
+        "wrapper": "0x436c4b94",
+        "wrapper_cell": "0x43fa1f74",
+        "wrapper_object": "0x43e1a084",
+        "getter_cell": "0x43fa1f74",
+        "getter_initial": "0x43e1a084",
+        "same_cell": true,
+        "same_nonzero_pointer": true,
+        "field_by_mode": [
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x17": 14,
+            "0x5": 11,
+            "0x18": 11,
+            "0x10": 11,
+            "0x1a": 11,
+            "0x7": 11,
+            "0x19": 11,
+            "0x32": 11,
+            "0x34": 11,
+            "0x33": 11,
+            "0x1": 10,
+            "0x39": 10,
+            "0x30": 10,
+            "0x3a": 10,
+            "0x3": 10,
+            "0x31": 10,
+            "0xa": 10,
+            "0x36": 10,
+            "0x1e": 10,
+            "0xf": 14,
+            "0x2f": 10,
+            "0x3d": 10,
+            "0x3e": 10,
+            "0x3b": 10,
+            "0x3c": 10,
+            "0x12": 10,
+            "0x3f": 10,
+            "0x44": 10,
+            "0x45": 10
+          },
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x17": 14,
+            "0x5": 11,
+            "0x18": 11,
+            "0x10": 11,
+            "0x1a": 11,
+            "0x7": 11,
+            "0x19": 11,
+            "0x32": 11,
+            "0x34": 11,
+            "0x33": 11,
+            "0x1": 10,
+            "0x39": 10,
+            "0x30": 10,
+            "0x3a": 10,
+            "0x3": 10,
+            "0x31": 10,
+            "0xa": 10,
+            "0x36": 10,
+            "0x1e": 10,
+            "0xf": 14,
+            "0x2f": 10,
+            "0x3d": 10,
+            "0x3e": 10,
+            "0x3b": 10,
+            "0x3c": 10,
+            "0x12": 10,
+            "0x3f": 10,
+            "0x44": 10,
+            "0x45": 10
+          }
+        ],
+        "getter_sites": 231,
+        "slot_matches": 16,
+        "events": [
+          {
+            "site": "0x435489bc",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_9",
+              0
+            ]
+          },
+          {
+            "site": "0x437891e8",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_5",
+              0
+            ]
+          },
+          {
+            "site": "0x437900b0",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              12
+            ]
+          },
+          {
+            "site": "0x43794eda",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_5",
+              0
+            ]
+          },
+          {
+            "site": "0x437953fa",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_4",
+              0
+            ]
+          },
+          {
+            "site": "0x43806f7c",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_4",
+              1032
+            ]
+          },
+          {
+            "site": "0x4385247c",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              4
+            ]
+          },
+          {
+            "site": "0x43852e88",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              4
+            ]
+          },
+          {
+            "site": "0x4387c3ca",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              272
+            ]
+          },
+          {
+            "site": "0x4387c410",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              12
+            ]
+          },
+          {
+            "site": "0x43898cb6",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_4",
+              1032
+            ]
+          },
+          {
+            "site": "0x4389978a",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_7",
+              0
+            ]
+          },
+          {
+            "site": "0x4389dc6e",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_4",
+              1032
+            ]
+          },
+          {
+            "site": "0x4389de92",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_9",
+              0
+            ]
+          },
+          {
+            "site": "0x439e7940",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "stack",
+              32
+            ]
+          },
+          {
+            "site": "0x43ae7492",
+            "instruction": "blx r3",
+            "raw": "9847",
+            "kind": "slot_call",
+            "r2": [
+              "saved_4",
+              1032
+            ]
+          }
+        ],
+        "raw_scores": {
+          "0": 672,
+          "2": 60,
+          "1": 77
+        },
+        "string_total": 1,
+        "candidate_sample": [
+          {
+            "load": {
+              "site": "0x4357675c",
+              "instruction": "ldrb r0, [r2, #0x18]",
+              "raw": "107e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4357675e",
+                "instruction": "lsls r6, r0, #2",
+                "raw": "8600",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x4359e5c0",
+              "instruction": "ldrb r3, [r3, #0x18]",
+              "raw": "1b7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4359e5c2",
+                "instruction": "and r3, r3, #1",
+                "raw": "03f00103",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x4359e5e6",
+              "instruction": "ldrb r2, [r3, #0x18]",
+              "raw": "1a7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4359e5e8",
+                "instruction": "bfi r2, r0, #0, #1",
+                "raw": "60f30002",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x4359e604",
+              "instruction": "ldrb r3, [r3, #0x18]",
+              "raw": "1b7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4359e606",
+                "instruction": "ubfx r3, r3, #1, #1",
+                "raw": "c3f34003",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x4359e62a",
+              "instruction": "ldrb r2, [r3, #0x18]",
+              "raw": "1a7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4359e62c",
+                "instruction": "bfi r2, r0, #1, #1",
+                "raw": "60f34102",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x4359e648",
+              "instruction": "ldrb r3, [r3, #0x18]",
+              "raw": "1b7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4359e64a",
+                "instruction": "ubfx r3, r3, #2, #1",
+                "raw": "c3f38003",
+                "kind": "bit_operation"
+              }
+            ]
+          }
+        ]
+      },
+      "A7S": {
+        "wrapper": "0x436f2a7c",
+        "wrapper_cell": "0x440245cc",
+        "wrapper_object": "0x43e8d994",
+        "getter_cell": "0x4402d564",
+        "getter_initial": "0x43e8dd98",
+        "same_cell": false,
+        "same_nonzero_pointer": false,
+        "field_by_mode": [
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x13": 12,
+            "0x1f": 12,
+            "0x5": 12,
+            "0x18": 12,
+            "0x10": 12,
+            "0x1a": 12,
+            "0x7": 12,
+            "0x19": 12,
+            "0x32": 12,
+            "0x34": 12,
+            "0x33": 12,
+            "0x46": 11,
+            "0x1": 12,
+            "0x30": 12,
+            "0x3": 12,
+            "0x31": 12,
+            "0xa": 11,
+            "0x36": 11,
+            "0xf": 14,
+            "0x12": 12,
+            "0x3f": 12,
+            "0x44": 12,
+            "0x45": 12,
+            "0x4c": 12,
+            "0x4d": 12,
+            "0x4e": 12,
+            "0x4f": 12,
+            "0x50": 12,
+            "0x51": 12,
+            "0x8": 11
+          }
+        ],
+        "getter_sites": 271,
+        "slot_matches": 0,
+        "events": [],
+        "raw_scores": {
+          "0": 777,
+          "2": 68,
+          "1": 87,
+          "3": 3
+        },
+        "string_total": 3,
+        "candidate_sample": [
+          {
+            "load": {
+              "site": "0x436f4c0c",
+              "instruction": "ldrb r3, [r0, #0x18]",
+              "raw": "037e"
+            },
+            "score": 3,
+            "events": [
+              {
+                "site": "0x436f4c0e",
+                "instruction": "cmp r3, #0xc",
+                "raw": "0c2b",
+                "kind": "numeric_test"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x436f5178",
+              "instruction": "ldrb r3, [r0, #0x18]",
+              "raw": "037e"
+            },
+            "score": 3,
+            "events": [
+              {
+                "site": "0x436f517a",
+                "instruction": "cmp r3, #0xe",
+                "raw": "0e2b",
+                "kind": "numeric_test"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x436f51be",
+              "instruction": "ldrb r3, [r0, #0x18]",
+              "raw": "037e"
+            },
+            "score": 3,
+            "events": [
+              {
+                "site": "0x436f51c0",
+                "instruction": "cmp r3, #0xe",
+                "raw": "0e2b",
+                "kind": "numeric_test"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x43562028",
+              "instruction": "ldrb r4, [r4, #0x18]",
+              "raw": "247e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x4356202a",
+                "instruction": "lsls r3, r4, #2",
+                "raw": "a300",
+                "kind": "bit_operation"
+              },
+              {
+                "site": "0x43562030",
+                "instruction": "push {r4, lr}",
+                "raw": "10b5",
+                "kind": "use"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x435a03c4",
+              "instruction": "ldrb r3, [r3, #0x18]",
+              "raw": "1b7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x435a03c6",
+                "instruction": "and r3, r3, #1",
+                "raw": "03f00103",
+                "kind": "bit_operation"
+              }
+            ]
+          },
+          {
+            "load": {
+              "site": "0x435a03ea",
+              "instruction": "ldrb r2, [r3, #0x18]",
+              "raw": "1a7e"
+            },
+            "score": 2,
+            "events": [
+              {
+                "site": "0x435a03ec",
+                "instruction": "bfi r2, r0, #0, #1",
+                "raw": "60f30002",
+                "kind": "bit_operation"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shared_A7_bank0_bank1_A7S": {
+      "0x1": [
+        10,
+        10,
+        12
+      ],
+      "0x3": [
+        10,
+        10,
+        12
+      ],
+      "0x5": [
+        11,
+        11,
+        12
+      ],
+      "0x7": [
+        11,
+        11,
+        12
+      ],
+      "0xa": [
+        10,
+        10,
+        11
+      ],
+      "0xb": [
+        14,
+        14,
+        14
+      ],
+      "0xf": [
+        14,
+        14,
+        14
+      ],
+      "0x10": [
+        11,
+        11,
+        12
+      ],
+      "0x12": [
+        10,
+        10,
+        12
+      ],
+      "0x18": [
+        11,
+        11,
+        12
+      ],
+      "0x19": [
+        11,
+        11,
+        12
+      ],
+      "0x1a": [
+        11,
+        11,
+        12
+      ],
+      "0x30": [
+        10,
+        10,
+        12
+      ],
+      "0x31": [
+        10,
+        10,
+        12
+      ],
+      "0x32": [
+        11,
+        11,
+        12
+      ],
+      "0x33": [
+        11,
+        11,
+        12
+      ],
+      "0x34": [
+        11,
+        11,
+        12
+      ],
+      "0x35": [
+        14,
+        14,
+        14
+      ],
+      "0x36": [
+        10,
+        10,
+        11
+      ],
+      "0x37": [
+        14,
+        14,
+        14
+      ],
+      "0x38": [
+        14,
+        14,
+        14
+      ],
+      "0x3f": [
+        10,
+        10,
+        12
+      ],
+      "0x44": [
+        10,
+        10,
+        12
+      ],
+      "0x45": [
+        10,
+        10,
+        12
+      ]
+    },
+    "interpretation": "The field meaning remains open. Score 3 numeric use, 2 bit operation, 1 possible argument, 0 other. Scores do not prove receiver identity."
+  }
+}
