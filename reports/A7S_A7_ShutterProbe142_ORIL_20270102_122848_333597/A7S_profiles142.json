@@ -1,0 +1,127 @@
+{
+  "records": {
+    "0x44021f98": {
+      "identifier": "0x54",
+      "record": {
+        "index": 67,
+        "cell": "0x43fee504",
+        "base": "0x44021f94",
+        "destination": "0x44021f98",
+        "initial_byte": 28,
+        "halfword": "0x1c",
+        "known": true,
+        "prefix": "0x81"
+      },
+      "profiles": [
+        {
+          "cell": "0x43fee930",
+          "target": "0x44021f98",
+          "index": 28,
+          "before": [
+            3,
+            3,
+            3,
+            4,
+            2,
+            3,
+            1,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            1,
+            0
+          ],
+          "after": [
+            64,
+            64,
+            64,
+            28,
+            28,
+            28,
+            12,
+            28,
+            28,
+            28,
+            28,
+            12,
+            28,
+            28,
+            12,
+            0
+          ],
+          "refs": {
+            "total": 0,
+            "sites": []
+          }
+        }
+      ]
+    },
+    "0x44022052": {
+      "identifier": "0x5f",
+      "record": {
+        "index": 73,
+        "cell": "0x43fee51c",
+        "base": "0x4402204e",
+        "destination": "0x44022052",
+        "initial_byte": 0,
+        "halfword": "0x0",
+        "known": true,
+        "prefix": "0x81"
+      },
+      "profiles": [
+        {
+          "cell": "0x43fee994",
+          "target": "0x44022052",
+          "index": 33,
+          "before": [
+            1,
+            1,
+            1,
+            0,
+            40,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            48,
+            0
+          ],
+          "after": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "refs": {
+            "total": 0,
+            "sites": []
+          }
+        }
+      ]
+    }
+  },
+  "total": 0,
+  "links": [],
+  "note": "Neighboring bytes may belong to other records. Physical meaning unknown."
+}
