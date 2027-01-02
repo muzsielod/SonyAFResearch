@@ -1,0 +1,31 @@
+{
+  "total": 2,
+  "evidence": [
+    {
+      "site": "0x435b2b84",
+      "kind": "arm_b",
+      "decoded": {
+        "site": "0x435b2b84",
+        "instruction": "bmi #0x436c5798",
+        "raw": "034b044a"
+      },
+      "target_matches": true,
+      "owners": [],
+      "state_change_compatible": false
+    },
+    {
+      "site": "0x436c4b9e",
+      "kind": "thumb_b32",
+      "decoded": {
+        "site": "0x436c4b9e",
+        "instruction": "b.w #0x436c5798",
+        "raw": "00f0fbbd"
+      },
+      "target_matches": true,
+      "owners": [],
+      "state_change_compatible": true
+    }
+  ],
+  "nested_virtual_candidates": {},
+  "note": "An ARM B keeps ARM state. A matching address alone does not demonstrate a call to Thumb code. Prologues and reachability are heuristic."
+}

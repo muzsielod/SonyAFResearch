@@ -1,0 +1,835 @@
+{
+  "probe": 131,
+  "baseline": "4a0ae07e28a958d951264b21fb8ba043c1c77b3e",
+  "read_only": true,
+  "input_hashes": {
+    "A7": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+    "A7S": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e"
+  },
+  "script_sha256": "d94e330f75d7306936f6c69e51e474c068de30a2904bc39aa042aaf7479d3cd7",
+  "capstone": "5.0.7",
+  "workers": 6,
+  "limitations": [
+    "Static heuristic only; no runtime binding, hardware support or safe backport proven.",
+    "Raw pointer and BL scans include possible data/overlap false positives.",
+    "Mixed-mode CFG is bounded; indirect calls, conditional execution and jump tables are not fully resolved. Static symbolic values are not runtime observations."
+  ],
+  "results": {
+    "models": {
+      "A7": {
+        "blocks": {
+          "1.0": {
+            "valid": true,
+            "base": "0x43b8a5ac",
+            "width": 28,
+            "nonzero": 33
+          },
+          "1.1": {
+            "valid": true,
+            "base": "0x43b8a948",
+            "width": 28,
+            "nonzero": 33
+          },
+          "2.0": {
+            "valid": true,
+            "base": "0x43b88be4",
+            "width": 100,
+            "nonzero": 33
+          },
+          "2.1": {
+            "valid": true,
+            "base": "0x43b898c8",
+            "width": 100,
+            "nonzero": 33
+          },
+          "3.0": {
+            "valid": true,
+            "base": "0x43e1a3cc",
+            "width": 48,
+            "nonzero": 0
+          },
+          "3.1": {
+            "valid": true,
+            "base": "0x43e1a9fc",
+            "width": 48,
+            "nonzero": 0
+          },
+          "4.0": {
+            "valid": true,
+            "base": "0x43ee23e4",
+            "width": 12,
+            "nonzero": 0
+          },
+          "4.1": {
+            "valid": true,
+            "base": "0x43ee2570",
+            "width": 12,
+            "nonzero": 0
+          },
+          "5.0": {
+            "valid": true,
+            "base": "0x43b889d0",
+            "width": 8,
+            "nonzero": 32
+          }
+        },
+        "branches": [
+          {
+            "site": "0x435b2b84",
+            "kind": "arm_b",
+            "target_matches": true,
+            "compatible": false,
+            "owners": []
+          },
+          {
+            "site": "0x436c4b9e",
+            "kind": "thumb_b32",
+            "target_matches": true,
+            "compatible": true,
+            "owners": []
+          }
+        ]
+      },
+      "A7S": {
+        "blocks": {
+          "1.0": {
+            "valid": true,
+            "base": "0x43e8de14",
+            "width": 32,
+            "nonzero": 0,
+            "target_differences": null,
+            "targets": {
+              "0x4e": {
+                "index": 29,
+                "address": "0x43e8e1b4",
+                "zero": true,
+                "data": "0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "0x4f": {
+                "index": 30,
+                "address": "0x43e8e1d4",
+                "zero": true,
+                "data": "0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "vs_shared_modes": {
+              "0x4e": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              },
+              "0x4f": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              }
+            }
+          },
+          "2.0": {
+            "valid": true,
+            "base": "0x43e8e82c",
+            "width": 100,
+            "nonzero": 0,
+            "target_differences": null,
+            "targets": {
+              "0x4e": {
+                "index": 29,
+                "address": "0x43e8f380",
+                "zero": true,
+                "data": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "0x4f": {
+                "index": 30,
+                "address": "0x43e8f3e4",
+                "zero": true,
+                "data": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "vs_shared_modes": {
+              "0x4e": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              },
+              "0x4f": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              }
+            }
+          },
+          "3.0": {
+            "valid": true,
+            "base": "0x43e8e254",
+            "width": 44,
+            "nonzero": 0,
+            "target_differences": null,
+            "targets": {
+              "0x4e": {
+                "index": 29,
+                "address": "0x43e8e750",
+                "zero": true,
+                "data": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "0x4f": {
+                "index": 30,
+                "address": "0x43e8e77c",
+                "zero": true,
+                "data": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "vs_shared_modes": {
+              "0x4e": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              },
+              "0x4f": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              }
+            }
+          },
+          "4.0": {
+            "valid": true,
+            "base": "0x43f6b9b0",
+            "width": 12,
+            "nonzero": 0,
+            "target_differences": null,
+            "targets": {
+              "0x4e": {
+                "index": 29,
+                "address": "0x43f6bb0c",
+                "zero": true,
+                "data": "000000000000000000000000"
+              },
+              "0x4f": {
+                "index": 30,
+                "address": "0x43f6bb18",
+                "zero": true,
+                "data": "000000000000000000000000"
+              }
+            },
+            "vs_shared_modes": {
+              "0x4e": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              },
+              "0x4f": {
+                "0x1": null,
+                "0x3": null,
+                "0x5": null,
+                "0x7": null,
+                "0xa": null,
+                "0xb": null,
+                "0xf": null,
+                "0x10": null,
+                "0x12": null,
+                "0x18": null,
+                "0x19": null,
+                "0x1a": null,
+                "0x30": null,
+                "0x31": null,
+                "0x32": null,
+                "0x33": null,
+                "0x34": null,
+                "0x35": null,
+                "0x36": null,
+                "0x37": null,
+                "0x38": null,
+                "0x3f": null,
+                "0x44": null,
+                "0x45": null
+              }
+            }
+          },
+          "5.0": {
+            "valid": true,
+            "base": "0x43bbe1d4",
+            "width": 8,
+            "nonzero": 33,
+            "target_differences": [
+              6,
+              7
+            ],
+            "targets": {
+              "0x4e": {
+                "index": 29,
+                "address": "0x43bbe2bc",
+                "zero": false,
+                "data": "0100000000000000"
+              },
+              "0x4f": {
+                "index": 30,
+                "address": "0x43bbe2c4",
+                "zero": false,
+                "data": "010000000000ec01"
+              }
+            },
+            "vs_shared_modes": {
+              "0x4e": {
+                "0x1": [
+                  0
+                ],
+                "0x3": [
+                  0
+                ],
+                "0x5": [
+                  0
+                ],
+                "0x7": [
+                  0
+                ],
+                "0xa": [
+                  0
+                ],
+                "0xb": [],
+                "0xf": [
+                  6
+                ],
+                "0x10": [
+                  0
+                ],
+                "0x12": [
+                  0
+                ],
+                "0x18": [
+                  0
+                ],
+                "0x19": [
+                  0
+                ],
+                "0x1a": [
+                  0
+                ],
+                "0x30": [
+                  0,
+                  6
+                ],
+                "0x31": [
+                  0,
+                  6
+                ],
+                "0x32": [
+                  0
+                ],
+                "0x33": [
+                  0
+                ],
+                "0x34": [
+                  0
+                ],
+                "0x35": [
+                  6,
+                  7
+                ],
+                "0x36": [
+                  0
+                ],
+                "0x37": [],
+                "0x38": [
+                  6,
+                  7
+                ],
+                "0x3f": [
+                  0,
+                  6
+                ],
+                "0x44": [
+                  0
+                ],
+                "0x45": [
+                  0,
+                  6
+                ]
+              },
+              "0x4f": {
+                "0x1": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x3": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x5": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x7": [
+                  0,
+                  6,
+                  7
+                ],
+                "0xa": [
+                  0,
+                  6,
+                  7
+                ],
+                "0xb": [
+                  6,
+                  7
+                ],
+                "0xf": [
+                  6,
+                  7
+                ],
+                "0x10": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x12": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x18": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x19": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x1a": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x30": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x31": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x32": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x33": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x34": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x35": [],
+                "0x36": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x37": [
+                  6,
+                  7
+                ],
+                "0x38": [],
+                "0x3f": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x44": [
+                  0,
+                  6,
+                  7
+                ],
+                "0x45": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            }
+          }
+        },
+        "branches": [
+          {
+            "site": "0x436f2a8a",
+            "kind": "thumb_bl",
+            "target_matches": true,
+            "compatible": true,
+            "owners": [
+              "0x436f2a7c"
+            ]
+          }
+        ]
+      }
+    },
+    "shared_ids": [
+      "0x1",
+      "0x3",
+      "0x5",
+      "0x7",
+      "0xa",
+      "0xb",
+      "0xf",
+      "0x10",
+      "0x12",
+      "0x18",
+      "0x19",
+      "0x1a",
+      "0x30",
+      "0x31",
+      "0x32",
+      "0x33",
+      "0x34",
+      "0x35",
+      "0x36",
+      "0x37",
+      "0x38",
+      "0x3f",
+      "0x44",
+      "0x45"
+    ],
+    "cross_model_changed_byte_offsets": {
+      "2.0": {
+        "0x1": null,
+        "0x3": null,
+        "0x5": null,
+        "0x7": null,
+        "0xa": null,
+        "0xb": null,
+        "0xf": null,
+        "0x10": null,
+        "0x12": null,
+        "0x18": null,
+        "0x19": null,
+        "0x1a": null,
+        "0x30": null,
+        "0x31": null,
+        "0x32": null,
+        "0x33": null,
+        "0x34": null,
+        "0x35": null,
+        "0x36": null,
+        "0x37": null,
+        "0x38": null,
+        "0x3f": null,
+        "0x44": null,
+        "0x45": null
+      },
+      "2.1": {
+        "0x1": null,
+        "0x3": null,
+        "0x5": null,
+        "0x7": null,
+        "0xa": null,
+        "0xb": null,
+        "0xf": null,
+        "0x10": null,
+        "0x12": null,
+        "0x18": null,
+        "0x19": null,
+        "0x1a": null,
+        "0x30": null,
+        "0x31": null,
+        "0x32": null,
+        "0x33": null,
+        "0x34": null,
+        "0x35": null,
+        "0x36": null,
+        "0x37": null,
+        "0x38": null,
+        "0x3f": null,
+        "0x44": null,
+        "0x45": null
+      },
+      "4.0": {
+        "0x1": null,
+        "0x3": null,
+        "0x5": null,
+        "0x7": null,
+        "0xa": null,
+        "0xb": null,
+        "0xf": null,
+        "0x10": null,
+        "0x12": null,
+        "0x18": null,
+        "0x19": null,
+        "0x1a": null,
+        "0x30": null,
+        "0x31": null,
+        "0x32": null,
+        "0x33": null,
+        "0x34": null,
+        "0x35": null,
+        "0x36": null,
+        "0x37": null,
+        "0x38": null,
+        "0x3f": null,
+        "0x44": null,
+        "0x45": null
+      },
+      "4.1": {
+        "0x1": null,
+        "0x3": null,
+        "0x5": null,
+        "0x7": null,
+        "0xa": null,
+        "0xb": null,
+        "0xf": null,
+        "0x10": null,
+        "0x12": null,
+        "0x18": null,
+        "0x19": null,
+        "0x1a": null,
+        "0x30": null,
+        "0x31": null,
+        "0x32": null,
+        "0x33": null,
+        "0x34": null,
+        "0x35": null,
+        "0x36": null,
+        "0x37": null,
+        "0x38": null,
+        "0x3f": null,
+        "0x44": null,
+        "0x45": null
+      },
+      "5.0": {
+        "0x1": [
+          0
+        ],
+        "0x3": [
+          0
+        ],
+        "0x5": [
+          0
+        ],
+        "0x7": [
+          0
+        ],
+        "0xa": [
+          0
+        ],
+        "0xb": [],
+        "0xf": [
+          6
+        ],
+        "0x10": [
+          0
+        ],
+        "0x12": [
+          0
+        ],
+        "0x18": [
+          0
+        ],
+        "0x19": [
+          0
+        ],
+        "0x1a": [
+          0
+        ],
+        "0x30": [
+          0,
+          6
+        ],
+        "0x31": [
+          0,
+          6
+        ],
+        "0x32": [
+          0,
+          6
+        ],
+        "0x33": [
+          0,
+          6
+        ],
+        "0x34": [
+          0,
+          6
+        ],
+        "0x35": [
+          6,
+          7
+        ],
+        "0x36": [
+          0
+        ],
+        "0x37": [],
+        "0x38": [
+          6,
+          7
+        ],
+        "0x3f": [
+          0,
+          6
+        ],
+        "0x44": [
+          0
+        ],
+        "0x45": [
+          0,
+          6
+        ]
+      }
+    },
+    "note": "Keys are block.bank, with bank 0 or 1. Null means zero-filled or incomparable. Empty list means identical nonzero bytes. Equal width does not guarantee equivalent fields."
+  }
+}

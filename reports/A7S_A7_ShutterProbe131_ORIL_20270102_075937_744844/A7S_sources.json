@@ -1,0 +1,262 @@
+{
+  "block_ranges": [
+    [
+      "1",
+      "0x43e8de14",
+      "0x43e8e253"
+    ],
+    [
+      "2",
+      "0x43e8e82c",
+      "0x43e8f573"
+    ],
+    [
+      "3",
+      "0x43e8e254",
+      "0x43e8e82b"
+    ],
+    [
+      "4",
+      "0x43f6b9b0",
+      "0x43f6bb47"
+    ],
+    [
+      "5",
+      "0x43bbe1d4",
+      "0x43bbe2e3"
+    ]
+  ],
+  "raw_pointers": {
+    "1": {
+      "total": 1,
+      "sites": [
+        "0x44024574"
+      ]
+    },
+    "2": {
+      "total": 1,
+      "sites": [
+        "0x44028a88"
+      ]
+    },
+    "3": {
+      "total": 1,
+      "sites": [
+        "0x4402c320"
+      ]
+    },
+    "4": {
+      "total": 1,
+      "sites": [
+        "0x44029954"
+      ]
+    },
+    "5": {
+      "total": 0,
+      "sites": []
+    }
+  },
+  "got": "0x44024540",
+  "candidate_offsets": {
+    "1": [
+      "0x34"
+    ],
+    "2": [
+      "0x4548"
+    ],
+    "3": [
+      "0x7de0"
+    ],
+    "4": [
+      "0x5414"
+    ],
+    "5": []
+  },
+  "offset_word_occurrences": {
+    "1": [
+      {
+        "total": 59,
+        "sites": [
+          "0x436f4164",
+          "0x43b8b390",
+          "0x43b8b574",
+          "0x43b8dbf8",
+          "0x43b8eb7c",
+          "0x43b907c0",
+          "0x43b907cc",
+          "0x43badfe4",
+          "0x43bb0a40",
+          "0x43bb0a4c",
+          "0x43bbcfb4",
+          "0x43bbfdc0",
+          "0x43bbfe0c",
+          "0x43bbfe58",
+          "0x43bbfea4",
+          "0x43bbfef0",
+          "0x43bbff3c",
+          "0x43bbff88",
+          "0x43bbff8c",
+          "0x43bbffa0",
+          "0x43bbffb8",
+          "0x43bbffd4",
+          "0x43bbffd8",
+          "0x43bc0020",
+          "0x43bc0070",
+          "0x43bc00a4",
+          "0x43bc00ac",
+          "0x43bc0b5c",
+          "0x43bc1684",
+          "0x43bc17e0",
+          "0x43bc532c",
+          "0x43bc6b24"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "total": 1,
+        "sites": [
+          "0x436f4138"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "total": 1,
+        "sites": [
+          "0x436f413c"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "total": 1,
+        "sites": [
+          "0x436f4140"
+        ]
+      }
+    ],
+    "5": []
+  },
+  "pc_refs": {
+    "1": {
+      "total": 0,
+      "sites": []
+    },
+    "2": {
+      "total": 0,
+      "sites": []
+    },
+    "3": {
+      "total": 0,
+      "sites": []
+    },
+    "4": {
+      "total": 0,
+      "sites": []
+    },
+    "5": {
+      "total": 1,
+      "sites": [
+        {
+          "site": "0x436f400a",
+          "kind": "literal_add_pc",
+          "literal": "0x4ca1c4",
+          "add_site": "0x436f400c",
+          "target": "0x43bbe1d4"
+        }
+      ]
+    },
+    "1@0x44024574": {
+      "total": 0,
+      "sites": []
+    },
+    "2@0x44028a88": {
+      "total": 0,
+      "sites": []
+    },
+    "3@0x4402c320": {
+      "total": 0,
+      "sites": []
+    },
+    "4@0x44029954": {
+      "total": 0,
+      "sites": []
+    }
+  },
+  "contexts": {
+    "0x436f400a": [
+      {
+        "site": "0x436f400a",
+        "instruction": "ldr r3, [pc, #0x138]",
+        "raw": "4e4b"
+      },
+      {
+        "site": "0x436f400c",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      },
+      {
+        "site": "0x436f400e",
+        "instruction": "str r3, [sp, #0xc]",
+        "raw": "0393"
+      },
+      {
+        "site": "0x436f4010",
+        "instruction": "ldr r3, [pc, #0x134]",
+        "raw": "4d4b"
+      },
+      {
+        "site": "0x436f4012",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      },
+      {
+        "site": "0x436f4014",
+        "instruction": "str r3, [sp, #0x10]",
+        "raw": "0493"
+      },
+      {
+        "site": "0x436f4016",
+        "instruction": "ldr r3, [pc, #0x134]",
+        "raw": "4d4b"
+      },
+      {
+        "site": "0x436f4018",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      },
+      {
+        "site": "0x436f401a",
+        "instruction": "str r3, [sp, #0x14]",
+        "raw": "0593"
+      },
+      {
+        "site": "0x436f401c",
+        "instruction": "ldr r3, [pc, #0x130]",
+        "raw": "4c4b"
+      },
+      {
+        "site": "0x436f401e",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      },
+      {
+        "site": "0x436f4020",
+        "instruction": "str r3, [sp, #0x18]",
+        "raw": "0693"
+      },
+      {
+        "site": "0x436f4022",
+        "instruction": "ldr r3, [pc, #0x130]",
+        "raw": "4c4b"
+      },
+      {
+        "site": "0x436f4024",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      }
+    ]
+  },
+  "note": "Literal and offset occurrences are leads only. Zero-filled image data does not establish a runtime writer."
+}

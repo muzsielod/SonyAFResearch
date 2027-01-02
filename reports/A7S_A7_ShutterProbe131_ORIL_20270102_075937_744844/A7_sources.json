@@ -1,0 +1,285 @@
+{
+  "block_ranges": [
+    [
+      "1",
+      "0x43b8a5ac",
+      "0x43b8ace3"
+    ],
+    [
+      "2",
+      "0x43b88be4",
+      "0x43b8a5ab"
+    ],
+    [
+      "3",
+      "0x43e1a3cc",
+      "0x43e1b02b"
+    ],
+    [
+      "4",
+      "0x43ee23e4",
+      "0x43ee26fb"
+    ],
+    [
+      "5",
+      "0x43b889d0",
+      "0x43b88ad7"
+    ]
+  ],
+  "raw_pointers": {
+    "1": {
+      "total": 0,
+      "sites": []
+    },
+    "2": {
+      "total": 0,
+      "sites": []
+    },
+    "3": {
+      "total": 1,
+      "sites": [
+        "0x43f9b5a8"
+      ]
+    },
+    "4": {
+      "total": 1,
+      "sites": [
+        "0x43fa1694"
+      ]
+    },
+    "5": {
+      "total": 0,
+      "sites": []
+    }
+  },
+  "got": "0x43f9aac0",
+  "candidate_offsets": {
+    "1": [],
+    "2": [],
+    "3": [
+      "0xae8"
+    ],
+    "4": [
+      "0x6bd4"
+    ],
+    "5": []
+  },
+  "offset_word_occurrences": {
+    "1": [],
+    "2": [],
+    "3": [
+      {
+        "total": 4,
+        "sites": [
+          "0x436c5170",
+          "0x436c5758",
+          "0x436c5bb8",
+          "0x436c5eb8"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "total": 3,
+        "sites": [
+          "0x436c5174",
+          "0x436c577c",
+          "0x436c5bc4"
+        ]
+      }
+    ],
+    "5": []
+  },
+  "pc_refs": {
+    "1": {
+      "total": 0,
+      "sites": []
+    },
+    "2": {
+      "total": 2,
+      "sites": [
+        {
+          "site": "0x435437e0",
+          "kind": "literal_add_pc",
+          "literal": "0x6453fe",
+          "add_site": "0x435437e2",
+          "target": "0x43b88be4"
+        },
+        {
+          "site": "0x436c509e",
+          "kind": "literal_add_pc",
+          "literal": "0x4c3b40",
+          "add_site": "0x436c50a0",
+          "target": "0x43b88be4"
+        }
+      ]
+    },
+    "3": {
+      "total": 0,
+      "sites": []
+    },
+    "4": {
+      "total": 0,
+      "sites": []
+    },
+    "5": {
+      "total": 0,
+      "sites": []
+    },
+    "3@0x43f9b5a8": {
+      "total": 0,
+      "sites": []
+    },
+    "4@0x43fa1694": {
+      "total": 0,
+      "sites": []
+    }
+  },
+  "contexts": {
+    "0x435437e0": [
+      {
+        "site": "0x435437e0",
+        "instruction": "ldr r2, [pc, #0x334]",
+        "raw": "cd4a"
+      },
+      {
+        "site": "0x435437e2",
+        "instruction": "add r2, pc",
+        "raw": "7a44"
+      },
+      {
+        "site": "0x435437e4",
+        "instruction": "add.w r3, r2, ip",
+        "raw": "02eb0c03"
+      },
+      {
+        "site": "0x435437e8",
+        "instruction": "ldr.w r8, [r3, #0x2c]",
+        "raw": "d3f82c80"
+      },
+      {
+        "site": "0x435437ec",
+        "instruction": "ldr r3, [r3, #0x4c]",
+        "raw": "db6c"
+      },
+      {
+        "site": "0x435437ee",
+        "instruction": "vmov s1, r8",
+        "raw": "00ee908a"
+      },
+      {
+        "site": "0x435437f2",
+        "instruction": "vmov s13, r3",
+        "raw": "06ee903a"
+      },
+      {
+        "site": "0x435437f6",
+        "instruction": "vcvt.f64.s32 d1, s1",
+        "raw": "b8eee01b"
+      },
+      {
+        "site": "0x435437fa",
+        "instruction": "vcvt.f64.s32 d3, s13",
+        "raw": "b8eee63b"
+      },
+      {
+        "site": "0x435437fe",
+        "instruction": "vmov.f64 d6, #5.000000e-01",
+        "raw": "b6ee006b"
+      },
+      {
+        "site": "0x43543802",
+        "instruction": "mla r0, lr, r0, r1",
+        "raw": "0efb0010"
+      },
+      {
+        "site": "0x43543806",
+        "instruction": "mla r1, lr, sb, r1",
+        "raw": "0efb0911"
+      },
+      {
+        "site": "0x4354380a",
+        "instruction": "adds r0, r2, r0",
+        "raw": "1018"
+      },
+      {
+        "site": "0x4354380c",
+        "instruction": "adds r2, r2, r1",
+        "raw": "5218"
+      }
+    ],
+    "0x436c509e": [
+      {
+        "site": "0x436c509e",
+        "instruction": "ldr r3, [pc, #0xcc]",
+        "raw": "334b"
+      },
+      {
+        "site": "0x436c50a0",
+        "instruction": "add r3, pc",
+        "raw": "7b44"
+      },
+      {
+        "site": "0x436c50a2",
+        "instruction": "stm.w ip, {r0, r1, r2}",
+        "raw": "8ce80700"
+      },
+      {
+        "site": "0x436c50a6",
+        "instruction": "movs r2, #0x64",
+        "raw": "6422"
+      },
+      {
+        "site": "0x436c50a8",
+        "instruction": "movw r1, #0xce4",
+        "raw": "40f6e441"
+      },
+      {
+        "site": "0x436c50ac",
+        "instruction": "muls r1, r5, r1",
+        "raw": "6943"
+      },
+      {
+        "site": "0x436c50ae",
+        "instruction": "mla r1, r2, r6, r1",
+        "raw": "02fb0611"
+      },
+      {
+        "site": "0x436c50b2",
+        "instruction": "add.w r0, r4, #0x1c",
+        "raw": "04f11c00"
+      },
+      {
+        "site": "0x436c50b6",
+        "instruction": "adds r1, r3, r1",
+        "raw": "5918"
+      },
+      {
+        "site": "0x436c50b8",
+        "instruction": "blx #0x43999318",
+        "raw": "d4f22ee9"
+      },
+      {
+        "site": "0x436c50bc",
+        "instruction": "mov.w ip, #0x630",
+        "raw": "4ff4c66c"
+      },
+      {
+        "site": "0x436c50c0",
+        "instruction": "ldr r3, [pc, #0xac]",
+        "raw": "2b4b"
+      },
+      {
+        "site": "0x436c50c2",
+        "instruction": "add.w lr, r4, #0x80",
+        "raw": "04f1800e"
+      },
+      {
+        "site": "0x436c50c6",
+        "instruction": "mul ip, ip, r5",
+        "raw": "0cfb05fc"
+      }
+    ]
+  },
+  "note": "Literal and offset occurrences are leads only. Zero-filled image data does not establish a runtime writer."
+}
