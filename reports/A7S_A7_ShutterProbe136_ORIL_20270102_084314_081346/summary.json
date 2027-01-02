@@ -1,0 +1,626 @@
+{
+  "probe": 136,
+  "baseline": "3c2c89a78f83f655fed95392b8c022c0cc82f34f",
+  "read_only": true,
+  "input_hashes": {
+    "A7": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+    "A7S": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e"
+  },
+  "script_sha256": "a028cf31c15a3e17c53859a908ee31d1853864933684dd6a0fd73d72e78de3d5",
+  "capstone": "5.0.7",
+  "workers": 6,
+  "limitations": [
+    "Static heuristic only; no runtime binding, hardware support or safe backport proven.",
+    "Raw pointer and BL scans include possible data/overlap false positives.",
+    "Mixed-mode CFG is bounded; indirect calls, conditional execution and jump tables are not fully resolved. Static symbolic values are not runtime observations."
+  ],
+  "results": {
+    "models": {
+      "A7": {
+        "stores": {
+          "0x436c6660": {
+            "total": 22,
+            "categories": {
+              "image": 22,
+              "external": 0,
+              "arg0": 0,
+              "stack": 0,
+              "unknown": 0
+            },
+            "unvisited": [],
+            "cut": false
+          },
+          "0x436c5884": {
+            "total": 7,
+            "categories": {
+              "image": 0,
+              "external": 0,
+              "arg0": 0,
+              "stack": 0,
+              "unknown": 1
+            },
+            "unvisited": [
+              "0x436c5906",
+              "0x436c5928",
+              "0x436c595a",
+              "0x436c5964",
+              "0x436c5968",
+              "0x436c5acc"
+            ],
+            "cut": false
+          },
+          "0x436c5180": {
+            "total": 14,
+            "categories": {
+              "image": 0,
+              "external": 0,
+              "arg0": 7,
+              "stack": 0,
+              "unknown": 6
+            },
+            "unvisited": [
+              "0x436c523c"
+            ],
+            "cut": false
+          },
+          "0x436c5cb8": {
+            "total": 19,
+            "categories": {
+              "image": 1,
+              "external": 0,
+              "arg0": 5,
+              "stack": 0,
+              "unknown": 12
+            },
+            "unvisited": [
+              "0x436c5e56"
+            ],
+            "cut": false
+          },
+          "0x436c67f0": {
+            "total": 14,
+            "categories": {
+              "image": 0,
+              "external": 0,
+              "arg0": 5,
+              "stack": 0,
+              "unknown": 7
+            },
+            "unvisited": [
+              "0x436c685c",
+              "0x436c6970"
+            ],
+            "cut": false
+          },
+          "0x436c7064": {
+            "total": 14,
+            "categories": {
+              "image": 0,
+              "external": 0,
+              "arg0": 0,
+              "stack": 0,
+              "unknown": 8
+            },
+            "unvisited": [
+              "0x436c70c6",
+              "0x436c7126",
+              "0x436c7182",
+              "0x436c71c0",
+              "0x436c7202",
+              "0x436c7258"
+            ],
+            "cut": false
+          }
+        },
+        "shared_destinations": [
+          "0x43f9869a"
+        ],
+        "destination_count": 22,
+        "common_parents": {},
+        "field_counts": {
+          "0x78c": 6,
+          "0x7e8": 3,
+          "0x748": 8,
+          "0x220": 48,
+          "0x21c": 34,
+          "0x6d0": 2,
+          "0x1e0": 97
+        },
+        "getter_sites": 231,
+        "events": {
+          "slot": 16,
+          "forward": 2
+        },
+        "remaining": 7,
+        "retries": {
+          "0x4371d952": {
+            "states": 1659,
+            "truncated": false,
+            "cuts": {
+              "window": 16
+            }
+          },
+          "0x439e20be": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 344
+            }
+          },
+          "0x439e21c4": {
+            "states": 933,
+            "truncated": false,
+            "cuts": {
+              "pop": 8
+            }
+          },
+          "0x439e21f6": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 23
+            }
+          },
+          "0x439e23a0": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 39
+            }
+          },
+          "0x439e7622": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 1,
+              "it": 1
+            }
+          },
+          "0x439e9f8c": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 102
+            }
+          },
+          "0x439eb3f2": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 5
+            }
+          },
+          "0x43abcb18": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 150
+            }
+          }
+        },
+        "submission_functions": 140,
+        "pending": 43,
+        "field_groups": [
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x17": 14,
+            "0x5": 11,
+            "0x18": 11,
+            "0x10": 11,
+            "0x1a": 11,
+            "0x7": 11,
+            "0x19": 11,
+            "0x32": 11,
+            "0x34": 11,
+            "0x33": 11,
+            "0x1": 10,
+            "0x39": 10,
+            "0x30": 10,
+            "0x3a": 10,
+            "0x3": 10,
+            "0x31": 10,
+            "0xa": 10,
+            "0x36": 10,
+            "0x1e": 10,
+            "0xf": 14,
+            "0x2f": 10,
+            "0x3d": 10,
+            "0x3e": 10,
+            "0x3b": 10,
+            "0x3c": 10,
+            "0x12": 10,
+            "0x3f": 10,
+            "0x44": 10,
+            "0x45": 10
+          },
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x17": 14,
+            "0x5": 11,
+            "0x18": 11,
+            "0x10": 11,
+            "0x1a": 11,
+            "0x7": 11,
+            "0x19": 11,
+            "0x32": 11,
+            "0x34": 11,
+            "0x33": 11,
+            "0x1": 10,
+            "0x39": 10,
+            "0x30": 10,
+            "0x3a": 10,
+            "0x3": 10,
+            "0x31": 10,
+            "0xa": 10,
+            "0x36": 10,
+            "0x1e": 10,
+            "0xf": 14,
+            "0x2f": 10,
+            "0x3d": 10,
+            "0x3e": 10,
+            "0x3b": 10,
+            "0x3c": 10,
+            "0x12": 10,
+            "0x3f": 10,
+            "0x44": 10,
+            "0x45": 10
+          }
+        ]
+      },
+      "A7S": {
+        "stores": {
+          "11": {
+            "total": 14,
+            "categories": {
+              "image": 14,
+              "external": 0,
+              "arg0": 0,
+              "stack": 0,
+              "unknown": 0
+            },
+            "unvisited": [],
+            "cut": false
+          },
+          "12": {
+            "total": 55,
+            "categories": {
+              "image": 49,
+              "external": 0,
+              "arg0": 0,
+              "stack": 6,
+              "unknown": 0
+            },
+            "unvisited": [],
+            "cut": false
+          },
+          "14": {
+            "total": 25,
+            "categories": {
+              "image": 22,
+              "external": 0,
+              "arg0": 0,
+              "stack": 3,
+              "unknown": 0
+            },
+            "unvisited": [],
+            "cut": false
+          },
+          "other": {
+            "total": 0,
+            "categories": {
+              "image": 0,
+              "external": 0,
+              "arg0": 0,
+              "stack": 0,
+              "unknown": 0
+            },
+            "unvisited": [],
+            "cut": false
+          }
+        },
+        "shared_destinations": [
+          "0x440220a6",
+          "0x44021f92",
+          "0x44021fe6",
+          "0x44022004",
+          "0x44021f02",
+          "0x4402201c",
+          "0x44023e6f",
+          "0x44021f98",
+          "0x44022052",
+          "0x44021f8c",
+          "0x4402207c",
+          "0x44021f38",
+          "0x44022076",
+          "0x44021fa4",
+          "0x44021f62"
+        ],
+        "destination_count": 15,
+        "common_parents": {},
+        "field_counts": {
+          "0x78c": 16,
+          "0x7e8": 4,
+          "0x748": 36,
+          "0x220": 61,
+          "0x21c": 50,
+          "0x6d0": 28,
+          "0x1e0": 208
+        },
+        "getter_sites": 271,
+        "events": {
+          "helper_candidate": 17,
+          "forward": 2
+        },
+        "remaining": 10,
+        "retries": {
+          "0x439f9614": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 475
+            }
+          },
+          "0x439f9702": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 28
+            }
+          },
+          "0x439f979a": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 34
+            }
+          },
+          "0x439f97fa": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 32
+            }
+          },
+          "0x439f9872": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 52
+            }
+          },
+          "0x439f9890": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 4
+            }
+          },
+          "0x439fadce": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 65
+            }
+          },
+          "0x439fd11c": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 70
+            }
+          },
+          "0x439fe320": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 1,
+              "it": 1
+            }
+          },
+          "0x43a00b02": {
+            "states": 5000,
+            "truncated": true,
+            "cuts": {
+              "pop": 5
+            }
+          }
+        },
+        "submission_functions": 67,
+        "pending": 0,
+        "field_groups": [
+          {
+            "0xb": 14,
+            "0x37": 14,
+            "0x35": 14,
+            "0x38": 14,
+            "0x13": 12,
+            "0x1f": 12,
+            "0x5": 12,
+            "0x18": 12,
+            "0x10": 12,
+            "0x1a": 12,
+            "0x7": 12,
+            "0x19": 12,
+            "0x32": 12,
+            "0x34": 12,
+            "0x33": 12,
+            "0x46": 11,
+            "0x1": 12,
+            "0x30": 12,
+            "0x3": 12,
+            "0x31": 12,
+            "0xa": 11,
+            "0x36": 11,
+            "0xf": 14,
+            "0x12": 12,
+            "0x3f": 12,
+            "0x44": 12,
+            "0x45": 12,
+            "0x4c": 12,
+            "0x4d": 12,
+            "0x4e": 12,
+            "0x4f": 12,
+            "0x50": 12,
+            "0x51": 12,
+            "0x8": 11
+          }
+        ]
+      }
+    },
+    "mask_and_offset_similarity": [
+      [
+        0.11192,
+        "0x436c5180"
+      ],
+      [
+        0.05416,
+        "0x436c5cb8"
+      ],
+      [
+        0.04777,
+        "0x436c67f0"
+      ],
+      [
+        0.02432,
+        "0x436c5884"
+      ],
+      [
+        0.02401,
+        "0x436c7064"
+      ],
+      [
+        0.02003,
+        "0x436c6660"
+      ]
+    ],
+    "shared_A7_bank0_bank1_A7S": {
+      "0x1": [
+        10,
+        10,
+        12
+      ],
+      "0x3": [
+        10,
+        10,
+        12
+      ],
+      "0x5": [
+        11,
+        11,
+        12
+      ],
+      "0x7": [
+        11,
+        11,
+        12
+      ],
+      "0xa": [
+        10,
+        10,
+        11
+      ],
+      "0xb": [
+        14,
+        14,
+        14
+      ],
+      "0xf": [
+        14,
+        14,
+        14
+      ],
+      "0x10": [
+        11,
+        11,
+        12
+      ],
+      "0x12": [
+        10,
+        10,
+        12
+      ],
+      "0x18": [
+        11,
+        11,
+        12
+      ],
+      "0x19": [
+        11,
+        11,
+        12
+      ],
+      "0x1a": [
+        11,
+        11,
+        12
+      ],
+      "0x30": [
+        10,
+        10,
+        12
+      ],
+      "0x31": [
+        10,
+        10,
+        12
+      ],
+      "0x32": [
+        11,
+        11,
+        12
+      ],
+      "0x33": [
+        11,
+        11,
+        12
+      ],
+      "0x34": [
+        11,
+        11,
+        12
+      ],
+      "0x35": [
+        14,
+        14,
+        14
+      ],
+      "0x36": [
+        10,
+        10,
+        11
+      ],
+      "0x37": [
+        14,
+        14,
+        14
+      ],
+      "0x38": [
+        14,
+        14,
+        14
+      ],
+      "0x3f": [
+        10,
+        10,
+        12
+      ],
+      "0x44": [
+        10,
+        10,
+        12
+      ],
+      "0x45": [
+        10,
+        10,
+        12
+      ]
+    },
+    "note": "Similarity is frequency-based and not a probability. Linked sites and data addresses are static candidates only."
+  }
+}
