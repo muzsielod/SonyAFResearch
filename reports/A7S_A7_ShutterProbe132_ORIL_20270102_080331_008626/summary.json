@@ -1,0 +1,629 @@
+{
+  "probe": 132,
+  "baseline": "607a539045a6b4960b6eba1eb5a0db8f0fd79e03",
+  "read_only": true,
+  "input_hashes": {
+    "A7": "2718df780b9c8551fae20e836ce01b76bf5da94a3109c68990f095cdd3732a54",
+    "A7S": "b857d33879d610abd185148d676de7ea0f753af3a08389994e788d617925103e"
+  },
+  "script_sha256": "1375bfa9997fad5d69ec44f0c94c50476deef26ffe6fd20a3e378fd31d135e45",
+  "capstone": "5.0.7",
+  "workers": 6,
+  "limitations": [
+    "Static heuristic only; no runtime binding, hardware support or safe backport proven.",
+    "Raw pointer and BL scans include possible data/overlap false positives.",
+    "Mixed-mode CFG is bounded; indirect calls, conditional execution and jump tables are not fully resolved. Static symbolic values are not runtime observations."
+  ],
+  "results": {
+    "models": {
+      "A7": {
+        "tables": {
+          "static_1.0": {
+            "valid": true,
+            "base": "0x43b8a5ac",
+            "width": 28,
+            "nonzero": 33,
+            "pairs": {},
+            "reference_pairs": {
+              "low": [],
+              "high": [],
+              "between": []
+            }
+          },
+          "static_1.1": {
+            "valid": true,
+            "base": "0x43b8a948",
+            "width": 28,
+            "nonzero": 33,
+            "pairs": {},
+            "reference_pairs": {
+              "low": [],
+              "high": [],
+              "between": []
+            }
+          },
+          "static_2.0": {
+            "valid": true,
+            "base": "0x43b88be4",
+            "width": 100,
+            "nonzero": 33,
+            "pairs": {},
+            "reference_pairs": {
+              "low": [
+                0,
+                84
+              ],
+              "high": [
+                0,
+                84
+              ],
+              "between": [
+                0,
+                12,
+                13,
+                24,
+                25,
+                36,
+                37,
+                44,
+                45,
+                68,
+                76,
+                77
+              ]
+            }
+          },
+          "static_2.1": {
+            "valid": true,
+            "base": "0x43b898c8",
+            "width": 100,
+            "nonzero": 33,
+            "pairs": {},
+            "reference_pairs": {
+              "low": [
+                0,
+                84
+              ],
+              "high": [
+                0,
+                84
+              ],
+              "between": [
+                0,
+                12,
+                13,
+                24,
+                25,
+                36,
+                37,
+                44,
+                45,
+                68,
+                76,
+                77
+              ]
+            }
+          }
+        },
+        "r0_store_offsets": {
+          "0x436c5798": [
+            0,
+            44,
+            46,
+            84,
+            88,
+            60,
+            98,
+            116,
+            120,
+            122,
+            124,
+            136,
+            48,
+            52,
+            56,
+            140,
+            76,
+            146,
+            96,
+            150,
+            112,
+            45,
+            144,
+            80,
+            92,
+            100,
+            104,
+            108,
+            128,
+            134,
+            148,
+            272,
+            832,
+            834,
+            836
+          ],
+          "0x436c52a0": [
+            836
+          ],
+          "0x436c6114": [
+            836
+          ],
+          "0x43aa3db6": [
+            834
+          ],
+          "0x43aa3f4c": [
+            102,
+            104,
+            106,
+            108
+          ],
+          "0x43aa3ee4": [
+            25,
+            27,
+            29,
+            24,
+            26,
+            28,
+            30,
+            31
+          ],
+          "0x43aa3830": [
+            173
+          ],
+          "0x43aa3e94": [
+            8
+          ],
+          "0x43aa3ea0": [
+            11,
+            10,
+            13,
+            12
+          ]
+        },
+        "traces": 69,
+        "linked_entries": [
+          "0x436c4b94"
+        ],
+        "truncated": [
+          "0x43543b28",
+          "0x43543e90",
+          "0x436c6660",
+          "0x436c608c"
+        ]
+      },
+      "A7S": {
+        "tables": {
+          "receiver_0x30": {
+            "valid": true,
+            "base": "0x43bbe2e4",
+            "width": 28,
+            "nonzero": 34,
+            "pairs": {
+              "0x4e/0xb": {
+                "both_zero": false,
+                "changes": [
+                  [
+                    17,
+                    12,
+                    14
+                  ]
+                ]
+              },
+              "0x4e/0x37": {
+                "both_zero": false,
+                "changes": [
+                  [
+                    17,
+                    12,
+                    14
+                  ]
+                ]
+              },
+              "0x4f/0x35": {
+                "both_zero": false,
+                "changes": [
+                  [
+                    17,
+                    12,
+                    14
+                  ]
+                ]
+              },
+              "0x4f/0x38": {
+                "both_zero": false,
+                "changes": [
+                  [
+                    17,
+                    12,
+                    14
+                  ]
+                ]
+              },
+              "0x4e/0x4f": {
+                "both_zero": false,
+                "changes": []
+              }
+            },
+            "identical_rows": {
+              "0x4e": [
+                "0x4f",
+                "0x50",
+                "0x51"
+              ],
+              "0x4f": [
+                "0x4e",
+                "0x50",
+                "0x51"
+              ]
+            }
+          },
+          "receiver_0x34": {
+            "valid": true,
+            "base": "0x43bbd03c",
+            "width": 72,
+            "nonzero": 34,
+            "pairs": {
+              "0x4e/0xb": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x37": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x35": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x38": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x4f": {
+                "both_zero": false,
+                "changes": [
+                  [
+                    8,
+                    12,
+                    232
+                  ],
+                  [
+                    9,
+                    0,
+                    2
+                  ],
+                  [
+                    12,
+                    16,
+                    20
+                  ],
+                  [
+                    20,
+                    12,
+                    232
+                  ],
+                  [
+                    21,
+                    0,
+                    2
+                  ],
+                  [
+                    24,
+                    8,
+                    12
+                  ],
+                  [
+                    28,
+                    144,
+                    208
+                  ],
+                  [
+                    29,
+                    16,
+                    10
+                  ],
+                  [
+                    32,
+                    8,
+                    12
+                  ],
+                  [
+                    52,
+                    6,
+                    2
+                  ],
+                  [
+                    56,
+                    8,
+                    12
+                  ],
+                  [
+                    60,
+                    16,
+                    56
+                  ],
+                  [
+                    61,
+                    11,
+                    7
+                  ],
+                  [
+                    64,
+                    8,
+                    12
+                  ]
+                ]
+              }
+            },
+            "identical_rows": {
+              "0x4e": [
+                "0xb",
+                "0x37",
+                "0x50"
+              ],
+              "0x4f": [
+                "0x35",
+                "0x38",
+                "0x51"
+              ]
+            }
+          },
+          "receiver_0x28": {
+            "valid": true,
+            "base": "0x43bbe69c",
+            "width": 36,
+            "nonzero": 34,
+            "pairs": {
+              "0x4e/0xb": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x37": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x35": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x38": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x4f": {
+                "both_zero": false,
+                "changes": []
+              }
+            },
+            "identical_rows": {
+              "0x4e": [
+                "0xb",
+                "0x37",
+                "0x35",
+                "0x38",
+                "0x4f",
+                "0x50",
+                "0x51"
+              ],
+              "0x4f": [
+                "0xb",
+                "0x37",
+                "0x35",
+                "0x38",
+                "0x4e",
+                "0x50",
+                "0x51"
+              ]
+            }
+          },
+          "receiver_0x2c": {
+            "valid": true,
+            "base": "0x43bd8022",
+            "width": 2,
+            "nonzero": 34,
+            "pairs": {
+              "0x4e/0xb": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x37": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x35": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4f/0x38": {
+                "both_zero": false,
+                "changes": []
+              },
+              "0x4e/0x4f": {
+                "both_zero": false,
+                "changes": []
+              }
+            },
+            "identical_rows": {
+              "0x4e": [
+                "0xb",
+                "0x37",
+                "0x35",
+                "0x38",
+                "0x5",
+                "0x18",
+                "0x10",
+                "0x1a",
+                "0x7",
+                "0x19",
+                "0x32",
+                "0x34",
+                "0x33",
+                "0x46",
+                "0xa",
+                "0x36",
+                "0xf",
+                "0x4c",
+                "0x4d",
+                "0x4f",
+                "0x50",
+                "0x51"
+              ],
+              "0x4f": [
+                "0xb",
+                "0x37",
+                "0x35",
+                "0x38",
+                "0x5",
+                "0x18",
+                "0x10",
+                "0x1a",
+                "0x7",
+                "0x19",
+                "0x32",
+                "0x34",
+                "0x33",
+                "0x46",
+                "0xa",
+                "0x36",
+                "0xf",
+                "0x4c",
+                "0x4d",
+                "0x4e",
+                "0x50",
+                "0x51"
+              ]
+            }
+          },
+          "unindexed_24": {
+            "address": "0x43bd801e",
+            "prefix": "36003600"
+          }
+        },
+        "r0_store_offsets": {
+          "0x436f3fc0": [
+            0,
+            496,
+            540,
+            444,
+            446,
+            448,
+            452,
+            456,
+            484,
+            476,
+            488,
+            460,
+            498,
+            516,
+            520,
+            524,
+            544,
+            908,
+            548,
+            909,
+            550,
+            445,
+            552,
+            480,
+            492,
+            500,
+            508,
+            512,
+            526,
+            528,
+            532,
+            538,
+            554,
+            910,
+            911,
+            912,
+            692,
+            980,
+            982,
+            988,
+            728,
+            983,
+            984
+          ],
+          "0x43ad9c08": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            10,
+            22,
+            20,
+            14,
+            16,
+            23,
+            25,
+            24,
+            26,
+            27,
+            28
+          ],
+          "0x43ad9c92": [
+            0,
+            4,
+            8,
+            12,
+            20,
+            21,
+            16,
+            24,
+            28,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56,
+            60,
+            64,
+            68,
+            72,
+            76,
+            88,
+            80,
+            84
+          ],
+          "0x43543470": [
+            18,
+            20,
+            22,
+            24,
+            16,
+            26,
+            28,
+            30,
+            36,
+            38,
+            40
+          ],
+          "0x43543680": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        "traces": 16,
+        "linked_entries": [
+          "0x436f2a7c"
+        ],
+        "truncated": []
+      }
+    },
+    "notes": [
+      "Changes are [byte offset, first value, second value]. Matching bytes do not establish hardware equivalence.",
+      "A7S input strides come from the nested slot +8 trace. A7 comparisons use its existing records. No runtime execution observed."
+    ]
+  }
+}
