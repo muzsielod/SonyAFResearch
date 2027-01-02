@@ -1,0 +1,95 @@
+{
+  "sites": {
+    "0x439f9614": {
+      "start": "0x439f9618",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439f9702": {
+      "start": "0x439f9706",
+      "events": [],
+      "states": 2,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439f979a": {
+      "start": "0x439f979e",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439f97fa": {
+      "start": "0x439f97fe",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439f9872": {
+      "start": "0x439f9876",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439f9890": {
+      "start": "0x439f9894",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439fadce": {
+      "start": "0x439fadd2",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439fd11c": {
+      "start": "0x439fd120",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x439fe320": {
+      "start": "0x439fe324",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    },
+    "0x43a00b02": {
+      "start": "0x43a00b06",
+      "events": [],
+      "states": 1,
+      "cuts": {
+        "lost_receiver": 1
+      },
+      "truncated": false
+    }
+  },
+  "note": "Stop paths that lost all tracked receiver aliases before dispatch. Stack reloads and indirect aliases can be missed. Pruning is not proof of absence."
+}
